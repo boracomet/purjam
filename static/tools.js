@@ -195,6 +195,8 @@ const WIDGETS = () => [
   ['Resim', 'image', () => $('#imageBtn').click()], ['Dosya', 'file', () => $('#fileIn').click()],
 ];
 let plusTab = 'all', plusQ = '';
+// Components live in the "+" panel (the side panel has no Components tab).
+function openComponents() { plusTab = 'components'; togglePlus(true); }
 function togglePlus(open = $('#plusPop').hidden) {
   $('#plusPop').hidden = !open;
   $('#plusBtn').classList.toggle('on', open);
@@ -213,7 +215,7 @@ function renderPlus() {
   }
   if (want('components') && S.components?.length) {
     const c = S.components.filter(k => hit(k.name + k.title));
-    if (c.length) groups.push(['Bileşenler', 'Kaydettiğin kartlar, her canvasta', c.map(k => tile('comp', k.id, `<span class="compArt" style="background:var(--c${k.color})"><b>${esc(k.title)}</b>${esc(k.body.split('\n').slice(0, 3).map(l => (k.tasks ? '☐ ' : '') + l).join('\n'))}</span>`, k.name)).join('')]);
+    if (c.length) groups.push(['Bileşenler', 'Kaydettiğin kartlar, her canvasta', c.map(k => tile('comp', k.id, `<span class="compArt" style="background:var(--c${k.color})"><b>${esc(k.title)}</b>${esc(k.body.split('\n').slice(0, 3).map(l => (k.tasks ? '☐ ' : '') + l).join('\n'))}</span><span class="ptActs"><span role="button" tabindex="0" data-pcr="${k.id}" title="Yeniden adlandır" aria-label="Yeniden adlandır">${I.pen}</span><span role="button" tabindex="0" data-pcd="${k.id}" title="Bileşeni sil" aria-label="Bileşeni sil">${I.trash}</span></span>`, k.name)).join('')]);
   }
   if (want('widgets')) {
     const w = WIDGETS().filter(x => hit(x[0]) && (focusOn() || !['route', 'spark', 'sun'].includes(x[1])));
@@ -250,6 +252,10 @@ $('#plusPop').addEventListener('keydown', e => { if (e.key === 'Escape') { e.sto
 $('#plusPop').addEventListener('click', e => {
   const tab = e.target.closest('[data-ptab]');
   if (tab) { plusTab = tab.dataset.ptab; renderPlus(); return; }
+  // rename / delete a saved component right on its tile
+  const cr = e.target.closest('[data-pcr]'), cd = e.target.closest('[data-pcd]');
+  if (cr) { const k = S.components.find(x => x.id === cr.dataset.pcr); askText('Bileşen adı', k.name, v => send({ type: 'compRename', comp: k.id, name: v })); return; }
+  if (cd) { const k = S.components.find(x => x.id === cd.dataset.pcd); confirmBox(`“${k.name}” bileşeni silinsin mi?`, 'Kopyalar canvasta kalır, yalnızca bileşen bağı kopar.', 'Sil', () => send({ type: 'compDelete', comp: k.id })); return; }
   const b = e.target.closest('[data-pt]'); if (!b) return;
   const k = b.dataset.key, kind = b.dataset.pt;
   if (kind === 'close') { togglePlus(false); return; }

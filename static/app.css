@@ -1289,3 +1289,11 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .pkText { max-width: 240px; }
 
 .pinPeek { grid-template-columns: 32px minmax(0, max-content); }
+
+/* "+" panel: rename / delete on a component tile, shown on hover */
+.ptTile { position: relative; }
+.ptActs { position: absolute; top: 6px; right: 6px; display: flex; gap: 2px; opacity: 0; transition: opacity .12s; }
+.ptTile:hover .ptActs, .ptTile:focus-within .ptActs { opacity: 1; }
+.ptActs [role=button] { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--panel); color: var(--icon); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.ptActs [role=button]:hover { color: var(--txt); background: var(--hover); }
+.ptActs svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }

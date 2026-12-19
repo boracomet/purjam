@@ -56,7 +56,7 @@ const S = {
   drag: null, pan: null, link: null, resize: null,
   focus: null,
   calm: localStorage.calm === '1',
-  side: localStorage.side ?? 'canvases', drawer: (localStorage.drawer === 'route' && localStorage.focusMode !== '1') ? 'notes' : (localStorage.drawer || ''),
+  side: (localStorage.side === 'components' ? 'canvases' : localStorage.side) ?? 'canvases', drawer: (localStorage.drawer === 'route' && localStorage.focusMode !== '1') ? 'notes' : (localStorage.drawer || ''),
   search: '', name: localStorage.name || '',
   color: localStorage.color != null ? +localStorage.color : Math.floor(Math.random() * PEER_COLORS.length),
   space: false, ctxPop: '', lastColor: 0,
@@ -869,7 +869,7 @@ $('#lockOpen').onclick = () => askPassword(S.locked, $('#lockName').textContent)
 
 function makeComponent(c) {
   if (!c || c.image || c.cols || c.kind) return;
-  askText('Bileşen adı', c.title, v => { send({ type: 'compCreate', id: c.id, name: v }); S.side = 'components'; localStorage.side = 'components'; renderSide(); toast('Bileşen oluşturuldu ◆'); });
+  askText('Bileşen adı', c.title, v => { send({ type: 'compCreate', id: c.id, name: v }); toast('Bileşen kaydedildi: + panelinde, Bileşenler sekmesinde'); });
 }
 
 /* ---------- right panel: notebook, route, activity ---------- */
@@ -1925,7 +1925,7 @@ function brainDump() {
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('[data-act="dump"]').click(); } });
 }
 $('#dumpBtn').onclick = brainDump;
-$('#compBtn').onclick = () => { S.side = S.side === 'components' ? '' : 'components'; localStorage.side = S.side; renderSide(); };
+$('#compBtn').onclick = () => openComponents();
 
 // The first visit must give a name: nobody stays an anonymous "Misafir".
 function askName(first) {
