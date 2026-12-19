@@ -14,7 +14,7 @@ export const EN = {
   'nav.who': 'Who it’s for',
   'cta.start': 'Get started',
   'nav.login': 'Log in',
-  'cta.free': 'Start for free', 'cta.try': 'or try it without an account →', 'end.try': 'try without an account',
+  'cta.free': 'Start for free', 'cta.try': 'or create an account now →', 'end.try': 'create an account',
   'cta.how': 'How it works',
 
   'hero.eyebrow': 'An ADHD-friendly shared canvas',
