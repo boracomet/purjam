@@ -1784,9 +1784,15 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .pinPeek .pkMore { font-size: 11px; line-height: 16px; margin-top: 1px; }
 .pinCompose .pinBubble { width: 32px; height: 32px; padding: 4px; border-radius: 16px 16px 16px 3px; }
 .pinCompose .pinBubble i { width: 24px; height: 24px; font-size: 11px; font-weight: 600; }
-/* name row centred on the avatar, text under it */
-.pinPeek .pkBody { gap: 0; padding: 4px 0 8px; }
-.pinPeek .pkHead { line-height: 24px; }
+/* as in FigJam: the avatar stays down at the pin's corner, level with the
+   comment's last line; name and time sit above, with room around the text */
+.pinPeek { align-items: end; padding: 4px 22px 4px 4px; column-gap: 10px; }
+.pinPeek .pkAv { align-self: end; }
+.pinPeek .pkBody { gap: 3px; padding: 10px 0 8px; }
+.pinPeek .pkHead { line-height: 16px; font-size: 12.5px; }
+.pinPeek .pkHead b { font-weight: 500; }
+.pinPeek .pkHead time { font-size: 12px; }
+.pinPeek .pkText { font-size: 12.5px; line-height: 16px; }
 
 /* ---------- "+" panel: tools shown as they look on the canvas ---------- */
 .ppBody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -1881,3 +1887,19 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .mFoot .mBtn.plain { background: none; padding: 0 4px; color: var(--dim); font-weight: 400; }
 .mFoot .mBtn:hover { filter: brightness(.96); }
 .sharePop .shRow > .shRoleTxt { padding-right: 18px; }
+
+/* The shape bar is exactly as tall as the toolbar below it */
+.shapeBar { padding: 6px; gap: 2px; border-radius: 14px; bottom: 72px; }
+.shapeBar button { width: 40px; height: 40px; border-radius: 8px; }
+.shapeBar button svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.shapeBar .sbColor { width: 52px; }
+.shapeBar .sbColor i { width: 22px; height: 22px; }
+.shapeBar .sbMore { height: 34px; padding: 0 12px; font-size: 13px; }
+.shapeBar .sep { height: 24px; margin: 0 4px; }
+
+/* File cards lie in a row (icon, name, download), whatever size they are */
+.card.fileCard { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 56px; }
+.card.fileCard .fileTxt { display: flex; flex-direction: column; gap: 2px; }
+.card.fileCard .fileGet { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--icon); }
+.card.fileCard .fileGet:hover { background: var(--hover); }
+.card.fileCard .fileGet svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

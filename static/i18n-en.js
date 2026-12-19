@@ -252,5 +252,6 @@ EN_RX = [
   [/^(.+) adresine gönderildi$/, 'Sent to $1'], [/^(.+) henüz imlecini canvasta gezdirmedi$/, '$1 hasn’t moved their cursor on the canvas yet'], [/^(.+) imlecine git$/, 'Go to $1’s cursor'],
   [/^Bu canvastaki kişiler \((\d+)\)$/, 'People on this canvas ($1)'], [/^Sesli sohbete katıl \((\d+) kişi\)$/, 'Join voice chat ($1 people)'], [/^Oyların bitti \((.+)\)$/, 'You’re out of votes ($1)'],
   [/^(.+): tüm canvaslar$/, '$1: all canvases'], [/^(.+) menüsü$/, '$1 menu'], [/^Hesap: (.+)$/, 'Account: $1'], [/^(\d+) oy$/, '$1 votes'],
+  [/^(\d+) yanıt$/, (_, n) => n === '1' ? '1 reply' : n + ' replies'],
   [/^(\d+) örnek canvas eklendi$/, '$1 example canvases added'], [/^(\d+)\/(\d+)$/, '$1/$2'],
 ];

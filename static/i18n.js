@@ -43,7 +43,7 @@ function look(t) {
 
 if (LANG === 'en') {
   // Where people's own words live: never translated.
-  const USER = '.noteContent, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, textarea, input, [contenteditable], script, style, code, kbd';
+  const USER = '.noteContent, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, textarea, input, [contenteditable], script, style, code, kbd';
   const ATTRS = ['title', 'aria-label', 'placeholder', 'data-tip'];
   const doText = n => {
     const p = n.parentElement;
