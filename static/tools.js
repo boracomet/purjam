@@ -121,14 +121,14 @@ function pinCardHTML(c) {
   // hovering the pin opens it into a preview, like FigJam: avatar, name, time, the first words
   const peek = first ? `<span class="pinPeek" aria-hidden="true"><span class="pkAv" style="background:${nameColor(who)}">${esc(initials(who))}</span>
     <span class="pkBody"><span class="pkHead"><b>${esc(who)}</b><time>${esc(ago(first.time))}</time></span><span class="pkText">${esc(first.text)}</span>${n > 1 ? `<span class="pkMore">${n - 1} yanıt</span>` : ''}</span></span>` : '';
-  return `<span class="pinBubble" style="background:${nameColor(who)}">${esc(initials(who))}</span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}${peek}`;
+  return `<span class="pinBubble"><i style="background:${nameColor(who)}">${esc(initials(who))}</i></span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}${peek}`;
 }
 let pinAt = null;
 function openPinCompose(e) {
   const w = toWorld(e.clientX, e.clientY);
   pinAt = { x: Math.round(w.x), y: Math.round(w.y - 36), sx: e.clientX, sy: e.clientY };
   const box = $('#pinCompose');
-  box.innerHTML = `<span class="pinBubble" style="background:${nameColor(S.name)}">${esc(initials(S.name || '?'))}</span>
+  box.innerHTML = `<span class="pinBubble"><i style="background:${nameColor(S.name)}">${esc(initials(S.name || '?'))}</i></span>
     <div class="pcBox"><textarea rows="2" maxlength="1000" placeholder="Yorum ekle… @ ile birini an" aria-label="Yorum"></textarea>
     <div class="pcFoot"><button data-pi="emoji" title="Emoji" aria-label="Emoji">${'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>'}</button>
       <button data-pi="at" title="Birini an" aria-label="Birini an"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.3 6.7"/></svg></button>

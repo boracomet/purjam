@@ -1367,3 +1367,25 @@ body.tool-text #stage { cursor: text; }
 .card.shape.typing { outline: none !important; box-shadow: none !important; }
 /* an empty text shows its placeholder only while selected (an emptied one is removed on close) */
 .card.shape:not(.sel) .shapeText.isText .ph { visibility: hidden; }
+
+/* ---------- comment pins as FigJam: a white drop (point at bottom-left) holding
+   the avatar; on hover the drop itself grows softly into the preview ---------- */
+.card.pinCard { width: 44px; height: 44px; }
+.pinBubble { width: 44px; height: 44px; padding: 6px; border: 0; border-radius: 50% 50% 50% 6px; background: var(--panel);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.16); transition: opacity .12s ease .06s; }
+.pinBubble i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 14px; font-weight: 500; }
+.pinPeek { --pin: calc(44px * max(var(--z), .3)); padding: 6px 20px 6px 6px; align-items: center; gap: 12px; min-width: 0; max-width: 340px;
+  border-radius: 22px 22px 22px 6px; transform: scale(calc(1 / max(var(--z), .3))); opacity: 0;
+  clip-path: inset(calc(100% - var(--pin)) calc(100% - var(--pin)) 0 0 round 22px 22px 22px 6px);
+  transition: clip-path .26s cubic-bezier(.2, .9, .25, 1), opacity .1s ease, visibility 0s linear .26s; visibility: hidden; }
+.pinPeek .pkBody { padding: 6px 0; opacity: 0; transform: translateX(-6px); transition: opacity .16s ease, transform .22s cubic-bezier(.2, .9, .25, 1); }
+.card.pinCard:hover .pinPeek { opacity: 1; visibility: visible; transform: scale(calc(1 / max(var(--z), .3)));
+  clip-path: inset(0 0 0 0 round 22px 22px 22px 6px); transition: clip-path .26s cubic-bezier(.2, .9, .25, 1), opacity .06s ease, visibility 0s; }
+.card.pinCard:hover .pinPeek .pkBody { opacity: 1; transform: none; transition-delay: .06s; }
+.card.pinCard:hover .pinBubble { opacity: 0; transition-delay: 0s; }
+
+/* comment box: a small round send button that sits inside the footer */
+.pcFoot { padding: 6px 8px 6px 6px; min-height: 44px; }
+.pcFoot .pcSend { width: 28px; height: 28px; min-width: 28px; flex: none; padding: 0 !important; margin: 0; }
+.pcFoot .pcSend svg { width: 16px; height: 16px; stroke-width: 2; }
+.pinCompose .pinBubble { flex: none; }
