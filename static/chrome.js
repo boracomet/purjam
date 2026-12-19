@@ -1,0 +1,272 @@
+/* The quiet frame around the canvas, laid out like FigJam: top left the main
+   menu, the canvas name and the canvas switcher; top right people, voice,
+   the side panel, the timer and Share; bottom right only − / + and "?".
+   Everything that used to sit in the bars lives in the main menu. */
+'use strict';
+
+const MENU = () => [
+  ['Canvas', [
+    ['Canvaslar ve katmanlar', 'C', () => openSide('canvases')],
+    ['Bileşenler', 'K', () => openSide('components')],
+    ['Canvası yeniden adlandır', '', () => renameCanvas()],
+    ['Canvas ayarları', '', () => canvasMenu()],
+  ]],
+  ['Odak', [
+    ['Şimdi ne yapayım?', 'W', () => $('#nowBtn').click()],
+    ['Bugün', 'J', () => $('#todayBtn').click()],
+    ['Odak rotasını başlat', 'O', () => $('#focusBtn').click()],
+    ['Ara ve atla', '⌘K', () => $('#searchBtn').click()],
+  ]],
+  ['Görünüm', [
+    ['Not defteri ve paneller', 'D', () => $('#drawerBtn').click()],
+    [document.body.classList.contains('calm') ? 'Sakin modu kapat' : 'Sakin mod', '', () => $('#calmBtn').click()],
+    [document.documentElement.dataset.theme === 'dark' ? 'Açık tema' : 'Koyu tema', '', () => $('#themeBtn').click()],
+    ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
+  ]],
+  ['Dışa aktar', [
+    ['PNG olarak indir', '', () => exportPNG()],
+    ['PDF olarak kaydet', '', () => exportPNG(true)],
+    ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
+    ['Geçmiş: önceki haline dön', '', () => historyModal()],
+  ]],
+  ['', [
+    [S.user ? `Hesap: ${S.user.name}` : 'Giriş yap / hesap aç', '', () => accountModal()],
+    ['Ses ayarları', '', () => openVoicePanel()],
+    ['Kısayollar', '?', () => $('#helpBtn').click()],
+  ]],
+];
+
+function openSide(tab) { S.side = tab; localStorage.side = tab; renderSide(); }
+function toggleAppMenu(open = $('#appMenu').hidden) {
+  const m = $('#appMenu');
+  m.hidden = !open;
+  $('#appMenuBtn').setAttribute('aria-expanded', open);
+  $('#appMenuBtn').classList.toggle('on', open);
+  if (!open) return;
+  let n = 0;
+  m.innerHTML = MENU().map(([group, items]) => `${group ? `<div class="amGroup">${group}</div>` : '<div class="amSep"></div>'}${items.map(([label, key]) => `<button role="menuitem" data-am="${n++}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`).join('')}`).join('');
+}
+$('#appMenuBtn').onclick = e => { e.stopPropagation(); toggleAppMenu(); };
+$('#appMenu').addEventListener('pointerdown', e => e.stopPropagation());
+$('#appMenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-am]'); if (!b) return;
+  const all = MENU().flatMap(([, items]) => items);
+  toggleAppMenu(false);
+  all[+b.dataset.am]?.[2]();
+});
+addEventListener('pointerdown', e => { if (!$('#appMenu').hidden && !e.target.closest('#appMenu, #appMenuBtn')) toggleAppMenu(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#appMenu').hidden) { e.stopImmediatePropagation(); toggleAppMenu(false); } }, true);
+
+// "Canvaslar" with the number of canvases, like FigJam's page button.
+$('#pageBtn').onclick = () => (S.side ? setSide(S.side) : openSide('canvases'));
+$('#shareBtn').onclick = e => { e.stopPropagation(); togglePeople(); };
+function paintChrome() {
+  $('#pageCount').textContent = S.canvases?.length || 1;
+  $('#pageBtn').classList.toggle('on', !!S.side);
+}
+
+/* ---------- documents look like FigJam's specs ---------- */
+
+docHTML = function (c, lockedBy) {
+  const blocks = c.blocks || [];
+  const first = blocks[0]?.t === 'h1' ? blocks[0] : null, rest = first ? blocks.slice(1) : blocks;
+  const empty = !rest.some(b => (b.text || '').trim() || b.t === 'hr' || b.t === 'table' || b.t === 'gif');
+  const who = lockedBy ? `${esc(S.board.people[lockedBy]?.name || '')} düzenliyor…` : '';
+  return `<div class="specHead" title="Çift tıkla: adını değiştir">${I.doc}<span class="specName">${esc(c.title || 'Belge')}</span>${who ? `<span class="specWho">${who}</span>` : ''}</div>
+    <div class="specPage">
+      <h1 class="specTitle${first?.text ? '' : ' ph'}">${esc(first?.text || 'Başlıksız')}</h1>
+      ${empty ? '<p class="specPh">Yazmaya başla ya da <kbd>/</kbd> ile öğe ekle</p>' : `<div class="docBody">${blocksHTML(rest, 60)}</div>`}
+    </div>`;
+};
+// Double-click the spec's name: rename it, without opening the editor.
+addEventListener('dblclick', e => {
+  const h = e.target.closest?.('#stage .card.doc .specHead'); if (!h || S.tool !== 'select') return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const c = card(h.closest('.card').dataset.id);
+  askText('Belge adı', c.title, v => send({ type: 'rename', id: c.id, name: v }));
+}, true);
+
+const baseRenderMore2 = renderMore;
+renderMore = function () { baseRenderMore2(); paintChrome(); };
+paintChrome();
+
+/* ---------- Docs are edited in place, like a FigJam spec ---------- */
+// The editor sits exactly on the card, at the canvas zoom, and follows pans.
+const _renderDocEditor = renderDocEditor;
+renderDocEditor = function (c) {
+  const fresh = edState?.id !== c.id;
+  _renderDocEditor(c);
+  if (!fresh) return;
+  const ov = $('#editor');
+  ov.classList.add('inline');
+  const t = $('.eTitle', ov);
+  t.insertAdjacentHTML('beforebegin', `<span class="specIco">${I.doc}</span>`);
+  const first = $('.dIn.t-h1', ov);
+  if (first && !first.value) first.placeholder = 'Başlıksız';
+  placeInlineDoc();
+  requestAnimationFrame(() => { if (first && !first.value) first.focus(); });
+};
+function placeInlineDoc() {
+  const ov = $('#editor');
+  if (ov.hidden || !ov.classList.contains('inline')) return;
+  const el = cardEls.get(edState?.id), ed = $('.editDoc', ov);
+  if (!el || !ed) return;
+  const r = el.getBoundingClientRect();
+  ed.style.transform = `translate(${r.left}px, ${r.top}px) scale(${S.view.z})`;
+}
+const _closeEditor = closeEditor;
+closeEditor = function () { $('#editor').classList.remove('inline'); _closeEditor(); };
+const _applyView = applyView;
+applyView = function () { _applyView(); placeInlineDoc(); };
+// A click anywhere off the spec finishes editing, as in FigJam.
+document.addEventListener('pointerdown', e => {
+  const ov = $('#editor');
+  if (ov.hidden || !ov.classList.contains('inline')) return;
+  if (e.target.closest('#editor .editDoc, .panel, .gifPop, .slashMenu, .ctxBar, .toast')) return;
+  stopEditing();
+}, true);
+
+/* ---------- Share, like FigJam's share dialog ---------- */
+const GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>';
+renderPeople = function () {
+  const pop = $('#peoplePop'), c = current();
+  pop.classList.add('sharePop');
+  const ppl = Object.entries(S.board?.people || {}).sort(([a], [b]) => (b === S.me) - (a === S.me));
+  const LINK = '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg>';
+  pop.innerHTML = `<div class="shCard">
+    <div class="shHead"><b>Bu canvası paylaş</b><button class="shLink" data-pp="link">${LINK}Bağlantıyı kopyala</button><button class="icon" data-pp="close" aria-label="Kapat">${I.x}</button></div>
+    <div class="shInvite"><div class="shField">${S.user ? 'Davet bağlantısı oluştur ve gönder' : 'Davet etmek için giriş yap'}</div><button class="shInviteBtn" data-pp="invite">Davet et</button></div>
+    <div id="shInv"></div>
+    <div class="shSub">Erişimi olanlar</div>
+    <button class="shRow" data-pp="lock"><span class="shIco">${c?.locked ? I.lock : GLOBE}</span><span class="shName">${c?.locked ? 'Şifreyi bilenler' : 'Bağlantıya sahip herkes'}</span><span class="shRoleTxt">düzenleyebilir</span>${CHEV}</button>
+    ${ppl.map(([id, p]) => `<button class="shRow ppRow" data-pid="${id}"><span class="peer${V_SPEAK.has(id) ? ' speaking' : ''}" data-pid="${id}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span><span class="shName">${esc(p.name)}${id === S.me ? ' <i>(sen)</i>' : ''}</span><span class="shRoleTxt">${id === S.me ? 'sahip' : 'düzenleyebilir'}</span></button>`).join('')}
+  </div>
+  <div class="shCard shMore">
+    <button class="shOpt" data-pp="lock"><span class="shOptIco">${I.lock}</span><span class="shName">${c?.locked ? 'Canvas şifresini değiştir' : 'Canvasa şifre koy'}<small>Bağlantıyı bilen biri şifreyi de bilmeli</small></span>${CHEV}</button>
+    <button class="shOpt" data-pp="pubhelp"><span class="shOptIco">${GLOBE}</span><span class="shName">Bir bölümü web sayfası olarak yayınla<small>Bölümü seç, üstteki çubuktan “Yayınla”ya bas. Geçici bağlantı, istersen şifreli.</small></span>${CHEV}</button>
+    <button class="shOpt" data-pp="account"><span class="shOptIco">👤</span><span class="shName">${S.user ? `Hesap: ${esc(S.user.name)}` : 'Giriş yap ya da hesap aç'}<small>Davet göndermek için hesap gerekir</small></span>${CHEV}</button>
+  </div>`;
+};
+const _togglePeople = togglePeople;
+togglePeople = function (open) {
+  _togglePeople(open);
+  const pop = $('#peoplePop'), b = $('#shareBtn');
+  if (pop.hidden || !b) return;
+  pop.style.top = ''; pop.style.right = '';
+};
+$('#peoplePop').addEventListener('click', async e => {
+  const a = e.target.closest('[data-pp]')?.dataset.pp;
+  if (a === 'close') togglePeople(false);
+  if (a === 'pubhelp') {
+    togglePeople(false);
+    const sec = S.board.cards.find(k => k.kind === 'section');
+    if (!sec) { toast('Önce araç çubuğundan bir bölüm çiz, içine paylaşmak istediklerini koy'); return; }
+    S.sel = sec.id; render(); publishModal(sec);
+  }
+  if (a !== 'invite') return;
+  if (!S.user) { togglePeople(false); accountModal(); return; }
+  try {
+    const j = await api('/api/invite', { canvas: S.canvas, token: token(S.canvas) });
+    const link = `${location.origin}/#invite=${j.code}`;
+    $('#shInv').innerHTML = `<div class="invBox"><input readonly value="${esc(link)}"><button data-copyinv>Kopyala</button></div><small class="shNote">7 gün geçerli · canvasa doğrudan girer</small>`;
+    navigator.clipboard?.writeText(link).then(() => toast('Davet bağlantısı kopyalandı'));
+  } catch (err) { toast(err.message); }
+});
+$('#peoplePop').addEventListener('click', e => {
+  if (!e.target.closest('[data-copyinv]')) return;
+  navigator.clipboard?.writeText($('#shInv input').value); toast('Kopyalandı');
+});
+
+/* ---------- Spec tool: pick it, click where the spec goes ---------- */
+// Like FigJam: the spec lands where you click, the view glides in, and you type.
+const SPEC_W = 340, SPEC_H = 440;
+newDoc = function () { setTool(S.tool === 'doc' ? 'select' : 'doc'); };
+$('#docBtn').onclick = newDoc;
+const _setToolDoc = setTool;
+setTool = function (t) {
+  _setToolDoc(t);
+  $('#docBtn').classList.toggle('on', t === 'doc');
+  if (t === 'doc') toast('Belgeyi koymak istediğin yere tıkla');
+};
+function placeDoc(wx, wy) {
+  S.docZoom = true;
+  send({ type: 'doc', x: Math.round(wx - SPEC_W / 2), y: Math.round(wy - 24) });
+  setTool('select');
+}
+// Opening a spec (new or double-clicked) brings it to the middle at 100 %.
+function zoomToSpec(c) {
+  const z = Math.max(S.view.z, 1), top = 70;
+  const h = Math.min(SPEC_H, (innerHeight - top - 90) / z);
+  animateView({ z, x: innerWidth / 2 - (c.x + SPEC_W / 2) * z, y: top + (innerHeight - top - 90 - h * z) / 2 - c.y * z });
+}
+const _renderDocEditor2 = renderDocEditor;
+renderDocEditor = function (c) {
+  const fresh = edState?.id !== c.id;
+  _renderDocEditor2(c);
+  if (fresh) { S.docZoom = false; zoomToSpec(c); }
+};
+
+/* ---------- File cards: share any file on the canvas ---------- */
+const fmtSize = n => n > 1 << 20 ? (n / (1 << 20)).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+function fileCardHTML(c) {
+  const ext = (c.title.includes('.') ? c.title.split('.').pop() : '').slice(0, 4).toUpperCase() || 'DOSYA';
+  return `<span class="fileIco">${esc(ext)}</span><span class="fileTxt"><b>${esc(c.title)}</b><small>${fmtSize(c.size || 0)} · ${esc(c.author || '')}</small></span>
+    <a class="fileGet" href="${esc(c.file)}" download title="İndir" aria-label="İndir"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>`;
+}
+// Images become image cards; anything else becomes a file card.
+async function addFiles(files, at) {
+  const all = [...files], imgs = all.filter(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type)), rest = all.filter(f => !imgs.includes(f));
+  if (imgs.length) uploadImages(imgs, at);
+  if (!rest.length || S.locked || !S.board) return;
+  let { x, y } = at || viewCenter();
+  for (const f of rest) {
+    if (f.size > 25 * 1024 * 1024) { toast(`${f.name}: en çok 25 MB`); continue; }
+    const fd = new FormData(); fd.append('file', f);
+    toast('Dosya yükleniyor…');
+    try {
+      const r = await fetch(`/api/canvas/${encodeURIComponent(S.canvas)}/file?token=${encodeURIComponent(token(S.canvas))}`, { method: 'POST', body: fd });
+      const j = await r.json();
+      if (!r.ok) { toast(j.error || 'Yüklenemedi'); continue; }
+      send({ type: 'file', image: j.url, name: j.name, size: j.size, x: Math.round(x - 130), y: Math.round(y - 36) });
+      x += 30; y += 90;
+    } catch { toast('Yüklenemedi'); }
+  }
+}
+document.addEventListener('pointerdown', e => { if (e.target.closest('.fileGet')) e.stopPropagation(); }, true);
+
+/* ---------- Publish a section as a web page ---------- */
+function randomPassword() {
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint8Array(10));
+  return [...b].map(n => a[n % a.length]).join('').replace(/(.{5})/, '$1-');
+}
+async function publishModal(sec) {
+  const call = body => api('/api/publish', { canvas: S.canvas, token: token(S.canvas), section: sec.id, ...body });
+  let st;
+  try { st = await call({ status: true }); } catch (e) { toast(e.message); return; }
+  const linkOf = s => `${location.origin}/p/${s.slug}`;
+  const draw = () => modal(`<h2>“${esc(sec.title)}” bölümünü yayınla</h2>
+    <p class="mSub">Bölümdeki notlar, belgeler, resimler ve dosyalar salt okunur bir web sayfası olur. Sayfa hep canvastaki son hali gösterir.</p>
+    ${st.published ? `<div class="pubLive"><span class="pubDot"></span><b>Yayında</b><small>${Math.ceil((st.exp - Date.now()) / 864e5)} gün kaldı${st.password ? ' · şifreli' : ''}</small></div>
+      <div class="invBox"><input readonly value="${esc(linkOf(st))}" aria-label="Sayfa bağlantısı"><button data-act="copy" data-keep>Kopyala</button></div>
+      <p class="mSub">Ayarları değiştirmek için yeniden yayınla; eski bağlantı kapanır.</p>` : ''}
+    <label class="pubRow">Bağlantı ne kadar açık kalsın?<select id="pubDays"><option value="1">1 gün</option><option value="7" selected>7 gün</option><option value="30">30 gün</option></select></label>
+    <label class="pubRow">Şifre <small>(boş bırakırsan şifresiz)</small></label>
+    <div class="invBox"><input id="pubPw" autocomplete="off" placeholder="Şifre yok" aria-label="Şifre"><button data-act="rand" data-keep>Rastgele</button></div>
+    <div class="mFoot">${st.published ? '<button data-act="stop">Yayından kaldır</button>' : ''}<span class="grow"></span><button data-close>Vazgeç</button><button class="primary" data-act="pub" data-keep>${st.published ? 'Yeniden yayınla' : 'Yayınla'}</button></div>`, async act => {
+    if (act === 'rand') { $('#pubPw').value = randomPassword(); return false; }
+    if (act === 'copy') { navigator.clipboard?.writeText(linkOf(st)); toast('Bağlantı kopyalandı'); return false; }
+    if (act === 'stop') { try { st = await call({ stop: true }); toast('Yayından kaldırıldı'); } catch (e) { toast(e.message); } return; }
+    if (act === 'pub') {
+      const pw = $('#pubPw').value.trim();
+      try {
+        st = await call({ days: +$('#pubDays').value, password: pw });
+        navigator.clipboard?.writeText(linkOf(st));
+        toast(pw ? 'Yayında · bağlantı kopyalandı (şifreyi ayrıca ilet)' : 'Yayında · bağlantı kopyalandı');
+        draw(); if (pw) $('#pubPw').value = pw;
+      } catch (e) { toast(e.message); }
+      return false;
+    }
+  });
+  draw();
+}

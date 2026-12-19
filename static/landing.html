@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">PurJam — DEHB için sakin, ortak bir tuval</title>
+  <meta name="description" data-i18n-content="meta.desc" content="PurJam: DEHB'si olanlar için ortak tuval. Notlar, odak rotası, 'Şimdi ne?', adım adım iş bölme, birlikte çalışma odası ve sesli sohbet.">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/welcome" aria-label="PurJam">
+      <img src="/static/logo.svg" alt="" width="32" height="32">
+      <span>PurJam</span>
+    </a>
+    <nav class="top-nav" aria-label="Bölümler" data-i18n-aria="nav.label">
+      <a href="#simdi-ne" data-i18n="nav.next">Şimdi ne?</a>
+      <a href="#odak" data-i18n="nav.focus">Odak</a>
+      <a href="#kiyas" data-i18n="nav.compare">Kıyas</a>
+      <a href="#fiyat" data-i18n="nav.pricing">Fiyatlar</a>
+      <a href="#sss" data-i18n="nav.faq">SSS</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-small" href="/" data-i18n="cta.start">Hemen başla</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">DEHB dostu ortak tuval</p>
+        <h1 data-i18n="hero.title">Kafandaki her şey, <em>tek bir sakin</em> tuvalde.</h1>
+        <p class="lead" data-i18n="hero.lead">PurJam, dağılan düşünceleri notlara, notları küçük adımlara, adımları da bir odak rotasına çevirir. Tek başına ya da arkadaşlarınla.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/" data-i18n="cta.free">Ücretsiz başla</a>
+          <a class="btn btn-ghost" href="#ne" data-i18n="cta.how">Nasıl çalışır?</a>
+        </div>
+        <p class="tiny" data-i18n="hero.tiny">Kredi kartı yok · Kurulum yok · Tarayıcıda çalışır</p>
+      </div>
+
+      <div class="demo-head">
+        <ol class="demo-steps" aria-label="Bir dakikada PurJam" data-i18n-aria="demo.label">
+          <li data-i18n="demo.s1">Not al</li><li data-i18n="demo.s2">Resim</li><li data-i18n="demo.s3">Akış</li><li data-i18n="demo.s4">Ara</li><li data-i18n="demo.s5">Şimdi ne?</li><li data-i18n="demo.s6">Adımlar</li><li data-i18n="demo.s7">Odak</li>
+        </ol>
+        <p class="demo-caption" id="demo-caption"></p>
+      </div>
+      <div class="demo" id="demo" role="img" data-i18n-aria="demo.alt" aria-label="PurJam kullanım örneği: notlar eklenir, bir resim konur, notlar oklarla bağlanır, arama yapılır, Şimdi ne? sıradaki işi seçer, iş adımlara bölünür ve odak zamanlayıcısı başlar.">
+        <div class="stage" id="stage"></div>
+      </div>
+    </section>
+
+    <section class="band" id="ne">
+      <div class="wrap two">
+        <div>
+          <p class="eyebrow" data-i18n="what.eyebrow">Nedir?</p>
+          <h2 data-i18n="what.title">DEHB'si olanlar için ortak bir tuval</h2>
+        </div>
+        <p class="body" data-i18n="what.body">Listeler sıkıcı, uygulamalar kalabalık. PurJam'de her şeyi önüne açık bir tuvale dökersin: notlar, görevler, bağlantılar. Gözünün önünde durduğu için unutulmaz; yumuşak renkler ve sade arayüz sayesinde de seni yormaz.</p>
+      </div>
+    </section>
+
+    <section class="feature" id="simdi-ne">
+      <div class="wrap two">
+        <div class="copy">
+          <p class="eyebrow" data-i18n="next.eyebrow">Şimdi ne?</p>
+          <h2 data-i18n="next.title">Ne yapacağını düşünme. Sor.</h2>
+          <p class="body" data-i18n="next.body">Bir düğme, bir görev. "Şimdi ne?" önündeki işlere bakar ve sıradaki tek şeyi seçer. Karar yorgunluğu yok, sonsuz liste yok.</p>
+        </div>
+        <div class="mock mock-next" aria-hidden="true">
+          <button class="next-btn" type="button" tabindex="-1" data-i18n="next.btn">✨ Şimdi ne?</button>
+          <div class="pick">
+            <span class="dot"></span>
+            <div>
+              <strong data-i18n="next.pick">Faturayı öde</strong>
+              <small data-i18n="next.meta">~5 dakika · bugün</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt" id="odak">
+      <div class="wrap two">
+        <div class="mock mock-focus" aria-hidden="true">
+          <div class="timer">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="ring"/></svg>
+            <span>18:42</span>
+          </div>
+          <div class="route">
+            <span class="stop done">1</span><i></i><span class="stop now">2</span><i></i><span class="stop">3</span>
+          </div>
+          <p class="music" data-i18n="focus.music">♪ Lo-fi · yağmurlu kafe</p>
+        </div>
+        <div class="copy">
+          <p class="eyebrow" data-i18n="focus.eyebrow">Odak rotası ve zamanlayıcı</p>
+          <h2 data-i18n="focus.title">Bir rota çiz, sadece sıradakine bak.</h2>
+          <p class="body" data-i18n="focus.body">Notları sırayla bağla, PurJam seni durak durak gezdirsin. Zamanlayıcı yanında, arkada kendi seçtiğin sakin sesler (lo-fi döngüleri ya da bir YouTube listesi). Bittiğinde küçük bir kutlama, sonra sıradaki durak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap two">
+        <div class="copy">
+          <p class="eyebrow" data-i18n="steps.eyebrow">Adım adım</p>
+          <h2 data-i18n="steps.title">Büyük işler, küçük adımlar.</h2>
+          <p class="body" data-i18n="steps.body">"Odayı topla" fazla büyük gelir. PurJam onu beş dakikalık adımlara böler: çamaşırları sepete at, masayı boşalt, çöpü çıkar. Başlamak kolaylaşır, her tik bir ödül.</p>
+        </div>
+        <div class="mock mock-steps" aria-hidden="true">
+          <div class="big" data-i18n="steps.big">Odayı topla</div>
+          <ul>
+            <li class="ok" data-i18n="steps.a">Çamaşırları sepete at</li>
+            <li class="ok" data-i18n="steps.b">Masayı boşalt</li>
+            <li data-i18n="steps.c">Çöpü çıkar</li>
+            <li data-i18n="steps.d">Yatağı düzelt</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt" id="birlikte">
+      <div class="wrap two">
+        <div class="mock mock-room" aria-hidden="true">
+          <div class="faces">
+            <span style="--c:#ffd966">A</span><span style="--c:#9bdcb8">D</span><span style="--c:#9cc9ff">E</span><span style="--c:#ffb59e">Z</span>
+          </div>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p data-i18n="room.status">4 kişi birlikte çalışıyor · 🎙️ sesli</p>
+        </div>
+        <div class="copy">
+          <p class="eyebrow" data-i18n="room.eyebrow">Birlikte çalışma odası</p>
+          <h2 data-i18n="room.title">Yalnız değilsin, başkası da çalışıyor.</h2>
+          <p class="body" data-i18n="room.body">Body doubling: biri yanındayken başlamak kolaylaşır. Odaya gir, başkaları da kendi işine odaklanırken sen de çalış. İstersen 6 kişiye kadar sesli sohbet aç.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="tuval">
+      <div class="wrap two">
+        <div class="copy">
+          <p class="eyebrow" data-i18n="tools.eyebrow">Tanıdık tuval araçları</p>
+          <h2 data-i18n="tools.title">Notlar, şekiller, bölümler, belgeler, GIF'ler.</h2>
+          <p class="body" data-i18n="tools.body">Yapışkan notlar, bağlantı okları, şekiller, bölümler, kanban, takvim ve "/" menüsüyle belgeler. Moral için çıkartmalar, oylar ve GIF kütüphanesi. Alıştığın serbest tuval rahatlığı, DEHB'ye göre sadeleştirilmiş.</p>
+        </div>
+        <div class="mock mock-tools" aria-hidden="true">
+          <div class="t-note y" data-i18n="tools.idea">Fikir</div>
+          <div class="t-note b" data-i18n="tools.todo">Yapılacak</div>
+          <div class="t-shape circle"></div>
+          <div class="t-shape diamond"></div>
+          <div class="t-doc"><b>/</b> <span data-i18n="tools.doc">Başlık · Liste · Görev</span></div>
+          <div class="t-gif">GIF</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt">
+      <div class="wrap two">
+        <div class="mock mock-live" aria-hidden="true">
+          <div class="cursor c1"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Deniz</span></div>
+          <div class="cursor c2"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Ece</span></div>
+          <div class="lock" data-i18n="live.lock">🔒 Özel tuval · şifreli</div>
+        </div>
+        <div class="copy">
+          <p class="eyebrow" data-i18n="live.eyebrow">Canlı ve güvenli</p>
+          <h2 data-i18n="live.title">Birlikte düzenle, istediğini kilitle.</h2>
+          <p class="body" data-i18n="live.body">Herkesin imleci canlı görünür, değişiklikler anında herkeste. Kişisel tuvallerini şifreyle koru, davetle paylaş. Saatlik yedekler sayesinde hiçbir şey kaybolmaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison, on dark coffee -->
+    <section class="dark compare" id="kiyas">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="cmp.eyebrow">Kıyaslama</p>
+        <h2 data-i18n="cmp.title">PurJam mı, FigJam mi?</h2>
+        <p class="body" data-i18n="cmp.lead">İkisi de güzel tuvaller. FigJam tasarım ekipleri için; PurJam ise dağılan dikkat için yapıldı. Dürüst bir karşılaştırma:</p>
+        <div class="cmp-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col" data-i18n="cmp.feature">Özellik</th><th scope="col">PurJam</th><th scope="col">FigJam</th></tr></thead>
+            <tbody id="cmp-rows"></tbody>
+          </table>
+        </div>
+        <div class="pickers">
+          <div><h3 data-i18n="cmp.ifPur">PurJam'i seç, eğer…</h3><ul id="cmp-pur"></ul></div>
+          <div><h3 data-i18n="cmp.ifFig">FigJam daha iyi, eğer…</h3><ul id="cmp-fig"></ul></div>
+        </div>
+        <p class="fine" data-i18n="cmp.note">FigJam, Figma, Inc.'in ürünüdür. Bilgiler herkese açık kaynaklardan derlendi ve değişebilir.</p>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="fiyat">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="price.eyebrow">Fiyatlar</p>
+        <h2 data-i18n="price.title">Tamamen ücretsiz. Gerçekten.</h2>
+        <p class="body center" data-i18n="price.lead">Planı yok, sınırı yok, kartı yok. Her özellik herkese açık.</p>
+        <div class="plans one">
+          <article class="plan pro">
+            <span class="tag" data-i18n="price.tag">Herkese açık</span>
+            <h3 data-i18n="price.free.name">Ücretsiz</h3>
+            <p class="price"><b>$0</b> <span data-i18n="price.forever">sonsuza dek</span></p>
+            <ul>
+              <li data-i18n="price.f1">Sınırsız tuval</li>
+              <li data-i18n="price.f2">Şimdi ne?, adımlar, odak rotası</li>
+              <li data-i18n="price.f3">Zamanlayıcı ve sakin sesler (kendi döngülerin ya da YouTube)</li>
+              <li data-i18n="price.f4">Bugün paneli ve seriler</li>
+              <li data-i18n="price.f5">Canlı düzenleme, yorumlar ve @ bahsetme</li>
+              <li data-i18n="price.f6">Birlikte çalışma odası ve 6 kişilik sesli sohbet</li>
+              <li data-i18n="price.f7">Şifreli özel tuvaller</li>
+              <li data-i18n="price.f8">GIF kütüphanesi, dışa aktarma, saatlik yedek</li>
+            </ul>
+            <a class="btn" href="/" data-i18n="price.free.cta">Ücretsiz başla</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="sss">
+      <div class="wrap narrow">
+        <p class="eyebrow" data-i18n="faq.eyebrow">Sık sorulanlar</p>
+        <h2 data-i18n="faq.title">Aklına takılanlar</h2>
+        <details><summary data-i18n="faq.q1">DEHB tanım olması gerekiyor mu?</summary><p data-i18n="faq.a1">Hayır. PurJam dikkati kolay dağılan herkes için. Tanı sormuyoruz, sadece işini kolaylaştırmaya çalışıyoruz.</p></details>
+        <details><summary data-i18n="faq.q2">Bir şey kurmam gerekiyor mu?</summary><p data-i18n="faq.a2">Hayır. PurJam tarayıcıda çalışır; hesap aç ve başla. En rahat deneyim bilgisayarda.</p></details>
+        <details><summary data-i18n="faq.q3">Notlarım güvende mi?</summary><p data-i18n="faq.a3">Özel tuvallerini şifreyle kilitleyebilirsin. Tuvaller saatte bir yedeklenir ve istediğin zaman dışa aktarabilirsin.</p></details>
+        <details><summary data-i18n="faq.q4">Arkadaşlarımla birlikte kullanabilir miyim?</summary><p data-i18n="faq.a4">Evet. Davet linkiyle çağır; imleçler canlı görünür, birlikte çalışma odasında 6 kişiye kadar sesli konuşabilirsiniz.</p></details>
+        <details><summary data-i18n="faq.q5">FigJam'den taşınabilir miyim?</summary><p data-i18n="faq.a5">Şimdilik otomatik içe aktarma yok. Notlarını yapıştırarak birkaç dakikada başlayabilirsin.</p></details>
+        <details><summary data-i18n="faq.q6">Gerçekten ücretsiz mi?</summary><p data-i18n="faq.a6">Evet, $0. Ücretli plan yok, kart bilgisi istemiyoruz ve hiçbir özellik kilitli değil.</p></details>
+      </div>
+    </section>
+
+    <section class="dark cta" id="basla">
+      <div class="wrap">
+        <h2 data-i18n="end.title">Kafanı biraz boşaltmaya hazır mısın?</h2>
+        <p class="body" data-i18n="end.body">İlk notunu yaz, gerisini PurJam'e bırak.</p>
+        <a class="btn btn-big" href="/" data-i18n="cta.start">Hemen başla</a>
+        <p class="fine" data-i18n="end.fine">Ücretsiz · Kredi kartı gerekmez</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <span class="foot-brand"><img src="/static/logo.svg" alt="" width="20" height="20"> PurJam</span>
+    <span data-i18n="foot.tag">DEHB'li beyinler için sakin bir tuval.</span>
+  </footer>
+
+  <script type="module" src="/static/landing.js"></script>
+</body>
+</html>

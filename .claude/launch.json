@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "adhd-canvas",
+      "runtimeExecutable": "./bin/adhd-canvas",
+      "runtimeArgs": [],
+      "env": {
+        "ADDR": ":8090"
+      },
+      "port": 8090
+    }
+  ]
+}

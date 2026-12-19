@@ -1,0 +1,830 @@
+package main
+
+import (
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+// The board model, ported from my.pursae.com's team board (board.go). Each
+// canvas has one board shared by every browser on it, guarded by mu. On top of the original cards, edit
+// leases and activity log it adds links between cards, a focus route and the
+// ADHD fields (energy, minutes, finished).
+
+type Card struct {
+	ID       string     `json:"id"`
+	Title    string     `json:"title"`
+	Body     string     `json:"body"`
+	Tasks    bool       `json:"tasks"`
+	Done     []bool     `json:"done"`
+	X        float64    `json:"x"`
+	Y        float64    `json:"y"`
+	Color    int        `json:"color"`
+	Energy   int        `json:"energy"`  // 0 none, 1 low, 2 medium, 3 high
+	Minutes  int        `json:"minutes"` // time estimate, 0 = none
+	Finished bool       `json:"finished"`
+	Hidden   bool       `json:"hidden"`          // layer hidden on the canvas
+	Locked   bool       `json:"locked"`          // layer locked: no move, edit or delete
+	Comp     string     `json:"comp,omitempty"`  // component this card is an instance of
+	Image    string     `json:"image,omitempty"` // an image card: its URL, sized W×H
+	W        float64    `json:"w,omitempty"`
+	H        float64    `json:"h,omitempty"`
+	Author   string     `json:"author"`
+	Time     int64      `json:"time"`
+	Owner    string     `json:"owner,omitempty"` // the tab that holds the edit lease
+	Cols     []*KCol    `json:"cols,omitempty"`  // a kanban board: its columns, left to right
+	Kind     string     `json:"kind,omitempty"`  // "calendar" for a calendar planner
+	Cal      []*CalItem `json:"cal,omitempty"`   // a calendar's entries
+	Due      string     `json:"due,omitempty"`
+	Blocks   []*Block   `json:"blocks,omitempty"` // a document card's paragraphs
+	Stamps   []Stamp    `json:"stamps,omitempty"`
+	Comments []*Comment `json:"comments,omitempty"`
+	Gif      string     `json:"gif,omitempty"`    // a GIF shown at the top of a note
+	Credit   string     `json:"credit,omitempty"` // licence line of a Creative Commons image
+	Shape    string     `json:"shape,omitempty"`  // for Kind "shape": rect, circle, diamond, …
+	File     string     `json:"file,omitempty"`   // for Kind "file": where the file is kept
+	Size     int64      `json:"size,omitempty"`   // a file card's size in bytes
+}
+
+// CalItem is one entry on a calendar planner: a day, an optional time and text.
+type CalItem struct {
+	ID   string `json:"id"`
+	Date string `json:"date"`
+	Time string `json:"time,omitempty"`
+	Text string `json:"text"`
+	Done bool   `json:"done,omitempty"`
+}
+
+var (
+	drawPath = regexp.MustCompile(`^M[0-9MLQ .\-]*$`)
+	dateRe = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
+	timeRe = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
+)
+
+// KCol is one kanban column; KItem is a small card inside it.
+type KCol struct {
+	ID    string   `json:"id"`
+	Name  string   `json:"name"`
+	Items []*KItem `json:"items"`
+}
+
+type KItem struct {
+	ID   string `json:"id"`
+	Text string `json:"text"`
+}
+
+type Link struct {
+	ID    string `json:"id"`
+	From  string `json:"from"`
+	To    string `json:"to"`
+	Style string `json:"style,omitempty"` // elbow, curve (default), arrow, line
+}
+
+type Peer struct {
+	Name     string   `json:"name"`
+	Password string   `json:"password"`
+	Color    int      `json:"color"`
+	X        *float64 `json:"x,omitempty"`
+	Y        *float64 `json:"y,omitempty"`
+	Focus    string   `json:"focus,omitempty"`    // body doubling: what they are working on
+	Until    int64    `json:"until,omitempty"`    // and when their timer ends
+	Verified bool     `json:"verified,omitempty"` // the name comes from an account
+	Voice    bool     `json:"voice,omitempty"`    // in the voice call
+	Muted    bool     `json:"muted,omitempty"`
+}
+
+type Activity struct {
+	Time  int64  `json:"time"`
+	Who   string `json:"who"`
+	Title string `json:"title"`
+	Verb  string `json:"verb"`
+}
+
+type BoardState struct {
+	Cards  []*Card                   `json:"cards"`
+	Links  []*Link                   `json:"links"`
+	Route  []string                  `json:"route"`
+	People map[string]*Peer          `json:"people"`
+	Events []Activity                `json:"events"`
+	Vote   *Vote                     `json:"vote,omitempty"`
+	Wins   map[string]map[string]int `json:"wins,omitempty"` // person → day → things finished
+	Call   *Call                     `json:"call,omitempty"` // the voice bubble, while anyone is in it
+}
+
+type Command struct {
+	Signal   json.RawMessage `json:"signal,omitempty"` // WebRTC offer, answer or candidate, relayed as is
+	Type     string          `json:"type"`
+	X        float64         `json:"x"`
+	Y        float64         `json:"y"`
+	Tasks    bool            `json:"tasks"`
+	ID       string          `json:"id"`
+	To       string          `json:"to"`
+	Index    int             `json:"index"`
+	Lines    []string        `json:"lines"`
+	Route    []string        `json:"route"`
+	Order    []string        `json:"order"`
+	Image    string          `json:"image"`
+	Credit   string          `json:"credit"`
+	W        float64         `json:"w"`
+	H        float64         `json:"h"`
+	Comp     string          `json:"comp"`
+	Name     string          `json:"name"`
+	Password string          `json:"password"`
+	Color    int             `json:"color"`
+	Item     string          `json:"item"`
+	Size     int64           `json:"size"`
+	Col      string          `json:"col"`
+	IDs      []string        `json:"ids"`
+	Moves    []Move          `json:"moves"`
+	Verified bool            `json:"-"` // set by the server for a signed-in account
+	Data     struct {
+		Title   *string  `json:"title"`
+		Body    *string  `json:"body"`
+		Done    []bool   `json:"done"`
+		Color   *int     `json:"color"`
+		Energy  *int     `json:"energy"`
+		Minutes *int     `json:"minutes"`
+		Due     *string  `json:"due"`
+		Blocks  []*Block `json:"blocks"`
+		Gif     *string  `json:"gif"`
+	} `json:"data"`
+}
+
+const colorCount = 6
+
+// Shapes and connectors, as in the FigJam shape bar.
+const shapeColors = 10
+
+var shapeKinds = map[string]bool{"text": true, "rect": true, "circle": true, "diamond": true, "tri": true, "triDown": true, "pill": true, "cyl": true,
+	"star": true, "hex": true, "para": true, "bubble": true, "plus": true, "arrowR": true}
+var linkStyles = map[string]bool{"elbow": true, "curve": true, "arrow": true, "line": true}
+
+// mu guards every canvas and its board.
+var mu sync.Mutex
+
+func nowMs() int64 { return time.Now().UnixMilli() }
+
+func initialBoard() *BoardState {
+	now := nowMs()
+	cards := []*Card{
+		{ID: "a", Title: "Hoş geldin 👋", Body: "Boş alana çift tıkla: yeni not.\nKartı sürükle, çift tıkla: düzenle.\nB: beyin boşaltma, O: odak rotasını başlat.", X: 80, Y: 80, Color: 0, Time: now - 60000},
+		{ID: "b", Title: "Bugünün 3 işi", Body: "E-postaları yanıtla\nSunumu bitir\nYürüyüşe çık", Tasks: true, Done: []bool{false, false, false}, X: 420, Y: 80, Color: 2, Energy: 2, Minutes: 25, Time: now - 50000},
+		{ID: "c", Title: "Sunumu bitir", Body: "Son iki slayt ve özet.\nMükemmel değil, bitmiş olsun.", X: 760, Y: 80, Color: 1, Energy: 3, Minutes: 45, Time: now - 40000},
+		{ID: "d", Title: "Mola", Body: "Su iç, esne, 5 dakika ekransız.", X: 760, Y: 360, Color: 3, Energy: 1, Minutes: 5, Time: now - 30000},
+	}
+	b := &BoardState{
+		Cards:  cards,
+		Links:  []*Link{{ID: "l1", From: "b", To: "c"}, {ID: "l2", From: "c", To: "d"}},
+		Route:  []string{"b", "c", "d"},
+		People: map[string]*Peer{},
+	}
+	for _, c := range cards {
+		b.Events = append([]Activity{{c.Time, "", c.Title, "ekledi"}}, b.Events...)
+	}
+	return b
+}
+
+func emptyBoard() *BoardState {
+	return &BoardState{Cards: []*Card{}, Links: []*Link{}, Route: []string{}, People: map[string]*Peer{}, Events: []Activity{}}
+}
+
+func randomID() string {
+	b := make([]byte, 16)
+	rand.Read(b)
+	h := hex.EncodeToString(b)
+	return h[:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:]
+}
+
+func clampInt(v, lo, hi int) int {
+	if v < lo {
+		return lo
+	}
+	if v > hi {
+		return hi
+	}
+	return v
+}
+
+func clampF(v, lo, hi float64) float64 {
+	if v < lo {
+		return lo
+	}
+	if v > hi {
+		return hi
+	}
+	return v
+}
+
+func (b *BoardState) card(id string) *Card {
+	for _, c := range b.Cards {
+		if c.ID == id {
+			return c
+		}
+	}
+	return nil
+}
+
+// apply runs one client command. Only the server grants a card lease, and a tab
+// ID, not a display name, owns it. It reports whether the board changed in a
+// way worth saving.
+func (b *BoardState) apply(client string, m Command) bool {
+	peer := b.People[client]
+	log := func(c *Card, verb string) {
+		c.Time = nowMs()
+		if peer != nil {
+			c.Author = peer.Name
+		}
+		who := ""
+		if peer != nil {
+			who = peer.Name
+		}
+		b.Events = append([]Activity{{c.Time, who, c.Title, verb}}, b.Events...)
+		if len(b.Events) > 100 {
+			b.Events = b.Events[:100]
+		}
+	}
+	release := func(c *Card) {
+		if c.Owner != client {
+			return
+		}
+		c.Owner = ""
+		if t := strings.TrimSpace(c.Title); t != "" {
+			c.Title = t
+		} else {
+			c.Title = "Başlıksız"
+		}
+		if c.Tasks {
+			done := []bool{}
+			var lines []string
+			for i, t := range strings.Split(c.Body, "\n") {
+				if strings.TrimSpace(t) != "" {
+					done = append(done, i < len(c.Done) && c.Done[i])
+					lines = append(lines, t)
+				}
+			}
+			c.Done, c.Body = done, strings.Join(lines, "\n")
+		}
+		if c.Time == 0 {
+			log(c, "ekledi")
+		} else if c.Time < 0 {
+			log(c, "düzenledi")
+		}
+	}
+	releaseAll := func() {
+		for _, c := range b.Cards {
+			release(c)
+		}
+	}
+
+	switch m.Type {
+	case "join", "leave":
+		if peer != nil {
+			releaseAll()
+		}
+		if m.Type == "leave" {
+			delete(b.People, client)
+		} else {
+			name := strings.TrimSpace(m.Name)
+			if r := []rune(name); len(r) > 32 {
+				name = string(r[:32])
+			}
+			if name == "" {
+				name = "Misafir"
+			}
+			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified}
+		}
+		return true
+	}
+	if peer == nil || m.Type == "ping" {
+		return false
+	}
+
+	if ok, changed := b.social(peer, m); ok {
+		return changed
+	}
+	if ok, changed := b.extra(peer, client, m); ok {
+		return changed
+	}
+
+	switch m.Type {
+	case "pointer":
+		x, y := m.X, m.Y
+		peer.X, peer.Y = &x, &y
+		return false
+	case "create":
+		releaseAll()
+		title := "Yeni not"
+		if m.Tasks {
+			title = "Yeni görev listesi"
+		}
+		b.Cards = append(b.Cards, &Card{ID: randomID(), Author: peer.Name, Title: title, Done: []bool{}, Tasks: m.Tasks,
+			X: m.X, Y: m.Y, Color: clampInt(m.Color, 0, colorCount-1), Owner: client})
+		return true
+	case "kanban":
+		releaseAll()
+		c := &Card{ID: randomID(), Author: peer.Name, Title: "Kanban", Done: []bool{}, X: m.X, Y: m.Y, Time: nowMs(), Cols: []*KCol{
+			{ID: randomID(), Name: "Yapılacak", Items: []*KItem{}},
+			{ID: randomID(), Name: "Yapılıyor", Items: []*KItem{}},
+			{ID: randomID(), Name: "Bitti", Items: []*KItem{}},
+		}}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "kanban ekledi"}}, b.Events...)
+		return true
+	case "shape":
+		if !shapeKinds[m.Item] {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cut(strings.TrimSpace(m.Name), 300), Done: []bool{}, Kind: "shape", Shape: m.Item,
+			X: m.X, Y: m.Y, W: clampF(m.W, 24, 3000), H: clampF(m.H, 24, 3000), Color: clampInt(m.Color, 0, shapeColors-1), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, "Şekil", "şekil ekledi"}}, b.Events...)
+		return true
+	case "linkStyle":
+		for _, l := range b.Links {
+			if l.ID == m.ID && linkStyles[m.Item] {
+				l.Style = m.Item
+				return true
+			}
+		}
+		return false
+	case "section":
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Bölüm"), Done: []bool{}, Kind: "section",
+			X: m.X, Y: m.Y, W: clampF(m.W, 160, 6000), H: clampF(m.H, 120, 6000), Color: clampInt(m.Color, 0, colorCount-1), Time: nowMs()}
+		b.Cards = append([]*Card{c}, b.Cards...) // behind everything
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "bölüm ekledi"}}, b.Events...)
+		return true
+	case "doc":
+		releaseAll()
+		n := 1
+		for _, x := range b.Cards {
+			if x.Kind == "doc" {
+				n++
+			}
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: "Belge " + strconv.Itoa(n), Done: []bool{}, Kind: "doc", X: m.X, Y: m.Y, Owner: client, Time: nowMs(),
+			Blocks: []*Block{{T: "h1"}, {T: "p"}}}
+		b.Cards = append(b.Cards, c)
+		return true
+	case "calendar":
+		releaseAll()
+		c := &Card{ID: randomID(), Author: peer.Name, Title: "Takvim", Done: []bool{}, X: m.X, Y: m.Y, Time: nowMs(), Kind: "calendar", Cal: []*CalItem{}}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "takvim ekledi"}}, b.Events...)
+		return true
+	case "image":
+		if !allowedMedia(m.Image) {
+			return false
+		}
+		w, h := clampF(m.W, 40, 2000), clampF(m.H, 40, 2000)
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Resim"), Done: []bool{}, Image: m.Image, Credit: cut(m.Credit, 120),
+			X: m.X, Y: m.Y, W: w, H: h, Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "resim ekledi"}}, b.Events...)
+		return true
+	case "draw": // a pen stroke: an SVG path in the card's own box
+		if len(m.Name) > 60000 || !drawPath.MatchString(m.Name) {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: "Çizim", Done: []bool{}, Kind: "draw", Body: m.Name,
+			X: m.X, Y: m.Y, W: clampF(m.W, 4, 6000), H: clampF(m.H, 4, 6000), Color: clampInt(m.Color, 0, 7), Minutes: clampInt(m.Index, 1, 3), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		return true
+	case "pin": // a comment dropped anywhere on the canvas
+		text := cut(strings.TrimSpace(m.Name), 1000)
+		if text == "" {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cut(text, 60), Done: []bool{}, Kind: "pin", X: m.X, Y: m.Y, Time: nowMs(),
+			Comments: []*Comment{{ID: randomID(), Who: peer.Name, Text: text, Time: nowMs()}}}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "yorum bıraktı"}}, b.Events...)
+		return true
+	case "file":
+		if !fileName.MatchString(strings.TrimPrefix(m.Image, "/files/")) || !strings.HasPrefix(m.Image, "/files/") {
+			return false
+		}
+		if _, err := os.Stat(filepath.Join(filesDir(), strings.TrimPrefix(m.Image, "/files/"))); err != nil {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Dosya"), Done: []bool{}, Kind: "file", File: m.Image,
+			Size: m.Size, X: m.X, Y: m.Y, Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "dosya paylaştı"}}, b.Events...)
+		return true
+	case "dump": // brain dump: every line becomes a finished note at once, no lease
+		n := 0
+		for _, line := range m.Lines {
+			line = strings.TrimSpace(line)
+			if line == "" || n >= 60 {
+				continue
+			}
+			if r := []rune(line); len(r) > 500 {
+				line = string(r[:500])
+			}
+			c := &Card{ID: randomID(), Author: peer.Name, Title: line, Done: []bool{}, Time: nowMs(),
+				X: m.X + float64(n%4)*300, Y: m.Y + float64(n/4)*250, Color: clampInt(m.Color, 0, colorCount-1)}
+			b.Cards = append(b.Cards, c)
+			n++
+		}
+		if n > 0 {
+			b.Events = append([]Activity{{nowMs(), peer.Name, strings.Repeat("•", min(n, 5)), "beyin boşaltmasıyla " + strconv.Itoa(n) + " not ekledi"}}, b.Events...)
+		}
+		return n > 0
+	case "link":
+		if m.ID == m.To || b.card(m.ID) == nil || b.card(m.To) == nil {
+			return false
+		}
+		for _, l := range b.Links {
+			if (l.From == m.ID && l.To == m.To) || (l.From == m.To && l.To == m.ID) {
+				return false
+			}
+		}
+		st := m.Item
+		if !linkStyles[st] {
+			st = ""
+		}
+		b.Links = append(b.Links, &Link{ID: randomID(), From: m.ID, To: m.To, Style: st})
+		return true
+	case "unlink":
+		keep := []*Link{}
+		for _, l := range b.Links {
+			if l.ID != m.ID {
+				keep = append(keep, l)
+			}
+		}
+		b.Links = keep
+		return true
+	case "route":
+		seen := map[string]bool{}
+		route := []string{}
+		for _, id := range m.Route {
+			if !seen[id] && b.card(id) != nil && len(route) < 50 {
+				seen[id] = true
+				route = append(route, id)
+			}
+		}
+		b.Route = route
+		return true
+	case "order": // layer order, bottom first
+		pos := map[string]int{}
+		for i, id := range m.Order {
+			pos[id] = i + 1
+		}
+		cards := append([]*Card{}, b.Cards...)
+		sort.SliceStable(cards, func(i, j int) bool { return pos[cards[i].ID] < pos[cards[j].ID] })
+		b.Cards = cards
+		return true
+	}
+
+	c := b.card(m.ID)
+	if c == nil || (c.Owner != "" && c.Owner != client) {
+		return false
+	}
+	if c.Locked && (m.Type == "edit" || m.Type == "move" || m.Type == "delete" || m.Type == "write" || strings.HasPrefix(m.Type, "kb") || strings.HasPrefix(m.Type, "cal")) {
+		return false
+	}
+	if strings.HasPrefix(m.Type, "cal") {
+		if c.Kind != "calendar" || (c.Owner != "" && c.Owner != client) {
+			return false
+		}
+		return b.calendar(c, m, peer.Name)
+	}
+	if strings.HasPrefix(m.Type, "kb") {
+		if c.Cols == nil || (c.Owner != "" && c.Owner != client) {
+			return false
+		}
+		return b.kanban(c, m, peer.Name)
+	}
+	switch m.Type {
+	case "hide":
+		c.Hidden = !c.Hidden
+		if c.Hidden {
+			release(c)
+		}
+	case "lock":
+		c.Locked = !c.Locked
+		if c.Locked {
+			release(c)
+		}
+	case "resize":
+		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" {
+			return false
+		}
+		c.W, c.H = clampF(m.W, 40, 4000), clampF(m.H, 40, 4000)
+		c.X, c.Y = m.X, m.Y
+	case "detach":
+		c.Comp = ""
+		log(c, "bileşenden ayırdı")
+	case "edit":
+		releaseAll()
+		c.Owner = client
+	case "write":
+		if c.Owner != client {
+			return false
+		}
+		if m.Data.Title != nil {
+			c.Title = *m.Data.Title
+		}
+		if m.Data.Body != nil {
+			c.Body = *m.Data.Body
+		}
+		if m.Data.Done != nil {
+			c.Done = m.Data.Done
+		}
+		if m.Data.Color != nil {
+			if c.Kind == "shape" {
+				c.Color = clampInt(*m.Data.Color, 0, shapeColors-1)
+			} else {
+				c.Color = clampInt(*m.Data.Color, 0, colorCount-1)
+			}
+		}
+		if m.Data.Energy != nil {
+			c.Energy = clampInt(*m.Data.Energy, 0, 3)
+		}
+		if m.Data.Minutes != nil {
+			c.Minutes = clampInt(*m.Data.Minutes, 0, 600)
+		}
+		if m.Data.Blocks != nil && c.Kind == "doc" {
+			c.Blocks = cleanBlocks(m.Data.Blocks)
+		}
+		if m.Data.Gif != nil && (*m.Data.Gif == "" || allowedMedia(*m.Data.Gif)) && c.Kind == "" && c.Cols == nil && c.Image == "" {
+			c.Gif = *m.Data.Gif
+		}
+		if m.Data.Due != nil && (*m.Data.Due == "" || dateRe.MatchString(*m.Data.Due)) {
+			c.Due = *m.Data.Due
+		}
+		if c.Time > 0 {
+			c.Time = -c.Time
+		}
+	case "release":
+		release(c)
+	case "move":
+		if c.Kind == "section" {
+			b.moveSection(c, m.X, m.Y, client)
+		} else {
+			c.X, c.Y = m.X, m.Y
+		}
+	case "shapeKind":
+		if c.Kind != "shape" || !shapeKinds[m.Item] {
+			return false
+		}
+		c.Shape = m.Item
+	case "rename": // a section's name or a shape's text, no lease needed
+		if c.Kind == "shape" {
+			c.Title = cut(strings.TrimSpace(m.Name), 300)
+			break
+		}
+		if c.Kind != "section" && c.Kind != "doc" {
+			return false
+		}
+		c.Title = cleanName(m.Name, c.Title)
+	case "tick":
+		if c.Owner != "" || m.Index < 0 || m.Index >= 1000 {
+			return false
+		}
+		for len(c.Done) <= m.Index {
+			c.Done = append(c.Done, false)
+		}
+		c.Done[m.Index] = !c.Done[m.Index]
+		verb := "bir görevi yeniden açtı"
+		if c.Done[m.Index] {
+			verb = "bir görevi tamamladı"
+			b.win(peer.Name)
+		}
+		log(c, verb)
+	case "finish":
+		c.Finished = !c.Finished
+		verb := "yeniden açtı"
+		if c.Finished {
+			verb = "tamamladı"
+			b.win(peer.Name)
+		}
+		log(c, verb)
+	case "delete":
+		if c.Owner != client {
+			return false
+		}
+		log(c, "sildi")
+		keep := []*Card{}
+		for _, x := range b.Cards {
+			if x != c {
+				keep = append(keep, x)
+			}
+		}
+		b.Cards = keep
+		links := []*Link{}
+		for _, l := range b.Links {
+			if l.From != c.ID && l.To != c.ID {
+				links = append(links, l)
+			}
+		}
+		b.Links = links
+		route := []string{}
+		for _, id := range b.Route {
+			if id != c.ID {
+				route = append(route, id)
+			}
+		}
+		b.Route = route
+	default:
+		return false
+	}
+	return true
+}
+
+// kanban runs one command on a kanban card's columns and items. These need no
+// lease: each is a small change, as ticking a task is.
+func (b *BoardState) kanban(c *Card, m Command, who string) bool {
+	text := func(max int) string {
+		t := strings.TrimSpace(m.Name)
+		if r := []rune(t); len(r) > max {
+			t = string(r[:max])
+		}
+		return t
+	}
+	col := func(id string) (int, *KCol) {
+		for i, k := range c.Cols {
+			if k.ID == id {
+				return i, k
+			}
+		}
+		return -1, nil
+	}
+	item := func(id string) (*KCol, int) {
+		for _, k := range c.Cols {
+			for i, it := range k.Items {
+				if it.ID == id {
+					return k, i
+				}
+			}
+		}
+		return nil, -1
+	}
+	switch m.Type {
+	case "kbTitle":
+		if t := text(80); t != "" {
+			c.Title = t
+			c.Time = nowMs()
+		}
+	case "kbAdd":
+		_, k := col(m.Col)
+		t := text(300)
+		if k == nil || t == "" || len(k.Items) >= 200 {
+			return false
+		}
+		k.Items = append(k.Items, &KItem{ID: randomID(), Text: t})
+		c.Time = nowMs()
+	case "kbText":
+		k, i := item(m.Item)
+		if k == nil {
+			return false
+		}
+		if t := text(300); t != "" {
+			k.Items[i].Text = t
+		} else {
+			k.Items = append(k.Items[:i], k.Items[i+1:]...)
+		}
+	case "kbDel":
+		k, i := item(m.Item)
+		if k == nil {
+			return false
+		}
+		k.Items = append(k.Items[:i], k.Items[i+1:]...)
+	case "kbMove":
+		from, i := item(m.Item)
+		ti, to := col(m.Col)
+		if from == nil || to == nil {
+			return false
+		}
+		it := from.Items[i]
+		from.Items = append(from.Items[:i], from.Items[i+1:]...)
+		at := clampInt(m.Index, 0, len(to.Items))
+		to.Items = append(to.Items[:at], append([]*KItem{it}, to.Items[at:]...)...)
+		if from != to && ti == len(c.Cols)-1 {
+			b.Events = append([]Activity{{nowMs(), who, it.Text, "kanbanda bitirdi"}}, b.Events...)
+			b.win(who)
+			if len(b.Events) > 100 {
+				b.Events = b.Events[:100]
+			}
+		}
+	case "kbCol": // rename a column, or add one when col is empty
+		if m.Col == "" {
+			if len(c.Cols) >= 12 {
+				return false
+			}
+			name := text(40)
+			if name == "" {
+				name = "Yeni sütun"
+			}
+			c.Cols = append(c.Cols, &KCol{ID: randomID(), Name: name, Items: []*KItem{}})
+			return true
+		}
+		_, k := col(m.Col)
+		if k == nil || text(40) == "" {
+			return false
+		}
+		k.Name = text(40)
+	case "kbColDel":
+		i, k := col(m.Col)
+		if k == nil || len(c.Cols) < 2 {
+			return false
+		}
+		c.Cols = append(c.Cols[:i], c.Cols[i+1:]...)
+	case "kbColMove":
+		i, k := col(m.Col)
+		if k == nil {
+			return false
+		}
+		j := clampInt(m.Index, 0, len(c.Cols)-1)
+		c.Cols = append(c.Cols[:i], c.Cols[i+1:]...)
+		c.Cols = append(c.Cols[:j], append([]*KCol{k}, c.Cols[j:]...)...)
+	default:
+		return false
+	}
+	return true
+}
+
+// calendar runs one command on a calendar planner's entries. The date comes in
+// Col, the time in To, the text in Name, the entry in Item.
+func (b *BoardState) calendar(c *Card, m Command, who string) bool {
+	text := strings.TrimSpace(m.Name)
+	if r := []rune(text); len(r) > 200 {
+		text = string(r[:200])
+	}
+	find := func() int {
+		for i, it := range c.Cal {
+			if it.ID == m.Item {
+				return i
+			}
+		}
+		return -1
+	}
+	okTime := m.To == "" || timeRe.MatchString(m.To)
+	switch m.Type {
+	case "calTitle":
+		if text == "" {
+			return false
+		}
+		if r := []rune(text); len(r) > 80 {
+			text = string(r[:80])
+		}
+		c.Title = text
+	case "calAdd":
+		if !dateRe.MatchString(m.Col) || !okTime || text == "" || len(c.Cal) >= 2000 {
+			return false
+		}
+		c.Cal = append(c.Cal, &CalItem{ID: randomID(), Date: m.Col, Time: m.To, Text: text})
+		c.Time = nowMs()
+	case "calText":
+		i := find()
+		if i < 0 || !okTime {
+			return false
+		}
+		if text == "" {
+			c.Cal = append(c.Cal[:i], c.Cal[i+1:]...)
+		} else {
+			c.Cal[i].Text, c.Cal[i].Time = text, m.To
+		}
+	case "calMove":
+		i := find()
+		if i < 0 || !dateRe.MatchString(m.Col) {
+			return false
+		}
+		c.Cal[i].Date = m.Col
+	case "calDone":
+		i := find()
+		if i < 0 {
+			return false
+		}
+		c.Cal[i].Done = !c.Cal[i].Done
+		if c.Cal[i].Done {
+			b.Events = append([]Activity{{nowMs(), who, c.Cal[i].Text, "takvimde tamamladı"}}, b.Events...)
+			b.win(who)
+			if len(b.Events) > 100 {
+				b.Events = b.Events[:100]
+			}
+		}
+	case "calDel":
+		i := find()
+		if i < 0 {
+			return false
+		}
+		c.Cal = append(c.Cal[:i], c.Cal[i+1:]...)
+	default:
+		return false
+	}
+	return true
+}
+
+func (b *BoardState) json() []byte {
+	out, _ := json.Marshal(b)
+	return out
+}

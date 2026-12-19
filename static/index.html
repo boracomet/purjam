@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PurJam</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<script>(function(){var t=localStorage.theme||'auto';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t})()</script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="stage" tabindex="-1">
+  <div id="world">
+    <svg id="links" width="1" height="1"><defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    </defs><g id="linkLayer"></g><g id="routeLayer"></g><path id="ghost" class="ghost"/></svg>
+  </div>
+  <div id="cursors"></div>
+</div>
+<div id="lockScreen" class="lockScreen" hidden>
+  <div class="lockIcon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2 id="lockName"></h2>
+  <p>Bu canvas şifreli.</p>
+  <button class="primary" id="lockOpen">Şifreyi gir</button>
+</div>
+
+<!-- top left: like FigJam's file pill -->
+<header class="pill top-left">
+  <button class="appMark" id="appMenuBtn" title="PurJam menüsü" aria-label="PurJam menüsü" aria-haspopup="true" aria-expanded="false"><img class="logo" src="/static/logo.svg" alt="PurJam"><svg class="chev" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg></button>
+  <button class="fileName" id="canvasTitle" title="Canvas adını değiştir">PurJam</button>
+  <span id="status" class="status" title="Bağlanıyor"></span>
+  <span class="tlSep"></span>
+  <button class="pageBtn" id="pageBtn" title="Canvaslar, katmanlar, bileşenler (C)"><span class="pageIco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6V4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-.1"/><rect x="2.5" y="7.5" width="14" height="14" rx="2"/></svg><b id="pageCount">1</b></span><span>Canvaslar</span></button>
+  <button class="icon" id="sideBtn" hidden aria-label="Sol paneli aç/kapat"></button>
+</header>
+<div id="appMenu" class="panel appMenu" hidden role="menu"></div>
+
+<aside id="side" class="panel side" hidden>
+  <div class="tabs" role="tablist">
+    <button data-stab="canvases" role="tab">Canvaslar</button>
+    <button data-stab="layers" role="tab">Katmanlar</button>
+    <button data-stab="components" role="tab">Bileşenler</button>
+  </div>
+  <div id="sideBody" class="sideBody"></div>
+</aside>
+
+<!-- top right: people, notebook, timer, focus -->
+<div class="pill top-right">
+  <div id="peers" class="peers"></div>
+  <button class="icon voiceBtn" id="voiceBtn" title="Sesli sohbet" aria-label="Sesli sohbet"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg><i class="badge vcount" id="voiceCount" hidden></i></button>
+  <div class="moved" hidden>
+  <button class="nowBtn" id="nowBtn" title="Şimdi ne yapayım? (W)">✨ <span>Şimdi ne?</span></button>
+  <button class="icon" id="todayBtn" title="Bugün (J)" aria-label="Bugün paneli"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><i class="badge" id="todayBadge" hidden></i></button>
+  <button class="icon" id="searchBtn" title="Ara ve atla (⌘K)" aria-label="Ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button class="icon" id="calmBtn" title="Sakin mod" aria-label="Sakin mod"><svg viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></button>
+  <button class="icon" id="themeBtn" title="Tema" aria-label="Temayı değiştir"></button>
+  <button id="focusBtn" class="primary focusBtn" title="Odak rotasını başlat (O)">Odaklan</button>
+  </div>
+  <button class="icon" id="drawerBtn" title="Not defteri, odak rotası, hareketler (D)" aria-label="Yan paneli aç"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></button>
+  <button class="timerChip" id="timerChip" title="Odak zamanlayıcı" aria-haspopup="true">
+    <svg viewBox="0 0 36 36" class="ring"><circle cx="18" cy="18" r="15" class="track"/><circle cx="18" cy="18" r="15" class="prog" id="timerProg"/></svg>
+    <svg viewBox="0 0 24 24" class="note"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b id="timerTime">25:00</b>
+  </button>
+  <button class="primary shareBtn" id="shareBtn" title="Paylaş: bağlantı, şifre, davet">Paylaş</button>
+</div>
+<div id="timerPop" class="panel pop timerPop" hidden>
+  <div class="tpHead"><b>Zamanlayıcı ve müzik</b><button class="icon" id="tpClose" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <section class="tpSec">
+    <div class="digits"><b id="bigTime">25:00</b><small id="timerLabel">Odak zamanlayıcı</small></div>
+    <div class="tpRow"><button id="timerPlus">+ 1 dk</button><button id="timerReset">Sıfırla</button><span class="grow"></span><button class="roundPlay" id="timerPlay" aria-label="Başlat"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="presets"><button data-min="5">5</button><button data-min="15">15</button><button data-min="25">25</button><button data-min="45">45</button></div>
+  </section>
+  <section class="tpSec">
+    <div class="tpRow vol"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><input type="range" id="volume" min="0" max="100" aria-label="Ses düzeyi"></div>
+    <div class="tabs small"><button data-mtab="loops">Döngüler</button><button data-mtab="yt">YouTube</button></div>
+    <div id="mLoops" class="mLoops"></div>
+    <div id="mYt" hidden>
+      <div class="ytRow"><input id="ytUrl" type="url" placeholder="Playlist ya da video bağlantısı" aria-label="YouTube bağlantısı"><button id="ytGo" class="primary">Çal</button></div>
+      <div id="ytBox" class="ytBox"></div>
+    </div>
+  </section>
+  <section class="tpSec" id="voteSec"></section>
+</div>
+
+<!-- bottom center: tools -->
+<nav class="pill toolbar" id="toolbar">
+  <button data-tool="select" title="Seç ve taşı · V"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+  <button data-tool="hand" title="Kaydır · H ya da Boşluk"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L8 13"/></svg></button>
+  <span class="sep"></span>
+  <button data-tool="note" class="stickyTool" title="Not · N"><span class="stack"><i style="background:var(--c2)"></i><i style="background:var(--c1)"></i><i style="background:var(--c0)"></i></span></button>
+  <button data-tool="tasks" title="Görev listesi · T"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"/></svg></button>
+  <button id="kanbanBtn" title="Kanban · G" aria-label="Kanban ekle"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M14.5 4v16"/></svg></button>
+  <button id="calBtn" title="Takvim planlayıcı · P" aria-label="Takvim ekle"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+  <button data-tool="section" title="Bölüm · U (sürükleyerek çiz)" aria-label="Bölüm"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9h5"/></svg></button>
+  <button id="docBtn" title="Belge · Y (“/” ile başlık, liste, tablo…)" aria-label="Belge ekle"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></button>
+  <button data-tool="stamp" id="stampBtn" title="Damga · E" aria-label="Damga"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></button>
+  <button id="shapeTool" class="shapeTool" title="Şekiller ve bağlayıcılar · S / L" aria-label="Şekiller ve bağlayıcılar"><svg viewBox="0 0 26 26"><rect x="3" y="11" width="11" height="11" rx="1.5"/><circle cx="19.5" cy="19.5" r="4"/><path d="M13 4.5h6.5a3 3 0 0 1 3 3V11"/><path d="M20 8.6l2.5 2.6 2.5-2.6"/></svg></button>
+  <button data-tool="route" title="Odak rotası çiz · R"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6" stroke-dasharray="3 3"/></svg></button>
+  <span class="sep"></span>
+  <button id="dumpBtn" title="Beyin boşaltma · B"><svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg></button>
+  <button id="gifBtn" class="gifTool" title="GIF kütüphanesi · Q (sürükleyip bırak)" aria-label="GIF kütüphanesi">GIF</button>
+  <button id="imageBtn" title="Resim ekle · I (ya da sürükle-bırak, yapıştır)"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-9 8.5"/></svg></button>
+  <button id="compBtn" title="Bileşenler · K"><svg viewBox="0 0 24 24"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg></button>
+</nav>
+
+<!-- bottom right: zoom -->
+<div class="pill bottom-right zoom">
+  <button class="icon" id="zoomOut" title="Uzaklaştır (-)" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+  <button id="zoomPct" title="Sığdır (F) · %100 için 0">100%</button>
+  <button class="icon" id="zoomIn" title="Yakınlaştır (+)" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+</div>
+<button class="pill bottom-help icon" id="helpBtn" title="Kısayollar (?)" aria-label="Kısayollar">?</button>
+
+<aside id="drawer" class="panel drawer" hidden>
+  <div class="tabs" role="tablist">
+    <button data-tab="notes" role="tab">Not defteri</button>
+    <button data-tab="route" role="tab">Odak rotası</button>
+    <button data-tab="log" role="tab">Hareketler</button>
+  </div>
+  <div id="drawerBody" class="drawerBody"></div>
+</aside>
+
+<div id="focusBar" class="panel focusBar" hidden>
+  <div class="fInfo"><small id="fStep"></small><b id="fTitle"></b></div>
+  <div id="fDots" class="fDots"></div>
+  <button id="fPrev">← Önceki</button>
+  <button id="fSkip">Atla →</button>
+  <button id="fDone" class="primary">✓ Bitti</button>
+  <button id="fExit" class="icon" aria-label="Odaktan çık" title="Çık (Esc)">✕</button>
+</div>
+
+<div id="voteBar" class="voteBar" hidden></div>
+<div id="stampPop" class="stampPop" hidden></div>
+<div id="drawRect" class="drawRect" hidden></div>
+<div id="gifPop" class="panel gifPop" hidden></div>
+<div id="voiceDock" class="pill voiceDock" hidden></div>
+<div id="voicePanel" class="panel voicePanel" hidden></div>
+<div id="shapeBar" class="pill shapeBar" hidden></div>
+<div id="shapePop" class="pill shapePop" hidden></div>
+<div id="todayPop" class="panel todayPop" hidden></div>
+<div id="commentPop" class="panel commentPop" hidden></div>
+<div id="multiBar" class="ctxBar multiBar" hidden></div>
+<div id="boxSel" class="drawRect" hidden></div>
+<div id="peoplePop" class="peoplePop" role="dialog" aria-label="Kişiler" hidden></div>
+<div id="editor" class="noteOverlay" hidden></div>
+<div id="ctx" class="ctxBar" hidden></div>
+<input type="file" id="fileIn" multiple hidden>
+<div id="dropHint" class="dropHint" hidden>Resmi bırak, canvasa eklensin</div>
+<div id="modal" class="modalBack" hidden><div class="panel modal" id="modalBox"></div></div>
+<div id="toasts" class="toasts"></div>
+<canvas id="confetti"></canvas>
+
+<script src="/static/app.js"></script>
+<script src="/static/more.js"></script>
+<script src="/static/gif.js"></script>
+<script src="/static/shapes.js"></script>
+<script src="/static/voice.js"></script>
+<script src="/static/chrome.js"></script>
+</body>
+</html>
