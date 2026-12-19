@@ -654,7 +654,7 @@ button.tdText:hover { background: var(--hover); }
   .toolbar { left: 8px !important; right: 8px; transform: none !important; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; bottom: max(8px, env(safe-area-inset-bottom)); }
   .toolbar::-webkit-scrollbar { display: none; }
   .toolbar button { flex: none; }
-  .nowBtn span, #calmBtn, #themeBtn, #drawerBtn, #focusBtn, .zoom, #helpBtn, .top-right .sep { display: none !important; }
+  .nowBtn span, #calmBtn, #themeBtn, #drawerBtn, #focusBtn, .top-right .sep { display: none !important; }
   .top-right { right: 8px; top: 8px; gap: 0; }
   .top-left { left: 8px; top: 8px; max-width: 42vw; }
   .fileName { max-width: 26vw; overflow: hidden; text-overflow: ellipsis; }
@@ -1303,3 +1303,23 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 /* Calm mode softens notes, but ink keeps the color you picked: the saved
    drawing must look exactly like the live stroke did. */
 body.calm .card.drawCard, body.calm .card.pinCard { filter: none; }
+
+/* Zoom: a magnifier on tablets and phones, stacked above "?" on the right.
+   Tapping it opens − 100% + to its left. */
+#zoomMag { display: none; }
+@media (max-width: 1180px) {
+  .bottom-right.zoom { right: 12px; bottom: 60px; width: auto; }
+  .zoom #zoomOut, .zoom #zoomIn, .zoom #zoomPct { display: none; }
+  .zoom #zoomMag { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .zoom #zoomMag:hover, .zoom.open #zoomMag { background: var(--hover); color: var(--txt); }
+  .zoom #zoomMag svg { width: 20px; height: 20px; }
+  .zoom.open #zoomOut, .zoom.open #zoomIn { display: grid; }
+  .zoom.open #zoomPct { display: block; min-width: 52px; height: 40px; padding: 0 4px; border: 0; background: transparent; box-shadow: inset 1px 0 0 var(--border), inset -1px 0 0 var(--border); }
+  .zoom.open #zoomIn { box-shadow: none; }
+  .zoom.open #zoomMag { box-shadow: inset 1px 0 0 var(--border); }
+}
+/* Phones: the toolbar fills the bottom edge, so the stack sits just above it. */
+@media (max-width: 700px) {
+  .pill.bottom-help#helpBtn { bottom: 68px; right: 8px; }
+  .bottom-right.zoom { bottom: 116px; right: 8px; }
+}

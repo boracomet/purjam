@@ -1738,6 +1738,9 @@ addEventListener('paste', e => {
 $('#zoomIn').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, S.view.z * 1.2);
 $('#zoomOut').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, S.view.z / 1.2);
 $('#zoomPct').onclick = () => fit();
+// Tablet / phone: the zoom pill folds into a magnifier; tapping it opens − % +.
+$('#zoomMag').onclick = e => { e.stopPropagation(); const z = $('.zoom'), open = !z.classList.contains('open'); z.classList.toggle('open', open); $('#zoomMag').setAttribute('aria-expanded', open); };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.zoom')) { $('.zoom').classList.remove('open'); $('#zoomMag').setAttribute('aria-expanded', 'false'); } });
 $('#calmBtn').onclick = () => toggleCalm();
 $('#helpBtn').onclick = () => showHelp();
 $('#peers').addEventListener('click', e => { if (e.target.closest('#peopleBtn')) togglePeople(); });
