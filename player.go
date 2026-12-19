@@ -99,7 +99,7 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 	switch m.Type {
 	case "playerAdd":
 		if len(p.Records) >= 40 {
-			return true, false
+			p.Records = p.Records[1:] // the oldest one makes room
 		}
 		kind := ""
 		if validYouTube(m.Image) {
@@ -110,10 +110,22 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 		if kind == "" {
 			return true, false
 		}
-		r := &Record{ID: randomID(), Title: cleanName(m.Name, "Plak"), Src: strings.TrimSpace(m.Image), Kind: kind}
-		p.Records = append(p.Records, r)
+		src := strings.TrimSpace(m.Image)
+		var r *Record
+		for _, x := range p.Records { // the same link again: reuse its record
+			if x.Src == src {
+				r = x
+			}
+		}
+		if r == nil {
+			r = &Record{ID: randomID(), Title: cleanName(m.Name, "Plak"), Src: src, Kind: kind}
+			p.Records = append(p.Records, r)
+		}
 		if p.Cur == "" {
 			p.Cur = r.ID
+		}
+		if m.Item == "play" { // put it on right away
+			p.Cur, p.Playing, p.Pos, p.At, p.By = r.ID, true, 0, nowMs(), peer.Name
 		}
 		return true, true
 	case "playerDel":

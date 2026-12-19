@@ -1659,3 +1659,22 @@ body.tool-text #stage { cursor: text; }
 .plSw { gap: 5px; flex-wrap: nowrap; }
 .plSw .sw { width: 19px; height: 19px; flex: none; }
 .plDressRow > span { width: 36px; flex: none; }
+
+/* the dress-up button always sits in front of the deck, even while it bounces or spins */
+.ttWrap { isolation: isolate; }
+.ttWrap > .tt { z-index: 0; }
+.ttWrap > .plBrush { z-index: 10; }
+
+/* YouTube on the turntable */
+.plYtAdd { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 3px 0 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); background: var(--panel); }
+.plYtAdd:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.plYtIco { width: 18px; height: 18px; flex: none; fill: none; stroke: #ff3b30; stroke-width: 1.6; color: #ff3b30; }
+.plYtAdd input { flex: 1; min-width: 0; height: 28px; border: 0; padding: 0; background: none; box-shadow: none; outline: none; font-size: 12.5px; color: var(--text); }
+.plYtAdd button { height: 28px; padding: 0 12px; border-radius: 6px; font-size: 12px; }
+.plRecent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.plRecent small { width: 100%; font-size: 11px; color: var(--dim); margin: 0 0 -2px 2px; }
+.plChip { display: inline-flex; align-items: center; gap: 6px; max-width: 150px; height: 26px; padding: 0 9px 0 3px; border-radius: 13px; background: var(--hover); font-size: 11.5px; color: var(--text); }
+.plChip:hover { background: var(--accent-soft); }
+.plChip i { width: 20px; height: 20px; flex: none; border-radius: 50%; background: #222 center/cover; }
+.plChip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plMini.plCover.yt { background-size: auto 100%; }

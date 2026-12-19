@@ -25,6 +25,26 @@ function ytParts(src) {
   } catch { return { v: '', list: '' }; }
 }
 const ytThumb = r => { const { v } = ytParts(r.src); return v ? `https://i.ytimg.com/vi/${v}/mqdefault.jpg` : ''; };
+const plCover = x => x?.cover || (x?.kind === 'yt' ? ytThumb(x) : '');
+// the last five YouTube links this person played, kept in their browser
+const plRecent = () => { try { return JSON.parse(localStorage.plRecentYt || '[]').slice(0, 5); } catch { return []; } };
+function plRemember(src, title) {
+  const list = [{ src, title }, ...plRecent().filter(x => x.src !== src)].slice(0, 5);
+  localStorage.plRecentYt = JSON.stringify(list);
+}
+// the video's title, from YouTube's own oEmbed endpoint
+async function ytTitle(url) {
+  try { const j = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`)).json(); return String(j.title || '').slice(0, 80); } catch { return ''; }
+}
+async function plAddYt(url, title) {
+  url = String(url || '').trim();
+  const { v, list } = ytParts(url);
+  if (!/^https:\/\/([\w-]+\.)?(youtube\.com|youtu\.be)\//.test(url) || (!v && !list)) { toast('Geçerli bir YouTube video ya da playlist bağlantısı yapıştır'); return false; }
+  title ||= await ytTitle(url) || 'YouTube plağı';
+  plSwap(true); send({ type: 'playerAdd', image: url, name: title, item: 'play' });
+  plRemember(url, title);
+  return true;
+}
 
 /* ---------- sound: one audio element or one hidden YouTube player ---------- */
 
@@ -91,7 +111,7 @@ function plCrackle() {
 
 /* ---------- commands ---------- */
 
-function plPlay(id, from = 0) { if (!id) return; const changing = id !== plState().cur; plSwap(changing); send({ type: 'playerPlay', id, w: from }); }
+function plPlay(id, from = 0) { if (!id) return; const r = plRec(id); if (r?.kind === 'yt') plRemember(r.src, r.title); const changing = id !== plState().cur; plSwap(changing); send({ type: 'playerPlay', id, w: from }); }
 function plToggle() {
   const p = plState();
   if (!plRec(p.cur)) return plPlay(PL_LIB[0].id);
@@ -130,7 +150,7 @@ async function plUpload(file) {
 
 // The deck: wooden plinth, platter, the record with its label, the tonearm.
 function ttHTML(small) {
-  const p = plState(), r = plRec(p.cur), spin = p.playing && r ? ' spin' : '', hue = r ? plHue(r.id) : 210, th = r?.cover || (r?.kind === 'yt' ? ytThumb(r) : '');
+  const p = plState(), r = plRec(p.cur), spin = p.playing && r ? ' spin' : '', hue = r ? plHue(r.id) : 210, th = plCover(r);
   const swap = Date.now() - (P.swapAt || 0) < 900 ? ' swap' : '', pop = Date.now() - (P.popAt || 0) < 600 ? ' pop' : '';
   return `<div class="tt${spin}${swap}${pop}${small ? ' small' : ''}${r ? '' : ' empty'}" data-v="${esc(p.vinyl || 'black')}" data-d="${esc(p.deck || 'wood')}">
     <div class="ttPlatter"><div class="ttDisc" style="--lh:${hue}"><i class="ttLabel"${th ? ` style="background-image:url('${esc(th)}')"` : ''}><b>${esc((r?.title || '♪').slice(0, 1))}</b></i></div></div>
@@ -164,7 +184,7 @@ function plControls() {
 function plRowHTML(x, mine) {
   const p = plState(), cur = x.id === p.cur, live = cur && p.playing;
   return `<div class="plRec${cur ? ' cur' : ''}${live ? ' live' : ''}">
-    <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}">${x.cover ? `<i class="plMini plCover" style="background-image:url('${esc(x.cover)}')"></i>` : `<i class="plMini" style="--lh:${plHue(x.id)}"></i>`}
+    <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}">${plCover(x) ? `<i class="plMini plCover${x.kind === 'yt' ? ' yt' : ''}" style="background-image:url('${esc(plCover(x))}')"></i>` : `<i class="plMini" style="--lh:${plHue(x.id)}"></i>`}
       <span class="plT"><b>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : 'Yüklenen dosya'))}</small></span>
       ${live ? '<i class="plEq"><b></b><b></b><b></b></i>' : ''}</button>
     ${mine ? `<button class="icon" data-pl="del" data-id="${esc(x.id)}" aria-label="${esc(x.title)} plağını kaldır" title="Kaldır">${I.x}</button>` : ''}</div>`;
@@ -191,6 +211,9 @@ function plPanelHTML() {
     <div class="plHead">Hazır müzikler</div>
     <div class="plCrate">${PL_LIB.map(x => plRowHTML(x)).join('')}</div>
     ${p.records.length ? `<div class="plHead">Bu canvasın plakları</div><div class="plCrate">${p.records.map(x => plRowHTML(x, true)).join('')}</div>` : ''}
+    <div class="plHead">YouTube'dan çal</div>
+    <form class="plYtAdd" data-plform="yt"><svg class="plYtIco" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><input id="plYtUrl" type="url" placeholder="Video ya da playlist bağlantısı yapıştır" aria-label="YouTube bağlantısı" autocomplete="off"><button class="primary" type="submit">Çal</button></form>
+    ${plRecent().length ? `<div class="plRecent"><small>Son çalınanlar</small>${plRecent().map(x => `<button class="plChip" data-pl="recent" data-src="${esc(x.src)}" data-title="${esc(x.title)}" title="${esc(x.title)}"><i style="background-image:url('${esc(ytThumb(x))}')"></i><span>${esc(x.title)}</span></button>`).join('')}</div>` : ''}
     <div class="plRow"><button class="plGhost" data-pl="upload">${I.plus || '+'}<span>Dosya yükle</span></button><span class="grow"></span><button class="plGhost" data-pl="card"${onCanvas ? ' disabled' : ''}>${onCanvas ? 'Canvasta' : 'Canvasa koy'}</button></div>
     <input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac" hidden>
     <div class="plCredit">Müzik: Lukrembo · freetouse.com</div>`;
@@ -201,8 +224,8 @@ function plShelfHTML() {
   return `<div class="plShelf" role="list" aria-label="Plaklar">${plAll().map(x => {
     const cur = x.id === p.cur, live = cur && p.playing;
     return `<button class="plSleeve${cur ? ' cur' : ''}${live ? ' live' : ''}" role="listitem" data-pl="pick" data-id="${esc(x.id)}" title="${esc(x.title)}${live ? ' · çalıyor' : ''}" style="--lh:${plHue(x.id)}">
-      <i class="plsDisc" data-v="${esc(p.vinyl || 'black')}"><i class="plsLabel"${x.cover ? ` style="background-image:url('${esc(x.cover)}')"` : ''}></i></i>
-      <i class="plsCover"${x.cover ? ` style="background-image:url('${esc(x.cover)}')"` : ''}>${x.cover ? '' : `<b>${esc(x.title.slice(0, 1))}</b>`}</i>
+      <i class="plsDisc" data-v="${esc(p.vinyl || 'black')}"><i class="plsLabel"${plCover(x) ? ` style="background-image:url('${esc(plCover(x))}')"` : ''}></i></i>
+      <i class="plsCover"${plCover(x) ? ` style="background-image:url('${esc(plCover(x))}')"` : ''}>${plCover(x) ? '' : `<b>${esc(x.title.slice(0, 1))}</b>`}</i>
       <span>${esc(x.title)}</span></button>`;
   }).join('')}</div>`;
 }
@@ -212,7 +235,12 @@ function plCardHTML(c) {
 }
 function plPaint() {
   const box = $('#mPlayer');
-  if (box && !$('#timerPop').hidden) box.innerHTML = plPanelHTML();
+  if (box && !$('#timerPop').hidden) {
+    const f = document.activeElement?.id === 'plYtUrl', val = $('#plYtUrl')?.value || '';
+    box.innerHTML = plPanelHTML();
+    if (val) $('#plYtUrl').value = val;
+    if (f) $('#plYtUrl').focus();
+  }
   for (const c of S.board?.cards || []) if (c.kind === 'player') { const el = cardEls.get(c.id); if (el) el.innerHTML = plCardHTML(c); }
   $('#timerChip')?.classList.toggle('vinyl', !!(plState().playing && !P.muted));
 }
@@ -234,6 +262,7 @@ document.addEventListener('click', e => {
   else if (a === 'pick') plPlay(b.dataset.id, 0);
   else if (a === 'del') send({ type: 'playerDel', id: b.dataset.id });
   else if (a === 'upload') $('#plFile').click();
+  else if (a === 'recent') plAddYt(b.dataset.src, b.dataset.title);
   else if (a === 'dress') { P.dress = !P.dress; plPaint(); }
   else if (a === 'vinyl' || a === 'deck') plStyle(a, b.dataset.k);
   else if (a === 'dice') {
@@ -244,6 +273,12 @@ document.addEventListener('click', e => {
   else if (a === 'card') { const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 120) }); toast('Plak çalar canvasta'); }
 });
 document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard [data-pl]')) e.stopPropagation(); }, true);
+document.addEventListener('submit', async e => {
+  if (e.target.dataset?.plform !== 'yt') return;
+  e.preventDefault();
+  const inp = $('#plYtUrl');
+  if (await plAddYt(inp.value)) { inp.value = ''; inp.blur(); }
+});
 document.addEventListener('change', e => { if (e.target.id === 'plFile' && e.target.files[0]) { plUpload(e.target.files[0]); e.target.value = ''; } });
 
 // the deck on the canvas draws itself; every board update re-syncs the sound
