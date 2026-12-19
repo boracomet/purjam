@@ -136,14 +136,14 @@ renderPeople = function () {
   if (owner && a) {
     rows += `<div class="shRow"><span class="shIco">${SH_I.globe}</span><span class="shName">Bağlantıya sahip hesaplar<small>Giriş yapıp bağlantıyı açan herkes</small></span>${roleSelect('data-acc="link"', a.linkRole, [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']])}</div>`;
     rows += `<div class="shRow"><span class="shIco">${SH_I.guest}</span><span class="shName">Misafirler<small>Hesabı olmadan bağlantıyı açanlar</small></span>${roleSelect('data-acc="guests"', a.guests || 'view', [['off', 'giremez'], ['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']])}</div>`;
-    rows += `<div class="shRow"><span class="peer" style="background:${PEER_COLORS[S.color % 8]}">${esc(initials(S.user?.name || S.name || '?'))}</span><span class="shName">${esc(S.user?.name || S.name)} <i>(sen)</i></span><span class="shRoleTxt">sahip</span></div>`;
+    rows += `<div class="shRow"><span class="peer" style="background:${PEER_COLORS[S.color % 8]}">${esc(initials(S.user?.name || S.name || '?'))}</span><span class="shName"><span><span class="who">${esc(S.user?.name || S.name)}</span> <i>(sen)</i></span></span><span class="shRoleTxt">sahip</span></div>`;
     a.members.forEach((m, i) => {
-      rows += `<div class="shRow">${avatarHTML(m.name, m.avatar, i + 1)}<span class="shName">${esc(m.name)}${m.email ? `<small>${esc(m.email)}</small>` : ''}</span>${roleSelect(`data-mem="${esc(m.id)}"`, m.role, [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir'], ['remove', 'Erişimi kaldır']])}</div>`;
+      rows += `<div class="shRow">${avatarHTML(m.name, m.avatar, i + 1)}<span class="shName"><span class="who">${esc(m.name)}</span>${m.email ? `<small class="who">${esc(m.email)}</small>` : ''}</span>${roleSelect(`data-mem="${esc(m.id)}"`, m.role, [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir'], ['remove', 'Erişimi kaldır']])}</div>`;
     });
   } else {
     rows += `<div class="shRow"><span class="shIco">${SH_I.globe}</span><span class="shName">${c?.owner ? `${esc(c.owner)} adlı kişinin canvası` : 'Bu canvas'}<small>Erişimi canvas sahibi yönetir</small></span><span class="shRoleTxt">sen: ${ROLE_TXT[S.role] || 'misafir'}</span></div>`;
   }
-  if (here.length) rows += `<div class="shSub">Şu an burada</div>` + here.map(([id, p]) => `<div class="shRow ppRow" data-pid="${id}"><span class="peer${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span><span class="shName">${esc(p.name)}${p.verified ? '' : ' <i>(misafir)</i>'}</span></div>`).join('');
+  if (here.length) rows += `<div class="shSub">Şu an burada</div>` + here.map(([id, p]) => `<div class="shRow ppRow" data-pid="${id}"><span class="peer${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span><span class="shName"><span><span class="who">${esc(p.name)}</span>${p.verified ? '' : ' <i>(misafir)</i>'}</span></span></div>`).join('');
   pop.innerHTML = `<div class="shCard">
     <div class="shHead"><b>Bu canvası paylaş</b><button class="shLink" data-pp="link">${SH_I.link}Bağlantıyı kopyala</button><button class="icon" data-pp="close" aria-label="Kapat">${I.x}</button></div>
     ${S.user ? `<form class="shInvite" id="shInvForm"><input class="shField" id="shInvMail" type="email" placeholder="E-posta ile davet et (isteğe bağlı)" autocomplete="off">${inviteRole}<button class="shInviteBtn" type="submit">Davet et</button></form>`

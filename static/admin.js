@@ -5,7 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 let data = null, tab = 'users', filter = '';
 
 const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1073741824).toFixed(2) + ' GB';
-const fmtDate = t => t ? new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const fmtDate = t => t ? new Date(t).toLocaleDateString(typeof LOCALE === 'string' ? LOCALE : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 function ago(t) {
   if (!t) return 'hiç';
   const m = Math.round((Date.now() - t) / 60000);

@@ -205,7 +205,7 @@ const wIcon = k => `<svg class="wIco" viewBox="0 0 24 24">${W_ICON[k]}</svg>`;
 // what each tool looks like once it is on the canvas, in miniature
 const W_ART = {
   kanban: () => `<span class="mini mKanban">${['#ffd966', '#80caff', '#85e0a3'].map((c, i) => `<i><b style="background:${c}"></b>${'<u></u>'.repeat(3 - i)}</i>`).join('')}</span>`,
-  cal: () => `<span class="mini mCal"><b>${new Date().toLocaleDateString('tr', { month: 'long' })}</b><span>${Array.from({ length: 21 }, (_, i) => `<i${i === 9 ? ' class="t"' : i === 4 || i === 15 ? ' class="e"' : ''}></i>`).join('')}</span></span>`,
+  cal: () => `<span class="mini mCal"><b>${new Date().toLocaleDateString(LOCALE, { month: 'long' })}</b><span>${Array.from({ length: 21 }, (_, i) => `<i${i === 9 ? ' class="t"' : i === 4 || i === 15 ? ' class="e"' : ''}></i>`).join('')}</span></span>`,
   tasks: () => `<span class="mini mNote c2"><b>Görevler</b><i class="ck on"></i><i class="ck"></i><i class="ck"></i></span>`,
   route: () => `<span class="mini mRoute"><svg viewBox="0 0 92 64"><path d="M14 50 C30 50 30 16 46 16 S62 48 78 46" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/></svg>${[[14, 50], [46, 16], [78, 46]].map(([x, y], i) => `<b style="left:${x - 7}px;top:${y - 7}px">${i + 1}</b>`).join('')}</span>`,
   brain: () => `<span class="mini mDump"><i class="c0"></i><i class="c3"></i><i class="c1"></i></span>`,

@@ -337,8 +337,8 @@ function hhmm(t) {
   t = Math.abs(t); if (!t) return '';
   const d = new Date(t), today = new Date();
   return d.toDateString() === today.toDateString()
-    ? d.toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' })
-    : d.toLocaleDateString('tr', { day: 'numeric', month: 'short' });
+    ? d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })
+    : d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
 }
 function ago(t) {
   t = Math.abs(t); if (!t) return '';
@@ -1344,7 +1344,7 @@ function shortDate(s) {
   const d = parseDay(s);
   return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() !== t.getFullYear() ? ' ' + d.getFullYear() : ''}`;
 }
-const longDate = s => parseDay(s).toLocaleDateString('tr', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const longDate = s => parseDay(s).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 function newCalendar() {
   const c = viewCenter();

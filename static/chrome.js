@@ -29,6 +29,10 @@ const MENU = () => [
     ['Plak çalar', '', () => { $('#timerChip').click(); }],
     ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
   ]],
+  ['Dil', [
+    ['Türkçe', LANG === 'tr' ? '✓' : '', () => setLang('tr')],
+    ['English', LANG === 'en' ? '✓' : '', () => setLang('en')],
+  ]],
   ['Dışa aktar', [
     ['PNG olarak indir', '', () => exportPNG()],
     ['PDF olarak kaydet', '', () => exportPNG(true)],
