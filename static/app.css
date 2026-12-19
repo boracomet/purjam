@@ -1471,3 +1471,79 @@ body.tool-text #stage { cursor: text; }
 .peoplePop.sharePop { gap: 0 !important; background: var(--panel); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); }
 .peoplePop.sharePop .shCard { border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
 .peoplePop.sharePop .shMore { border-top: 1px solid var(--border); }
+
+/* canvas name edited in place, as FigJam */
+.fileName .titleEdit { font: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 6px; padding: 3px 6px; margin: -5px -8px; width: 14em; max-width: 40vw; outline: none; }
+
+/* ---------- turntable ---------- */
+.mPlayer { display: grid; gap: 10px; }
+.plTop { display: flex; gap: 14px; align-items: center; }
+.plNow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.plNow b, .plcTxt b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plNow small, .plcTxt small { color: var(--dim); font-size: 12px; }
+.plCtl { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.plCtl .icon { width: 32px; height: 32px; }
+.plCtl .icon svg { width: 18px; height: 18px; }
+.plCtl .icon.on { color: #e0533d; }
+.plCtl .roundPlay svg { width: 18px; height: 18px; }
+.plCrate { display: grid; gap: 2px; max-height: 190px; overflow: auto; }
+.plRec { display: flex; align-items: center; border-radius: 8px; }
+.plRec:hover { background: var(--hover); }
+.plRec.cur { background: var(--accent-soft); }
+.plPick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: none; text-align: left; }
+.plPick span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.plPick small { color: var(--dim); font-size: 11px; }
+.plRec .icon { width: 28px; height: 28px; opacity: 0; }
+.plRec:hover .icon, .plRec .icon:focus-visible { opacity: 1; }
+.plMini { width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle, hsl(var(--lh) 70% 60%) 0 26%, #111 27% 29%, #222 30% 45%, #151515 46% 60%, #222 61% 100%); }
+.plAdd { display: flex; gap: 6px; }
+.plAdd input { flex: 1; min-width: 0; }
+.plRow { display: flex; gap: 6px; align-items: center; }
+.plNote { font-size: 11px; }
+
+/* the deck: plinth, platter, record, tonearm */
+.tt { position: relative; width: 132px; height: 112px; flex: none; border-radius: 12px;
+  background: linear-gradient(145deg, #c9925c, #a8703f); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.18); }
+[data-theme="dark"] .tt { background: linear-gradient(145deg, #8a5d36, #6b4425); }
+.ttPlatter { position: absolute; left: 10px; top: 10px; width: 92px; height: 92px; border-radius: 50%; background: #2a2a2a; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.ttDisc { position: absolute; inset: 2px; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #141414 0 1.5px, #1f1f1f 1.5px 3px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.ttDisc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 40deg, rgba(255,255,255,.13) 60deg, transparent 80deg 220deg, rgba(255,255,255,.08) 240deg, transparent 260deg); }
+.ttLabel { position: absolute; inset: 32%; border-radius: 50%; display: grid; place-items: center; z-index: 1;
+  background: hsl(var(--lh) 72% 60%) center/cover; color: #fff; font-style: normal; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+.ttLabel b { font-size: 13px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.ttLabel[style*="url"] b { display: none; }
+.ttLabel::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ddd; }
+.tt.spin .ttDisc { animation: ttSpin 1.8s linear infinite; }
+.tt.empty .ttDisc { opacity: 0; transform: scale(.9); }
+@keyframes ttSpin { to { transform: rotate(360deg); } }
+.ttArm { position: absolute; right: 12px; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: #d9d9d9; box-shadow: 0 1px 2px rgba(0,0,0,.4);
+  transform-origin: 7px 7px; transform: rotate(-4deg); transition: transform .6s cubic-bezier(.3,.8,.3,1); z-index: 2; }
+.ttArm i { position: absolute; left: 5px; top: 6px; width: 4px; height: 64px; border-radius: 2px; background: linear-gradient(#e8e8e8, #b8b8b8); transform-origin: 2px 0; transform: rotate(8deg); }
+.ttArm i::after { content: ''; position: absolute; left: -3px; bottom: -8px; width: 10px; height: 12px; border-radius: 2px; background: #555; }
+.tt.spin .ttArm { transform: rotate(22deg); }
+.ttLed { position: absolute; right: 10px; bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #5b3b20; }
+.tt.spin .ttLed { background: #4cff7a; box-shadow: 0 0 6px #4cff7a; }
+/* record change: the old disc slides off, a new one drops on */
+.tt.swap .ttDisc { animation: ttSwap .9s cubic-bezier(.5,0,.3,1); }
+.tt.swap .ttArm { transform: rotate(-14deg) !important; transition-duration: .3s; }
+@keyframes ttSwap { 0% { transform: none; opacity: 1; } 35% { transform: translateX(-120%) rotate(-140deg); opacity: 0; } 50% { transform: translateY(-30%) scale(1.1); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* the deck on the canvas */
+.card.playerCard { width: 300px; padding: 14px; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow-lg, 0 6px 24px rgba(0,0,0,.14)); display: grid; gap: 10px; }
+.playerCard .tt { width: 272px; height: 170px; border-radius: 14px; }
+.playerCard .ttPlatter { left: 16px; top: 14px; width: 142px; height: 142px; }
+.playerCard .ttArm { right: 70px; top: 16px; width: 18px; height: 18px; transform-origin: 9px 9px; }
+.playerCard .ttArm i { left: 7px; top: 8px; width: 5px; height: 100px; }
+.playerCard .ttLabel b { font-size: 20px; }
+.playerCard .ttLed { right: 18px; bottom: 16px; width: 8px; height: 8px; }
+.plcFoot { display: flex; align-items: center; gap: 8px; }
+.plcTxt { flex: 1; min-width: 0; display: grid; }
+.plcFoot .plCtl { margin: 0; }
+.plYt { position: fixed; left: -400px; bottom: 0; width: 320px; height: 180px; opacity: 0; pointer-events: none; border: 0; }
+#timerChip.vinyl::after { content: '♪'; margin-left: 4px; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tt.spin .ttDisc, .tt.swap .ttDisc { animation: none; } }
+.timerPop { width: 340px; }
+.tpSec { grid-template-columns: minmax(0, 1fr); }
+.tpRow.vol input { min-width: 0; flex: 1; }

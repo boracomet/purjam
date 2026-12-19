@@ -398,7 +398,13 @@ func serveCanvasFile(c *gin.Context) {
 			}
 		}
 	}
+	record := isRecord(want)
 	mu.Unlock()
+	if record { // a turntable record plays in the page
+		c.Header("Content-Security-Policy", "sandbox")
+		serveBlob(c, "files/"+name, audioExt[strings.ToLower(path.Ext(name))], "private, max-age=86400")
+		return
+	}
 	sendFile(c, "files/"+name, title)
 }
 

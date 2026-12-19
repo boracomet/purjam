@@ -87,11 +87,11 @@ function applyTheme() {
   document.documentElement.dataset.theme = t === 'auto' ? (darkMQ.matches ? 'dark' : 'light') : t;
   $('#themeBtn').innerHTML = THEME_ICONS[t]; $('#themeBtn').title = `Tema: ${THEME_NAMES[t]} (M)`;
 }
-function cycleTheme() {
-  const order = ['auto', 'light', 'dark'];
-  localStorage.theme = order[(order.indexOf(localStorage.theme || 'auto') + 1) % 3];
+function cycleTheme() { // the button only flips light and dark; "auto" is picked from the menu
+  localStorage.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(); toast(`Tema: ${THEME_NAMES[localStorage.theme]}`);
 }
+function setTheme(t) { localStorage.theme = t; applyTheme(); toast(`Tema: ${THEME_NAMES[t]}`); }
 darkMQ.addEventListener('change', applyTheme);
 $('#themeBtn').onclick = cycleTheme;
 applyTheme();
@@ -168,7 +168,7 @@ addEventListener('hashchange', () => { const id = (location.hash.match(/c=([\w-]
 const current = () => S.canvases.find(c => c.id === S.canvas);
 function renderTitle() {
   const c = current();
-  $('#canvasTitle').textContent = (c?.locked ? '🔒 ' : '') + (c ? c.name : 'PurJam');
+  if (!$('#canvasTitle input')) $('#canvasTitle').textContent = (c?.locked ? '🔒 ' : '') + (c ? c.name : 'PurJam');
   document.title = (T.end ? `${fmt(timerLeft())} · ` : '') + (c ? c.name + ' · ' : '') + 'PurJam';
 }
 
@@ -221,6 +221,7 @@ const SPEC_DEF = { w: 340, h: 457 };
 const docSwatch = i => i ? `var(--c${i - 1})` : '#e4e4e4'; // spec colors: 0 plain, 1–6 the note colors // a FigJam spec's default size
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
+  if (c.kind === 'player') return { w: 300, h: 250 };
   if (c.kind === 'pin') return { w: 36, h: 36 };
   if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
@@ -390,7 +391,7 @@ function updateCard(el, c, i) {
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
@@ -836,7 +837,19 @@ function canvasMenu() {
     if (act === 'delete') confirmBox(`“${c.name}” silinsin mi?`, `${c.cards} öğe kalıcı olarak silinir. Bu geri alınamaz.`, 'Kalıcı olarak sil', () => send({ type: 'canvasDelete', id: S.canvas }));
   });
 }
-function renameCanvas() { const c = current(); askText('Canvas adı', c?.name || '', v => send({ type: 'canvasRename', name: v })); }
+// As FigJam: the name turns into a field right where it is; Enter or a click away saves, Esc cancels.
+function renameCanvas() {
+  const t = $('#canvasTitle'), c = current();
+  if (!t || !c || t.querySelector('input')) return;
+  const old = c.name || '';
+  t.innerHTML = `<input class="titleEdit" maxlength="80" aria-label="Canvas adı" value="${esc(old)}">`;
+  const i = t.querySelector('input'); i.focus(); i.select();
+  let done = false;
+  const end = save => { if (done) return; done = true; const v = i.value.trim(); t.textContent = save && v ? v : old; if (save && v && v !== old) send({ type: 'canvasRename', name: v }); };
+  i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') end(true); if (e.key === 'Escape') end(false); });
+  i.addEventListener('blur', () => end(true));
+  i.addEventListener('click', e => e.stopPropagation());
+}
 $('#canvasTitle').onclick = () => { if (!S.locked) renameCanvas(); };
 function lockCanvas() {
   const c = current();

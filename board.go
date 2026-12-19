@@ -116,8 +116,9 @@ type BoardState struct {
 	People map[string]*Peer          `json:"people"`
 	Events []Activity                `json:"events"`
 	Vote   *Vote                     `json:"vote,omitempty"`
-	Wins   map[string]map[string]int `json:"wins,omitempty"` // person → day → things finished
-	Call   *Call                     `json:"call,omitempty"` // the voice bubble, while anyone is in it
+	Wins   map[string]map[string]int `json:"wins,omitempty"`   // person → day → things finished
+	Call   *Call                     `json:"call,omitempty"`   // the voice bubble, while anyone is in it
+	Player *Player                   `json:"player,omitempty"` // the turntable: records and what is playing
 }
 
 type Command struct {
@@ -312,6 +313,9 @@ func (b *BoardState) apply(client string, m Command) bool {
 	}
 
 	if ok, changed := b.social(peer, m); ok {
+		return changed
+	}
+	if ok, changed := b.player(peer, m); ok {
 		return changed
 	}
 	if ok, changed := b.extra(peer, client, m); ok {
