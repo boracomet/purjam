@@ -101,7 +101,11 @@ function placeText(wx, wy) {
 /* ---------- comment pins ---------- */
 function pinCardHTML(c) {
   const n = c.comments?.length || 0, who = c.comments?.[0]?.who || c.author || '';
-  return `<span class="pinBubble" style="background:${nameColor(who)}">${esc(initials(who))}</span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}`;
+  const first = c.comments?.[0];
+  // hovering the pin opens it into a preview, like FigJam: avatar, name, time, the first words
+  const peek = first ? `<span class="pinPeek" aria-hidden="true"><span class="pkAv" style="background:${nameColor(who)}">${esc(initials(who))}</span>
+    <span class="pkBody"><span class="pkHead"><b>${esc(who)}</b><time>${esc(ago(first.time))}</time></span><span class="pkText">${esc(first.text)}</span>${n > 1 ? `<span class="pkMore">${n - 1} yanıt</span>` : ''}</span></span>` : '';
+  return `<span class="pinBubble" style="background:${nameColor(who)}">${esc(initials(who))}</span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}${peek}`;
 }
 let pinAt = null;
 function openPinCompose(e) {
@@ -222,7 +226,7 @@ function renderPlus() {
   pop.innerHTML = `<div class="ppTop"><label class="ppSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Düşündüğünden fazlası burada" value="${esc(plusQ)}" aria-label="Ara"></label>
       <button class="icon" data-pt="close" aria-label="Kapat">${I.x}</button></div>
     <div class="ppTabs">${PLUS_TABS.map(([k, n]) => `<button data-ptab="${k}" class="${k === plusTab ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="ppBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
+    <div class="pkBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
 }
 async function useTemplate(t) {
   const c = viewCenter(), cols = Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / 3);

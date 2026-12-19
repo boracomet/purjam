@@ -1267,3 +1267,25 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 
 /* top-left menu mark: the logo in one color, like Figma's file menu */
 .appMark svg.logo.mono { width: 18px; height: 19px; fill: currentColor; stroke: none; color: var(--txt); display: block; }
+
+/* comment pin preview on hover, like FigJam: the pin opens into a bubble
+   anchored at its point (bottom-left), at one size on screen */
+.card.pinCard:hover { z-index: 9000 !important; }
+.pinPeek { position: absolute; left: 0; bottom: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start;
+  width: max-content; max-width: 300px; min-width: 200px; padding: 12px 18px 12px 12px; border-radius: 22px 22px 22px 4px; background: var(--panel); color: var(--txt);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.14); text-align: left; cursor: pointer;
+  transform-origin: 0 100%; transform: scale(calc(.85 / max(var(--z), .3))); opacity: 0; pointer-events: none; transition: opacity .14s ease, transform .16s ease; }
+.card.pinCard:hover .pinPeek { opacity: 1; transform: scale(calc(1 / max(var(--z), .3))); pointer-events: auto; }
+.card.pinCard:hover .pinBubble, .card.pinCard:hover .pinCount { opacity: 0; }
+.pkAv { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 500; }
+.pkBody { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pkHead { display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.35; white-space: nowrap; }
+.pkHead b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.pkHead time { color: var(--dim); font-size: 13px; }
+.pkText { font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.pkMore { font-size: 12.5px; color: var(--accent); margin-top: 2px; }
+.pinPeek { grid-template-columns: 32px auto; text-transform: none; letter-spacing: normal; font-family: inherit; font-weight: 400; }
+.pinPeek * { text-transform: none; letter-spacing: normal; }
+.pkText { max-width: 240px; }
+
+.pinPeek { grid-template-columns: 32px minmax(0, max-content); }
