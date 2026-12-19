@@ -637,7 +637,7 @@ function authModal(mode, required) {
 function signedIn(j) {
   S.user = j.user; S.auth = { ...(S.auth || {}), user: j.user, hasUsers: true };
   S.name = j.user.name; localStorage.name = S.name;
-  if (j.token && j.canvas) { localStorage['tok:' + j.canvas] = j.token; S.canvas = j.canvas; }
+  if (j.canvas) { if (j.token) localStorage['tok:' + j.canvas] = j.token; S.canvas = j.canvas; }
   toast(`Hoş geldin ${S.name} ✓`);
   if (S.ws && S.ws.readyState === 1) send({ type: 'join', name: S.name, color: S.color }); else connect();
 }
@@ -670,7 +670,7 @@ function accountModal() {
   $('#modalBox').addEventListener('click', e => { if (e.target.closest('[data-copy]')) { const i = $('#invOut input'); i.select(); navigator.clipboard?.writeText(i.value); toast('Kopyalandı'); } });
 }
 async function acceptInvite() {
-  try { const j = await api('/api/invite/accept', { code: S.invite }); if (j.token && j.canvas) { localStorage['tok:' + j.canvas] = j.token; S.canvas = j.canvas; toast('Davet kabul edildi ✉️'); } }
+  try { const j = await api('/api/invite/accept', { code: S.invite }); if (j.canvas) { if (j.token) localStorage['tok:' + j.canvas] = j.token; S.canvas = j.canvas; toast('Davet kabul edildi ✉️'); } }
   catch (e) { toast(e.message); }
   history.replaceState(null, '', S.canvas ? '#c=' + S.canvas : location.pathname);
 }

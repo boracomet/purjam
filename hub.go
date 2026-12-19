@@ -160,6 +160,10 @@ func publish(id, canvas string, m Command) {
 		sendTo(id, marshal(map[string]string{"created": c.ID}))
 		return
 	case "canvasRename":
+		if isGuest(uid) { // an editor account may rename, a guest may not
+			sendTo(id, marshal(map[string]string{"denied": m.Type}))
+			return
+		}
 		cv.Name = cleanName(m.Name, cv.Name)
 		scheduleSave()
 		broadcastList()

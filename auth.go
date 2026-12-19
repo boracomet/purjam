@@ -43,6 +43,7 @@ type Invite struct {
 	Canvas string `json:"canvas,omitempty"`
 	Role   string `json:"role,omitempty"` // what the invited account gets on the canvas
 	By     string `json:"by"`
+	ByID   string `json:"byId,omitempty"` // the inviting account
 	Exp    int64  `json:"exp"`
 }
 
@@ -294,7 +295,11 @@ func inviteGrant(iv *Invite, uid string) gin.H {
 			scheduleSave()
 			broadcastList()
 		}
-		return gin.H{"canvas": cv.ID, "token": canvasToken(cv)}
+		out := gin.H{"canvas": cv.ID}
+		if cv.Owner != "" && iv.ByID == cv.Owner { // only the owner's invite skips the password
+			out["token"] = canvasToken(cv)
+		}
+		return out
 	}
 	return gin.H{}
 }
@@ -432,7 +437,7 @@ func makeInvite(c *gin.Context) {
 	}
 	b := make([]byte, 9)
 	rand.Read(b)
-	iv := &Invite{Code: hex.EncodeToString(b), Canvas: req.Canvas, Role: role, By: u.Name, Exp: time.Now().Add(7 * 24 * time.Hour).UnixMilli()}
+	iv := &Invite{Code: hex.EncodeToString(b), Canvas: req.Canvas, Role: role, By: u.Name, ByID: u.ID, Exp: time.Now().Add(7 * 24 * time.Hour).UnixMilli()}
 	authMu.Lock()
 	accounts.Invites = append(accounts.Invites, iv)
 	saveAccounts()

@@ -51,7 +51,7 @@
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'Olmadı, tekrar dene');
       if (j.user?.name) localStorage.name = j.user.name;
-      if (j.token && j.canvas) { localStorage['tok:' + j.canvas] = j.token; location.replace('/#c=' + j.canvas); return; }
+      if (j.canvas) { if (j.token) localStorage['tok:' + j.canvas] = j.token; location.replace('/#c=' + j.canvas); return; }
       location.replace(next);
     } catch (x) { err(x.message); $('#go').disabled = false; }
   });
