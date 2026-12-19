@@ -153,33 +153,45 @@ const roleSelect = (attr, val, opts) => `<select class="shRole" ${attr}>${opts.m
 const avatarHTML = (name, avatar, i) => avatar ? `<span class="peer"><img src="${esc(avatar)}" alt=""></span>` : `<span class="peer" style="background:${PEER_COLORS[i % 8]}">${esc(initials(name))}</span>`;
 renderPeople = function () {
   const pop = $('#peoplePop'), c = current(), owner = S.role === 'owner', a = S.access;
-  pop.classList.add('sharePop');
-  const inviteRole = owner ? roleSelect('id="shInvRole"', 'view', [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']]) : '<span class="shRoleTxt">görüntüleyebilir</span>';
-  const here = Object.entries(S.board?.people || {}).filter(([id]) => id !== S.me);
+  pop.classList.add('sharePop', 'sx');
+  const ROLES = [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']];
+  const sel = (attr, val, opts) => `<span class="sxSel"><select ${attr}>${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select>${SH_I.chev}</span>`;
+  const row = (ico, name, right, tip = '') => `<div class="sxRow"${tip ? ` title="${esc(tip)}"` : ''}><span class="sxIco">${ico}</span><span class="sxName">${name}</span>${right}</div>`;
+  const av = (name, avatar, color) => avatar ? `<span class="sxAv"><img src="${esc(avatar)}" alt=""></span>` : `<span class="sxAv" style="background:${color}">${esc(initials(name || '?'))}</span>`;
+  const meName = S.user?.name || S.name || 'Sen';
+  const me = (role) => row(av(meName, S.user?.avatar, PEER_COLORS[S.color % 8]), `<span class="who">${esc(meName)}</span> <i>(sen)</i>`, `<span class="sxRoleTxt">${role}</span>`);
   let rows = '';
   if (owner && a) {
-    rows += `<div class="shRow"><span class="shIco">${SH_I.globe}</span><span class="shName">Bağlantıya sahip hesaplar<small>Giriş yapıp bağlantıyı açan herkes</small></span>${roleSelect('data-acc="link"', a.linkRole, [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']])}</div>`;
-    rows += `<div class="shRow"><span class="shIco">${SH_I.guest}</span><span class="shName">Misafirler<small>Hesabı olmadan bağlantıyı açanlar</small></span>${roleSelect('data-acc="guests"', a.guests || 'view', [['off', 'giremez'], ['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']])}</div>`;
-    rows += `<div class="shRow"><span class="peer" style="background:${PEER_COLORS[S.color % 8]}">${esc(initials(S.user?.name || S.name || '?'))}</span><span class="shName"><span><span class="who">${esc(S.user?.name || S.name)}</span> <i>(sen)</i></span></span><span class="shRoleTxt">sahip</span></div>`;
+    rows += row(SH_I.globe, 'Bağlantıya sahip hesaplar', sel('data-acc="link"', a.linkRole, ROLES), 'Giriş yapıp bağlantıyı açan herkes');
+    rows += row(SH_I.guest, 'Misafirler', sel('data-acc="guests"', a.guests || 'view', [['off', 'giremez'], ...ROLES]), 'Hesabı olmadan bağlantıyı açanlar');
+    rows += me('sahip');
     a.members.forEach((m, i) => {
-      rows += `<div class="shRow">${avatarHTML(m.name, m.avatar, i + 1)}<span class="shName"><span class="who">${esc(m.name)}</span>${m.email ? `<small class="who">${esc(m.email)}</small>` : ''}</span>${roleSelect(`data-mem="${esc(m.id)}"`, m.role, [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir'], ['remove', 'Erişimi kaldır']])}</div>`;
+      rows += row(av(m.name, m.avatar, PEER_COLORS[(i + 1) % 8]), `<span class="who">${esc(m.name)}</span>${m.email ? ` <i class="who">${esc(m.email)}</i>` : ''}`, sel(`data-mem="${esc(m.id)}"`, m.role, [...ROLES, ['remove', 'Erişimi kaldır']]));
     });
   } else {
-    rows += `<div class="shRow"><span class="shIco">${SH_I.globe}</span><span class="shName">${c?.owner ? `${esc(c.owner)} adlı kişinin canvası` : 'Bu canvas'}<small>Erişimi canvas sahibi yönetir</small></span><span class="shRoleTxt">sen: ${ROLE_TXT[S.role] || 'misafir'}</span></div>`;
+    const op = Object.values(S.board?.people || {}).find(p => p.verified && p.name === c?.owner);
+    if (c?.owner) rows += row(av(c.owner, '', PEER_COLORS[(op?.color ?? 3) % 8]), `<span class="who">${esc(c.owner)}</span>`, '<span class="sxRoleTxt">sahip</span>');
+    rows += me(ROLE_TXT[S.role] || 'görüntüleyebilir');
+    rows += `<p class="sxNote">Erişimi canvas sahibi yönetir</p>`;
   }
-  if (here.length) rows += `<div class="shSub">Şu an burada</div>` + here.map(([id, p]) => `<div class="shRow ppRow" data-pid="${id}"><span class="peer${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span><span class="shName"><span><span class="who">${esc(p.name)}</span>${p.verified ? '' : ' <i>(misafir)</i>'}</span></span></div>`).join('');
-  pop.innerHTML = `<div class="shCard">
-    <div class="shHead"><b>Bu canvası paylaş</b><button class="shLink" data-pp="link">${SH_I.link}Bağlantıyı kopyala</button><button class="icon" data-pp="close" aria-label="Kapat">${I.x}</button></div>
-    ${S.user ? `<form class="shInvite" id="shInvForm"><input class="shField" id="shInvMail" type="email" placeholder="E-posta ile davet et (isteğe bağlı)" autocomplete="off">${inviteRole}<button class="shInviteBtn" type="submit">Davet et</button></form>`
-      : `<div class="shInvite"><div class="shField">Davet etmek için giriş yap</div><button class="shInviteBtn" data-pp="account">Giriş yap</button></div>`}
+  // people here now, once each (two tabs of one person are one row)
+  const seen = new Set([S.user?.name || S.name]);
+  const here = Object.entries(S.board?.people || {}).filter(([id, p]) => id !== S.me && !seen.has(p.name) && seen.add(p.name));
+  const hereRows = here.map(([id, p]) => `<div class="sxRow sxPeer" data-pid="${id}"><span class="sxIco"><span class="sxAv${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span></span><span class="sxName"><span class="who">${esc(p.name)}</span>${p.verified ? '' : ' <i>(misafir)</i>'}</span></div>`).join('');
+  const opt = (pp, ico, title, sub = '') => `<button class="sxOpt" data-pp="${pp}"><span class="sxIco">${ico}</span><span class="sxName">${title}${sub ? `<small>${sub}</small>` : ''}</span>${SH_I.chev}</button>`;
+  pop.innerHTML = `<div class="sxCard">
+    <div class="sxHead"><b>Bu canvası paylaş</b><button class="sxLink" data-pp="link">${SH_I.link}Bağlantıyı kopyala</button><button class="sxX" data-pp="close" aria-label="Kapat">${I.x}</button></div>
+    ${S.user ? `<form class="sxInv" id="shInvForm"><span class="sxField"><input id="shInvMail" type="email" placeholder="Davet için e-posta yaz" autocomplete="off">${owner ? sel('id="shInvRole"', 'view', ROLES) : ''}</span><button class="sxBtn" type="submit">Davet et</button></form>`
+      : `<div class="sxInv"><span class="sxField sxOff">Davet etmek için giriş yap</span><button class="sxBtn on" type="button" data-pp="account">Giriş yap</button></div>`}
     <div id="shInv"></div>
-    <div class="shSub">Erişimi olanlar</div>
+    <div class="sxLabel">Erişimi olanlar</div>
     ${rows}
+    ${hereRows ? `<div class="sxLabel">Şu an burada</div>${hereRows}` : ''}
   </div>
-  <div class="shCard shMore">
-    ${owner ? `<button class="shOpt" data-pp="lock"><span class="shOptIco">${I.lock}</span><span class="shName">${c?.locked ? 'Canvas şifresini değiştir' : 'Canvasa şifre koy'}<small>Bağlantıyı bilen biri şifreyi de bilmeli</small></span>${SH_I.chev}</button>` : ''}
-    ${canEditHere() ? `<button class="shOpt" data-pp="pubhelp"><span class="shOptIco">${SH_I.globe}</span><span class="shName">Bir bölümü web sayfası olarak yayınla<small>Bölümü seç, üstteki çubuktan “Yayınla”ya bas. Geçici bağlantı, istersen şifreli.</small></span>${SH_I.chev}</button>` : ''}
-    <button class="shOpt" data-pp="account"><span class="shOptIco">${I.user}</span><span class="shName">${S.user ? `Hesap: ${esc(S.user.name)}` : 'Giriş yap ya da hesap aç'}<small>${S.user ? 'Hesap ve çıkış' : 'Kendi canvasların ve davetler için hesap gerekir'}</small></span>${SH_I.chev}</button>
+  <div class="sxCard sxMore">
+    ${owner ? opt('lock', I.lock, c?.locked ? 'Canvas şifresini değiştir' : 'Canvasa şifre koy') : ''}
+    ${canEditHere() ? opt('pubhelp', SH_I.globe, 'Bir bölümü web sayfası olarak yayınla', 'Bölümü seç, üstteki çubuktan “Yayınla”ya bas.') : ''}
+    ${opt('account', I.user, S.user ? `Hesap: ${esc(S.user.name)}` : 'Giriş yap ya da hesap aç')}
   </div>`;
 };
 $('#peoplePop').addEventListener('change', e => {

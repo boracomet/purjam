@@ -1929,3 +1929,52 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .pinPeek { align-items: start; }
 .pinPeek .pkAv { align-self: start; }
 .pinPeek .pkBody { padding: 8px 0 10px; }
+
+/* ---------- Share window, laid out like FigJam's: two cards, one-line rows,
+   icons in a 24px column, roles on the right ---------- */
+.peoplePop.sharePop.sx { display: grid; gap: 8px !important; padding: 0; background: none !important; box-shadow: none !important; border-radius: 0; overflow: visible; width: min(480px, calc(100vw - 24px)) !important; }
+.sx .sxCard { background: var(--panel); color: var(--txt); border-radius: 13px; box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgba(0,0,0,.16); overflow: hidden; padding-bottom: 8px; font-size: 13px; }
+.sx .sxHead { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--border); }
+.sx .sxHead b { font-weight: 600; margin-right: auto; }
+.sx .sxLink { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; color: var(--accent); font-weight: 500; }
+.sx .sxLink:hover { background: var(--accent-soft); }
+.sx .sxLink svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sx .sxX { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; color: var(--txt); }
+.sx .sxX:hover { background: var(--hover); }
+.sx .sxX svg { width: 16px; height: 16px; }
+.sx .sxInv { display: flex; gap: 8px; margin: 16px 16px 4px; }
+.sx .sxField { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 12px; border-radius: 6px; background: var(--hover); color: var(--dim); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .12s; }
+.sx .sxField:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--panel); }
+.sx .sxField input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font: inherit; color: var(--txt); padding: 0; }
+.sx .sxField input::placeholder { color: var(--dim); }
+.sx .sxBtn { flex: none; height: 36px; padding: 0 16px; border-radius: 6px; background: var(--hover); color: var(--dim); font-weight: 500; }
+.sx .sxBtn.on, .sx form:has(input:not(:placeholder-shown)) .sxBtn { background: var(--accent); color: #fff; }
+.sx .sxLabel { padding: 14px 16px 6px; color: var(--dim); font-size: 12.5px; }
+.sx .sxRow, .sx .sxOpt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 16px 4px 12px; text-align: left; }
+.sx .sxIco { width: 24px; height: 24px; flex: none; display: grid; place-items: center; color: var(--txt); }
+.sx .sxIco svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sx .sxAv { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600; flex: none; overflow: hidden; }
+.sx .sxAv img { width: 100%; height: 100%; object-fit: cover; }
+.sx .sxAv.speaking { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #14ae5c; }
+.sx .sxRow > .sxAv { margin: 0; }
+.sx .sxName { flex: 1; min-width: 0; padding-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx .sxName i { font-style: normal; color: var(--dim); }
+.sx .sxName small { display: block; color: var(--dim); font-size: 12px; white-space: normal; margin-top: 1px; }
+.sx .sxRoleTxt { flex: none; color: var(--txt); }
+.sx .sxSel { flex: none; position: relative; display: flex; align-items: center; }
+.sx .sxSel select { appearance: none; -webkit-appearance: none; border: 0; background: none; font: inherit; color: var(--txt); padding: 4px 20px 4px 6px; border-radius: 6px; cursor: pointer; text-align: right; }
+.sx .sxSel select:hover { background: var(--hover); }
+.sx .sxSel select:focus-visible { outline: 2px solid var(--accent); }
+.sx .sxSel select option { color: #111; }
+.sx .sxSel .chev { position: absolute; right: 2px; width: 14px; height: 14px; fill: none; stroke: var(--dim); stroke-width: 2; pointer-events: none; }
+.sx .sxField .sxSel select { color: var(--dim); }
+.sx .sxPeer { cursor: pointer; }
+.sx .sxPeer:hover, .sx .sxOpt:hover { background: var(--hover); }
+.sx .sxNote { margin: 2px 16px 0 48px; color: var(--dim); font-size: 12px; }
+.sx .sxMore { padding: 8px 0; }
+.sx .sxOpt { padding: 6px 16px; gap: 12px; color: var(--txt); }
+.sx .sxOpt .sxIco svg { width: 18px; height: 18px; }
+.sx .sxOpt .sxName { padding-left: 0; white-space: normal; }
+.sx .sxOpt > .chev { width: 14px; height: 14px; fill: none; stroke: var(--dim); stroke-width: 2; flex: none; }
+.sx #shInv { margin: 8px 16px 0; }
+.sx #shInv:empty { display: none; }
