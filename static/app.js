@@ -867,11 +867,12 @@ function canvasMenu() {
 function renameCanvas() {
   const t = $('#canvasTitle'), c = current();
   if (!t || !c || t.querySelector('input')) return;
-  const old = c.name || '';
+  const old = c.name || '', tip = t.getAttribute('title');
+  t.removeAttribute('title');
   t.innerHTML = `<input class="titleEdit" maxlength="80" aria-label="Canvas adı" value="${esc(old)}">`;
   const i = t.querySelector('input'); i.focus(); i.select();
   let done = false;
-  const end = save => { if (done) return; done = true; const v = i.value.trim(); t.textContent = save && v ? v : old; if (save && v && v !== old) send({ type: 'canvasRename', name: v }); };
+  const end = save => { if (done) return; done = true; const v = i.value.trim(); t.textContent = save && v ? v : old; if (tip) t.setAttribute('title', tip); if (save && v && v !== old) send({ type: 'canvasRename', name: v }); };
   i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') end(true); if (e.key === 'Escape') end(false); });
   i.addEventListener('blur', () => end(true));
   i.addEventListener('click', e => e.stopPropagation());

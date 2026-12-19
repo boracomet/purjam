@@ -1903,3 +1903,10 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .card.fileCard .fileGet { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--icon); }
 .card.fileCard .fileGet:hover { background: var(--hover); }
 .card.fileCard .fileGet svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Renaming the canvas in the open panel, as in FigJam: one rounded field across the panel */
+.top-left.open .fileName:has(.titleEdit) { justify-self: stretch; max-width: none; height: 36px; margin: 10px 12px 0; padding: 0; overflow: visible; background: none; }
+.top-left.open:has(.titleEdit) .tlNameMenu { display: none; }
+.top-left.open .fileName .titleEdit { display: block; width: 100%; max-width: none; height: 36px; margin: 0; padding: 0 8px; box-sizing: border-box;
+  font: 600 15px/1 inherit; font-family: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 6px; outline: none; }
+.top-left.open .fileName .titleEdit::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--txt); }
