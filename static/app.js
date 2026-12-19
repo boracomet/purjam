@@ -1957,13 +1957,14 @@ $('#compBtn').onclick = () => openComponents();
 
 // The first visit must give a name: nobody stays an anonymous "Misafir".
 function askName(first) {
+  if (S.locked === 'noaccess') return; // the no-access screen stays up; there is nothing to name yourself for
   modal(`<h2>${first ? 'Hoş geldin 👋' : 'Adın'}</h2><p>${first ? 'Başlamadan önce adını yaz. ' : ''}Canvası paylaştığın kişiler seni bu adla ve renkle görür.</p>
     <input type="text" id="nameIn" maxlength="32" value="${esc(S.name)}" placeholder="Adın" autocomplete="name" ${S.user ? 'disabled title="Adın hesabından gelir"' : ''}>
     <div class="colors">${PEER_COLORS.map((c, i) => `<button class="peer${i === S.color ? ' me' : ''}" data-pc="${i}" style="background:${c}" aria-label="Renk ${i + 1}"></button>`).join('')}</div>
     <div class="mFoot"><span class="grow"></span>${first ? '' : '<button data-close>Vazgeç</button>'}<button class="primary" data-act="save" data-keep ${S.name ? '' : 'disabled'}>${first ? 'Başla' : 'Kaydet'}</button></div>`, act => {
     const v = $('#nameIn').value.trim();
     if (act !== 'save' || !v) return false;
-    S.name = v; localStorage.name = v;
+    S.name = v; localStorage.name = v; if (!S.user) localStorage.nameMine = '1';
     send({ type: 'join', name: S.name, color: S.color });
     closeModal();
     return false;

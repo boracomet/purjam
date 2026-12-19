@@ -652,7 +652,7 @@ function accountModal() {
       <div id="invOut"></div>
     </div>
     <div class="mFoot"><button data-act="logout">Çıkış yap</button><span class="grow"></span><button class="primary" data-close>Tamam</button></div>`, async act => {
-    if (act === 'logout') { await api('/api/logout'); localStorage.removeItem('name'); location.reload(); }
+    if (act === 'logout') { await api('/api/logout'); localStorage.removeItem('name'); localStorage.removeItem('nameMine'); location.reload(); }
     if (act === 'invite') {
       try {
         const j = await api('/api/invite', { canvas: S.canvas, token: token(S.canvas) });
@@ -800,6 +800,7 @@ async function boot() {
   try { S.auth = await fetch('/api/me').then(r => r.json()); } catch { S.auth = {}; }
   S.user = S.auth.user || null;
   if (S.user) { S.name = S.user.name; localStorage.name = S.name; }
+  else if (!localStorage.nameMine) { S.name = ''; localStorage.removeItem('name'); } // signed out: keep only a name the guest typed, not an old account's
   S.invite = (location.hash.match(/invite=(\w+)/) || [])[1] || '';
   if (!S.canvas && S.user) S.canvas = localStorage['canvas:' + S.user.id] || ''; // each account comes back to its own last canvas
   if (S.auth.requireLogin && !S.user) {

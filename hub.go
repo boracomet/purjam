@@ -362,7 +362,7 @@ func boardSocket(c *gin.Context) {
 	cv := findCanvas(c.Query("canvas"))
 	if cv == nil || roleOf(cv, uid) == "" {
 		if isGuest(uid) { // a guest needs a link to a canvas that lets guests in
-			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil})
+			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil && !closedToLinks(cv)})
 			mu.Unlock()
 			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
 			conn.Write(wctx, websocket.MessageText, msg)

@@ -76,8 +76,14 @@ func cleanRole(r string) string {
 // when it may not enter. A signed-in newcomer gets LinkRole: anyone with the
 // link may come in, like FigJam's "anyone with the link". Called with mu held.
 func roleOf(c *Canvas, uid string) string {
-	if strings.HasPrefix(uid, "g:") && c.Owner == uid {
-		return roleOwner // a guest's own trial canvas
+	if orphaned(c) {
+		return "" // its owner's account is gone: nobody gets in through the link
+	}
+	if strings.HasPrefix(c.Owner, "g:") { // a guest's trial canvas is theirs alone until they sign up
+		if c.Owner == uid {
+			return roleOwner
+		}
+		return ""
 	}
 	if !isGuest(uid) {
 		if c.Owner == uid {
@@ -96,6 +102,15 @@ func roleOf(c *Canvas, uid string) string {
 	}
 	return roleView
 }
+
+// orphaned reports a canvas whose owning account was deleted.
+func orphaned(c *Canvas) bool {
+	return c.Owner != "" && !isGuest(c.Owner) && !accountExists(c.Owner)
+}
+
+// closedToLinks reports a canvas nobody else can open by its link: an
+// orphan, or a guest's trial canvas.
+func closedToLinks(c *Canvas) bool { return orphaned(c) || strings.HasPrefix(c.Owner, "g:") }
 
 func canEditRole(r string) bool { return r == roleOwner || r == roleEdit }
 

@@ -132,11 +132,22 @@ func refreshCards() {
 	cardMu.Unlock()
 }
 
+// accountExists reports whether uid is a live account. Safe under mu.
+func accountExists(uid string) bool {
+	cardMu.Lock()
+	defer cardMu.Unlock()
+	_, ok := userCards[uid]
+	return ok
+}
+
 func userCard(uid string) User {
 	cardMu.Lock()
 	defer cardMu.Unlock()
 	if u, ok := userCards[uid]; ok {
 		return u
+	}
+	if isGuest(uid) {
+		return User{ID: uid, Name: "Misafir"}
 	}
 	return User{ID: uid, Name: "Silinmiş hesap"}
 }
