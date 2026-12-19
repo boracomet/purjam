@@ -8,7 +8,6 @@ import (
 	"log"
 	"net/http"
 	"net/url"
-	"os"
 	"strings"
 	"time"
 
@@ -27,11 +26,12 @@ import (
 // registering with a password.
 
 func googleEnabled() bool {
-	return os.Getenv("GOOGLE_CLIENT_ID") != "" && os.Getenv("GOOGLE_CLIENT_SECRET") != ""
+	c := conf()
+	return c.GoogleID != "" && c.GoogleSecret != ""
 }
 
 func publicURL(c *gin.Context) string {
-	if u := strings.TrimRight(os.Getenv("PUBLIC_URL"), "/"); u != "" {
+	if u := conf().PublicURL; u != "" {
 		return u
 	}
 	scheme := "http"
@@ -63,7 +63,7 @@ func googleStart(c *gin.Context) {
 	c.SetSameSite(http.SameSiteLaxMode)
 	c.SetCookie(googleStateCookie, v+"|"+sign("google:"+v), 600, "/auth/google", "", c.Request.TLS != nil, true)
 	q := url.Values{
-		"client_id":     {os.Getenv("GOOGLE_CLIENT_ID")},
+		"client_id":     {conf().GoogleID},
 		"redirect_uri":  {publicURL(c) + "/auth/google/callback"},
 		"response_type": {"code"},
 		"scope":         {"openid email profile"},
@@ -105,6 +105,7 @@ func googleCallback(c *gin.Context) {
 
 	authMu.Lock()
 	var u *User
+	fresh := false
 	for _, x := range accounts.Users {
 		if x.Google == info.Sub {
 			u = x
@@ -127,6 +128,7 @@ func googleCallback(c *gin.Context) {
 		}
 		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Google: info.Sub, Time: nowMs()}
 		addUser(u)
+		fresh = true
 	}
 	if u.Disabled {
 		authMu.Unlock()
@@ -139,6 +141,9 @@ func googleCallback(c *gin.Context) {
 	u.Seen = nowMs()
 	saveAccounts()
 	authMu.Unlock()
+	if fresh {
+		afterSignup(u)
+	}
 	setSession(c, u)
 	if iv != nil {
 		next = "/#invite=" + iv.Code // the app opens the invited canvas
@@ -187,8 +192,8 @@ func googleUserInfo(c *gin.Context, code string) (*googleInfo, error) {
 	client := &http.Client{Timeout: 15 * time.Second}
 	res, err := client.PostForm("https://oauth2.googleapis.com/token", url.Values{
 		"code":          {code},
-		"client_id":     {os.Getenv("GOOGLE_CLIENT_ID")},
-		"client_secret": {os.Getenv("GOOGLE_CLIENT_SECRET")},
+		"client_id":     {conf().GoogleID},
+		"client_secret": {conf().GoogleSecret},
 		"redirect_uri":  {publicURL(c) + "/auth/google/callback"},
 		"grant_type":    {"authorization_code"},
 	})

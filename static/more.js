@@ -801,6 +801,7 @@ async function boot() {
   S.user = S.auth.user || null;
   if (S.user) { S.name = S.user.name; localStorage.name = S.name; }
   S.invite = (location.hash.match(/invite=(\w+)/) || [])[1] || '';
+  if (!S.canvas && S.user) S.canvas = localStorage['canvas:' + S.user.id] || ''; // each account comes back to its own last canvas
   if (S.auth.requireLogin && !S.user) {
     authModal(S.auth.hasUsers ? 'login' : 'register', true);
     return;

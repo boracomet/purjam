@@ -17,9 +17,10 @@ const maxUpload = 15 << 20
 var imageExt = map[string]string{"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp"}
 
 func uploadImage(c *gin.Context) {
+	uid := userID(c)
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
-	ok := cv != nil && canEnter(cv, c.Query("token"))
+	ok := cv != nil && canEdit(cv, c.Query("token"), uid)
 	mu.Unlock()
 	if !ok {
 		c.JSON(http.StatusForbidden, gin.H{"error": "Bu canvasa yükleme izni yok"})

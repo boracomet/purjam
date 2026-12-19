@@ -108,3 +108,21 @@ select.role { font: inherit; font-size: 12.5px; height: 28px; padding: 0 26px 0 
 select.role:hover:not(:disabled) { border-color: #c4c4c4; }
 select.role:focus-visible { outline: 2px solid #0d99ff; outline-offset: 1px; }
 select.role:disabled { opacity: .55; cursor: default; }
+
+/* admin: Google and SMTP forms */
+.card h3 .pillTag { margin-left: 8px; vertical-align: middle; }
+.card .help { font-size: 12.5px; color: #6b6b6b; margin: 2px 0 10px; line-height: 1.5; }
+.copyRow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.copyRow code { flex: 1; min-width: 0; overflow: auto; white-space: nowrap; font-size: 12px; background: var(--soft, #f5f5f5); border-radius: 6px; padding: 7px 10px; }
+.fields { display: grid; gap: 10px; }
+.fields.two { grid-template-columns: 1fr 1fr; }
+.fields.two .fld:last-child { grid-column: 1 / -1; }
+.fld { display: grid; gap: 4px; font-size: 12px; color: #555; }
+.fld input { height: 34px; border: 1px solid var(--line); border-radius: 7px; padding: 0 10px; font: inherit; font-size: 13px; color: var(--txt); background: #fff; outline: none; }
+.fld input:focus { border-color: #0d99ff; box-shadow: 0 0 0 1px #0d99ff; }
+.card .acts { display: flex; align-items: center; gap: 8px; padding: 14px 0 12px; }
+.card .acts .grow { flex: 1; }
+.ghost.danger { color: #d93f3f; }
+.ghost:disabled { opacity: .5; cursor: default; }
+small.dim { color: #8a8a8a; }
+@media (max-width: 640px) { .fields.two { grid-template-columns: 1fr; } }

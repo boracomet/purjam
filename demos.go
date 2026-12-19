@@ -307,13 +307,14 @@ func demoAgency() *Canvas {
 
 // addDemoCanvases adds the example canvases that are not there yet and
 // reports how many it added. Called with mu held (or before the server starts).
-func addDemoCanvases() int {
+func addDemoCanvases(owner string) int {
 	n := 0
 	for _, make := range []func() *Canvas{demoStudent, demoSoftware, demoAgency} {
 		cv := make()
+		cv.Owner, cv.LinkRole, cv.Guests = owner, roleView, roleView
 		exists := false
 		for _, c := range canvases {
-			if c.Name == cv.Name {
+			if c.Name == cv.Name && c.Owner == owner {
 				exists = true
 			}
 		}
@@ -331,7 +332,7 @@ func seedDemosOnce() {
 	if _, ok := dbGet("demosSeeded"); ok {
 		return
 	}
-	if n := addDemoCanvases(); n > 0 {
+	if n := addDemoCanvases(firstAdmin()); n > 0 {
 		log.Printf("%d örnek canvas eklendi", n)
 		saveNow()
 	}

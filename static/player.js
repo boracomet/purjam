@@ -27,10 +27,12 @@ function ytParts(src) {
 const ytThumb = r => { const { v } = ytParts(r.src); return v ? `https://i.ytimg.com/vi/${v}/mqdefault.jpg` : ''; };
 const plCover = x => x?.cover || (x?.kind === 'yt' ? ytThumb(x) : '');
 // the last five YouTube links this person played, kept in their browser
-const plRecent = () => { try { return JSON.parse(localStorage.plRecentYt || '[]').slice(0, 5); } catch { return []; } };
+// Recent YouTube links belong to the account (or this browser's guest).
+const plRecentKey = () => 'plRecentYt:' + (S.user?.id || 'guest');
+const plRecent = () => { try { return JSON.parse(localStorage[plRecentKey()] || '[]').slice(0, 5); } catch { return []; } };
 function plRemember(src, title) {
   const list = [{ src, title }, ...plRecent().filter(x => x.src !== src)].slice(0, 5);
-  localStorage.plRecentYt = JSON.stringify(list);
+  localStorage[plRecentKey()] = JSON.stringify(list);
 }
 // the video's title, from YouTube's own oEmbed endpoint
 async function ytTitle(url) {

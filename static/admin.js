@@ -35,6 +35,7 @@ async function load() {
     return;
   }
   data = await r.json();
+  data.config = await fetch('/api/admin/config').then(x => x.json()).catch(() => ({}));
   const me = data.users.find(u => u.id === data.me);
   $('#who').textContent = me ? me.name : '';
   render();
@@ -70,9 +71,38 @@ function usersHTML() {
 
 function canvasesHTML() {
   return `<div class="tblWrap"><table class="tbl">
-    <thead><tr><th>Canvas</th><th>Kart</th><th>Şu an içeride</th><th>Şifre</th><th>Oluşturuldu</th><th></th></tr></thead>
-    <tbody>${data.canvases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td><a class="link" href="/#c=${esc(c.id)}">Aç</a></td></tr>`).join('')}</tbody>
+    <thead><tr><th>Canvas</th><th>Sahibi</th><th>Kart</th><th>Şu an içeride</th><th>Şifre</th><th>Oluşturuldu</th><th></th></tr></thead>
+    <tbody>${data.canvases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td><a class="link" href="/#c=${esc(c.id)}">Aç</a></td></tr>`).join('')}</tbody>
   </table></div>`;
+}
+
+const field = (id, label, val, opts = {}) => `<label class="fld"><span>${label}</span><input id="${id}" ${opts.type ? `type="${opts.type}"` : ''} value="${esc(val ?? '')}" placeholder="${esc(opts.ph || '')}" autocomplete="off" spellcheck="false"></label>`;
+function googleHTML() {
+  const c = data.config || {};
+  return `<div class="card"><h3>Google ile giriş <span class="pillTag ${c.googleOn ? 'ok' : ''}">${c.googleOn ? 'Açık' : 'Kapalı'}</span></h3>
+    <p class="help">Google Cloud Console → API’ler ve Hizmetler → Kimlik bilgileri → <b>OAuth istemci kimliği</b> (Web uygulaması) oluştur. “Yetkilendirilmiş yönlendirme URI’si” olarak şunu ekle:</p>
+    <div class="copyRow"><code id="cbUrl">${esc(c.callback || '')}</code><button class="ghost" data-copy="cbUrl">Kopyala</button></div>
+    <div class="fields">
+      ${field('gId', 'İstemci kimliği (Client ID)', c.googleId, { ph: '…apps.googleusercontent.com' })}
+      ${field('gSecret', 'İstemci gizli anahtarı (Client secret)', '', { type: 'password', ph: c.googleSecretSet ? 'Kayıtlı · değiştirmek için yeni değeri yaz' : 'GOCSPX-…' })}
+      ${field('pubUrl', 'Site adresi (isteğe bağlı)', c.publicUrl, { ph: 'https://purjam.ornek.com · boşsa tarayıcıdaki adres' })}
+    </div>
+    <div class="acts">${c.googleOn ? '<button class="ghost danger" id="gOff">Kapat</button>' : ''}<span class="grow"></span><button class="primary" id="gSave">Kaydet</button></div>
+  </div>`;
+}
+function smtpHTML() {
+  const c = data.config || {};
+  return `<div class="card"><h3>E-posta (SMTP) <span class="pillTag ${c.mailOn ? 'ok' : ''}">${c.mailOn ? 'Açık' : 'Kapalı'}</span></h3>
+    <p class="help">Davetler e-postayla gider. Gmail için smtp.gmail.com, port 587 ve bir uygulama şifresi; Resend, Mailgun, SES gibi servislerin SMTP bilgileri de olur.</p>
+    <div class="fields two">
+      ${field('mHost', 'Sunucu', c.smtpHost, { ph: 'smtp.ornek.com' })}
+      ${field('mPort', 'Port', c.smtpPort || 587, { type: 'number', ph: '587' })}
+      ${field('mUser', 'Kullanıcı adı', c.smtpUser, { ph: 'kullanici@ornek.com' })}
+      ${field('mPass', 'Şifre', '', { type: 'password', ph: c.smtpPassSet ? 'Kayıtlı · değiştirmek için yeni değeri yaz' : 'Şifre ya da uygulama şifresi' })}
+      ${field('mFrom', 'Gönderen adres', c.smtpFrom, { ph: 'PurJam <davet@ornek.com> için: davet@ornek.com' })}
+    </div>
+    <div class="acts"><button class="ghost" id="mTest" ${c.mailOn ? '' : 'disabled'}>Bana deneme e-postası gönder</button><span class="grow"></span><button class="primary" id="mSave">Kaydet</button></div>
+  </div>`;
 }
 
 function settingsHTML() {
@@ -80,8 +110,9 @@ function settingsHTML() {
   return `<div class="cards">
     <div class="card"><h3>Giriş</h3>
       <label class="row"><span><b>Giriş zorunlu</b><small>Hesabı olmayan kimse canvasları göremez; yeni hesaplar davet bağlantısıyla açılır.</small></span><label class="sw"><input type="checkbox" id="reqLogin" ${s.requireLogin ? 'checked' : ''}><i></i></label></label>
-      <div class="row"><span><b>Google ile giriş</b><small>${s.google ? 'Açık. Giriş ve kayıt sayfalarında “Google ile devam et” görünüyor.' : 'Kapalı. Açmak için Google Cloud’da bir OAuth istemcisi oluştur, sonra sunucuyu GOOGLE_CLIENT_ID ve GOOGLE_CLIENT_SECRET ile başlat. Yönlendirme adresi: <code>' + esc(location.origin) + '/auth/google/callback</code>'}</small></span><span class="pillTag ${s.google ? 'ok' : ''}">${s.google ? 'Açık' : 'Kapalı'}</span></div>
     </div>
+    ${googleHTML()}
+    ${smtpHTML()}
     <div class="card"><h3>Veri</h3>
       <div class="row"><span><b>Veritabanı: ${s.db === 'postgres' ? 'Postgres' : 'SQLite'}</b><small>${s.db === 'postgres' ? 'DATABASE_URL ile bağlı.' : 'data/purjam.db dosyasında. Postgres için sunucuyu DATABASE_URL=postgres://… ile başlat.'}</small></span></div>
       <div class="row"><span><b>Dosyalar: ${({ disk: 'disk', r2: 'Cloudflare R2', s3: 'S3' })[s.storage]}</b><small>${s.storage === 'disk' ? 'data/uploads ve data/files klasörlerinde. R2 ya da S3 için S3_BUCKET, S3_ENDPOINT, S3_ACCESS_KEY_ID ve S3_SECRET_ACCESS_KEY ayarla.' : 'Dosyalar bucket’ta; PurJam üzerinden, erişim kontrolüyle sunuluyor.'} ${fmtSize(s.used)} kullanılıyor.</small></span></div>
@@ -109,6 +140,26 @@ $('#body').addEventListener('click', async e => {
   if (del && confirm(`${del.dataset.name} hesabı silinsin mi? Bu geri alınamaz; canvaslardaki kartları kalır.`)) {
     try { await post('/api/admin/user', { id: del.dataset.del, delete: true }); toast('Hesap silindi'); load(); } catch (x) { toast(x.message); }
   }
+  const id = e.target.id, v = s => $('#' + s).value.trim();
+  try {
+    if (id === 'gSave') {
+      const body = { googleId: v('gId'), publicUrl: v('pubUrl') };
+      if (v('gSecret')) body.googleSecret = v('gSecret');
+      data.config = await post('/api/admin/config', body); render();
+      toast(data.config.googleOn ? 'Google ile giriş açık' : 'Kaydedildi; açmak için kimlik ve gizli anahtar gerekli');
+    }
+    if (id === 'gOff' && confirm('Google ile giriş kapatılsın mı? Google hesabıyla girenler şifre belirleyene kadar giremez.')) {
+      data.config = await post('/api/admin/config', { googleId: '', googleSecret: '' }); render(); toast('Google ile giriş kapatıldı');
+    }
+    if (id === 'mSave') {
+      const body = { smtpHost: v('mHost'), smtpPort: +v('mPort') || 587, smtpUser: v('mUser'), smtpFrom: v('mFrom') };
+      if (v('mPass')) body.smtpPass = v('mPass');
+      data.config = await post('/api/admin/config', body); render(); toast('E-posta ayarları kaydedildi');
+    }
+    if (id === 'mTest') { e.target.disabled = true; const j = await post('/api/admin/mailtest', {}); toast(`${j.sent} adresine gönderildi`); e.target.disabled = false; }
+  } catch (x) { toast(x.message); if (id === 'mTest') e.target.disabled = false; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { navigator.clipboard?.writeText($('#' + cp.dataset.copy).textContent); toast('Kopyalandı'); }
   if (e.target.id === 'demos') {
     try { const j = await post('/api/admin/settings', { demos: true }); toast(j.added ? `${j.added} örnek canvas eklendi` : 'Örnek canvasların hepsi zaten var'); load(); } catch (x) { toast(x.message); }
   }

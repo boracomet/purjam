@@ -13,6 +13,7 @@ export const EN = {
   'nav.features': 'Features',
   'nav.who': 'Who it’s for',
   'cta.start': 'Get started',
+  'nav.login': 'Log in',
   'cta.free': 'Start for free',
   'cta.how': 'How it works',
 

@@ -49,7 +49,7 @@ const I = {
 const stage = $('#stage'), world = $('#world');
 const S = {
   board: null, me: null, ws: null, live: false,
-  canvas: (location.hash.match(/c=([\w-]+)/) || [])[1] || localStorage.canvas || '',
+  canvas: (location.hash.match(/c=([\w-]+)/) || [])[1] || '', // a link; otherwise boot picks this account's last canvas
   canvases: [], components: [], locked: null,
   view: { x: 0, y: 0, z: 1 },
   tool: 'select', sel: null, selLink: null, editing: null, released: null,
@@ -124,7 +124,7 @@ function onMessage(m) {
   if (m.token && m.canvas) { if (m.locked) localStorage['tok:' + m.canvas] = m.token; else delete localStorage['tok:' + m.canvas]; }
   if (m.id) {
     S.me = m.id; S.canvas = m.canvas; S.locked = null; $('#lockScreen').hidden = true;
-    localStorage.canvas = S.canvas;
+    if (S.user) localStorage['canvas:' + S.user.id] = S.canvas;
     if (location.hash !== '#c=' + S.canvas) history.replaceState(null, '', '#c=' + S.canvas);
     send({ type: 'join', name: S.user?.name || S.name || 'Misafir', color: S.color });
     S.page = localStorage['page:' + S.canvas] || '';

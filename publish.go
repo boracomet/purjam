@@ -91,10 +91,11 @@ func publishFor(canvas, section string) *Publish {
 
 // sectionAccess checks the canvas token and that the section exists.
 func sectionAccess(c *gin.Context, canvas, token, section string) bool {
+	uid := userID(c)
 	mu.Lock()
 	defer mu.Unlock()
 	cv := findCanvas(canvas)
-	if cv == nil || !canEnter(cv, token) {
+	if cv == nil || !canEdit(cv, token, uid) {
 		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
 		return false
 	}
@@ -341,9 +342,10 @@ func serveBlob(c *gin.Context, key, ctype, cache string) {
 
 // uploadFile stores any file for a file card (up to 25 MB).
 func uploadFile(c *gin.Context) {
+	uid := userID(c)
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
-	ok := cv != nil && canEnter(cv, c.Query("token"))
+	ok := cv != nil && canEdit(cv, c.Query("token"), uid)
 	mu.Unlock()
 	if !ok {
 		c.JSON(403, gin.H{"error": "Bu canvasa yükleme izni yok"})

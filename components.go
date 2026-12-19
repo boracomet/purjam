@@ -7,6 +7,7 @@ package main
 
 type Component struct {
 	ID      string `json:"id"`
+	Owner   string `json:"owner,omitempty"` // the account it belongs to
 	Name    string `json:"name"`
 	Title   string `json:"title"`
 	Body    string `json:"body"`
@@ -24,6 +25,26 @@ func seedComponents() []*Component {
 		{ID: "k-mola", Name: "Mola", Title: "Mola", Body: "Su iç, esne, 5 dakika ekransız.", Color: 3, Energy: 1, Minutes: 5},
 		{ID: "k-toplanti", Name: "Toplantı notu", Title: "Toplantı", Body: "Kim:\nKonu:\nKararlar:\nSonraki adım:", Color: 1},
 		{ID: "k-hafta", Name: "Haftalık plan", Title: "Bu hafta", Body: "Pazartesi\nSalı\nÇarşamba\nPerşembe\nCuma", Tasks: true, Color: 4},
+	}
+}
+
+// componentsOf is one account's components; a guest has none.
+func componentsOf(uid string) []*Component {
+	out := []*Component{}
+	for _, k := range components {
+		if uid != "" && k.Owner == uid {
+			out = append(out, k)
+		}
+	}
+	return out
+}
+
+// claimComponents gives components made before accounts to the setup account.
+func claimComponents(owner string) {
+	for _, k := range components {
+		if k.Owner == "" {
+			k.Owner = owner
+		}
 	}
 }
 
@@ -58,12 +79,13 @@ func (k *Component) fill(c *Card) {
 // componentCommand runs a component command for client on canvas cv. It is
 // called with mu held and reports which canvases changed (nil when the
 // command was not a component command).
-func componentCommand(client string, cv *Canvas, m Command) (handled bool, changed []*Canvas) {
+func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, changed []*Canvas) {
 	peer := cv.Board.People[client]
+	mine := func(k *Component) bool { return k != nil && uid != "" && k.Owner == uid }
 	switch m.Type {
 	case "instance":
 		k := findComponent(m.Comp)
-		if k == nil || peer == nil {
+		if !mine(k) || peer == nil {
 			return true, nil
 		}
 		c := &Card{ID: randomID(), Comp: k.ID, X: m.X, Y: m.Y, Author: peer.Name, Time: nowMs()}
@@ -73,10 +95,10 @@ func componentCommand(client string, cv *Canvas, m Command) (handled bool, chang
 		return true, []*Canvas{cv}
 	case "compCreate":
 		c := cv.Board.card(m.ID)
-		if c == nil {
+		if c == nil || uid == "" {
 			return true, nil
 		}
-		k := &Component{ID: randomID(), Name: cleanName(m.Name, c.Title)}
+		k := &Component{ID: randomID(), Owner: uid, Name: cleanName(m.Name, c.Title)}
 		k.Title, k.Body, k.Tasks, k.Color, k.Energy, k.Minutes = c.Title, c.Body, c.Tasks, c.Color, c.Energy, c.Minutes
 		components = append(components, k)
 		c.Comp = k.ID
@@ -87,7 +109,7 @@ func componentCommand(client string, cv *Canvas, m Command) (handled bool, chang
 			return true, nil
 		}
 		k := findComponent(c.Comp)
-		if k == nil {
+		if !mine(k) {
 			return true, nil
 		}
 		k.Title, k.Body, k.Tasks, k.Color, k.Energy, k.Minutes = c.Title, c.Body, c.Tasks, c.Color, c.Energy, c.Minutes
@@ -105,11 +127,14 @@ func componentCommand(client string, cv *Canvas, m Command) (handled bool, chang
 		}
 		return true, changed
 	case "compRename":
-		if k := findComponent(m.Comp); k != nil {
+		if k := findComponent(m.Comp); mine(k) {
 			k.Name = cleanName(m.Name, k.Name)
 		}
 		return true, []*Canvas{}
 	case "compDelete":
+		if !mine(findComponent(m.Comp)) {
+			return true, nil
+		}
 		keep := []*Component{}
 		for _, k := range components {
 			if k.ID != m.Comp {

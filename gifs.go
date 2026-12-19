@@ -28,6 +28,7 @@ type Gif struct {
 	Title  string  `json:"title,omitempty"`
 	Credit string  `json:"credit,omitempty"` // licence line, for Openverse results
 	Time   int64   `json:"time,omitempty"`
+	By     string  `json:"by,omitempty"` // the account that used it
 }
 
 var (
@@ -169,16 +170,33 @@ func searchGifs(c *gin.Context) {
 
 // gifLibrary lists GIFs used before and GIF files uploaded here.
 func gifLibrary(c *gin.Context) {
+	// Each account sees the GIFs it used, and uploaded GIFs on its own canvases.
+	uid := userID(c)
 	gifMu.Lock()
-	out := append([]Gif{}, gifRecent...)
+	out := []Gif{}
+	for _, g := range gifRecent {
+		if uid != "" && g.By == uid {
+			out = append(out, g)
+		}
+	}
 	gifMu.Unlock()
 	seen := map[string]bool{}
 	for _, g := range out {
 		seen[g.URL] = true
 	}
+	mine := map[string]bool{}
+	mu.Lock()
+	for _, cv := range canvases {
+		if visible(cv, uid) {
+			for _, k := range cv.Board.Cards {
+				mine[k.Image] = true
+			}
+		}
+	}
+	mu.Unlock()
 	fs := []blobInfo{}
 	for _, x := range blobs.List("uploads") {
-		if strings.HasSuffix(x.Name, ".gif") {
+		if strings.HasSuffix(x.Name, ".gif") && mine["/uploads/"+x.Name] {
 			fs = append(fs, x)
 		}
 	}
@@ -199,11 +217,11 @@ func useGif(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Bu GIF eklenemez"})
 		return
 	}
-	g.Title, g.Time = cut(g.Title, 80), nowMs()
+	g.Title, g.Time, g.By = cut(g.Title, 80), nowMs(), userID(c)
 	gifMu.Lock()
 	keep := []Gif{g}
 	for _, x := range gifRecent {
-		if x.URL != g.URL && len(keep) < 120 {
+		if !(x.URL == g.URL && x.By == g.By) && len(keep) < 600 {
 			keep = append(keep, x)
 		}
 	}

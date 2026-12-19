@@ -41,6 +41,7 @@ type User struct {
 type Invite struct {
 	Code   string `json:"code"`
 	Canvas string `json:"canvas,omitempty"`
+	Role   string `json:"role,omitempty"` // what the invited account gets on the canvas
 	By     string `json:"by"`
 	Exp    int64  `json:"exp"`
 }
@@ -68,6 +69,7 @@ func loadAccounts() {
 	if ensureAdmin() {
 		saveAccounts()
 	}
+	refreshCards()
 	authMu.Unlock()
 }
 
@@ -113,8 +115,69 @@ func addUser(u *User) {
 	ensureAdmin() // ADMIN_EMAILS only; there is always an admin by now
 }
 
+// userCards keeps each account's public face (name, email, avatar) for code
+// that runs with mu held and so must not take authMu.
+var (
+	cardMu    sync.Mutex
+	userCards = map[string]User{}
+)
+
+func refreshCards() {
+	m := map[string]User{}
+	for _, u := range accounts.Users {
+		m[u.ID] = User{ID: u.ID, Name: u.Name, Email: u.Email, Avatar: u.Avatar, Admin: u.Admin}
+	}
+	cardMu.Lock()
+	userCards = m
+	cardMu.Unlock()
+}
+
+func userCard(uid string) User {
+	cardMu.Lock()
+	defer cardMu.Unlock()
+	if u, ok := userCards[uid]; ok {
+		return u
+	}
+	return User{ID: uid, Name: "Silinmiş hesap"}
+}
+
+// firstAdmin is the oldest admin account's ID.
+func firstAdmin() string {
+	id, t := "", int64(0)
+	authMu.Lock()
+	for _, u := range accounts.Users {
+		if u.Admin && (id == "" || u.Time < t) {
+			id, t = u.ID, u.Time
+		}
+	}
+	authMu.Unlock()
+	return id
+}
+
+// userID is the signed-in account's ID, or "" for a guest.
+func userID(c *gin.Context) string {
+	if u := currentUser(c); u != nil {
+		return u.ID
+	}
+	return ""
+}
+
+// afterSignup gives a new account its place: the setup account takes over the
+// canvases made before it, everyone else starts with one empty canvas.
+func afterSignup(u *User) {
+	mu.Lock()
+	defer mu.Unlock()
+	if u.Admin {
+		claimCanvases(u.ID)
+		claimComponents(u.ID)
+	}
+	homeCanvas(u.ID)
+	scheduleSave()
+}
+
 // saveAccounts is called with authMu held.
 func saveAccounts() {
+	refreshCards()
 	now := nowMs()
 	keep := accounts.Invites[:0]
 	for _, iv := range accounts.Invites {
@@ -200,14 +263,25 @@ func findInvite(code string) *Invite {
 	return nil
 }
 
-// inviteGrant gives the canvas token an invite carries, if any.
-func inviteGrant(iv *Invite) gin.H {
+// inviteGrant gives the canvas token an invite carries, if any, and makes
+// the signed-in account (uid) a member with the invite's role.
+func inviteGrant(iv *Invite, uid string) gin.H {
 	if iv == nil || iv.Canvas == "" {
 		return gin.H{}
 	}
 	mu.Lock()
 	defer mu.Unlock()
 	if cv := findCanvas(iv.Canvas); cv != nil {
+		if uid != "" && cv.Owner != uid {
+			if cv.Members == nil {
+				cv.Members = map[string]string{}
+			}
+			if cv.Members[uid] != roleEdit { // an invite never lowers a role
+				cv.Members[uid] = cleanRole(iv.Role)
+			}
+			scheduleSave()
+			broadcastList()
+		}
 		return gin.H{"canvas": cv.ID, "token": canvasToken(cv)}
 	}
 	return gin.H{}
@@ -261,8 +335,9 @@ func register(c *gin.Context) {
 	addUser(u)
 	saveAccounts()
 	authMu.Unlock()
+	afterSignup(u)
 	setSession(c, u)
-	out := inviteGrant(iv)
+	out := inviteGrant(iv, u.ID)
 	out["user"] = userJSON(u)
 	c.JSON(200, out)
 }
@@ -315,26 +390,51 @@ func makeInvite(c *gin.Context) {
 		c.JSON(401, gin.H{"error": "Davet için önce giriş yap"})
 		return
 	}
-	var req struct{ Canvas, Token string }
+	var req struct{ Canvas, Token, Role, Email string }
 	c.ShouldBindJSON(&req)
+	role := cleanRole(req.Role)
+	name := ""
 	if req.Canvas != "" {
 		mu.Lock()
 		cv := findCanvas(req.Canvas)
-		ok := cv != nil && canEnter(cv, req.Token)
+		ok := cv != nil && canEnter(cv, req.Token, u.ID)
+		// Only the owner may hand out edit rights.
+		if ok && role == roleEdit && roleOf(cv, u.ID) != roleOwner {
+			role = roleView
+		}
+		if cv != nil {
+			name = cv.Name
+		}
 		mu.Unlock()
 		if !ok {
 			c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
 			return
 		}
 	}
+	email, okMail := cleanEmail(req.Email)
+	if !okMail {
+		c.JSON(400, gin.H{"error": "E-posta adresi geçersiz"})
+		return
+	}
 	b := make([]byte, 9)
 	rand.Read(b)
-	iv := &Invite{Code: hex.EncodeToString(b), Canvas: req.Canvas, By: u.Name, Exp: time.Now().Add(7 * 24 * time.Hour).UnixMilli()}
+	iv := &Invite{Code: hex.EncodeToString(b), Canvas: req.Canvas, Role: role, By: u.Name, Exp: time.Now().Add(7 * 24 * time.Hour).UnixMilli()}
 	authMu.Lock()
 	accounts.Invites = append(accounts.Invites, iv)
 	saveAccounts()
 	authMu.Unlock()
-	c.JSON(200, gin.H{"code": iv.Code, "exp": iv.Exp})
+	out := gin.H{"code": iv.Code, "exp": iv.Exp, "role": role}
+	if email != "" {
+		if !mailReady() {
+			out["mailError"] = "E-posta ayarları yapılmamış; bağlantıyı kendin gönder"
+		} else if err := sendInviteMail(email, u.Name, name, role, publicURL(c)+"/#invite="+iv.Code); err != nil {
+			log.Printf("davet e-postası: %v", err)
+			out["mailError"] = "E-posta gönderilemedi; bağlantıyı kendin gönder"
+		} else {
+			out["mailed"] = email
+		}
+	}
+	c.JSON(200, out)
 }
 
 // acceptInvite opens the invite's canvas for someone already signed in (or
@@ -354,7 +454,7 @@ func acceptInvite(c *gin.Context) {
 		c.JSON(401, gin.H{"error": "Önce kayıt ol ya da giriş yap"})
 		return
 	}
-	c.JSON(200, inviteGrant(iv))
+	c.JSON(200, inviteGrant(iv, userID(c)))
 }
 
 func setAuthSettings(c *gin.Context) {
@@ -426,18 +526,20 @@ func adminOverview(c *gin.Context) {
 	sort.Slice(users, func(i, j int) bool { return users[i].Time > users[j].Time })
 
 	type cvRow struct {
-		ID     string `json:"id"`
-		Name   string `json:"name"`
-		Cards  int    `json:"cards"`
-		People int    `json:"people"`
-		Locked bool   `json:"locked"`
-		Time   int64  `json:"time"`
+		ID      string `json:"id"`
+		Name    string `json:"name"`
+		Cards   int    `json:"cards"`
+		People  int    `json:"people"`
+		Locked  bool   `json:"locked"`
+		Time    int64  `json:"time"`
+		Owner   string `json:"owner"`
+		Members int    `json:"members"`
 	}
 	mu.Lock()
 	cvs := make([]cvRow, 0, len(canvases))
 	cards := 0
 	for _, cv := range canvases {
-		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Board.People), cv.PassHash != "", cv.Time})
+		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Board.People), cv.PassHash != "", cv.Time, userCard(cv.Owner).Name, len(cv.Members)})
 		cards += len(cv.Board.Cards)
 	}
 	mu.Unlock()
@@ -468,6 +570,29 @@ func adminUser(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Kendi admin hesabını kapatamaz ya da silemezsin"})
 		return
 	}
+	// A deleted account's canvases pass to the admin who deleted it (after
+	// authMu is released: the lock order is mu, then authMu).
+	gone := ""
+	defer func() {
+		if gone == "" {
+			return
+		}
+		mu.Lock()
+		for _, cv := range canvases {
+			if cv.Owner == gone {
+				cv.Owner = me.ID
+			}
+			delete(cv.Members, gone)
+		}
+		for _, k := range components {
+			if k.Owner == gone {
+				k.Owner = me.ID
+			}
+		}
+		scheduleSave()
+		broadcastList()
+		mu.Unlock()
+	}()
 	authMu.Lock()
 	defer authMu.Unlock()
 	for i, u := range accounts.Users {
@@ -476,6 +601,7 @@ func adminUser(c *gin.Context) {
 		}
 		switch {
 		case req.Delete:
+			gone = u.ID
 			accounts.Users = append(accounts.Users[:i], accounts.Users[i+1:]...)
 		default:
 			if req.Admin != nil {
@@ -508,8 +634,9 @@ func adminSettings(c *gin.Context) {
 		authMu.Unlock()
 	}
 	if req.Demos {
+		me := userID(c)
 		mu.Lock()
-		n := addDemoCanvases()
+		n := addDemoCanvases(me)
 		if n > 0 {
 			broadcastList()
 			scheduleSave()

@@ -15,10 +15,18 @@ import (
 // of the canvas ID and that hash, so a new password voids every old token.
 
 type Canvas struct {
-	ID       string              `json:"id"`
-	Name     string              `json:"name"`
-	Time     int64               `json:"time"`
-	PassHash string              `json:"passHash,omitempty"`
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	Time     int64  `json:"time"`
+	PassHash string `json:"passHash,omitempty"`
+	// Owner is the account that made the canvas; it alone manages access.
+	// Members are accounts that opened it (by link or invite) with their role.
+	// LinkRole is what a signed-in newcomer gets, Guests what someone without
+	// an account gets ("off" keeps them out).
+	Owner    string              `json:"owner,omitempty"`
+	Members  map[string]string   `json:"members,omitempty"`
+	LinkRole string              `json:"linkRole,omitempty"`
+	Guests   string              `json:"guests,omitempty"`
 	Board    *BoardState         `json:"board"`
 	undo     map[string]*history // per tab, not saved
 }
@@ -29,6 +37,9 @@ type CanvasInfo struct {
 	Cards  int    `json:"cards"`
 	People int    `json:"people"`
 	Locked bool   `json:"locked"`
+	Role   string `json:"role"`
+	Mine   bool   `json:"mine,omitempty"`
+	Owner  string `json:"owner,omitempty"` // the owner's name
 }
 
 var (
@@ -45,13 +56,115 @@ func findCanvas(id string) *Canvas {
 	return nil
 }
 
-// canvasList is called with mu held.
-func canvasList() []CanvasInfo {
-	out := make([]CanvasInfo, 0, len(canvases))
+// Roles, strongest first. A viewer may look, move around, talk and comment;
+// an editor may change the canvas; the owner also manages who gets in.
+const (
+	roleOwner = "owner"
+	roleEdit  = "edit"
+	roleView  = "view"
+)
+
+func cleanRole(r string) string {
+	if r == roleEdit {
+		return roleEdit
+	}
+	return roleView
+}
+
+// roleOf is the role an account (uid, "" for a guest) has on the canvas, or ""
+// when it may not enter. A signed-in newcomer gets LinkRole: anyone with the
+// link may come in, like FigJam's "anyone with the link". Called with mu held.
+func roleOf(c *Canvas, uid string) string {
+	if uid != "" {
+		if c.Owner == uid {
+			return roleOwner
+		}
+		if r, ok := c.Members[uid]; ok {
+			return r
+		}
+		return cleanRole(c.LinkRole)
+	}
+	switch c.Guests {
+	case "off":
+		return ""
+	case roleEdit:
+		return roleEdit
+	}
+	return roleView
+}
+
+func canEditRole(r string) bool { return r == roleOwner || r == roleEdit }
+
+// visible reports whether the canvas is in this account's own list: the ones
+// it made and the ones it has opened. Called with mu held.
+func visible(c *Canvas, uid string) bool {
+	if uid == "" {
+		return false
+	}
+	_, member := c.Members[uid]
+	return c.Owner == uid || member
+}
+
+// remember adds a signed-in newcomer to the canvas's members, so it shows in
+// their list from now on. Called with mu held; reports a change.
+func remember(c *Canvas, uid string) bool {
+	if uid == "" || c.Owner == uid {
+		return false
+	}
+	if _, ok := c.Members[uid]; ok {
+		return false
+	}
+	if c.Members == nil {
+		c.Members = map[string]string{}
+	}
+	c.Members[uid] = cleanRole(c.LinkRole)
+	return true
+}
+
+// homeCanvas is the canvas to open for an account with no canvas named: its
+// first own canvas, or a fresh empty one. Called with mu held.
+func homeCanvas(uid string) *Canvas {
 	for _, c := range canvases {
-		out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), len(c.Board.People), c.PassHash != ""})
+		if c.Owner == uid {
+			return c
+		}
+	}
+	for _, c := range canvases {
+		if visible(c, uid) {
+			return c
+		}
+	}
+	return newCanvas("İlk canvasım", uid)
+}
+
+// canvasList is the sidebar list for one account: its own canvases and the
+// ones shared with it. A guest sees only the canvas it is on. Called with mu held.
+func canvasList(uid, current string) []CanvasInfo {
+	out := []CanvasInfo{}
+	for _, c := range canvases {
+		if visible(c, uid) || (uid == "" && c.ID == current) {
+			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), len(c.Board.People), c.PassHash != "", roleOf(c, uid), c.Owner == uid, userCard(c.Owner).Name})
+		}
 	}
 	return out
+}
+
+// claimCanvases gives canvases made before accounts owned them to the first
+// admin, so nothing is left without an owner. Called with mu held, at start.
+func claimCanvases(owner string) bool {
+	changed := false
+	for _, c := range canvases {
+		if c.Owner == "" && owner != "" {
+			c.Owner, changed = owner, true
+		}
+		if c.LinkRole == "" {
+			c.LinkRole, changed = roleView, true
+		}
+		if c.Guests == "" {
+			c.Guests, changed = roleView, true
+		}
+	}
+	return changed
 }
 
 func cleanName(name, def string) string {
@@ -65,8 +178,8 @@ func cleanName(name, def string) string {
 	return name
 }
 
-func newCanvas(name string) *Canvas {
-	c := &Canvas{ID: randomID(), Name: cleanName(name, "Yeni canvas"), Time: nowMs(), Board: emptyBoard()}
+func newCanvas(name, owner string) *Canvas {
+	c := &Canvas{ID: randomID(), Name: cleanName(name, "Yeni canvas"), Time: nowMs(), Board: emptyBoard(), Owner: owner, LinkRole: roleView, Guests: roleView}
 	canvases = append(canvases, c)
 	return c
 }
@@ -77,9 +190,21 @@ func canvasToken(c *Canvas) string {
 	return hex.EncodeToString(m.Sum(nil))
 }
 
-// canEnter reports whether a browser with this token may open the canvas.
-func canEnter(c *Canvas, token string) bool {
+// unlocked reports whether a browser with this token is past the password.
+func unlocked(c *Canvas, token string) bool {
 	return c.PassHash == "" || hmac.Equal([]byte(token), []byte(canvasToken(c)))
+}
+
+// canEnter reports whether this account (or guest) with this token may open
+// the canvas, and canEdit whether it may also change it. Called with mu held.
+func canEnter(c *Canvas, token, uid string) bool {
+	r := roleOf(c, uid)
+	return r == roleOwner || (r != "" && unlocked(c, token))
+}
+
+func canEdit(c *Canvas, token, uid string) bool {
+	r := roleOf(c, uid)
+	return r == roleOwner || (r == roleEdit && unlocked(c, token))
 }
 
 func checkPassword(c *Canvas, password string) bool {

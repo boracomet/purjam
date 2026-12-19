@@ -24,8 +24,17 @@ func main() {
 	addr := env("ADDR", ":8080")
 	loadData(env("DATA", "data"))
 	openBlobs()
-	seedDemosOnce()
+	loadConfig()
 	loadAccounts()
+	seedDemosOnce()
+	if owner := firstAdmin(); owner != "" { // canvases and components from before accounts
+		mu.Lock()
+		if claimCanvases(owner) {
+			claimComponents(owner)
+			saveNow()
+		}
+		mu.Unlock()
+	}
 	loadGifs()
 	loadPublishes()
 	startBackups()
@@ -43,10 +52,23 @@ func main() {
 		log.Fatal(err)
 	}
 
-	r.GET("/", func(c *gin.Context) {
+	landing, _ := fs.ReadFile(static, "landing.html")
+	app := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-cache")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", index)
+	}
+	// Someone not signed in gets the landing page; it sends a canvas or
+	// invite link (#c=…, #invite=…) on to the app, which lets guests in
+	// where the canvas allows them. Signed in, the app opens their canvas.
+	r.GET("/", func(c *gin.Context) {
+		if currentUser(c) != nil || landing == nil {
+			app(c)
+			return
+		}
+		c.Header("Cache-Control", "no-cache")
+		c.Data(http.StatusOK, "text/html; charset=utf-8", landing)
 	})
+	r.GET("/app", app)
 	r.GET("/welcome", func(c *gin.Context) {
 		page, err := fs.ReadFile(static, "landing.html")
 		if err != nil {
@@ -77,6 +99,9 @@ func main() {
 	admin.GET("/overview", adminOverview)
 	admin.POST("/user", adminUser)
 	admin.POST("/settings", adminSettings)
+	admin.GET("/config", adminConfig)
+	admin.POST("/config", adminConfig)
+	admin.POST("/mailtest", adminMailTest)
 	r.StaticFS("/static", http.FS(static))
 	r.GET("/p/:slug", publishPage(static))
 	r.POST("/api/p/:slug", viewPublish)

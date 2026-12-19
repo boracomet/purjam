@@ -94,17 +94,19 @@ func readBackup(name string) (*saved, error) {
 }
 
 // canvasFor finds the canvas of the request if the caller may enter it.
-func canvasFor(c *gin.Context, token string) *Canvas {
+// edit asks for the right to change it. Called with mu held; uid is read first.
+func canvasFor(c *gin.Context, token, uid string, edit bool) *Canvas {
 	cv := findCanvas(c.Param("id"))
-	if cv == nil || !canEnter(cv, token) {
+	if cv == nil || !canEnter(cv, token, uid) || (edit && !canEdit(cv, token, uid)) {
 		return nil
 	}
 	return cv
 }
 
 func canvasHistory(c *gin.Context) {
+	uid := userID(c)
 	mu.Lock()
-	cv := canvasFor(c, c.Query("token"))
+	cv := canvasFor(c, c.Query("token"), uid, false)
 	mu.Unlock()
 	if cv == nil {
 		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
@@ -153,9 +155,10 @@ func restoreCanvas(c *gin.Context) {
 		c.JSON(404, gin.H{"error": "Yedek bulunamadı"})
 		return
 	}
+	uid := userID(c)
 	mu.Lock()
 	defer mu.Unlock()
-	cv := canvasFor(c, req.Token)
+	cv := canvasFor(c, req.Token, uid, true)
 	if cv == nil {
 		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
 		return
@@ -206,10 +209,11 @@ func searchAll(c *gin.Context) {
 		c.JSON(200, gin.H{"hits": out})
 		return
 	}
+	uid := userID(c)
 	mu.Lock()
 	defer mu.Unlock()
 	for _, cv := range canvases {
-		if !canEnter(cv, req.Tokens[cv.ID]) {
+		if !visible(cv, uid) || !canEnter(cv, req.Tokens[cv.ID], uid) {
 			continue
 		}
 		for _, k := range cv.Board.Cards {

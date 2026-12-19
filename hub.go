@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"sort"
 	"sync"
 	"time"
 	"unicode/utf8"
@@ -21,6 +22,8 @@ import (
 type client struct {
 	send   chan []byte
 	canvas string
+	uid    string // "" for a guest
+	role   string // on this canvas: owner, edit or view
 }
 
 var hub = struct {
@@ -60,8 +63,73 @@ func broadcastBoard(cv *Canvas) {
 	broadcast([]byte(`{"board":`+string(cv.Board.json())+`}`), cv.ID)
 }
 
+// broadcastList sends each tab its own canvas list (and its role, which may
+// have changed). Called with mu held.
 func broadcastList() {
-	broadcast(marshal(map[string]any{"canvases": canvasList()}), "")
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		msg := map[string]any{"canvases": canvasList(c.uid, c.canvas)}
+		if cv := findCanvas(c.canvas); cv != nil {
+			c.role = roleOf(cv, c.uid)
+			msg["role"] = c.role
+			if c.role == roleOwner {
+				msg["access"] = accessInfo(cv)
+			}
+		}
+		select {
+		case c.send <- marshal(msg):
+		default:
+		}
+	}
+}
+
+// broadcastComponents sends each tab the components of its own account.
+func broadcastComponents() {
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		select {
+		case c.send <- marshal(map[string]any{"components": componentsOf(c.uid)}):
+		default:
+		}
+	}
+}
+
+// clientOf is the tab's account and role. Called with mu held.
+func clientOf(id string) (uid, role string) {
+	hub.Lock()
+	defer hub.Unlock()
+	if c := hub.clients[id]; c != nil {
+		return c.uid, c.role
+	}
+	return "", ""
+}
+
+// accessInfo is what the owner sees in the share window. Called with mu held.
+func accessInfo(cv *Canvas) map[string]any {
+	type member struct {
+		ID     string `json:"id"`
+		Name   string `json:"name"`
+		Email  string `json:"email,omitempty"`
+		Avatar string `json:"avatar,omitempty"`
+		Role   string `json:"role"`
+	}
+	ms := []member{}
+	for uid, r := range cv.Members {
+		n := userCard(uid)
+		ms = append(ms, member{uid, n.Name, n.Email, n.Avatar, r})
+	}
+	sort.Slice(ms, func(i, j int) bool { return ms[i].Name < ms[j].Name })
+	return map[string]any{"linkRole": cleanRole(cv.LinkRole), "guests": cv.Guests, "members": ms}
+}
+
+// Viewers may look around, talk and comment, but not change the canvas.
+var viewerOK = map[string]bool{
+	"join": true, "leave": true, "pointer": true, "page": true, "rtc": true,
+	"voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true,
+	"focusShare": true, "focusStop": true, "comment": true, "pin": true,
+	"vote": true, "unvote": true, "stamp": true, "canvasCreate": true,
 }
 
 func publish(id, canvas string, m Command) {
@@ -71,10 +139,22 @@ func publish(id, canvas string, m Command) {
 	if cv == nil {
 		return
 	}
+	uid, role := clientOf(id)
+	if m.Type != "leave" && (role == "" || (!canEditRole(role) && !viewerOK[m.Type])) {
+		if m.Type != "pointer" {
+			sendTo(id, marshal(map[string]string{"denied": m.Type}))
+		}
+		return
+	}
+	owner := role == roleOwner
 	// Canvas commands act on the canvas this tab is on, which it was let into.
 	switch m.Type {
 	case "canvasCreate":
-		c := newCanvas(m.Name)
+		if uid == "" {
+			sendTo(id, marshal(map[string]string{"denied": m.Type}))
+			return
+		}
+		c := newCanvas(m.Name, uid)
 		scheduleSave()
 		broadcastList()
 		sendTo(id, marshal(map[string]string{"created": c.ID}))
@@ -84,7 +164,58 @@ func publish(id, canvas string, m Command) {
 		scheduleSave()
 		broadcastList()
 		return
+	case "canvasAccess": // owner: Item = guests (off, view, edit), Name = link role
+		if !owner {
+			return
+		}
+		if m.Item == "off" || m.Item == roleView || m.Item == roleEdit {
+			cv.Guests = m.Item
+		}
+		if m.Name != "" {
+			cv.LinkRole = cleanRole(m.Name)
+		}
+		scheduleSave()
+		kickGuests(cv)
+		broadcastList()
+		return
+	case "memberRole": // owner: ID = account, Item = view, edit or remove
+		if !owner {
+			return
+		}
+		if _, ok := cv.Members[m.ID]; !ok {
+			return
+		}
+		if m.Item == "remove" {
+			delete(cv.Members, m.ID)
+			hub.Lock()
+			for _, c := range hub.clients {
+				if c.canvas == cv.ID && c.uid == m.ID {
+					select {
+					case c.send <- marshal(map[string]string{"gone": cv.ID, "to": homeCanvas(m.ID).ID, "why": "removed"}):
+					default:
+					}
+				}
+			}
+			hub.Unlock()
+		} else {
+			cv.Members[m.ID] = cleanRole(m.Item)
+		}
+		scheduleSave()
+		broadcastList()
+		return
+	case "canvasLeave": // a member takes a shared canvas out of their list
+		if owner || uid == "" {
+			return
+		}
+		delete(cv.Members, uid)
+		scheduleSave()
+		sendTo(id, marshal(map[string]string{"gone": cv.ID, "to": homeCanvas(uid).ID, "why": "left"}))
+		broadcastList()
+		return
 	case "canvasLock":
+		if !owner {
+			return
+		}
 		if utf8.RuneCountInString(m.Password) > 200 || setPassword(cv, m.Password) != nil {
 			return
 		}
@@ -96,7 +227,7 @@ func publish(id, canvas string, m Command) {
 	case "canvasDelete":
 		// Only the canvas the command names, so a stale tab cannot delete
 		// whatever canvas it happens to be on; a copy is kept in backups.
-		if len(canvases) < 2 || m.ID != cv.ID {
+		if !owner || m.ID != cv.ID {
 			return
 		}
 		backupNow("del")
@@ -107,16 +238,34 @@ func publish(id, canvas string, m Command) {
 			}
 		}
 		canvases = keep
+		// Everyone on it goes to a canvas of their own (a guest to none).
+		hub.Lock()
+		var here []*client
+		for _, c := range hub.clients {
+			if c.canvas == cv.ID {
+				here = append(here, c)
+			}
+		}
+		hub.Unlock()
+		for _, c := range here {
+			to := ""
+			if c.uid != "" {
+				to = homeCanvas(c.uid).ID
+			}
+			select {
+			case c.send <- marshal(map[string]string{"gone": cv.ID, "to": to}):
+			default:
+			}
+		}
 		scheduleSave()
-		broadcast(marshal(map[string]string{"gone": cv.ID, "to": canvases[0].ID}), cv.ID)
 		broadcastList()
 		return
 	}
 
-	if handled, changed := componentCommand(id, cv, m); handled {
+	if handled, changed := componentCommand(id, uid, cv, m); handled {
 		if changed != nil {
 			scheduleSave()
-			broadcast(marshal(map[string]any{"components": components}), "")
+			broadcastComponents()
 			for _, c := range changed {
 				broadcastBoard(c)
 			}
@@ -204,14 +353,28 @@ func boardSocket(c *gin.Context) {
 	conn.SetReadLimit(1 << 20)
 	id := randomID()
 	user := currentUser(c)
+	uid := ""
+	if user != nil {
+		uid = user.ID
+	}
 
 	mu.Lock()
 	cv := findCanvas(c.Query("canvas"))
-	if cv == nil {
-		cv = canvases[0]
+	if cv == nil || roleOf(cv, uid) == "" {
+		if uid == "" { // a guest needs a link to a canvas that lets guests in
+			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil})
+			mu.Unlock()
+			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
+			conn.Write(wctx, websocket.MessageText, msg)
+			done()
+			conn.Close(4003, "no access")
+			return
+		}
+		cv = homeCanvas(uid)
+		scheduleSave()
 	}
-	if !canEnter(cv, c.Query("token")) {
-		msg := marshal(map[string]any{"locked": cv.ID, "name": cv.Name, "canvases": canvasList()})
+	if !canEnter(cv, c.Query("token"), uid) {
+		msg := marshal(map[string]any{"locked": cv.ID, "name": cv.Name, "canvases": canvasList(uid, cv.ID)})
 		mu.Unlock()
 		wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
 		conn.Write(wctx, websocket.MessageText, msg)
@@ -219,13 +382,23 @@ func boardSocket(c *gin.Context) {
 		conn.Close(4001, "locked")
 		return
 	}
-	canvas := cv.ID
-	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList())) + `,"components":` + string(marshal(components)) + `}`)
-	mu.Unlock()
-	cl := &client{send: make(chan []byte, 64), canvas: canvas}
+	if remember(cv, uid) {
+		scheduleSave()
+	}
+	canvas, role := cv.ID, roleOf(cv, uid)
+	extra := ""
+	if role == roleOwner {
+		extra = `,"access":` + string(marshal(accessInfo(cv)))
+	}
+	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","role":"` + role + `"` + extra + `,"board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
+	cl := &client{send: make(chan []byte, 64), canvas: canvas, uid: uid, role: role}
 	hub.Lock()
 	hub.clients[id] = cl
 	hub.Unlock()
+	if uid != "" {
+		broadcastList() // the owner's share window shows the newcomer
+	}
+	mu.Unlock()
 
 	ctx, cancel := context.WithCancel(c.Request.Context())
 	defer cancel()
@@ -306,4 +479,22 @@ func unlockCanvas(c *gin.Context) {
 	token := canvasToken(cv)
 	mu.Unlock()
 	c.JSON(200, gin.H{"token": token})
+}
+
+// kickGuests closes guest tabs on a canvas that no longer lets guests in, and
+// tells guest tabs their new role otherwise. Called with mu held.
+func kickGuests(cv *Canvas) {
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.canvas != cv.ID || c.uid != "" {
+			continue
+		}
+		if cv.Guests == "off" {
+			select {
+			case c.send <- marshal(map[string]any{"noAccess": true, "known": true}):
+			default:
+			}
+		}
+	}
 }
