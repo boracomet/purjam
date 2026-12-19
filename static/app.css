@@ -1389,3 +1389,40 @@ body.tool-text #stage { cursor: text; }
 .pcFoot .pcSend { width: 28px; height: 28px; min-width: 28px; flex: none; padding: 0 !important; margin: 0; }
 .pcFoot .pcSend svg { width: 16px; height: 16px; stroke-width: 2; }
 .pinCompose .pinBubble { flex: none; }
+
+/* ---------- table ---------- */
+.card.tableCard { width: auto; height: auto; min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.ftable { border-collapse: collapse; background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.06); }
+.ftable td { border: 1px solid #d9d9d9; width: 120px; min-width: 120px; height: 40px; padding: 0; vertical-align: top; }
+.ftable .tc { min-height: 40px; padding: 10px 12px; font-size: 14px; line-height: 1.4; color: var(--txt); outline: none; white-space: pre-wrap; overflow-wrap: anywhere; cursor: default; pointer-events: none; user-select: none; }
+.card.tableCard.sel .tc { pointer-events: auto; cursor: text; user-select: text; }
+.ftable .tc:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.tAdd { position: absolute; width: 22px; height: 22px; border-radius: 50%; padding: 0; display: none; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.tAdd svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.card.tableCard.sel .tAdd { display: grid; }
+.tAddCol { right: -32px; top: 50%; transform: translateY(-50%); }
+.tAddRow { bottom: -32px; left: 50%; transform: translateX(-50%); }
+[data-theme="dark"] .ftable td { border-color: #444; }
+
+/* ---------- bottom bar, as FigJam ---------- */
+.toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool) { width: 44px; height: 44px; border-radius: 10px; }
+.toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool):hover { background: var(--hover); }
+.toolbar > button svg { width: 26px; height: 26px; stroke-width: 1.5; }
+.toolbar .stickyTool { width: 64px; height: 52px; padding: 0; background: none !important; overflow: visible; }
+.stickyArt { width: 60px !important; height: 52px !important; overflow: visible; transform: translateY(8px); transition: transform .18s cubic-bezier(.2,.9,.25,1); }
+.stickyTool:hover .stickyArt, .stickyTool.on .stickyArt { transform: translateY(2px); }
+.stickyArt path { stroke: none; }
+.stickyArt .sp3 { fill: var(--c2); filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
+.stickyArt .sp2 { fill: var(--c1); filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
+.stickyArt .sp1 { fill: var(--c0); filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+.stickyArt .spFold { fill: rgba(0,0,0,.12); }
+.toolbar .shapeTool { width: 56px; height: 52px; padding: 0; background: none !important; }
+.shapeArt { width: 46px !important; height: 42px !important; fill: var(--panel) !important; stroke: var(--icon); stroke-width: 1.8 !important; transition: transform .18s cubic-bezier(.2,.9,.25,1); }
+.shapeTool:hover .shapeArt, .shapeTool.on .shapeArt { transform: translateY(-3px); }
+.shapeTool.on .shapeArt { stroke: var(--accent); }
+
+.barTip { position: fixed; z-index: 200; display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 8px; background: #1e1e1e; color: #fff;
+  font-size: 13px; line-height: 1; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.barTip::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #1e1e1e; transform: rotate(45deg); border-radius: 1px; }
+.barTip kbd { font: inherit; color: rgba(255,255,255,.65); }
+.barTip kbd { background: none; border: 0; box-shadow: none; padding: 0; min-width: 0; }

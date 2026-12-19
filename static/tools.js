@@ -515,3 +515,106 @@ updateCard = function (el, c, i) {
   _updateCardT(el, c, i);
   if (c.kind === 'shape' && $('#shapeEdit')?.dataset.id === c.id) el.classList.add('typing');
 };
+
+/* ---------- table, as FigJam: a grid on the canvas. Click selects it,
+   a click on a cell then types in it; + on the right / bottom adds a column / row. ---------- */
+const tableRows = c => c.blocks?.[0]?.rows?.length ? c.blocks[0].rows : [['', '', ''], ['', '', ''], ['', '', '']];
+function tableHTML(c) {
+  const rows = tableRows(c), cols = Math.max(...rows.map(r => r.length));
+  return `<table class="ftable"><tbody>${rows.map((r, i) => `<tr>${Array.from({ length: cols }, (_, j) => `<td><div class="tc" contenteditable="plaintext-only" spellcheck="false" data-r="${i}" data-c="${j}" aria-label="Hücre ${i + 1}, ${j + 1}">${esc(r[j] || '')}</div></td>`).join('')}</tr>`).join('')}</tbody></table>
+    <button class="tAdd tAddCol" data-tadd="col" title="Sütun ekle" aria-label="Sütun ekle"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button class="tAdd tAddRow" data-tadd="row" title="Satır ekle" aria-label="Satır ekle"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>`;
+}
+const _paintCardT = paintCard;
+paintCard = function (el, c, lockedBy, handles, routeIdx) {
+  if (c.kind !== 'table') return _paintCardT(el, c, lockedBy, handles, routeIdx);
+  if (el.contains(document.activeElement) && document.activeElement.matches('.tc')) return; // keep the caret while typing
+  el.innerHTML = tableHTML(c);
+};
+const _updateCardTb = updateCard;
+updateCard = function (el, c, i) {
+  _updateCardTb(el, c, i);
+  if (c.kind === 'table') el.classList.add('tableCard');
+};
+function readTable(el) {
+  const rows = [];
+  el.querySelectorAll('tr').forEach(tr => rows.push([...tr.querySelectorAll('.tc')].map(d => d.textContent.slice(0, 300))));
+  return rows;
+}
+function saveTable(c, rows) {
+  send({ type: 'edit', id: c.id }); // always take the lease first: a stale local owner would get the write refused
+  c.blocks = [{ t: 'table', rows }];
+  send({ type: 'write', id: c.id, data: { blocks: c.blocks } });
+}
+let tableSave = null;
+document.addEventListener('input', e => {
+  const cell = e.target.closest?.('.tableCard .tc'); if (!cell) return;
+  const el = cell.closest('.card'), c = card(el.dataset.id); if (!c) return;
+  clearTimeout(tableSave); tableSave = setTimeout(() => saveTable(c, readTable(el)), 250);
+});
+document.addEventListener('focusout', e => {
+  const cell = e.target.closest?.('.tableCard .tc'); if (!cell) return;
+  const el = cell.closest('.card');
+  setTimeout(() => {
+    if (el.contains(document.activeElement)) return; // moved to another cell
+    const c = card(el.dataset.id); if (!c) return;
+    clearTimeout(tableSave); saveTable(c, readTable(el)); send({ type: 'release', id: c.id });
+    el.dataset.key = ''; render();
+  }, 0);
+});
+// Tab / Enter move between cells, as in a spreadsheet
+document.addEventListener('keydown', e => {
+  const cell = e.target.closest?.('.tableCard .tc'); if (!cell) return;
+  e.stopPropagation();
+  const el = cell.closest('.card'), r = +cell.dataset.r, k = +cell.dataset.c;
+  const go = (rr, kk) => { const n = el.querySelector(`.tc[data-r="${rr}"][data-c="${kk}"]`); if (n) { n.focus(); getSelection().selectAllChildren(n); getSelection().collapseToEnd(); } };
+  if (e.key === 'Tab') { e.preventDefault(); const cols = el.querySelectorAll('tr')[0].querySelectorAll('.tc').length; e.shiftKey ? go(k ? r : r - 1, k ? k - 1 : cols - 1) : go(k + 1 < cols ? r : r + 1, k + 1 < cols ? k + 1 : 0); }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(r + 1, k); }
+  if (e.key === 'Escape') { e.preventDefault(); cell.blur(); }
+}, true);
+// A cell of a selected table takes the click (to type); otherwise the table drags as a card.
+stage.addEventListener('pointerdown', e => {
+  const el = e.target.closest?.('.card.tableCard'); if (!el) return;
+  const add = e.target.closest('[data-tadd]');
+  if (add) {
+    e.stopPropagation(); e.preventDefault();
+    const c = card(el.dataset.id), rows = readTable(el);
+    if (add.dataset.tadd === 'row' && rows.length < 30) rows.push(rows[0].map(() => ''));
+    if (add.dataset.tadd === 'col' && rows[0].length < 12) rows.forEach(r => r.push(''));
+    saveTable(c, rows); send({ type: 'release', id: c.id }); el.dataset.key = ''; render();
+    return;
+  }
+  if (e.target.closest('.tc') && (S.sel === el.dataset.id)) e.stopPropagation();
+}, true);
+function addTable() {
+  const v = viewCenter();
+  send({ type: 'table', x: Math.round(v.x - 180), y: Math.round(v.y - 60) });
+  const before = new Set(S.board.cards.map(c => c.id));
+  let n = 0; (function pick() { const c = S.board?.cards.find(c => c.kind === 'table' && !before.has(c.id)); if (c) { S.sel = c.id; S.multi.clear(); render(); return; } if (++n < 40) setTimeout(pick, 50); })();
+}
+
+/* ---------- bottom bar wiring and FigJam-style tooltips ---------- */
+$('#tableBtn').onclick = () => addTable();
+$('#widgetBtn').onclick = e => { e.stopPropagation(); plusTab = 'widgets'; togglePlus(true); };
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, [contenteditable]') || !$('#modal').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.shiftKey && e.key.toLowerCase() === 't' && !S.locked) { e.preventDefault(); e.stopImmediatePropagation(); addTable(); }
+}, true);
+const tip = document.createElement('div');
+tip.className = 'barTip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
+document.body.append(tip);
+let tipT = 0;
+document.addEventListener('pointerover', e => {
+  const b = e.target.closest?.('[data-tip]');
+  clearTimeout(tipT);
+  if (!b || e.pointerType === 'touch') { tip.hidden = true; return; }
+  tipT = setTimeout(() => {
+    tip.innerHTML = `<span>${esc(b.dataset.tip)}</span>${b.dataset.key ? `<kbd>${esc(b.dataset.key)}</kbd>` : ''}`;
+    tip.hidden = false;
+    const r = b.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = r.top - tip.offsetHeight - 10 + 'px';
+    tip.style.setProperty('--ax', r.left + r.width / 2 - parseFloat(tip.style.left) + 'px');
+  }, 350);
+});
+document.addEventListener('pointerdown', () => { clearTimeout(tipT); tip.hidden = true; }, true);

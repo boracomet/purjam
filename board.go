@@ -377,6 +377,13 @@ func (b *BoardState) apply(client string, m Command) bool {
 			Blocks: []*Block{{T: "h1"}, {T: "p"}}}
 		b.Cards = append(b.Cards, c)
 		return true
+	case "table": // a FigJam-style table: one table block, 3×3 to start
+		rows := [][]string{{"", "", ""}, {"", "", ""}, {"", "", ""}}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: "Tablo", Done: []bool{}, Kind: "table", X: m.X, Y: m.Y, Time: nowMs(),
+			Blocks: []*Block{{T: "table", Rows: rows}}}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "tablo ekledi"}}, b.Events...)
+		return true
 	case "calendar":
 		releaseAll()
 		c := &Card{ID: randomID(), Author: peer.Name, Title: "Takvim", Done: []bool{}, X: m.X, Y: m.Y, Time: nowMs(), Kind: "calendar", Cal: []*CalItem{}}
@@ -566,6 +573,11 @@ func (b *BoardState) apply(client string, m Command) bool {
 		}
 		if m.Data.Blocks != nil && c.Kind == "doc" {
 			c.Blocks = cleanBlocks(m.Data.Blocks)
+		}
+		if m.Data.Blocks != nil && c.Kind == "table" {
+			if bl := cleanBlocks(m.Data.Blocks); len(bl) == 1 && bl[0].T == "table" && len(bl[0].Rows) > 0 {
+				c.Blocks = bl
+			}
 		}
 		if m.Data.Gif != nil && (*m.Data.Gif == "" || allowedMedia(*m.Data.Gif)) && c.Kind == "" && c.Cols == nil && c.Image == "" {
 			c.Gif = *m.Data.Gif

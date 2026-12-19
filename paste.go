@@ -13,7 +13,7 @@ import (
 
 const pasteMax = 300
 
-var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true}
+var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true, "table": true}
 
 func (b *BoardState) paste(who string, m Command) bool {
 	if len(m.Cards) == 0 || len(m.Cards) > pasteMax {
@@ -131,6 +131,11 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 		}
 		if in.W > 0 {
 			c.W, c.H = clampF(in.W, 200, 4000), clampF(in.H, 160, 6000)
+		}
+	case "table":
+		c.Blocks = cleanBlocks(in.Blocks)
+		if len(c.Blocks) != 1 || c.Blocks[0].T != "table" || len(c.Blocks[0].Rows) == 0 {
+			c.Blocks = []*Block{{T: "table", Rows: [][]string{{"", "", ""}, {"", "", ""}, {"", "", ""}}}}
 		}
 	case "calendar":
 		c.Cal = []*CalItem{}
