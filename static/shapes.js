@@ -190,7 +190,7 @@ function editShapeText(c) {
   Object.assign(ta.style, { left: r.left + 'px', top: r.top + r.height / 2 - 20 * z + 'px', width: r.width + 'px', fontSize: 16 * z + 'px' });
   document.body.append(ta);
   el.classList.add('typing');
-  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; ta.style.top = r.top + r.height / 2 - ta.scrollHeight / 2 + 'px'; };
+  const fit = () => { if (ta.classList.contains('textEdit')) return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; ta.style.top = r.top + r.height / 2 - ta.scrollHeight / 2 + 'px'; };
   ta.addEventListener('input', fit);
   ta.addEventListener('keydown', e => {
     e.stopPropagation();

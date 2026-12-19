@@ -84,11 +84,27 @@ $('#penPop').addEventListener('click', e => {
 const _shapeHTML = shapeHTML;
 shapeHTML = function (c, handles) {
   if (c.shape !== 'text') return _shapeHTML(c, handles);
-  const col = c.color > 1 ? (SHAPE_COLORS[c.color] || SHAPE_COLORS[0])[2] : 'var(--txt)';
-  return `<div class="shapeText isText" style="color:${col}">${esc(c.title || '') || '<span class="ph">Yazı</span>'}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`;
+  return `<div class="shapeText isText" style="${textCSS(c)}">${esc(c.title || '') || '<span class="ph">Metin ekle</span>'}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`;
 };
+
+/* A text's look, as FigJam's text bar sets it: font, size, bold,
+   strikethrough, list, alignment. Stored as "sans s b s l left". */
+const TEXT_FONTS = [['sans', 'Sade', 'Inter, system-ui, sans-serif'], ['serif', 'Klasik', 'Georgia, "Times New Roman", serif'], ['mono', 'Kod', 'ui-monospace, "SF Mono", Menlo, monospace'], ['hand', 'El yazısı', '"Bradley Hand", "Segoe Print", "Comic Sans MS", cursive']];
+const TEXT_SIZES = [['s', 'Küçük', 20], ['m', 'Orta', 28], ['l', 'Büyük', 44], ['xl', 'Çok büyük', 64], ['xxl', 'Dev', 96]];
+const TEXT_ALIGNS = [['left', 'Sola yasla', '<path d="M4 6h16M4 12h10M4 18h13"/>'], ['center', 'Ortala', '<path d="M4 6h16M7 12h10M5.5 18h13"/>'], ['right', 'Sağa yasla', '<path d="M4 6h16M10 12h10M7 18h13"/>']];
+function textLook(c) {
+  const p = (c.style || '').split(' ').filter(Boolean);
+  return { font: TEXT_FONTS.some(f => f[0] === p[0]) ? p[0] : 'sans', size: TEXT_SIZES.some(z => z[0] === p[1]) ? p[1] : 's',
+    b: p.slice(2).includes('b'), s: p.slice(2, -1).includes('s'), l: p.slice(2).includes('l'), align: ['left', 'center', 'right'].includes(p.at(-1)) ? p.at(-1) : 'left' };
+}
+const lookStr = L => [L.font, L.size, L.b && 'b', L.s && 's', L.l && 'l', L.align].filter(Boolean).join(' ');
+const textColor = c => c.color > 1 ? (SHAPE_COLORS[c.color] || SHAPE_COLORS[0])[2] : 'var(--txt)';
+function textCSS(c, L = textLook(c)) {
+  return `color:${textColor(c)};font-family:${TEXT_FONTS.find(f => f[0] === L.font)[2]};font-size:${TEXT_SIZES.find(z => z[0] === L.size)[2]}px;font-weight:${L.b ? 700 : 400};text-decoration:${L.s ? 'line-through' : 'none'};text-align:${L.align};justify-content:${{ left: 'flex-start', center: 'center', right: 'flex-end' }[L.align]}`;
+}
+
 function placeText(wx, wy) {
-  send({ type: 'shape', item: 'text', x: Math.round(wx), y: Math.round(wy - 16), w: 260, h: 40, color: 0 });
+  send({ type: 'shape', item: 'text', x: Math.round(wx), y: Math.round(wy - 14), w: 120, h: 28, color: 0 });
   setTool('select');
   const before = new Set(S.board.cards.map(c => c.id));
   const wait = setInterval(() => {
@@ -275,7 +291,7 @@ setTool = function (t) {
   _setToolT(t);
   renderPenPop();
   $('#penTool')?.style.setProperty('--pen', PEN_COLORS[S.pen.color][1]);
-  if (t === 'text') toast('Yazıyı koymak istediğin yere tıkla');
+  if (t !== 'text') ghost.hidden = true;
   if (t === 'comment') toast('Yorum bırakmak istediğin yere tıkla');
 };
 addEventListener('keydown', e => {
@@ -379,3 +395,123 @@ addEventListener('paste', e => {
   if (figma && !text.trim()) { e.preventDefault(); toast('FigJam metin göndermedi: FigJam’de sağ tık → Kopyala/Yapıştır → “Copy as text” deyip tekrar yapıştır'); return; }
   if (text.trim()) { e.preventDefault(); pasteCards(textToNotes(text)); if (figma) toast('FigJam’den yapıştırıldı: metinler not oldu'); }
 });
+
+
+/* ---------- text tool, as FigJam: "Metin ekle" rides on the cursor,
+   a click drops a text box, and a dark format bar sits above it while you type ---------- */
+const ghost = document.createElement('div');
+ghost.id = 'textGhost'; ghost.textContent = 'Metin ekle'; ghost.hidden = true; ghost.setAttribute('aria-hidden', 'true');
+document.body.append(ghost);
+addEventListener('pointermove', e => {
+  const on = S.tool === 'text' && !e.target.closest?.('.panel, .pill, .toolbar, #ctx, #textBar') && e.pointerType !== 'touch';
+  ghost.hidden = !on;
+  if (on) { ghost.style.transform = `translate(${e.clientX}px, ${e.clientY - 14 * S.view.z}px)`; ghost.style.fontSize = 20 * S.view.z + 'px'; }
+}, { passive: true });
+addEventListener('pointerdown', () => { if (S.tool !== 'text') ghost.hidden = true; }, true);
+
+const TB_ICONS = {
+  down: '<svg viewBox="0 0 24 24" class="chev"><path d="M8 10l4 4 4-4"/></svg>',
+  b: '<svg viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg>',
+  s: '<svg viewBox="0 0 24 24"><path d="M4 12h16M16 7.5c-.6-1.6-2.2-2.5-4.2-2.5C9.4 5 8 6.3 8 7.8c0 1.3.9 2.1 2.4 2.7M8 16.4c.6 1.6 2.2 2.6 4.3 2.6 2.4 0 3.9-1.3 3.9-2.9 0-.6-.2-1.1-.5-1.6"/></svg>',
+  l: '<svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="5" cy="6" r="1" class="fill"/><circle cx="5" cy="12" r="1" class="fill"/><circle cx="5" cy="18" r="1" class="fill"/></svg>',
+};
+let tbPop = '';
+function textBarHTML(c) {
+  const L = textLook(c), size = TEXT_SIZES.find(z => z[0] === L.size), al = TEXT_ALIGNS.find(a => a[0] === L.align);
+  const pop = tbPop === 'color' ? `<div class="tbPop tbColors">${[0, ...SHAPE_COLORS.keys()].slice(1).map(i => i === 1 ? '' : `<button data-tcol="${i}" class="${(c.color > 1 ? c.color : 0) === (i > 1 ? i : 0) ? 'on' : ''}" style="--col:${i > 1 ? SHAPE_COLORS[i][2] : 'var(--txt)'}" title="${i > 1 ? SHAPE_COLORS[i][0] : 'Siyah'}" aria-label="${i > 1 ? SHAPE_COLORS[i][0] : 'Siyah'}"></button>`).join('')}</div>`
+    : tbPop === 'font' ? `<div class="tbPop tbList">${TEXT_FONTS.map(f => `<button data-tfont="${f[0]}" class="${L.font === f[0] ? 'on' : ''}" style="font-family:${f[2]}">${f[1]}</button>`).join('')}</div>`
+    : tbPop === 'size' ? `<div class="tbPop tbList">${TEXT_SIZES.map(z => `<button data-tsize="${z[0]}" class="${L.size === z[0] ? 'on' : ''}">${z[1]}</button>`).join('')}</div>`
+    : tbPop === 'align' ? `<div class="tbPop tbRow">${TEXT_ALIGNS.map(a => `<button data-talign="${a[0]}" class="${L.align === a[0] ? 'on' : ''}" title="${a[1]}" aria-label="${a[1]}"><svg viewBox="0 0 24 24">${a[2]}</svg></button>`).join('')}</div>` : '';
+  return `<button data-tb="color" class="tbDrop" title="Renk" aria-label="Renk"><i class="tbDot" style="--col:${textColor(c)}"></i>${TB_ICONS.down}</button><span class="tbSep"></span>
+    <button data-tb="font" class="tbDrop" title="Yazı tipi" aria-label="Yazı tipi"><span class="tbAa">Aa</span>${TB_ICONS.down}</button><span class="tbSep"></span>
+    <button data-tb="size" class="tbDrop tbSize" title="Boyut" aria-label="Boyut"><span>${size[1]}</span>${TB_ICONS.down}</button><span class="tbSep"></span>
+    <button data-tt="b" class="${L.b ? 'on' : ''}" title="Kalın (⌘B)" aria-label="Kalın" aria-pressed="${L.b}">${TB_ICONS.b}</button>
+    <button data-tt="s" class="${L.s ? 'on' : ''}" title="Üstü çizili" aria-label="Üstü çizili" aria-pressed="${L.s}">${TB_ICONS.s}</button>
+    <button data-tt="l" class="${L.l ? 'on' : ''}" title="Madde işaretli liste" aria-label="Madde işaretli liste" aria-pressed="${L.l}">${TB_ICONS.l}</button><span class="tbSep"></span>
+    <button data-tb="align" class="tbDrop" title="Hizalama" aria-label="Hizalama"><svg viewBox="0 0 24 24">${al[2]}</svg>${TB_ICONS.down}</button>${pop}`;
+}
+const textBar = document.createElement('div');
+textBar.id = 'textBar'; textBar.className = 'textBar'; textBar.hidden = true; textBar.setAttribute('role', 'toolbar'); textBar.setAttribute('aria-label', 'Metin biçimi');
+document.body.append(textBar);
+textBar.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); }); // keep typing focus
+
+function liveText() { const ta = $('#shapeEdit'); const c = ta && card(ta.dataset.id); return c?.shape === 'text' ? { ta, c } : null; }
+function placeTextBar() {
+  const t = liveText(); if (!t) { textBar.hidden = true; tbPop = ''; return; }
+  textBar.innerHTML = textBarHTML(t.c); textBar.hidden = false;
+  const r = t.ta.getBoundingClientRect(), w = textBar.offsetWidth;
+  textBar.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  textBar.style.top = Math.max(8, r.top - textBar.offsetHeight - 14) + 'px';
+}
+function styleLive(t) { // the edit box takes the text's look, scaled to the zoom
+  const L = textLook(t.c), z = S.view.z, px = TEXT_SIZES.find(s => s[0] === L.size)[2];
+  Object.assign(t.ta.style, { fontFamily: TEXT_FONTS.find(f => f[0] === L.font)[2], fontSize: px * z + 'px', fontWeight: L.b ? 700 : 400, textDecoration: L.s ? 'line-through' : 'none', textAlign: L.align, color: textColor(t.c) });
+  fitLive(t);
+}
+function fitLive(t) {
+  const ta = t.ta;
+  ta.style.width = '1px'; ta.style.height = 'auto';
+  ta.style.width = Math.max(ta.scrollWidth + 4, 40) + 'px'; ta.style.height = ta.scrollHeight + 'px';
+}
+function setLook(t, change) {
+  const L = { ...textLook(t.c), ...change };
+  t.c.style = lookStr(L); // drawn at once; the server confirms
+  quickWrite(t.c, { style: t.c.style });
+  styleLive(t); placeTextBar(); t.ta.focus();
+}
+textBar.addEventListener('click', e => {
+  const t = liveText(); if (!t) return;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tb) { tbPop = tbPop === b.dataset.tb ? '' : b.dataset.tb; placeTextBar(); return; }
+  tbPop = '';
+  if (b.dataset.tcol) { const col = +b.dataset.tcol; t.c.color = col; quickWrite(t.c, { color: col }); styleLive(t); placeTextBar(); t.ta.focus(); return; }
+  if (b.dataset.tfont) return setLook(t, { font: b.dataset.tfont });
+  if (b.dataset.tsize) return setLook(t, { size: b.dataset.tsize });
+  if (b.dataset.talign) return setLook(t, { align: b.dataset.talign });
+  if (b.dataset.tt === 'l') { // a list: a bullet starts every line, in the text itself
+    const on = !textLook(t.c).l, ta = t.ta;
+    ta.value = ta.value.split('\n').map(l => on ? (l.startsWith('• ') ? l : '• ' + l) : l.replace(/^• /, '')).join('\n');
+    return setLook(t, { l: on });
+  }
+  if (b.dataset.tt) return setLook(t, { [b.dataset.tt]: !textLook(t.c)[b.dataset.tt] });
+});
+
+// Text boxes edit at their own top-left, grow as you type, and keep their look.
+const _editShapeText = editShapeText;
+editShapeText = function (c) {
+  _editShapeText(c);
+  const t = liveText(); if (!t) return;
+  const el = cardEls.get(c.id), r = el.getBoundingClientRect();
+  t.ta.classList.add('textEdit'); t.ta.placeholder = 'Metin ekle'; t.ta.rows = 1;
+  t.ta.style.left = r.left + 'px'; t.ta.style.top = r.top + 'px';
+  t.ta.addEventListener('input', () => {
+    if (textLook(t.c).l) { const p = t.ta.selectionStart; const v = t.ta.value.replace(/\n(?!• )/g, '\n• '); if (v !== t.ta.value) { t.ta.value = v; t.ta.setSelectionRange(p + 2, p + 2); } }
+    fitLive(t); placeTextBar();
+    clearTimeout(t.ta._save); t.ta._save = setTimeout(() => { if (t.ta.isConnected && t.ta.value.trim()) send({ type: 'rename', id: t.c.id, name: t.ta.value.trim() }); }, 400); // saved as you type
+  });
+  styleLive(t); placeTextBar();
+  t.ta.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); setLook(t, { b: !textLook(t.c).b }); }
+  });
+};
+const _closeShapeText = closeShapeText;
+closeShapeText = function () {
+  const ta = $('#shapeEdit'), c = ta && card(ta.dataset.id);
+  if (c?.shape === 'text') {
+    const z = S.view.z, w = Math.ceil(ta.offsetWidth / z), h = Math.ceil(ta.offsetHeight / z);
+    const empty = !ta.value.trim();
+    _closeShapeText();
+    textBar.hidden = true; tbPop = '';
+    if (empty) { send({ type: 'batch', col: 'delete', ids: [c.id] }); S.sel = null; return; } // an empty text leaves nothing, as in FigJam
+    if (Math.abs(w - (c.w || 0)) > 1 || Math.abs(h - (c.h || 0)) > 1) send({ type: 'resize', id: c.id, x: c.x, y: c.y, w, h });
+    return;
+  }
+  _closeShapeText();
+};
+addEventListener('resize', placeTextBar);
+// A re-render rebuilds the card's class list: keep a text that is being typed hidden behind its edit box.
+const _updateCardT = updateCard;
+updateCard = function (el, c, i) {
+  _updateCardT(el, c, i);
+  if (c.kind === 'shape' && $('#shapeEdit')?.dataset.id === c.id) el.classList.add('typing');
+};

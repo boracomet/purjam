@@ -1331,3 +1331,39 @@ body.calm .card.drawCard, body.calm .card.pinCard { filter: none; }
 .card.stickyNote .noteContent { flex: 1 1 auto; }
 .noteGif { width: 100%; height: 96px; max-height: 96px; object-fit: cover; border-radius: 6px; margin: 2px 0 10px; }
 .eGif img { max-height: 96px; max-width: 160px; object-fit: cover; }
+
+/* ---------- text tool, as FigJam ---------- */
+#textGhost { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; color: var(--dim); font-family: Inter, system-ui, sans-serif; line-height: 1.3; white-space: nowrap; }
+body.tool-text #stage { cursor: text; }
+.card.shape .shapeText.isText { white-space: pre; padding: 0; line-height: 1.3; align-items: flex-start; }
+#shapeEdit.textEdit { text-align: left; white-space: pre; overflow: hidden; padding: 0; line-height: 1.3; min-width: 40px;
+  outline: 1.5px solid var(--accent); outline-offset: 2px; border-radius: 1px; background: transparent; caret-color: var(--accent); }
+#shapeEdit.textEdit::placeholder { color: var(--dim); }
+
+.textBar { position: fixed; z-index: 80; display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px; border-radius: 14px;
+  background: #1e1e1e; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.2); font-size: 14px; }
+.textBar > button { height: 36px; min-width: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.textBar > button:hover { background: rgba(255,255,255,.1); }
+.textBar > button.on { background: rgba(255,255,255,.16); }
+.textBar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.textBar svg .fill { fill: currentColor; stroke: none; }
+.textBar svg.chev { width: 14px; height: 14px; opacity: .8; }
+.tbSep { width: 1px; height: 24px; background: rgba(255,255,255,.16); margin: 0 6px; }
+.tbDot { width: 18px; height: 18px; border-radius: 50%; background: var(--col); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+.tbAa { font-size: 17px; }
+.tbSize { min-width: 150px !important; justify-content: space-between !important; padding: 0 10px !important; }
+.tbPop { position: absolute; top: calc(100% + 8px); left: 8px; padding: 6px; border-radius: 12px; background: #1e1e1e; box-shadow: 0 6px 20px rgba(0,0,0,.22); display: flex; gap: 4px; }
+.tbPop button { border: 0; background: transparent; color: #fff; border-radius: 8px; cursor: pointer; }
+.tbPop button:hover, .tbPop button.on { background: rgba(255,255,255,.14); }
+.tbColors { flex-wrap: wrap; width: 196px; }
+.tbColors button { width: 28px; height: 28px; display: grid; place-items: center; }
+.tbColors button::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--col); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+.tbColors button.on::before { box-shadow: 0 0 0 2px #1e1e1e, 0 0 0 3.5px #fff; }
+.tbList { flex-direction: column; min-width: 160px; }
+.tbList button { text-align: left; padding: 8px 12px; font-size: 14px; }
+.tbRow button { width: 36px; height: 36px; display: grid; place-items: center; }
+/* while a text is being typed, only the edit box's blue frame shows */
+.card.shape.typing::after, .card.shape.typing .handle { display: none !important; }
+.card.shape.typing { outline: none !important; box-shadow: none !important; }
+/* an empty text shows its placeholder only while selected (an emptied one is removed on close) */
+.card.shape:not(.sel) .shapeText.isText .ph { visibility: hidden; }

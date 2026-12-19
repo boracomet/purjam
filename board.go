@@ -50,6 +50,7 @@ type Card struct {
 	Shape    string     `json:"shape,omitempty"`  // for Kind "shape": rect, circle, diamond, …
 	File     string     `json:"file,omitempty"`   // for Kind "file": where the file is kept
 	Size     int64      `json:"size,omitempty"`   // a file card's size in bytes
+	Style    string     `json:"style,omitempty"`  // a text's look: "font size [b] [s] [l] align", see textStyle
 }
 
 // CalItem is one entry on a calendar planner: a day, an optional time and text.
@@ -63,8 +64,10 @@ type CalItem struct {
 
 var (
 	drawPath = regexp.MustCompile(`^M[0-9MLQ .\-]*$`)
-	dateRe   = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
-	timeRe   = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
+	// a text's look: font, size, then optional bold, strikethrough, list, and the alignment
+	textStyle = regexp.MustCompile(`^$|^(sans|serif|mono|hand) (s|m|l|xl|xxl)( b)?( s)?( l)? (left|center|right)$`)
+	dateRe    = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
+	timeRe    = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
 )
 
 // KCol is one kanban column; KItem is a small card inside it.
@@ -155,6 +158,7 @@ type Command struct {
 		Due     *string  `json:"due"`
 		Blocks  []*Block `json:"blocks"`
 		Gif     *string  `json:"gif"`
+		Style   *string  `json:"style"`
 	} `json:"data"`
 }
 
@@ -520,7 +524,11 @@ func (b *BoardState) apply(client string, m Command) bool {
 		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" {
 			return false
 		}
-		c.W, c.H = clampF(m.W, 40, 4000), clampF(m.H, 40, 4000)
+		min := 40.0
+		if c.Kind == "shape" && c.Shape == "text" {
+			min = 12 // a text box hugs one line of small type
+		}
+		c.W, c.H = clampF(m.W, min, 4000), clampF(m.H, min, 4000)
 		c.X, c.Y = m.X, m.Y
 	case "detach":
 		c.Comp = ""
@@ -561,6 +569,9 @@ func (b *BoardState) apply(client string, m Command) bool {
 		}
 		if m.Data.Gif != nil && (*m.Data.Gif == "" || allowedMedia(*m.Data.Gif)) && c.Kind == "" && c.Cols == nil && c.Image == "" {
 			c.Gif = *m.Data.Gif
+		}
+		if m.Data.Style != nil && c.Kind == "shape" && textStyle.MatchString(*m.Data.Style) {
+			c.Style = *m.Data.Style
 		}
 		if m.Data.Due != nil && (*m.Data.Due == "" || dateRe.MatchString(*m.Data.Due)) {
 			c.Due = *m.Data.Due

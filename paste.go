@@ -114,8 +114,11 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 			return nil
 		}
 		c.Shape = in.Shape
+		if textStyle.MatchString(in.Style) {
+			c.Style = in.Style
+		}
 		c.Color = clampInt(in.Color, 0, shapeColors-1)
-		c.W, c.H = clampF(in.W, 24, 3000), clampF(in.H, 24, 3000)
+		c.W, c.H = clampF(in.W, 12, 3000), clampF(in.H, 12, 3000)
 	case "section":
 		c.Title = cleanName(in.Title, "Bölüm")
 		c.Color = clampInt(in.Color, 0, colorCount-1)
