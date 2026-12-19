@@ -73,13 +73,8 @@
     <div class="presets"><button data-min="5">5</button><button data-min="15">15</button><button data-min="25">25</button><button data-min="45">45</button></div>
   </section>
   <section class="tpSec">
-    <div class="tpRow vol"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><input type="range" id="volume" min="0" max="100" aria-label="Ses düzeyi"></div>
-    <div class="tabs small"><button data-mtab="loops">Döngüler</button><button data-mtab="yt">YouTube</button></div>
-    <div id="mLoops" class="mLoops"></div>
-    <div id="mYt" hidden>
-      <div class="ytRow"><input id="ytUrl" type="url" placeholder="Playlist ya da video bağlantısı" aria-label="YouTube bağlantısı"><button id="ytGo" class="primary">Çal</button></div>
-      <div id="ytBox" class="ytBox"></div>
-    </div>
+    <div class="tpRow vol"><b class="tpLbl">Müzik</b><span class="grow"></span><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><input type="range" id="volume" min="0" max="100" aria-label="Ses düzeyi"></div>
+    <div id="mPlayer" class="mPlayer"></div>
   </section>
   <section class="tpSec" id="voteSec"></section>
 </div>

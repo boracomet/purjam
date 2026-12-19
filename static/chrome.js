@@ -26,7 +26,7 @@ const MENU = () => [
     ['Açık tema', (localStorage.theme || 'auto') === 'light' ? '✓' : '', () => setTheme('light')],
     ['Koyu tema', localStorage.theme === 'dark' ? '✓' : '', () => setTheme('dark')],
     ['Otomatik (sistem)', (localStorage.theme || 'auto') === 'auto' ? '✓' : '', () => setTheme('auto')],
-    ['Plak çalar', '', () => { M.tab = 'player'; localStorage.mtab = 'player'; $('#timerChip').click(); }],
+    ['Plak çalar', '', () => { $('#timerChip').click(); }],
     ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
   ]],
   ['Dışa aktar', [

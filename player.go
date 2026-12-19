@@ -28,6 +28,12 @@ type Player struct {
 	By      string    `json:"by,omitempty"` // who put it on
 }
 
+// The ready-made records every canvas has: tracks bundled with PurJam.
+var library = []*Record{
+	{ID: "lib-highball", Title: "Highball", Src: "/static/music/highball.mp3", Kind: "audio"},
+	{ID: "lib-jay", Title: "Jay", Src: "/static/music/jay.mp3", Kind: "audio"},
+}
+
 var ytID = regexp.MustCompile(`^[\w-]{6,64}$`)
 var audioExt = map[string]string{".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".oga": "audio/ogg", ".wav": "audio/wav", ".flac": "audio/flac", ".webm": "audio/webm", ".opus": "audio/ogg"}
 
@@ -73,6 +79,11 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 	}
 	p := b.Player
 	rec := func(id string) *Record {
+		for _, r := range library {
+			if r.ID == id {
+				return r
+			}
+		}
 		for _, r := range p.Records {
 			if r.ID == id {
 				return r
@@ -116,7 +127,7 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 		}
 		return true, true
 	case "playerPlay": // put a record on (or resume) from m.W seconds
-		if rec(m.ID) == nil {
+		if rec(m.ID) == nil || (m.Name != "" && m.Name != p.Cur) { // Name: "after this record" (it ended); a late duplicate is dropped
 			return true, false
 		}
 		p.Cur, p.Playing, p.Pos, p.At, p.By = m.ID, true, clampF(m.W, 0, 36000), nowMs(), peer.Name

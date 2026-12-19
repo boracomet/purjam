@@ -1,12 +1,18 @@
 // The turntable. One per canvas: whoever puts a record on, everyone on the
 // canvas hears it from the same second; each person can mute it on their own
-// side. Records are YouTube links or audio files uploaded to the canvas.
-// It lives in the music panel ("Plak" tab) and, if wanted, on the canvas.
+// side. Records are the ready-made tracks bundled with PurJam, or audio files
+// uploaded to the canvas. It lives in the music panel and, if wanted, on the canvas.
 
 const P = { el: null, ytFrame: null, playingKey: '', skew: 0, lastAt: 0, muted: localStorage.plMute === '1', shown: '' };
 const plState = () => S.board?.player || { records: [], cur: '', playing: false, pos: 0, at: 0 };
-const plRec = id => plState().records.find(r => r.id === id);
-const plHue = id => [...String(id)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 360, 7);
+// the ready-made records (the server has the same list)
+const PL_LIB = [
+  { id: 'lib-highball', title: 'Highball', artist: 'Lukrembo', src: '/static/music/highball.mp3', kind: 'audio', hue: 28 },
+  { id: 'lib-jay', title: 'Jay', artist: 'Lukrembo', src: '/static/music/jay.mp3', kind: 'audio', hue: 205 },
+];
+const plAll = () => [...PL_LIB, ...plState().records];
+const plRec = id => plAll().find(r => r.id === id);
+const plHue = id => plRec(id)?.hue ?? [...String(id)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 360, 7);
 // seconds into the record right now, by the server's clock
 const plPos = () => { const p = plState(); return p.playing ? p.pos + Math.max(0, (Date.now() + P.skew - p.at) / 1000) : p.pos; };
 
@@ -88,17 +94,18 @@ function plCrackle() {
 function plPlay(id, from = 0) { if (!id) return; const changing = id !== plState().cur; plSwap(changing); send({ type: 'playerPlay', id, w: from }); }
 function plToggle() {
   const p = plState();
-  if (!p.cur && p.records[0]) return plPlay(p.records[0].id);
+  if (!plRec(p.cur)) return plPlay(PL_LIB[0].id);
   if (p.playing) send({ type: 'playerStop', w: Math.round(plPos()) });
   else { if (P.muted) plMute(false); plPlay(p.cur, Math.round(p.pos)); }
 }
+// auto: the record ended here. Everyone listening sees it end, so the server
+// takes only the first "after this one" and ignores the rest.
 function plNext(auto) {
-  const p = plState(), i = p.records.findIndex(r => r.id === p.cur);
-  if (!p.records.length) return;
-  if (auto && p.records.length === 1) return plPlay(p.cur, 0);
-  plPlay(p.records[(i + 1) % p.records.length].id, 0);
+  const cur = plState().cur, all = plAll(), i = all.findIndex(r => r.id === cur), next = all[(i + 1) % all.length];
+  if (!auto) return plPlay(next.id, 0);
+  plSwap(true); send({ type: 'playerPlay', id: next.id, w: 0, name: cur });
 }
-function plPrev() { const p = plState(), i = p.records.findIndex(r => r.id === p.cur); if (p.records.length) plPlay(p.records[(i - 1 + p.records.length) % p.records.length].id, 0); }
+function plPrev() { const all = plAll(), i = all.findIndex(r => r.id === plState().cur); plPlay(all[(i - 1 + all.length) % all.length].id, 0); }
 function plMute(on) { P.muted = on; localStorage.plMute = on ? '1' : '0'; P.playingKey = 'x'; plSync(); toast(on ? 'Plak sende sessiz; takım dinlemeye devam ediyor' : 'Plağı yeniden duyuyorsun'); }
 // the record-change effect: the old disc slides off, a new one drops on, the needle crackles
 function plSwap(changing) {
@@ -119,13 +126,6 @@ async function plUpload(file) {
     send({ type: 'playerAdd', image: j.url, name: file.name.replace(/\.[^.]+$/, '') });
   } catch { toast('Yüklenemedi'); }
 }
-function plAddLink(url, name) {
-  url = url.trim();
-  if (!ytEmbed(url)) return toast('Geçerli bir YouTube video ya da playlist bağlantısı yapıştır');
-  send({ type: 'playerAdd', image: url, name: name || 'YouTube plağı' });
-  return true;
-}
-
 /* ---------- drawing ---------- */
 
 // The deck: wooden plinth, platter, the record with its label, the tonearm.
@@ -148,7 +148,7 @@ const PL_I = {
 };
 function plNowLine() {
   const p = plState(), r = plRec(p.cur);
-  if (!r) return 'Plak yok: aşağıdan bir tane ekle';
+  if (!r) return 'Bir plak seç, herkes birlikte dinlesin';
   return p.playing ? `${P.muted ? 'Sende sessiz · ' : ''}${esc(p.by || 'Biri')} çalıyor` : 'Durdu';
 }
 function plControls() {
@@ -161,16 +161,23 @@ function plControls() {
     <button class="icon${P.muted ? ' on' : ''}" data-pl="mute" aria-pressed="${P.muted}" title="${P.muted ? 'Sesi aç (sadece sende)' : 'Bende sustur (takım dinlemeye devam eder)'}" aria-label="Bende sustur">${P.muted ? PL_I.mute : PL_I.vol}</button>
   </div>`;
 }
+function plRowHTML(x, mine) {
+  const p = plState(), cur = x.id === p.cur, live = cur && p.playing;
+  return `<div class="plRec${cur ? ' cur' : ''}${live ? ' live' : ''}">
+    <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}"><i class="plMini" style="--lh:${plHue(x.id)}"></i>
+      <span class="plT"><b>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : 'Yüklenen dosya'))}</small></span>
+      ${live ? '<i class="plEq"><b></b><b></b><b></b></i>' : ''}</button>
+    ${mine ? `<button class="icon" data-pl="del" data-id="${esc(x.id)}" aria-label="${esc(x.title)} plağını kaldır" title="Kaldır">${I.x}</button>` : ''}</div>`;
+}
 function plPanelHTML() {
   const p = plState(), r = plRec(p.cur), onCanvas = S.board?.cards.some(c => c.kind === 'player');
   return `<div class="plTop">${ttHTML()}<div class="plNow"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small>${plControls()}</div></div>
-    <div class="plCrate">${p.records.map(x => `<div class="plRec${x.id === p.cur ? ' cur' : ''}">
-      <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="Bu plağı koy"><i class="plMini" style="--lh:${plHue(x.id)}"></i><span>${esc(x.title)}</span><small>${x.kind === 'yt' ? 'YouTube' : 'Dosya'}</small></button>
-      <button class="icon" data-pl="del" data-id="${esc(x.id)}" aria-label="${esc(x.title)} plağını kaldır" title="Kaldır">${I.x}</button></div>`).join('') || '<div class="mHint">Henüz plak yok. Bir YouTube bağlantısı yapıştır ya da kendi ses dosyanı yükle; canvastaki herkes aynı anda dinler.</div>'}</div>
-    <div class="plAdd"><input id="plUrl" type="url" placeholder="YouTube bağlantısı" aria-label="YouTube bağlantısı"><button data-pl="add" class="primary">Ekle</button></div>
-    <div class="plRow"><button data-pl="upload">Ses dosyası yükle</button><span class="grow"></span><button data-pl="card"${onCanvas ? ' disabled title="Canvasta zaten var"' : ''}>${onCanvas ? 'Canvasta' : 'Canvasa koy'}</button></div>
+    <div class="plHead">Hazır müzikler</div>
+    <div class="plCrate">${PL_LIB.map(x => plRowHTML(x)).join('')}</div>
+    ${p.records.length ? `<div class="plHead">Bu canvasın plakları</div><div class="plCrate">${p.records.map(x => plRowHTML(x, true)).join('')}</div>` : ''}
+    <div class="plRow"><button class="plGhost" data-pl="upload">${I.plus || '+'}<span>Dosya yükle</span></button><span class="grow"></span><button class="plGhost" data-pl="card"${onCanvas ? ' disabled' : ''}>${onCanvas ? 'Canvasta' : 'Canvasa koy'}</button></div>
     <input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac" hidden>
-    <div class="mHint plNote">Yalnızca dinleme hakkın olan müziği ekle. YouTube plakları YouTube'un kendi oynatıcısıyla çalar.</div>`;
+    <div class="plCredit">Müzik: Lukrembo · freetouse.com</div>`;
 }
 function plCardHTML(c) {
   const p = plState(), r = plRec(p.cur);
@@ -178,32 +185,16 @@ function plCardHTML(c) {
 }
 function plPaint() {
   const box = $('#mPlayer');
-  if (box && !box.hidden) {
-    const typing = document.activeElement?.id === 'plUrl' ? $('#plUrl').value : null;
-    box.innerHTML = plPanelHTML();
-    if (typing != null) { $('#plUrl').value = typing; $('#plUrl').focus(); }
-  }
+  if (box && !$('#timerPop').hidden) box.innerHTML = plPanelHTML();
   for (const c of S.board?.cards || []) if (c.kind === 'player') { const el = cardEls.get(c.id); if (el) el.innerHTML = plCardHTML(c); }
   $('#timerChip')?.classList.toggle('vinyl', !!(plState().playing && !P.muted));
 }
 
 /* ---------- wiring ---------- */
 
-// the "Plak" tab in the music panel
-(function () {
-  const tabs = $('#timerPop .tabs.small');
-  if (!tabs || $('#mPlayer')) return;
-  tabs.insertAdjacentHTML('afterbegin', '<button data-mtab="player">Plak</button>');
-  $('#mLoops').insertAdjacentHTML('beforebegin', '<div id="mPlayer" class="mPlayer" hidden></div>');
-  if (!localStorage.mtab) M.tab = 'player';
-})();
+// the music panel shows the turntable whenever it opens
 const _renderLoops = renderLoops;
-renderLoops = function () {
-  _renderLoops();
-  $$('[data-mtab]').forEach(b => b.classList.toggle('on', b.dataset.mtab === M.tab));
-  $('#mPlayer').hidden = M.tab !== 'player';
-  if (M.tab === 'player') { $('#mLoops').hidden = true; $('#mYt').hidden = true; plPaint(); }
-};
+renderLoops = function () { _renderLoops(); plPaint(); };
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pl]'); if (!b) return;
@@ -215,12 +206,10 @@ document.addEventListener('click', e => {
   else if (a === 'mute') plMute(!P.muted);
   else if (a === 'pick') plPlay(b.dataset.id, 0);
   else if (a === 'del') send({ type: 'playerDel', id: b.dataset.id });
-  else if (a === 'add') { if (plAddLink($('#plUrl').value)) $('#plUrl').value = ''; }
   else if (a === 'upload') $('#plFile').click();
   else if (a === 'card') { const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 120) }); toast('Plak çalar canvasta'); }
 });
 document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard [data-pl]')) e.stopPropagation(); }, true);
-document.addEventListener('keydown', e => { if (e.target.id === 'plUrl' && e.key === 'Enter') { e.preventDefault(); $('[data-pl="add"]')?.click(); } });
 document.addEventListener('change', e => { if (e.target.id === 'plFile' && e.target.files[0]) { plUpload(e.target.files[0]); e.target.value = ''; } });
 
 // the deck on the canvas draws itself; every board update re-syncs the sound

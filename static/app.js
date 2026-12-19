@@ -1878,17 +1878,7 @@ async function loadSounds() {
   if (!M.list) { try { M.list = await (await fetch('/api/sounds')).json(); } catch { M.list = []; } }
   renderLoops();
 }
-function renderLoops() {
-  $$('[data-mtab]').forEach(b => b.classList.toggle('on', b.dataset.mtab === M.tab));
-  $('#mLoops').hidden = M.tab !== 'loops'; $('#mYt').hidden = M.tab !== 'yt';
-  const box = $('#mLoops');
-  const on = url => M.audio[url] && !M.audio[url].paused;
-  box.innerHTML = !M.list?.length
-    ? `<div class="mHint">Henüz döngü yok. Yağmur, lofi, beyaz gürültü gibi ses dosyalarını (mp3, ogg, m4a, wav) sunucudaki <code>sounds</code> klasörüne koy; burada listelenir ve döngüde çalar. Birkaçını aynı anda açıp karıştırabilirsin.</div>`
-    : M.list.map(s => `<div class="loop${on(s.url) ? ' on' : ''}"><button class="lp" data-loop="${esc(s.url)}" aria-label="${esc(s.name)} çal/durdur">${on(s.url) ? I.pause : I.play}</button><span>${esc(s.name)}</span><input type="range" min="0" max="100" value="${M.playing[s.url] ?? 70}" data-lvol="${esc(s.url)}" aria-label="${esc(s.name)} ses düzeyi"></div>`).join('');
-  if (M.yt && !$('#ytUrl').value) $('#ytUrl').value = M.yt;
-  musicChip();
-}
+function renderLoops() { musicChip(); }
 const loopVol = url => (M.vol / 100) * ((M.playing[url] ?? 70) / 100);
 function toggleLoop(url) {
   let a = M.audio[url];
@@ -1898,11 +1888,8 @@ function toggleLoop(url) {
   localStorage.loops = JSON.stringify(M.playing);
   renderLoops();
 }
-function musicChip() { $('#timerChip').classList.toggle('music', Object.values(M.audio).some(a => !a.paused) || !!$('#ytBox iframe')); }
-$('#mLoops').addEventListener('click', e => { const b = e.target.closest('[data-loop]'); if (b) toggleLoop(b.dataset.loop); });
-$('#mLoops').addEventListener('input', e => { const u = e.target.dataset.lvol; if (!u) return; M.playing[u] = +e.target.value; localStorage.loops = JSON.stringify(M.playing); if (M.audio[u]) M.audio[u].volume = loopVol(u); });
+function musicChip() { $('#timerChip').classList.toggle('music', Object.values(M.audio).some(a => !a.paused) || false); }
 $('#volume').addEventListener('input', e => { M.vol = +e.target.value; localStorage.vol = M.vol; for (const [u, a] of Object.entries(M.audio)) a.volume = loopVol(u); });
-$('#timerPop').addEventListener('click', e => { const b = e.target.closest('[data-mtab]'); if (b) { M.tab = b.dataset.mtab; localStorage.mtab = M.tab; renderLoops(); } });
 function ytEmbed(url) {
   try {
     const u = new URL(url.trim());
@@ -1915,15 +1902,6 @@ function ytEmbed(url) {
   } catch {}
   return null;
 }
-$('#ytGo').onclick = () => {
-  const src = ytEmbed($('#ytUrl').value);
-  if (!src) { $('#ytBox').innerHTML = '<div class="mHint">Geçerli bir YouTube video ya da playlist bağlantısı yapıştır.</div>'; return; }
-  M.yt = $('#ytUrl').value.trim(); localStorage.yt = M.yt;
-  $('#ytBox').innerHTML = `<iframe src="${esc(src)}" title="YouTube oynatıcı" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="mHint">Panel kapanınca da çalmaya devam eder. <button id="ytStop" style="padding:0;color:var(--accent)">Oynatıcıyı kapat</button></div>`;
-  musicChip();
-};
-$('#ytUrl').addEventListener('keydown', e => { if (e.key === 'Enter') $('#ytGo').click(); });
-$('#ytBox').addEventListener('click', e => { if (e.target.id === 'ytStop') { $('#ytBox').innerHTML = ''; musicChip(); } });
 
 /* ---------- brain dump, name, help ---------- */
 
