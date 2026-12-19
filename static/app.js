@@ -411,7 +411,7 @@ function paintCard(el, c, lockedBy, handles, routeIdx) {
   if (c.kind === 'pin') { el.innerHTML = pinCardHTML(c); return; }
   if (c.kind === 'section') { el.innerHTML = `<div class="secTitle" title="Çift tıkla: adını değiştir">${esc(c.title)}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`; return; }
   if (c.kind === 'shape') { el.innerHTML = shapeHTML(c, handles); return; }
-  if (c.kind === 'doc') { el.innerHTML = docHTML(c, lockedBy) + (handles ? ['w', 'e', 's', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''); return; }
+  if (c.kind === 'doc') { el.innerHTML = docHTML(c, lockedBy) + (handles ? ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''); return; }
   if (c.cols) { renderKanban(el, c, lockedBy); return; }
   if (c.kind === 'calendar') { renderCalendar(el, c, lockedBy); return; }
   if (c.image) {
@@ -441,6 +441,7 @@ function paintCard(el, c, lockedBy, handles, routeIdx) {
 /* ---------- editor (pursae edit card) ---------- */
 
 let edState = null;
+const CLOCK_ICO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M10 3h4"/></svg>';
 function renderEditor() {
   const ov = $('#editor');
   const c = S.editing && card(S.editing);
@@ -456,7 +457,7 @@ function renderEditor() {
     <div class="eGif"></div>
     <div class="eBodyWrap"></div>
     <div class="eMeta"><button class="gifPick" data-a="gif" title="GIF ekle">GIF</button><span class="enLbl">Enerji</span>${[1, 2, 3].map(e => `<button class="en" data-energy="${e}" title="${ENERGY[e]} enerji">${'⚡'.repeat(e)}</button>`).join('')}
-      <span class="grow"></span><label title="Son tarih: takvim planlayıcıda da görünür">📅 <input type="date" class="eDue" value="${c.due || ''}" aria-label="Son tarih"></label><label>⏱ <input type="number" class="eMin" min="0" max="600" step="5" placeholder="dk" value="${c.minutes || ''}" aria-label="Tahmini süre (dakika)"></label></div>
+      <span class="grow"></span><label class="mChip" title="Son tarih: takvim planlayıcıda da görünür">${I.cal}<input type="date" class="eDue" value="${c.due || ''}" aria-label="Son tarih"></label><label class="mChip" title="Tahmini süre (dakika)">${I.clock || CLOCK_ICO}<input type="number" class="eMin" min="0" max="600" step="5" placeholder="dk" value="${c.minutes || ''}" aria-label="Tahmini süre (dakika)"></label></div>
     <div class="eFoot"></div></div>`;
   buildBody(c); buildFoot(); syncEditor(c); editorGif(c);
   const t = $('.eTitle', ov);
@@ -1071,10 +1072,10 @@ stage.addEventListener('pointermove', e => {
     const ratio = R.ow / R.oh, west = R.corner.includes('w'), north = R.corner.includes('n');
     if (card(R.id)?.kind === 'doc') { // specs: sides change the width, the bottom the (minimum) height
       const dy = (e.clientY - R.sy) / S.view.z;
-      if (R.corner !== 's') R.w = Math.round(Math.max(200, R.ow + (west ? -dx : dx)));
-      if (R.corner.includes('s')) R.h = Math.round(Math.max(160, R.oh + dy));
-      R.x = Math.round(west ? R.ox + R.ow - R.w : R.ox); R.y = R.oy;
-      const el = cardEls.get(R.id); el.style.left = R.x + 'px'; el.style.setProperty('--w', R.w); el.style.setProperty('--h', R.h);
+      if (/[we]/.test(R.corner)) R.w = Math.round(Math.max(200, R.ow + (west ? -dx : dx)));
+      if (/[ns]/.test(R.corner)) R.h = Math.round(Math.max(160, R.oh + (north ? -dy : dy)));
+      R.x = Math.round(west ? R.ox + R.ow - R.w : R.ox); R.y = Math.round(north ? R.oy + R.oh - R.h : R.oy);
+      const el = cardEls.get(R.id); el.style.top = R.y + 'px'; el.style.left = R.x + 'px'; el.style.setProperty('--w', R.w); el.style.setProperty('--h', R.h);
       renderLinks(); return;
     }
     if (card(R.id)?.kind === 'section') { // sections resize freely

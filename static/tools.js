@@ -20,7 +20,7 @@ function penDown(e) {
   stage.setPointerCapture?.(e.pointerId);
   const svg = $('#penLive');
   svg.innerHTML = `<path stroke="${PEN_COLORS[S.pen.color][1]}" stroke-width="${PEN_SIZES[S.pen.size] * S.view.z}"${S.pen.size === 3 ? ' stroke-opacity=".45"' : ''}/>`;
-  svg.hidden = false;
+  svg.removeAttribute('hidden'); // an <svg> has no .hidden property
   stroke = { id: e.pointerId, pts: [[e.clientX, e.clientY]] };
 }
 function smooth(pts) { // quadratic curves through the midpoints: soft lines, few points
@@ -50,8 +50,15 @@ addEventListener('pointerup', e => {
   const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
   const w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
   const rel = pts.map(([x, y]) => [+(x - x0).toFixed(1), +(y - y0).toFixed(1)]);
+  const before = S.board.cards.filter(c => c.kind === 'draw').length, t0 = performance.now();
   send({ type: 'draw', name: smooth(rel), x: Math.round(x0 * 10) / 10, y: Math.round(y0 * 10) / 10, w: Math.ceil(w), h: Math.ceil(h), color: S.pen.color, index: S.pen.size });
-  setTimeout(() => { $('#penLive').hidden = true; $('#penLive').innerHTML = ''; }, 120);
+  // keep the live stroke until the saved drawing is on the canvas (no flicker on slow links)
+  const done = () => {
+    if (stroke) return; // a new stroke has started and owns the layer
+    if (S.board.cards.filter(c => c.kind === 'draw').length > before || performance.now() - t0 > 3000) { $('#penLive').setAttribute('hidden', ''); $('#penLive').innerHTML = ''; }
+    else requestAnimationFrame(done);
+  };
+  requestAnimationFrame(done);
 });
 stage.addEventListener('pointerdown', penDown, true);
 

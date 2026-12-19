@@ -1208,3 +1208,59 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .card.doc .docBody blockquote { font-size: 17px; margin: 8px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--dim); }
 .card.doc .docBody table { width: auto; font-size: 17px; border-collapse: collapse; margin: 6px 0; }
 .card.doc .docBody th, .card.doc .docBody td { padding: 10px 14px; min-width: 150px; text-align: left; border: 1px solid var(--border); }
+
+/* Spec selection, 1:1 with FigJam: a blue line around the page (not the frame)
+   and white square handles on its four corners; the edges resize too.
+   Line and handles keep one size on screen at any zoom. */
+.card.doc { --hh: calc(30px / max(var(--z), .7)); --px: calc(1px / max(var(--z), .25)); }
+.card.doc.sel::after { content: ''; position: absolute; left: 6px; right: 6px; top: var(--hh); bottom: 6px; border: calc(2 * var(--px)) solid var(--accent); border-radius: 2px; pointer-events: none; z-index: 1; }
+.card.doc .handle { width: calc(14 * var(--px)); height: calc(14 * var(--px)); margin: 0; border: calc(2 * var(--px)) solid var(--accent); border-radius: calc(3.5 * var(--px)); background: #fff; z-index: 2; transform: translate(-50%, -50%); }
+.card.doc .handle.nw { left: 6px; top: var(--hh); right: auto; bottom: auto; cursor: nwse-resize; }
+.card.doc .handle.ne { left: calc(100% - 6px); top: var(--hh); right: auto; bottom: auto; cursor: nesw-resize; }
+.card.doc .handle.sw { left: 6px; top: calc(100% - 6px); right: auto; bottom: auto; cursor: nesw-resize; }
+.card.doc .handle.se { left: calc(100% - 6px); top: calc(100% - 6px); right: auto; bottom: auto; cursor: nwse-resize; }
+/* the edges: invisible strips along the blue line */
+.card.doc .handle.n, .card.doc .handle.s, .card.doc .handle.w, .card.doc .handle.e { background: transparent; border: 0; border-radius: 0; transform: none; z-index: 1; margin: 0; }
+.card.doc .handle.n, .card.doc .handle.s { left: 14px; right: 14px; width: auto; height: calc(10 * var(--px)); cursor: ns-resize; }
+.card.doc .handle.n { top: calc(var(--hh) - 5 * var(--px)); bottom: auto; } .card.doc .handle.s { top: auto; bottom: calc(6px - 5 * var(--px)); }
+.card.doc .handle.w, .card.doc .handle.e { top: calc(var(--hh) + 8px); bottom: 14px; height: auto; width: calc(10 * var(--px)); cursor: ew-resize; }
+.card.doc .handle.w { left: calc(6px - 5 * var(--px)); right: auto; } .card.doc .handle.e { left: auto; right: calc(6px - 5 * var(--px)); }
+
+/* pen colors and sizes: the swatch sits in the middle of its square */
+.penPop { gap: 4px; padding: 8px; }
+.penPop button { padding: 0 !important; width: 32px; height: 32px; min-width: 32px; display: grid; place-items: center; border-radius: 8px; }
+.penPop .pc i { width: 20px; height: 20px; }
+/* "+" is a plain plus like the other tools, no gray circle */
+.toolbar .plusBtn { border-radius: 8px; background: transparent; margin-left: 0; }
+.toolbar .plusBtn:hover { background: var(--hover); }
+.toolbar .plusBtn.on { background: var(--accent-soft); color: var(--accent); }
+.toolbar .plusBtn svg { width: 22px; height: 22px; stroke-width: 1.5; }
+/* pen like FigJam's: white body, only the tip takes the color */
+.penBand { display: none; }
+.penBody { fill: #fff; stroke: #cfcfcf; }
+.penShine { stroke: #efefef; }
+
+/* Note editor: calm fields, a thin focus line that is never cut off */
+.editNote .eTitle, .editNote textarea, .editNote .tText, .editNote .eMeta input { border: 0 !important; outline: none !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06) !important; background: rgba(255,255,255,.5) !important; transition: box-shadow .12s, background .12s; }
+.editNote .eTitle:hover, .editNote textarea:hover, .editNote .tText:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12) !important; }
+.editNote .eTitle:focus, .editNote textarea:focus, .editNote .tText:focus, .editNote .eMeta input:focus { background: rgba(255,255,255,.85) !important; box-shadow: inset 0 0 0 1.5px var(--accent) !important; }
+.editNote .eTitle { border-radius: 8px !important; }
+.editNote .tText { border-radius: 7px !important; }
+/* the bottom row: GIF, date and minutes as one row of equal chips */
+.eMeta { gap: 8px; align-items: center; }
+.eMeta .gifPick { height: 32px; padding: 0 10px; border-radius: 8px; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); font: 700 11.5px/1 var(--font, system-ui), sans-serif; letter-spacing: .02em; }
+.eMeta .gifPick:hover { background: rgba(255,255,255,.8); }
+.eMeta .mChip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 9px; border-radius: 8px; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); color: var(--ink); }
+.eMeta .mChip:focus-within { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.eMeta .mChip svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .65; }
+.eMeta .mChip input { background: transparent !important; box-shadow: none !important; height: 30px; padding: 0 6px !important; font: inherit; font-size: 13px !important; color: var(--ink); }
+.eMeta .mChip input[type=date] { width: 128px; }
+.eMeta .mChip input[type=number] { width: 52px !important; }
+/* a card being edited or selected: one thin line, like FigJam */
+.card.sel, .card.editing { outline: 1.5px solid var(--accent) !important; outline-offset: 1px !important; }
+.penArt { width: 30px !important; height: 50px !important; transform: translateY(8px); }
+.penTool:hover .penArt { transform: translateY(4px); }
+.penTool.on .penArt { transform: translateY(1px); }
+.penBody { stroke: #d2d2d2; stroke-width: 1.1 !important; }
+.penBody { stroke: #b5b5b5; } .penCone { stroke: none; }
+[data-theme="dark"] .penBody { stroke: #8a8a8a; }
