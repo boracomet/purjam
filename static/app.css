@@ -27,7 +27,7 @@
 :root[data-theme="dark"] {
   --bg: #1e1e1e; --dot: #3b3b3b; --panel: #2c2c2c; --txt: #f2f2f2; --dim: #a3a3a3; --icon: #c8c8c8;
   --border: rgba(255, 255, 255, .09); --hover: rgba(255, 255, 255, .07);
-  --accent: #8dbdff; --accent-soft: rgba(141, 189, 255, .14); --on-accent: #0f1b2c;
+  --accent: #0d99ff; --accent-soft: rgba(13, 153, 255, .18); --on-accent: #ffffff; /* FigJam: the same blue, white on it */
   --shadow: 0 0 .5px rgba(0,0,0,.6), 0 3px 10px rgba(0,0,0,.4);
   --shadow-lg: 0 0 .5px rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.5);
   color-scheme: dark;
@@ -1450,3 +1450,24 @@ body.tool-text #stage { cursor: text; }
 .amPanel::before { content: ''; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; } /* a bridge so the pointer can cross the gap */
 .amSub:hover > .amPanel, .amSub:focus-within > .amPanel { opacity: 1; visibility: visible; transform: none; transition: opacity .12s ease, transform .12s ease, visibility 0s; }
 .appMenu .amSep { border-top: 1px solid rgba(255,255,255,.12); margin: 6px 2px; }
+
+/* bottom bar back to its earlier size: 40px buttons; the new icons fit inside */
+.toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool) { width: 40px; height: 40px; border-radius: 8px; }
+.toolbar > button svg { width: 22px; height: 22px; }
+.toolbar .stickyTool { width: 44px; height: 40px; overflow: hidden; }
+.stickyArt { width: 40px !important; height: 36px !important; transform: translateY(7px); }
+.stickyTool:hover .stickyArt, .stickyTool.on .stickyArt { transform: translateY(3px); }
+.toolbar .shapeTool { width: 44px; height: 40px; }
+.shapeArt { width: 32px !important; height: 30px !important; stroke-width: 2 !important; }
+.shapeTool:hover .shapeArt, .shapeTool.on .shapeArt { transform: translateY(-2px); }
+.shapeBar { bottom: 72px; }
+.shapePop { bottom: 136px !important; }
+
+/* dark mode, as FigJam: the blue stays #0d99ff with white on it */
+[data-theme="dark"] { --accent: #0d99ff; --accent-soft: rgba(13, 153, 255, .18); --on-accent: #ffffff; }
+/* notes stay light paper in dark mode: their checkboxes too */
+.card.stickyNote { color-scheme: light; }
+/* the share dialog is one panel, with no gap showing the canvas through it */
+.peoplePop.sharePop { gap: 0 !important; background: var(--panel); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.peoplePop.sharePop .shCard { border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+.peoplePop.sharePop .shMore { border-top: 1px solid var(--border); }
