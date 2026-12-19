@@ -1117,3 +1117,11 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 /* connectors sit above sections, below every other card */
 #links { z-index: 1; }
 .card.section { z-index: 0 !important; }
+
+/* bottom right: − / + pill and "?" share one height, radius and shadow */
+.bottom-right.zoom { height: 40px; padding: 0; gap: 0; border-radius: 12px; overflow: hidden; }
+.zoom #zoomOut, .zoom #zoomIn { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.zoom #zoomIn { box-shadow: inset 1px 0 0 var(--border); }
+.zoom #zoomOut:hover, .zoom #zoomIn:hover { background: var(--hover); color: var(--txt); }
+.pill.bottom-help#helpBtn { width: 40px; height: 40px; min-width: 40px; padding: 0; border: 0; border-radius: 12px; box-shadow: var(--shadow); background: var(--panel); }
+.pill.bottom-help#helpBtn:hover { background: var(--hover); color: var(--txt); }
