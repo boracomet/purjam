@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PurJam</title>
-<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+<link rel="alternate icon" href="/static/favicon.ico">
+<link rel="apple-touch-icon" href="/static/favicon-180.png">
 <script>(function(){var t=localStorage.theme||'auto';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t})()</script>
 <link rel="stylesheet" href="/static/app.css">
 </head>
@@ -26,7 +29,7 @@
 
 <!-- top left: like FigJam's file pill -->
 <header class="pill top-left">
-  <button class="appMark" id="appMenuBtn" title="PurJam menüsü" aria-label="PurJam menüsü" aria-haspopup="true" aria-expanded="false"><img class="logo" src="/static/logo.svg" alt="PurJam"><svg class="chev" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg></button>
+  <button class="appMark" id="appMenuBtn" title="PurJam menüsü" aria-label="PurJam menüsü" aria-haspopup="true" aria-expanded="false"><svg class="logo mono" viewBox="5 3 54 58" aria-hidden="true"><path d="M22 5h8v17H13v-8a9 9 0 0 1 9-9z" fill="currentColor"/><rect x="13" y="23.5" width="17" height="17" fill="currentColor"/><path d="M13 42h17v8.5a8.5 8.5 0 0 1-17 0z" fill="currentColor"/><path d="M31.5 5H34a17 17 0 0 1 17 17h-7.55a5.5 5.5 0 0 0-10.9 0H31.5z" fill="currentColor"/><path d="M31.5 23.5h1.05a5.5 5.5 0 0 0 10.9 0H51a17 17 0 0 1-17 17h-2.5z" fill="currentColor"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg></button>
   <button class="fileName" id="canvasTitle" title="Canvas adını değiştir">PurJam</button>
   <span id="status" class="status" title="Bağlanıyor"></span>
   <span class="tlSep"></span>

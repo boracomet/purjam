@@ -1264,3 +1264,6 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .penBody { stroke: #d2d2d2; stroke-width: 1.1 !important; }
 .penBody { stroke: #b5b5b5; } .penCone { stroke: none; }
 [data-theme="dark"] .penBody { stroke: #8a8a8a; }
+
+/* top-left menu mark: the logo in one color, like Figma's file menu */
+.appMark svg.logo.mono { width: 18px; height: 19px; fill: currentColor; stroke: none; color: var(--txt); display: block; }

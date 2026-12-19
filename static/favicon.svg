@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 3 54 58" role="img" aria-label="PurJam">
+  <title>PurJam</title>
+  <!-- A "P": a stem of three pieces and a round bowl of two with an open counter.
+       The small gaps keep the pieces apart, also in the one-color version. -->
+  <path d="M22 5h8v17H13v-8a9 9 0 0 1 9-9z" fill="#2f80ff"/>
+  <rect x="13" y="23.5" width="17" height="17" fill="#1fc37a"/>
+  <path d="M13 42h17v8.5a8.5 8.5 0 0 1-17 0z" fill="#ff5fb0"/>
+  <path d="M31.5 5H34a17 17 0 0 1 17 17h-7.55a5.5 5.5 0 0 0-10.9 0H31.5z" fill="#ff8a1f"/>
+  <path d="M31.5 23.5h1.05a5.5 5.5 0 0 0 10.9 0H51a17 17 0 0 1-17 17h-2.5z" fill="#ff4d4d"/>
+</svg>
