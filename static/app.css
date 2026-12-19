@@ -1299,3 +1299,7 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .ptActs svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 /* top-left mark: the logo as outlines in one color, like FigJam's menu mark */
 .appMark svg.logo.mono { width: 15px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linejoin: round; color: var(--txt); }
+
+/* Calm mode softens notes, but ink keeps the color you picked: the saved
+   drawing must look exactly like the live stroke did. */
+body.calm .card.drawCard, body.calm .card.pinCard { filter: none; }
