@@ -150,7 +150,7 @@ func publish(id, canvas string, m Command) {
 	// Canvas commands act on the canvas this tab is on, which it was let into.
 	switch m.Type {
 	case "canvasCreate":
-		if uid == "" {
+		if isGuest(uid) {
 			sendTo(id, marshal(map[string]string{"denied": m.Type}))
 			return
 		}
@@ -204,7 +204,7 @@ func publish(id, canvas string, m Command) {
 		broadcastList()
 		return
 	case "canvasLeave": // a member takes a shared canvas out of their list
-		if owner || uid == "" {
+		if owner || isGuest(uid) {
 			return
 		}
 		delete(cv.Members, uid)
@@ -249,7 +249,7 @@ func publish(id, canvas string, m Command) {
 		hub.Unlock()
 		for _, c := range here {
 			to := ""
-			if c.uid != "" {
+			if !isGuest(c.uid) {
 				to = homeCanvas(c.uid).ID
 			}
 			select {
@@ -353,7 +353,7 @@ func boardSocket(c *gin.Context) {
 	conn.SetReadLimit(1 << 20)
 	id := randomID()
 	user := currentUser(c)
-	uid := ""
+	uid := guestID(c)
 	if user != nil {
 		uid = user.ID
 	}
@@ -361,7 +361,7 @@ func boardSocket(c *gin.Context) {
 	mu.Lock()
 	cv := findCanvas(c.Query("canvas"))
 	if cv == nil || roleOf(cv, uid) == "" {
-		if uid == "" { // a guest needs a link to a canvas that lets guests in
+		if isGuest(uid) { // a guest needs a link to a canvas that lets guests in
 			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil})
 			mu.Unlock()
 			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
@@ -386,9 +386,13 @@ func boardSocket(c *gin.Context) {
 		scheduleSave()
 	}
 	canvas, role := cv.ID, roleOf(cv, uid)
-	extra := ""
+	extra := trialInfo(cv, uid)
+	if extra != "" && cv.Expires != 0 {
+		cv.Expires = 0 // its guest is back: it stays while open
+		scheduleSave()
+	}
 	if role == roleOwner {
-		extra = `,"access":` + string(marshal(accessInfo(cv)))
+		extra += `,"access":` + string(marshal(accessInfo(cv)))
 	}
 	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","role":"` + role + `"` + extra + `,"board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
 	cl := &client{send: make(chan []byte, 64), canvas: canvas, uid: uid, role: role}
@@ -487,7 +491,7 @@ func kickGuests(cv *Canvas) {
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
-		if c.canvas != cv.ID || c.uid != "" {
+		if c.canvas != cv.ID || !isGuest(c.uid) || c.uid == cv.Owner {
 			continue
 		}
 		if cv.Guests == "off" {

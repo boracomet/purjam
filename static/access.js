@@ -25,6 +25,8 @@ onMessage = function (m) {
   if (m.role) { const was = S.role; S.role = m.role; if (was !== m.role) { applyRole(); if (S.board && was && m.role !== was) toast(m.role === 'view' ? 'Artık bu canvası yalnızca görüntüleyebilirsin' : 'Artık bu canvası düzenleyebilirsin'); } }
   if ('access' in m || m.role) { S.access = m.access || null; if (!$('#peoplePop').hidden) renderPeople(); }
   if (m.denied) { deniedToast(m.denied); return; }
+  if (m.board && m.role) { S.trial = m.trial || null; trialBar(); }
+  if (m.gone && m.why === 'expired') { trialGone(); return; }
   if (m.gone) {
     if (m.why === 'removed') toast('Canvas sahibi seni bu canvastan çıkardı');
     if (m.why === 'left') toast('Canvas listenden çıkarıldı');
@@ -47,7 +49,29 @@ function noAccessScreen(known) {
   const next = encodeURIComponent('/' + location.hash);
   modal(`<h2>${known ? 'Bu canvas için giriş yapman gerekiyor' : 'Canvas bulunamadı'}</h2>
     <p>${known ? 'Canvasın sahibi misafirlere kapattı. Hesabınla giriş yap ya da hesap aç; sahibi seni ekleyince canvas listende görünür.' : 'Bağlantı yanlış olabilir ya da canvas silinmiş.'}</p>
-    <div class="mFoot"><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><span class="grow"></span><a class="mBtn" href="/login?next=${next}">Giriş yap</a><a class="mBtn primary" href="/signup?next=${next}">Hesap aç</a></div>`, null, { required: true });
+    <div class="mFoot"><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><a class="mBtn plain" href="/try">Hesapsız dene</a><span class="grow"></span><a class="mBtn" href="/login?next=${next}">Giriş yap</a><a class="mBtn primary" href="/signup?next=${next}">Hesap aç</a></div>`, null, { required: true });
+}
+
+/* --- a trial canvas: someone without an account trying PurJam --- */
+function trialBar() {
+  let bar = $('#trialBar');
+  if (!S.trial || S.user) { bar?.remove(); return; }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'trialBar'; bar.className = 'trialBar'; bar.setAttribute('role', 'status');
+    document.body.appendChild(bar);
+  }
+  const next = encodeURIComponent('/app' + location.hash);
+  bar.innerHTML = `<span class="tbDot" aria-hidden="true"></span>
+    <span class="tbTxt"><b>Bu canvası korumak için üye ol.</b> <span>Üye olmazsan çıktıktan 1 saat sonra silinir.</span></span>
+    <a class="tbBtn" href="/login?next=${next}">Giriş yap</a><a class="tbBtn primary" href="/signup?next=${next}">Üye ol</a>`;
+}
+function trialGone() {
+  S.locked = 'noaccess'; S.board = null; clearCards(); S.trial = null; trialBar();
+  S.ws?.close();
+  modal(`<h2>Deneme canvası silindi</h2>
+    <p>Üye olmadan açılan canvaslar çıktıktan 1 saat sonra silinir. Yeniden deneyebilir ya da üye olup canvaslarını saklayabilirsin.</p>
+    <div class="mFoot"><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><span class="grow"></span><a class="mBtn" href="/try">Yeniden dene</a><a class="mBtn primary" href="/signup">Üye ol</a></div>`, null, { required: true });
 }
 
 // Signing in from inside the app reconnects, so the role and the list are the account's.

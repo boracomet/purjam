@@ -38,6 +38,7 @@ func main() {
 	loadGifs()
 	loadPublishes()
 	startBackups()
+	go sweepTrials()
 
 	if os.Getenv("GIN_MODE") == "" {
 		gin.SetMode(gin.ReleaseMode)
@@ -69,6 +70,7 @@ func main() {
 		c.Data(http.StatusOK, "text/html; charset=utf-8", landing)
 	})
 	r.GET("/app", app)
+	r.GET("/try", startTrial)
 	r.GET("/welcome", func(c *gin.Context) {
 		page, err := fs.ReadFile(static, "landing.html")
 		if err != nil {

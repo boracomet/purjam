@@ -1910,3 +1910,22 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .top-left.open .fileName .titleEdit { display: block; width: 100%; max-width: none; height: 36px; margin: 0; padding: 0 8px; box-sizing: border-box;
   font: 600 15px/1 inherit; font-family: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 6px; outline: none; }
 .top-left.open .fileName .titleEdit::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--txt); }
+
+/* trial canvas: a quiet reminder at the top, between the two corner bars */
+.trialBar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; max-width: min(620px, calc(100vw - 24px));
+  height: 44px; padding: 0 6px 0 14px; border-radius: 12px; background: var(--panel); color: var(--txt); font-size: 13px; box-shadow: 0 0 0 1px var(--border), 0 2px 8px rgba(0,0,0,.08); }
+.trialBar .tbDot { width: 8px; height: 8px; border-radius: 50%; background: #f5a524; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, #f5a524 25%, transparent); }
+.trialBar .tbTxt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trialBar .tbTxt b { font-weight: 600; }
+.trialBar .tbTxt span { color: var(--dim); }
+.trialBar .tbBtn { flex: none; height: 32px; padding: 0 12px; display: grid; place-items: center; border-radius: 8px; font-weight: 500; color: var(--txt); text-decoration: none; }
+.trialBar .tbBtn:hover { background: var(--hover); }
+.trialBar .tbBtn.primary { background: var(--accent); color: #fff; }
+.trialBar .tbBtn.primary:hover { filter: brightness(.95); background: var(--accent); }
+@media (max-width: 1180px) { .trialBar { top: 64px; right: 12px; left: auto; transform: none; height: auto; min-height: 44px; padding: 6px 6px 6px 14px; max-width: min(560px, calc(100vw - 276px)); }
+  .trialBar .tbTxt { white-space: normal; line-height: 17px; } }
+@media (max-width: 560px) { .trialBar .tbTxt span { display: none; } }
+/* comment preview: the avatar sits level with the name row */
+.pinPeek { align-items: start; }
+.pinPeek .pkAv { align-self: start; }
+.pinPeek .pkBody { padding: 8px 0 10px; }

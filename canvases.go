@@ -27,6 +27,7 @@ type Canvas struct {
 	Members  map[string]string   `json:"members,omitempty"`
 	LinkRole string              `json:"linkRole,omitempty"`
 	Guests   string              `json:"guests,omitempty"`
+	Expires  int64               `json:"expires,omitempty"` // a trial canvas: deleted after this (ms)
 	Board    *BoardState         `json:"board"`
 	undo     map[string]*history // per tab, not saved
 }
@@ -75,7 +76,10 @@ func cleanRole(r string) string {
 // when it may not enter. A signed-in newcomer gets LinkRole: anyone with the
 // link may come in, like FigJam's "anyone with the link". Called with mu held.
 func roleOf(c *Canvas, uid string) string {
-	if uid != "" {
+	if strings.HasPrefix(uid, "g:") && c.Owner == uid {
+		return roleOwner // a guest's own trial canvas
+	}
+	if !isGuest(uid) {
 		if c.Owner == uid {
 			return roleOwner
 		}
@@ -101,6 +105,9 @@ func visible(c *Canvas, uid string) bool {
 	if uid == "" {
 		return false
 	}
+	if isGuest(uid) {
+		return c.Owner == uid
+	}
 	_, member := c.Members[uid]
 	return c.Owner == uid || member
 }
@@ -108,7 +115,7 @@ func visible(c *Canvas, uid string) bool {
 // remember adds a signed-in newcomer to the canvas's members, so it shows in
 // their list from now on. Called with mu held; reports a change.
 func remember(c *Canvas, uid string) bool {
-	if uid == "" || c.Owner == uid {
+	if isGuest(uid) || c.Owner == uid {
 		return false
 	}
 	if _, ok := c.Members[uid]; ok {
@@ -142,7 +149,7 @@ func homeCanvas(uid string) *Canvas {
 func canvasList(uid, current string) []CanvasInfo {
 	out := []CanvasInfo{}
 	for _, c := range canvases {
-		if visible(c, uid) || (uid == "" && c.ID == current) {
+		if visible(c, uid) || (isGuest(uid) && c.ID == current) {
 			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), len(c.Board.People), c.PassHash != "", roleOf(c, uid), c.Owner == uid, userCard(c.Owner).Name})
 		}
 	}

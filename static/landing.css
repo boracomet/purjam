@@ -448,3 +448,7 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 }
 .navLogin { font-size: 14px; color: inherit; text-decoration: none; opacity: .8; margin-right: 4px; }
 .navLogin:hover { opacity: 1; }
+
+.try-link { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+.try-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+.cta-box .fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

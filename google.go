@@ -141,6 +141,7 @@ func googleCallback(c *gin.Context) {
 	u.Seen = nowMs()
 	saveAccounts()
 	authMu.Unlock()
+	adoptGuest(c, u.ID)
 	if fresh {
 		afterSignup(u)
 	}

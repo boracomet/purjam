@@ -155,11 +155,12 @@ func firstAdmin() string {
 }
 
 // userID is the signed-in account's ID, or "" for a guest.
+// A browser trying PurJam without an account has a guest ID ("g:…") instead.
 func userID(c *gin.Context) string {
 	if u := currentUser(c); u != nil {
 		return u.ID
 	}
-	return ""
+	return guestID(c)
 }
 
 // afterSignup gives a new account its place: the setup account takes over the
@@ -272,7 +273,7 @@ func inviteGrant(iv *Invite, uid string) gin.H {
 	mu.Lock()
 	defer mu.Unlock()
 	if cv := findCanvas(iv.Canvas); cv != nil {
-		if uid != "" && cv.Owner != uid {
+		if !isGuest(uid) && cv.Owner != uid {
 			if cv.Members == nil {
 				cv.Members = map[string]string{}
 			}
@@ -335,6 +336,7 @@ func register(c *gin.Context) {
 	addUser(u)
 	saveAccounts()
 	authMu.Unlock()
+	adoptGuest(c, u.ID) // a trial canvas becomes theirs, so no empty one is made
 	afterSignup(u)
 	setSession(c, u)
 	out := inviteGrant(iv, u.ID)
@@ -375,6 +377,7 @@ func login(c *gin.Context) {
 		return
 	}
 	setSession(c, u)
+	adoptGuest(c, u.ID)
 	c.JSON(200, gin.H{"user": userJSON(u)})
 }
 
