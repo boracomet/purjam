@@ -1426,3 +1426,27 @@ body.tool-text #stage { cursor: text; }
 .barTip::after { content: ''; position: absolute; left: var(--ax, 50%); bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #1e1e1e; transform: rotate(45deg); border-radius: 1px; }
 .barTip kbd { font: inherit; color: rgba(255,255,255,.65); }
 .barTip kbd { background: none; border: 0; box-shadow: none; padding: 0; min-width: 0; }
+
+/* shape bar, as FigJam: larger thin grey icons, sits clear above the bottom bar */
+.shapeBar { bottom: 92px; padding: 8px 10px; gap: 4px; border-radius: 16px; }
+.shapeBar button { width: 46px; height: 46px; border-radius: 10px; color: var(--icon); }
+.shapeBar button svg { width: 30px; height: 30px; stroke-width: 1.5; }
+.shapeBar button.on { border: 1.5px solid var(--accent); }
+.shapeBar .sbColor { width: 56px; }
+.shapeBar .sbColor i { width: 26px; height: 26px; }
+.shapeBar .sbMore { height: 40px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+.shapePop { bottom: 158px !important; }
+
+/* main menu, as FigJam: dark, submenus open beside it, hovered items in blue */
+.appMenu { width: 240px; padding: 8px; border-radius: 12px; background: #1e1e1e; color: #fff; border: 0; overflow: visible; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+.appMenu button { height: 32px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: #fff; background: none; }
+.appMenu button:hover, .appMenu .amSub:hover > .amHead, .appMenu .amSub:focus-within > .amHead { background: var(--accent); color: #fff; }
+.appMenu kbd { color: rgba(255,255,255,.55); background: none; border: 0; box-shadow: none; }
+.appMenu button:hover kbd { color: rgba(255,255,255,.85); }
+.amHead svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.amSub { position: relative; }
+.amPanel { position: absolute; left: calc(100% + 8px); top: -8px; width: 270px; padding: 8px; border-radius: 12px; background: #1e1e1e; box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  opacity: 0; visibility: hidden; transform: translateX(-4px); transition: opacity .12s ease, transform .12s ease, visibility 0s linear .12s; }
+.amPanel::before { content: ''; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; } /* a bridge so the pointer can cross the gap */
+.amSub:hover > .amPanel, .amSub:focus-within > .amPanel { opacity: 1; visibility: visible; transform: none; transition: opacity .12s ease, transform .12s ease, visibility 0s; }
+.appMenu .amSep { border-top: 1px solid rgba(255,255,255,.12); margin: 6px 2px; }

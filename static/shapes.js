@@ -158,7 +158,6 @@ $('#shapePop').addEventListener('click', onShapeClick);
 const baseSetTool = setTool;
 setTool = function (t) {
   baseSetTool(t);
-  if (t === 'shape') toast('Tıkla: şekil ekle, sürükle: boyutunu çiz (Shift: eşit kenar)');
   renderShapeBar();
 };
 $('#shapeTool').onclick = e => { e.stopPropagation(); setTool(S.tool === 'shape' || S.tool === 'link' ? 'select' : 'shape'); };

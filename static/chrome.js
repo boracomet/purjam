@@ -47,8 +47,12 @@ function toggleAppMenu(open = $('#appMenu').hidden) {
   $('#appMenuBtn').setAttribute('aria-expanded', open);
   $('#appMenuBtn').classList.toggle('on', open);
   if (!open) return;
+  // FigJam's main menu: dark, groups open a submenu on hover, items light up blue
   let n = 0;
-  m.innerHTML = MENU().map(([group, items]) => `${group ? `<div class="amGroup">${group}</div>` : '<div class="amSep"></div>'}${items.map(([label, key]) => `<button role="menuitem" data-am="${n++}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`).join('')}`).join('');
+  const item = ([label, key]) => `<button role="menuitem" data-am="${n++}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`;
+  m.innerHTML = MENU().map(([group, items]) => group
+    ? `<div class="amSub"><button role="menuitem" aria-haspopup="true" class="amHead"><span>${esc(group)}</span><svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg></button><div class="amPanel" role="menu">${items.map(item).join('')}</div></div>`
+    : `<div class="amSep"></div>${items.map(item).join('')}`).join('');
 }
 $('#appMenuBtn').onclick = e => { e.stopPropagation(); toggleAppMenu(); };
 $('#appMenu').addEventListener('pointerdown', e => e.stopPropagation());
