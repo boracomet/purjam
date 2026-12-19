@@ -19,6 +19,7 @@ import (
 
 type Card struct {
 	ID       string     `json:"id"`
+	Page     string     `json:"page,omitempty"` // which page of the canvas it is on
 	Title    string     `json:"title"`
 	Body     string     `json:"body"`
 	Tasks    bool       `json:"tasks"`
@@ -100,6 +101,7 @@ type Peer struct {
 	Verified bool     `json:"verified,omitempty"` // the name comes from an account
 	Voice    bool     `json:"voice,omitempty"`    // in the voice call
 	Muted    bool     `json:"muted,omitempty"`
+	Page     string   `json:"page,omitempty"` // the page they are looking at
 }
 
 type Activity struct {
@@ -119,6 +121,7 @@ type BoardState struct {
 	Wins   map[string]map[string]int `json:"wins,omitempty"`   // person → day → things finished
 	Call   *Call                     `json:"call,omitempty"`   // the voice bubble, while anyone is in it
 	Player *Player                   `json:"player,omitempty"` // the turntable: records and what is playing
+	Pages  []*Page                   `json:"pages,omitempty"`  // FigJam-style pages; empty means one implicit page
 }
 
 type Command struct {
@@ -240,7 +243,7 @@ func (b *BoardState) card(id string) *Card {
 // apply runs one client command. Only the server grants a card lease, and a tab
 // ID, not a display name, owns it. It reports whether the board changed in a
 // way worth saving.
-func (b *BoardState) apply(client string, m Command) bool {
+func (b *BoardState) applyCmd(client string, m Command) bool {
 	peer := b.People[client]
 	log := func(c *Card, verb string) {
 		c.Time = nowMs()

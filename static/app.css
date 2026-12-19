@@ -1717,3 +1717,49 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .playerCard:not(.sel) .plShelf { display: none; }
 /* after a record change the disc keeps spinning: the swap runs first, then the spin */
 .tt.spin.swap .ttDisc { animation: ttSwap .9s cubic-bezier(.5,0,.3,1), ttSpin 1.8s linear .9s infinite; }
+
+/* ---------- top left, as FigJam: logo · name · sidebar button; open, a panel with pages ---------- */
+.top-left .tlSep, .top-left .pageBtn, .top-left #sideBtn { display: none; }
+.tlNameMenu { display: none; }
+.tlBody { display: none; }
+.tlToggle { width: 36px; height: 36px; margin-left: 2px; border-radius: 8px; color: var(--txt); }
+.tlToggle svg, .tlNameMenu svg, .tlHead .icon svg, .tlAct svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.tlToggle:hover { background: var(--hover); }
+
+.top-left.open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark . tog" "name name name" "body body body";
+  align-items: center; width: 240px; height: auto; padding: 8px 0 8px; border-radius: 16px; gap: 0; }
+.top-left.open .appMark { grid-area: mark; margin-left: 8px; }
+.top-left.open .tlToggle { grid-area: tog; margin-right: 8px; }
+.top-left.open .status { display: none; }
+.top-left.open .fileName { grid-area: name; justify-self: start; max-width: 196px; height: 32px; margin: 10px 0 0 10px; padding: 0 6px; font-size: 15px; font-weight: 600; }
+.top-left.open .tlNameMenu { display: grid; place-items: center; grid-area: name; justify-self: end; width: 26px; height: 26px; margin: 10px 12px 0 0; border-radius: 6px; color: var(--txt); }
+.top-left.open .tlNameMenu:hover { background: var(--hover); }
+.top-left.open .tlNameMenu svg { width: 15px; height: 15px; stroke-width: 2; }
+.top-left.open .tlBody { display: grid; grid-area: body; }
+.tlWhere { justify-self: start; margin: 0 0 12px 16px; padding: 0; font-size: 13px; color: var(--dim); background: none; }
+.tlWhere:hover { color: var(--txt); text-decoration: underline; text-underline-offset: 2px; }
+.tlHead { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 500; color: var(--txt); }
+.tlHead .icon { width: 28px; height: 28px; border-radius: 6px; }
+.tlHead .icon:hover { background: var(--hover); }
+.tlPages { display: grid; gap: 2px; padding: 8px 8px 0; max-height: 50vh; overflow-y: auto; }
+.tlPage { display: flex; align-items: center; height: 32px; padding: 0 4px 0 8px; border-radius: 6px; font-size: 13px; color: var(--txt); cursor: default; user-select: none; }
+.tlPage span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tlPage:hover { background: var(--hover); }
+.tlPage.on { background: var(--accent-soft); font-weight: 500; }
+.tlAct { width: 24px; height: 24px; border-radius: 5px; opacity: 0; color: var(--txt); }
+.tlPage:hover .tlAct, .tlPage.on .tlAct, .tlAct:focus-visible { opacity: 1; }
+.tlAct:hover { background: rgba(0,0,0,.06); }
+[data-theme="dark"] .tlAct:hover { background: rgba(255,255,255,.1); }
+.tlEdit { width: 100%; height: 24px; font: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 5px; padding: 0 6px; margin-left: -7px; outline: none; }
+
+/* FigJam's dark menu */
+.tlMenu { position: fixed; z-index: 120; min-width: 200px; padding: 8px 0; border-radius: 13px; background: #1e1e1e; color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.25); display: grid; }
+.tlMenu button { display: flex; align-items: center; height: 32px; margin: 0 8px; padding: 0 10px; border-radius: 6px; background: none; color: #fff; font-size: 13px; text-align: left; }
+.tlMenu button:hover:not(:disabled) { background: #0d99ff; }
+.tlMenu button:disabled { color: rgba(255,255,255,.35); }
+.tlMenu button.danger:not(:disabled):hover { background: #e5484d; }
+.tlSep2 { height: 1px; margin: 6px 0; background: rgba(255,255,255,.12); }
+@media (max-width: 700px) { .top-left.open { width: min(240px, 80vw); } }
+.top-left .icon:focus:not(:focus-visible), .tlPage:focus:not(:focus-visible) { outline: none; box-shadow: none; }

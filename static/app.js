@@ -127,20 +127,46 @@ function onMessage(m) {
     localStorage.canvas = S.canvas;
     if (location.hash !== '#c=' + S.canvas) history.replaceState(null, '', '#c=' + S.canvas);
     send({ type: 'join', name: S.user?.name || S.name || 'Misafir', color: S.color });
+    S.page = localStorage['page:' + S.canvas] || '';
+    if (S.page) send({ type: 'page', id: S.page });
     setTimeout(focusShareSync, 300);
   }
   if (m.nothing) toast(m.nothing === 'undo' ? 'Geri alınacak bir şey yok' : 'Yinelenecek bir şey yok');
   if (m.board) {
-    const first = !S.board || m.id, prev = S.board;
-    S.board = m.board;
+    const first = !S.board || m.id, prev = S.board, prevFull = S.full;
+    S.full = m.board;
+    pageArrived(prevFull);
+    S.board = pageView(m.board);
     // Empty lists are left out of the JSON: give them back so drawing never trips.
     for (const c of S.board.cards) { if (c.kind === 'calendar') c.cal ||= []; if (c.kind === 'doc') c.blocks ||= []; }
     afterBoard(prev, first);
-    if (first) { render(); restoreView(); } else scheduleRender();
+    if (S.pageSwitched) { S.pageSwitched = false; S.sel = null; clearCards(); render(); }
+    else if (first) { render(); restoreView(); } else scheduleRender();
+    if (typeof paintPages === 'function') paintPages();
   }
-  if (m.pointer && S.board) { S.board.people[m.pointer] = m.peer; aimCursor(m.pointer, m.peer); }
+  if (m.pointer && S.board) {
+    S.board.people[m.pointer] = m.peer;
+    if (peerPage(m.peer) === curPage()) aimCursor(m.pointer, m.peer);
+    else if (curs[m.pointer]) { curs[m.pointer].el.remove(); delete curs[m.pointer]; } // on another page
+  }
   if (m.created) switchCanvas(m.created);
   if (m.gone) { toast('Bu canvas silindi'); switchCanvas(m.to); }
+}
+/* ---------- pages (FigJam): the canvas shows one page's cards at a time ---------- */
+const pagesOf = (b = S.full) => b?.pages?.length ? b.pages : [{ id: '', name: 'Sayfa 1' }];
+const curPage = () => { const ps = pagesOf(); return ps.some(p => p.id === S.page) ? S.page : ps[0].id; };
+const peerPage = p => { const ps = pagesOf(); return ps.some(x => x.id === p?.page) ? p.page : ps[0].id; };
+function pageView(b) {
+  if (!b?.pages?.length) return b;
+  const pg = curPage(), first = b.pages[0].id;
+  const cards = b.cards.filter(c => (c.page || first) === pg), ids = new Set(cards.map(c => c.id));
+  return { ...b, cards, links: (b.links || []).filter(l => ids.has(l.from) && ids.has(l.to)), route: (b.route || []).filter(id => ids.has(id)) };
+}
+// a page I just made or copied: go to it
+function pageArrived(prev) {
+  if (!S.wantNewPage || !prev) return;
+  const had = new Set(pagesOf(prev).map(p => p.id)), fresh = [...pagesOf()].reverse().find(p => p.id && !had.has(p.id)); // the last new one: the first page may be new too
+  if (fresh) { S.wantNewPage = false; S.page = fresh.id; localStorage['page:' + S.canvas] = fresh.id; S.pageSwitched = true; }
 }
 function send(m) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(m)); }
 setInterval(() => send({ type: 'ping' }), 30000);

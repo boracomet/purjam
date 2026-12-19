@@ -51,7 +51,8 @@ type history struct{ undo, redo []*undoEntry }
 
 // Commands that change nothing worth undoing, or only for a moment.
 var noUndo = map[string]bool{"pointer": true, "voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true, "rtc": true, "join": true, "leave": true, "edit": true, "release": true, "ping": true,
-	"voteStart": true, "voteEnd": true, "voteClear": true, "vote": true, "unvote": true, "focusShare": true, "focusStop": true}
+	"voteStart": true, "voteEnd": true, "voteClear": true, "vote": true, "unvote": true, "focusShare": true, "focusStop": true,
+	"page": true, "pageAdd": true, "pageRename": true, "pageDup": true, "pageDel": true, "pageMove": true}
 
 func takeSnapshot(b *BoardState) *snapshot {
 	s := &snapshot{cards: make(map[string][]byte, len(b.Cards))}
