@@ -1038,7 +1038,7 @@ stage.addEventListener('pointerdown', e => {
 
 function sendMove() {
   const d = S.drag; if (!d) return;
-  d.t = performance.now(); send({ type: 'move', id: d.id, x: d.x, y: d.y });
+  d.t = performance.now(); send({ type: 'move', id: d.id, x: d.x, y: d.y, ids: d.kids ? d.kids.map(k => k.id) : undefined });
 }
 stage.addEventListener('pointermove', e => {
   if (S.kb.drag) { kbDragMove(e); return; }
@@ -1104,7 +1104,7 @@ function endPointer(e) {
   if (S.drag) {
     const d = S.drag; S.drag = null; clearTimeout(sendMove.t);
     if (d.moved) {
-      send({ type: 'move', id: d.id, x: d.x, y: d.y });
+      send({ type: 'move', id: d.id, x: d.x, y: d.y, ids: d.kids ? d.kids.map(k => k.id) : undefined });
       const c = card(d.id); if (c) { c.x = d.x; c.y = d.y; lastPos[c.id] = { x: d.x, t: performance.now() }; }
       for (const k of d.kids || []) { const kc = card(k.id); if (kc) { kc.x = k.ox + d.x - d.ox; kc.y = k.oy + d.y - d.oy; lastPos[k.id] = { x: kc.x, t: performance.now() }; } }
     }
@@ -1432,7 +1432,12 @@ $('#calBtn').onclick = newCalendar;
 
 // What a section carries: everything whose top-left corner lies on it, as the server decides.
 function sectionKids(s) {
-  return S.board.cards.filter(c => c !== s && !c.locked && !(c.owner && c.owner !== S.me) && c.x >= s.x && c.x < s.x + s.w && c.y >= s.y && c.y < s.y + s.h);
+  // what belongs to a section: cards whose center lies inside it (other sections too), as in FigJam
+  return S.board.cards.filter(c => {
+    if (c === s || c.locked || (c.owner && c.owner !== S.me)) return false;
+    const z = sizeOf(c), cx = c.x + z.w / 2, cy = c.y + z.h / 2;
+    return cx >= s.x && cx < s.x + s.w && cy >= s.y && cy < s.y + s.h;
+  });
 }
 function renameSection(c) { askText('Bölüm adı', c.title, v => send({ type: 'rename', id: c.id, name: v })); }
 function drawMove(e) {

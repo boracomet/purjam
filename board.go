@@ -583,7 +583,7 @@ func (b *BoardState) apply(client string, m Command) bool {
 		release(c)
 	case "move":
 		if c.Kind == "section" {
-			b.moveSection(c, m.X, m.Y, client)
+			b.moveSection(c, m.X, m.Y, client, m.IDs)
 		} else {
 			c.X, c.Y = m.X, m.Y
 		}

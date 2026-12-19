@@ -75,14 +75,21 @@ func cleanBlocks(in []*Block) []*Block {
 	return out
 }
 
-// moveSection moves a section and everything whose top-left corner lies inside it.
-func (b *BoardState) moveSection(s *Card, x, y float64, client string) {
+// moveSection moves a section and the cards it held when the drag began
+// (the client sends their ids), so a card the section only passes over or
+// near is left where it is. Without ids, cards whose top-left lies inside move.
+func (b *BoardState) moveSection(s *Card, x, y float64, client string, ids []string) {
 	dx, dy := x-s.X, y-s.Y
+	kids := map[string]bool{}
+	for _, id := range ids {
+		kids[id] = true
+	}
 	for _, c := range b.Cards {
 		if c == s || c.Locked || (c.Owner != "" && c.Owner != client) {
 			continue
 		}
-		if c.X >= s.X && c.X < s.X+s.W && c.Y >= s.Y && c.Y < s.Y+s.H {
+		inside := c.X >= s.X && c.X < s.X+s.W && c.Y >= s.Y && c.Y < s.Y+s.H
+		if (ids != nil && kids[c.ID]) || (ids == nil && inside) {
 			c.X += dx
 			c.Y += dy
 		}
