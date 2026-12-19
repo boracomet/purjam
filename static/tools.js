@@ -285,3 +285,97 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && ['pen', 'text', 'comment'].includes(S.tool)) setTool('select');
 }, true);
 addEventListener('resize', renderPenPop);
+
+/* ---------- copy & paste: between canvases, and from FigJam ----------
+   ⌘C puts the selected cards on the system clipboard as HTML that carries
+   them (data-purjam) plus readable text, so they paste into any canvas,
+   in any tab. A FigJam paste carries its layers in Figma's own binary
+   format; we take its text and make one sticky per paragraph. */
+let lastPt = null;
+addEventListener('pointermove', e => { lastPt = { x: e.clientX, y: e.clientY }; }, { passive: true });
+
+const editingText = e => e.target.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"]') || String(getSelection?.() || '').length > 0;
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const unb64 = s => decodeURIComponent(escape(atob(s)));
+
+function copiedCards() {
+  const ids = S.multi.size ? [...S.multi] : S.sel ? [S.sel] : [];
+  const set = new Set(ids), cards = ids.map(id => card(id)).filter(Boolean);
+  // a section brings what sits inside it
+  for (const s of cards.filter(c => c.kind === 'section')) {
+    for (const c of S.board.cards) if (!set.has(c.id) && c.kind !== 'section' && c.x >= s.x && c.y >= s.y && c.x < s.x + s.w && c.y < s.y + s.h) { set.add(c.id); cards.push(c); }
+  }
+  const links = (S.board.links || []).filter(l => set.has(l.from) && set.has(l.to));
+  return { cards: cards.map(c => { const o = JSON.parse(JSON.stringify(c)); delete o.owner; delete o.locked; delete o.hidden; delete o.comp; delete o.stamps; return o; }), links };
+}
+
+function cardText(c) {
+  if (c.kind === 'doc') return (c.blocks || []).map(b => b.text || '').filter(Boolean).join('\n');
+  if (c.kind === 'draw' || c.image || c.kind === 'file') return '';
+  if (c.kind === 'pin') return (c.comments || []).map(k => k.text).join('\n');
+  if (c.cols) return c.cols.map(k => k.name + ':\n' + k.items.map(i => '- ' + i.text).join('\n')).join('\n');
+  return [c.title, c.body].filter(Boolean).join('\n');
+}
+
+function onCopy(e, cut) {
+  if (editingText(e) || !S.board) return;
+  const data = copiedCards();
+  if (!data.cards.length) return;
+  e.preventDefault();
+  const json = JSON.stringify({ v: 1, from: S.canvas, ...data });
+  const text = data.cards.map(cardText).filter(Boolean).join('\n\n') || 'PurJam';
+  e.clipboardData.setData('text/plain', text);
+  e.clipboardData.setData('text/html', `<meta charset="utf-8"><div data-purjam="${b64(json)}">${esc(text).replace(/\n/g, '<br>')}</div>`);
+  try { localStorage.purjamClip = JSON.stringify({ text, json }); } catch { /* full: the clipboard still has it */ }
+  toast(`${data.cards.length} öğe kopyalandı`);
+  if (cut) { send({ type: 'batch', col: 'delete', ids: data.cards.map(c => c.id) }); S.multi.clear(); S.sel = null; };
+}
+addEventListener('copy', e => onCopy(e, false));
+addEventListener('cut', e => onCopy(e, true));
+
+function pasteTarget() {
+  const inside = lastPt && lastPt.x > 0 && lastPt.y > 0 && lastPt.x < innerWidth && lastPt.y < innerHeight;
+  return inside ? toWorld(lastPt.x, lastPt.y) : viewCenter();
+}
+
+function pasteCards(cards, links = []) {
+  if (!cards.length || !S.board) return;
+  const box = cards.reduce((b, c) => { const s = sizeOf(c); return { x0: Math.min(b.x0, c.x), y0: Math.min(b.y0, c.y), x1: Math.max(b.x1, c.x + s.w), y1: Math.max(b.y1, c.y + s.h) }; }, { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+  const t = pasteTarget(), dx = Math.round(t.x - (box.x0 + box.x1) / 2), dy = Math.round(t.y - (box.y0 + box.y1) / 2);
+  const before = new Set(S.board.cards.map(c => c.id));
+  send({ type: 'paste', cards: cards.map(c => ({ ...c, x: Math.round(c.x + dx), y: Math.round(c.y + dy) })), links });
+  // select what arrived, like FigJam
+  let tries = 0;
+  (function pick() {
+    const fresh = S.board?.cards.filter(c => !before.has(c.id)) || [];
+    if (fresh.length) { S.multi = new Set(fresh.map(c => c.id)); S.sel = fresh.length === 1 ? fresh[0].id : null; render(); toast(`${fresh.length} öğe yapıştırıldı`); return; }
+    if (++tries < 40) setTimeout(pick, 50);
+  })();
+}
+
+// FigJam / plain text → stickies: one per paragraph, laid out in a grid
+function textToNotes(text) {
+  const parts = text.replace(/\r/g, '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).slice(0, 120);
+  const cols = Math.min(4, Math.ceil(Math.sqrt(parts.length)));
+  return parts.map((p, i) => {
+    const lines = p.split('\n'), short = lines.length === 1 && p.length <= 80;
+    const tasks = lines.length > 1 && lines.slice(1).every(l => /^\s*([-*•]|\[[ x]\]|☐|☑)\s+/.test(l));
+    const body = (short ? '' : lines.slice(1).join('\n')).replace(/^\s*([-*•]|\[[ x]\]|☐|☑)\s+/gm, '');
+    return { id: 'p' + i, title: short ? p : lines[0].slice(0, 300), body: tasks ? lines.slice(1).map(l => l.replace(/^\s*([-*•]|\[[ x]\]|☐|☑)\s+/, '')).join('\n') : body,
+      tasks, done: [], color: 0, x: (i % cols) * (CARD_W + 24), y: Math.floor(i / cols) * (CARD_H + 24) };
+  });
+}
+
+addEventListener('paste', e => {
+  if (e.defaultPrevented || editingText(e) || !S.board) return;
+  if ([...(e.clipboardData?.files || [])].length) return; // images: handled by the upload paste
+  const html = e.clipboardData.getData('text/html') || '', text = e.clipboardData.getData('text/plain') || '';
+  const own = html.match(/data-purjam="([^"]+)"/);
+  let data = null;
+  if (own) { try { data = JSON.parse(unb64(own[1])); } catch { /* not ours after all */ } }
+  if (!data && text) { try { const c = JSON.parse(localStorage.purjamClip || 'null'); if (c && c.text === text) data = JSON.parse(c.json); } catch { /* ignore */ } }
+  if (data?.cards) { e.preventDefault(); pasteCards(data.cards, data.links || []); return; }
+  const figma = /\(figma\)|\(figmeta\)|data-metadata=/.test(html);
+  if (figma && !text.trim()) { e.preventDefault(); toast('FigJam metin göndermedi: FigJam’de sağ tık → Kopyala/Yapıştır → “Copy as text” deyip tekrar yapıştır'); return; }
+  if (text.trim()) { e.preventDefault(); pasteCards(textToNotes(text)); if (figma) toast('FigJam’den yapıştırıldı: metinler not oldu'); }
+});

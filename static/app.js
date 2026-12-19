@@ -226,7 +226,9 @@ function sizeOf(c) {
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
   if (c.image || c.kind === 'section' || c.kind === 'shape') return { w: c.w || 300, h: c.h || 200 };
   if (c.cols || c.kind) { const el = cardEls.get(c.id); return el && el.offsetWidth ? { w: el.offsetWidth, h: el.offsetHeight } : (c.cols ? { w: c.cols.length * 242 + 184, h: 320 } : c.kind === 'doc' ? { w: 380, h: 300 } : { w: 880, h: 640 }); }
-  return { w: CARD_W, h: CARD_H };
+  // notes grow with what is in them (a GIF, a long body): measure the drawn height
+  const el = cardEls.get(c.id);
+  return { w: CARD_W, h: Math.max(CARD_H, el?.offsetHeight || 0) };
 }
 // Where a card is: during my drag or resize, my local value; otherwise where it is drawn.
 function rectOf(c) {
@@ -388,7 +390,7 @@ function updateCard(el, c, i) {
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');

@@ -142,7 +142,9 @@ type Command struct {
 	Col      string          `json:"col"`
 	IDs      []string        `json:"ids"`
 	Moves    []Move          `json:"moves"`
-	Verified bool            `json:"-"` // set by the server for a signed-in account
+	Cards    []*Card         `json:"cards"` // "paste": cards copied from any canvas (or FigJam)
+	Links    []*Link         `json:"links"` // "paste": connectors between those cards
+	Verified bool            `json:"-"`     // set by the server for a signed-in account
 	Data     struct {
 		Title   *string  `json:"title"`
 		Body    *string  `json:"body"`
@@ -436,6 +438,8 @@ func (b *BoardState) apply(client string, m Command) bool {
 			b.Events = append([]Activity{{nowMs(), peer.Name, strings.Repeat("•", min(n, 5)), "beyin boşaltmasıyla " + strconv.Itoa(n) + " not ekledi"}}, b.Events...)
 		}
 		return n > 0
+	case "paste":
+		return b.paste(peer.Name, m)
 	case "link":
 		if m.ID == m.To || b.card(m.ID) == nil || b.card(m.To) == nil {
 			return false

@@ -1323,3 +1323,11 @@ body.calm .card.drawCard, body.calm .card.pinCard { filter: none; }
   .pill.bottom-help#helpBtn { bottom: 68px; right: 8px; }
   .bottom-right.zoom { bottom: 116px; right: 8px; }
 }
+
+/* Notes grow with their content, like FigJam stickies, up to a tall cap
+   (then the text scrolls). A GIF is a short strip at the top, so the
+   title and text always stay in view. */
+.card.stickyNote { height: auto; min-height: 240px; max-height: 720px; }
+.card.stickyNote .noteContent { flex: 1 1 auto; }
+.noteGif { width: 100%; height: 96px; max-height: 96px; object-fit: cover; border-radius: 6px; margin: 2px 0 10px; }
+.eGif img { max-height: 96px; max-width: 160px; object-fit: cover; }
