@@ -1572,3 +1572,90 @@ body.tool-text #stage { cursor: text; }
 .plRow { border-top: 1px solid var(--border); padding-top: 8px; }
 .plCredit { font-size: 10.5px; color: var(--dim); text-align: center; margin-top: -4px; }
 @media (prefers-reduced-motion: reduce) { .plRec.live .plMini, .plEq b { animation: none; } }
+/* a record with its own cover: the art fills a bigger label, and the list shows it square */
+.ttLabel[style*="url"] { inset: 24%; background-size: cover; background-position: center; }
+.plMini.plCover { border-radius: 6px; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.plRec.live .plMini.plCover { animation: none; }
+
+/* tonearm: rests at the side, swings onto the grooves while playing. The swap
+   lift is a one-shot animation, so a repaint can never leave it stuck lifted. */
+.tt { --armOn: 24deg; }
+.playerCard .tt { --armOn: 30deg; }
+.tt.spin .ttArm { transform: rotate(var(--armOn)); }
+.tt.swap .ttArm { transform: rotate(var(--armOn)) !important; animation: ttArmSwap .9s cubic-bezier(.4,0,.3,1); }
+.tt.swap:not(.spin) .ttArm { transform: rotate(-4deg) !important; }
+@keyframes ttArmSwap { 0%, 15% { transform: rotate(var(--armOn)); } 30%, 65% { transform: rotate(-16deg); } 100% { transform: rotate(var(--armOn)); } }
+
+/* dressing up the deck */
+.ttWrap { position: relative; flex: none; }
+.plBrush { position: absolute; right: -6px; top: -6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 0 0 1px var(--border); z-index: 3; transition: transform .15s; }
+.plBrush:hover { transform: scale(1.1) rotate(-12deg); }
+.plBrush.on { background: var(--accent); color: #fff; box-shadow: none; }
+.plBrush svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.plDress { display: grid; gap: 8px; padding: 10px; border-radius: 10px; background: var(--hover); animation: plDressIn .2s ease-out; }
+@keyframes plDressIn { from { opacity: 0; transform: translateY(-4px); } }
+.plDressRow { display: flex; align-items: center; gap: 8px; }
+.plDressRow > span { width: 40px; font-size: 11px; font-weight: 600; color: var(--dim); }
+.plSw { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.plSw .sw { width: 22px; height: 22px; padding: 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.15); transition: transform .12s; }
+.plSw .sw:hover { transform: scale(1.15); }
+.plSw .sw.on { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+.plSw [class*="d-"] { border-radius: 6px; }
+.plDice { width: 30px; padding: 0; justify-content: center; font-size: 15px; transition: transform .2s; }
+.plDice:hover { transform: rotate(20deg); }
+
+/* record looks: a colour layer under the grooves */
+.tt, .plShelf { --grooves: repeating-radial-gradient(circle, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+.sw { --grooves: linear-gradient(transparent, transparent); }
+[data-v="red"] .ttDisc, .plsDisc[data-v="red"], .v-red { background: var(--grooves), radial-gradient(circle, #e0413a, #a5161b); }
+[data-v="blue"] .ttDisc, .plsDisc[data-v="blue"], .v-blue { background: var(--grooves), radial-gradient(circle, #2f8ef5, #0b4fa8); }
+[data-v="mint"] .ttDisc, .plsDisc[data-v="mint"], .v-mint { background: var(--grooves), radial-gradient(circle, #8ee6c4, #3bb38b); }
+[data-v="gold"] .ttDisc, .plsDisc[data-v="gold"], .v-gold { background: var(--grooves), conic-gradient(#f7d774, #c8962e, #fbe7a1, #b9832a, #f7d774); }
+[data-v="clear"] .ttDisc, .plsDisc[data-v="clear"], .v-clear { background: var(--grooves), radial-gradient(circle, rgba(255,255,255,.6), rgba(190,208,226,.45)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+[data-v="marble"] .ttDisc, .plsDisc[data-v="marble"], .v-marble { background: var(--grooves), radial-gradient(circle at 30% 30%, #fff 0 8%, transparent 9%), radial-gradient(circle at 70% 60%, #c9d6ff 0 14%, transparent 15%), conic-gradient(from 40deg, #f2f2f2, #9aa7c7, #ffffff, #c4b2e8, #f2f2f2); }
+[data-v="splatter"] .ttDisc, .plsDisc[data-v="splatter"], .v-splatter { background: var(--grooves),
+  radial-gradient(circle at 25% 30%, #ff5a8a 0 5%, transparent 6%), radial-gradient(circle at 70% 25%, #ffd23f 0 4%, transparent 5%),
+  radial-gradient(circle at 75% 70%, #2fd3c5 0 6%, transparent 7%), radial-gradient(circle at 30% 75%, #ffd23f 0 3%, transparent 4%),
+  radial-gradient(circle at 55% 85%, #ff5a8a 0 3%, transparent 4%), #1d1d1d; }
+[data-v="rainbow"] .ttDisc, .plsDisc[data-v="rainbow"], .v-rainbow { background: var(--grooves), conic-gradient(#ff5b5b, #ffb340, #ffe14d, #5ad17a, #4aa8ff, #9b6bff, #ff5b5b); }
+.v-black { background: radial-gradient(circle, #333, #111); }
+/* turntable bodies */
+.tt[data-d="walnut"], .d-walnut { background: linear-gradient(145deg, #7a4a2a, #4f2c16); }
+.tt[data-d="cream"], .d-cream { background: linear-gradient(145deg, #f6efe2, #ddd0b8); }
+.tt[data-d="black"], .d-black { background: linear-gradient(145deg, #3a3a3e, #1b1b1e); }
+.tt[data-d="mint"], .d-mint { background: linear-gradient(145deg, #bfeedd, #82cfb3); }
+.tt[data-d="pink"], .d-pink { background: linear-gradient(145deg, #ffd0dc, #f29ab3); }
+.d-wood { background: linear-gradient(145deg, #c9925c, #a8703f); }
+.tt[data-d="black"] .ttLed { background: #333; }
+.tt.spin .ttLed { background: #4cff7a; }
+/* a little bounce when it's dressed up */
+.tt.pop { animation: ttPop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes ttPop { 0% { transform: scale(1); } 40% { transform: scale(1.05) rotate(-2deg); } 100% { transform: none; } }
+
+/* the record shelf under the deck on the canvas (while it's selected) */
+.playerCard { position: relative; overflow: visible; }
+.plShelf { position: absolute; left: 0; right: 0; top: calc(100% + 10px); display: flex; gap: 6px; padding: 12px 12px 10px; overflow-x: auto;
+  background: var(--panel); border-radius: 14px; box-shadow: var(--shadow-lg, 0 6px 24px rgba(0,0,0,.14)); animation: plShelfIn .25s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes plShelfIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
+.plSleeve { position: relative; flex: none; width: 84px; padding: 0 0 2px; background: none; display: grid; gap: 6px; justify-items: start; text-align: left; }
+.plsCover { position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 4px; background: hsl(var(--lh) 60% 62%) center/cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,.22); display: grid; place-items: center; color: #fff; font-style: normal; transition: transform .25s; }
+.plsCover b { font-size: 22px; font-weight: 700; }
+.plsDisc { position: absolute; left: 10px; top: 3px; width: 56px; height: 56px; border-radius: 50%; font-style: normal;
+  background: var(--grooves), radial-gradient(circle, #2a2a2a, #121212); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+.plsLabel { position: absolute; inset: 30%; border-radius: 50%; background: hsl(var(--lh) 70% 60%) center/cover; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+.plSleeve:hover .plsDisc, .plSleeve.cur .plsDisc { transform: translateX(18px); }
+.plSleeve:hover .plsCover { transform: translateY(-2px); }
+.plSleeve.live .plsDisc { animation: plsSpin 2.4s linear infinite; }
+@keyframes plsSpin { from { transform: translateX(18px) rotate(0); } to { transform: translateX(18px) rotate(360deg); } }
+.plSleeve span { font-size: 11.5px; font-weight: 500; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.plSleeve.cur span { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tt.pop, .plSleeve.live .plsDisc, .plShelf { animation: none; } }
+
+/* the deck card grows with its text instead of letting it spill over the controls */
+.card.playerCard { height: auto; min-height: 0; }
+.plcTxt small { line-height: 1.3; }
+.plSw { gap: 5px; flex-wrap: nowrap; }
+.plSw .sw { width: 19px; height: 19px; flex: none; }
+.plDressRow > span { width: 36px; flex: none; }

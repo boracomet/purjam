@@ -7,8 +7,8 @@ const P = { el: null, ytFrame: null, playingKey: '', skew: 0, lastAt: 0, muted: 
 const plState = () => S.board?.player || { records: [], cur: '', playing: false, pos: 0, at: 0 };
 // the ready-made records (the server has the same list)
 const PL_LIB = [
-  { id: 'lib-highball', title: 'Highball', artist: 'Lukrembo', src: '/static/music/highball.mp3', kind: 'audio', hue: 28 },
-  { id: 'lib-jay', title: 'Jay', artist: 'Lukrembo', src: '/static/music/jay.mp3', kind: 'audio', hue: 205 },
+  { id: 'lib-highball', title: 'Highball', artist: 'Lukrembo', src: '/static/music/highball.mp3', kind: 'audio', hue: 50, cover: '/static/music/highball.webp' },
+  { id: 'lib-jay', title: 'Jay', artist: 'Lukrembo', src: '/static/music/jay.mp3', kind: 'audio', hue: 14, cover: '/static/music/jay.webp' },
 ];
 const plAll = () => [...PL_LIB, ...plState().records];
 const plRec = id => plAll().find(r => r.id === id);
@@ -130,9 +130,9 @@ async function plUpload(file) {
 
 // The deck: wooden plinth, platter, the record with its label, the tonearm.
 function ttHTML(small) {
-  const p = plState(), r = plRec(p.cur), spin = p.playing && r ? ' spin' : '', hue = r ? plHue(r.id) : 210, th = r?.kind === 'yt' ? ytThumb(r) : '';
-  const swap = Date.now() - (P.swapAt || 0) < 900 ? ' swap' : '';
-  return `<div class="tt${spin}${swap}${small ? ' small' : ''}${r ? '' : ' empty'}">
+  const p = plState(), r = plRec(p.cur), spin = p.playing && r ? ' spin' : '', hue = r ? plHue(r.id) : 210, th = r?.cover || (r?.kind === 'yt' ? ytThumb(r) : '');
+  const swap = Date.now() - (P.swapAt || 0) < 900 ? ' swap' : '', pop = Date.now() - (P.popAt || 0) < 600 ? ' pop' : '';
+  return `<div class="tt${spin}${swap}${pop}${small ? ' small' : ''}${r ? '' : ' empty'}" data-v="${esc(p.vinyl || 'black')}" data-d="${esc(p.deck || 'wood')}">
     <div class="ttPlatter"><div class="ttDisc" style="--lh:${hue}"><i class="ttLabel"${th ? ` style="background-image:url('${esc(th)}')"` : ''}><b>${esc((r?.title || '♪').slice(0, 1))}</b></i></div></div>
     <div class="ttArm"><i></i></div>
     <div class="ttLed"></div>
@@ -164,14 +164,30 @@ function plControls() {
 function plRowHTML(x, mine) {
   const p = plState(), cur = x.id === p.cur, live = cur && p.playing;
   return `<div class="plRec${cur ? ' cur' : ''}${live ? ' live' : ''}">
-    <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}"><i class="plMini" style="--lh:${plHue(x.id)}"></i>
+    <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}">${x.cover ? `<i class="plMini plCover" style="background-image:url('${esc(x.cover)}')"></i>` : `<i class="plMini" style="--lh:${plHue(x.id)}"></i>`}
       <span class="plT"><b>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : 'Yüklenen dosya'))}</small></span>
       ${live ? '<i class="plEq"><b></b><b></b><b></b></i>' : ''}</button>
     ${mine ? `<button class="icon" data-pl="del" data-id="${esc(x.id)}" aria-label="${esc(x.title)} plağını kaldır" title="Kaldır">${I.x}</button>` : ''}</div>`;
 }
+// dressing up the deck: the record's colour and the turntable's body, shared by everyone
+const PL_VINYL = [['black', 'Klasik siyah'], ['red', 'Kiraz'], ['blue', 'Okyanus'], ['mint', 'Nane'], ['gold', 'Altın'], ['clear', 'Şeffaf'], ['marble', 'Mermer'], ['splatter', 'Sıçrama'], ['rainbow', 'Gökkuşağı']];
+const PL_DECK = [['wood', 'Meşe'], ['walnut', 'Ceviz'], ['cream', 'Krem'], ['black', 'Gece'], ['mint', 'Nane'], ['pink', 'Pembe']];
+function plStyle(what, look) {
+  send({ type: 'playerStyle', name: `${what}:${look}` });
+  P.popAt = Date.now();
+}
+function plDressHTML() {
+  const p = plState(), v = p.vinyl || 'black', d = p.deck || 'wood';
+  return `<div class="plDress">
+    <div class="plDressRow"><span>Plak</span><div class="plSw">${PL_VINYL.map(([k, t]) => `<button class="sw v-${k}${k === v ? ' on' : ''}" data-pl="vinyl" data-k="${k}" title="${t}" aria-label="Plak rengi: ${t}"></button>`).join('')}</div></div>
+    <div class="plDressRow"><span>Gövde</span><div class="plSw">${PL_DECK.map(([k, t]) => `<button class="sw d-${k}${k === d ? ' on' : ''}" data-pl="deck" data-k="${k}" title="${t}" aria-label="Gövde rengi: ${t}"></button>`).join('')}</div>
+      <button class="plGhost plDice" data-pl="dice" title="Rastgele süsle">🎲</button></div>
+  </div>`;
+}
 function plPanelHTML() {
   const p = plState(), r = plRec(p.cur), onCanvas = S.board?.cards.some(c => c.kind === 'player');
-  return `<div class="plTop">${ttHTML()}<div class="plNow"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small>${plControls()}</div></div>
+  return `<div class="plTop"><div class="ttWrap">${ttHTML()}<button class="plBrush${P.dress ? ' on' : ''}" data-pl="dress" title="Plağı süsle" aria-label="Plağı süsle" aria-expanded="${!!P.dress}"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.1 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></button></div><div class="plNow"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small>${plControls()}</div></div>
+    ${P.dress ? plDressHTML() : ''}
     <div class="plHead">Hazır müzikler</div>
     <div class="plCrate">${PL_LIB.map(x => plRowHTML(x)).join('')}</div>
     ${p.records.length ? `<div class="plHead">Bu canvasın plakları</div><div class="plCrate">${p.records.map(x => plRowHTML(x, true)).join('')}</div>` : ''}
@@ -179,9 +195,20 @@ function plPanelHTML() {
     <input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac" hidden>
     <div class="plCredit">Müzik: Lukrembo · freetouse.com</div>`;
 }
+// the record shelf: each record in its sleeve, the disc peeking out; click one to put it on
+function plShelfHTML() {
+  const p = plState();
+  return `<div class="plShelf" role="list" aria-label="Plaklar">${plAll().map(x => {
+    const cur = x.id === p.cur, live = cur && p.playing;
+    return `<button class="plSleeve${cur ? ' cur' : ''}${live ? ' live' : ''}" role="listitem" data-pl="pick" data-id="${esc(x.id)}" title="${esc(x.title)}${live ? ' · çalıyor' : ''}" style="--lh:${plHue(x.id)}">
+      <i class="plsDisc" data-v="${esc(p.vinyl || 'black')}"><i class="plsLabel"${x.cover ? ` style="background-image:url('${esc(x.cover)}')"` : ''}></i></i>
+      <i class="plsCover"${x.cover ? ` style="background-image:url('${esc(x.cover)}')"` : ''}>${x.cover ? '' : `<b>${esc(x.title.slice(0, 1))}</b>`}</i>
+      <span>${esc(x.title)}</span></button>`;
+  }).join('')}</div>`;
+}
 function plCardHTML(c) {
   const p = plState(), r = plRec(p.cur);
-  return `${ttHTML(true)}<div class="plcFoot"><div class="plcTxt"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small></div>${plControls()}</div>`;
+  return `${ttHTML(true)}${S.sel === c?.id ? plShelfHTML() : ''}<div class="plcFoot"><div class="plcTxt"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small></div>${plControls()}</div>`;
 }
 function plPaint() {
   const box = $('#mPlayer');
@@ -207,6 +234,13 @@ document.addEventListener('click', e => {
   else if (a === 'pick') plPlay(b.dataset.id, 0);
   else if (a === 'del') send({ type: 'playerDel', id: b.dataset.id });
   else if (a === 'upload') $('#plFile').click();
+  else if (a === 'dress') { P.dress = !P.dress; plPaint(); }
+  else if (a === 'vinyl' || a === 'deck') plStyle(a, b.dataset.k);
+  else if (a === 'dice') {
+    const pick = l => l[Math.floor(Math.random() * l.length)][0], p = plState();
+    let v, d; do { v = pick(PL_VINYL); d = pick(PL_DECK); } while (v === (p.vinyl || 'black') && d === (p.deck || 'wood'));
+    send({ type: 'playerStyle', name: `deck:${d}` }); plStyle('vinyl', v);
+  }
   else if (a === 'card') { const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 120) }); toast('Plak çalar canvasta'); }
 });
 document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard [data-pl]')) e.stopPropagation(); }, true);
@@ -223,5 +257,6 @@ afterBoard = function (prev, first) {
   const was = prev?.player?.cur, now = S.board?.player;
   _afterBoardPl(prev, first);
   if (!first && now && was && now.cur !== was) plSwap(true); // someone else changed the record
+  if (!first && now && prev?.player && (now.vinyl !== prev.player.vinyl || now.deck !== prev.player.deck)) P.popAt = Date.now(); // or dressed it up
   plSync(); plPaint();
 };

@@ -23,10 +23,15 @@ type Player struct {
 	Records []*Record `json:"records"`
 	Cur     string    `json:"cur"` // the record on the platter
 	Playing bool      `json:"playing"`
-	Pos     float64   `json:"pos"`          // seconds into the record at At
-	At      int64     `json:"at"`           // server time (ms) when it started or stopped
-	By      string    `json:"by,omitempty"` // who put it on
+	Pos     float64   `json:"pos"`             // seconds into the record at At
+	At      int64     `json:"at"`              // server time (ms) when it started or stopped
+	By      string    `json:"by,omitempty"`    // who put it on
+	Vinyl   string    `json:"vinyl,omitempty"` // the record's look, the same for everyone
+	Deck    string    `json:"deck,omitempty"`  // the turntable's body
 }
+
+var vinylLooks = map[string]bool{"black": true, "red": true, "blue": true, "mint": true, "gold": true, "clear": true, "marble": true, "splatter": true, "rainbow": true}
+var deckLooks = map[string]bool{"wood": true, "walnut": true, "cream": true, "black": true, "mint": true, "pink": true}
 
 // The ready-made records every canvas has: tracks bundled with PurJam.
 var library = []*Record{
@@ -131,6 +136,16 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 			return true, false
 		}
 		p.Cur, p.Playing, p.Pos, p.At, p.By = m.ID, true, clampF(m.W, 0, 36000), nowMs(), peer.Name
+		return true, true
+	case "playerStyle": // Name: "vinyl:red" or "deck:mint"
+		what, look, _ := strings.Cut(m.Name, ":")
+		if what == "vinyl" && vinylLooks[look] {
+			p.Vinyl = look
+		} else if what == "deck" && deckLooks[look] {
+			p.Deck = look
+		} else {
+			return true, false
+		}
 		return true, true
 	case "playerStop":
 		p.Playing, p.Pos, p.At = false, clampF(m.W, 0, 36000), nowMs()
