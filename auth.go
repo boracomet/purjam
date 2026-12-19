@@ -71,9 +71,11 @@ func loadAccounts() {
 	authMu.Unlock()
 }
 
-// ensureAdmin makes sure someone can open the admin panel: everyone whose
-// email is in ADMIN_EMAILS is an admin, and with no admin at all the oldest
-// account becomes one. Called with authMu held; reports a change.
+// ensureAdmin applies ADMIN_EMAILS (those accounts are admins) and, only when
+// there is no admin at all (data from before roles existed), makes the oldest
+// account the admin. New accounts are members: only the very first account,
+// the one made during setup, starts as admin (see newUser). Called with
+// authMu held; reports a change.
 func ensureAdmin() bool {
 	changed := false
 	for _, e := range strings.Split(os.Getenv("ADMIN_EMAILS"), ",") {
@@ -85,7 +87,7 @@ func ensureAdmin() bool {
 		}
 	}
 	for _, u := range accounts.Users {
-		if u.Admin && !u.Disabled {
+		if u.Admin {
 			return changed
 		}
 	}
@@ -97,10 +99,18 @@ func ensureAdmin() bool {
 			}
 		}
 		oldest.Admin, oldest.Disabled = true, false
-		log.Printf("%s admin yapıldı", oldest.Name)
+		log.Printf("%s admin yapıldı (hiç admin yoktu)", oldest.Name)
 		return true
 	}
 	return changed
+}
+
+// addUser stores a new account: the first one ever (the setup account) is the
+// admin, everyone after it is a member. Called with authMu held.
+func addUser(u *User) {
+	u.Admin = len(accounts.Users) == 0
+	accounts.Users = append(accounts.Users, u)
+	ensureAdmin() // ADMIN_EMAILS only; there is always an admin by now
 }
 
 // saveAccounts is called with authMu held.
@@ -248,8 +258,7 @@ func register(c *gin.Context) {
 		}
 	}
 	u := &User{ID: randomID(), Name: name, Email: email, PassHash: string(hash), Time: nowMs(), Seen: nowMs()}
-	accounts.Users = append(accounts.Users, u)
-	ensureAdmin()
+	addUser(u)
 	saveAccounts()
 	authMu.Unlock()
 	setSession(c, u)

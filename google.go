@@ -126,8 +126,7 @@ func googleCallback(c *gin.Context) {
 			return
 		}
 		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Google: info.Sub, Time: nowMs()}
-		accounts.Users = append(accounts.Users, u)
-		ensureAdmin()
+		addUser(u)
 	}
 	if u.Disabled {
 		authMu.Unlock()

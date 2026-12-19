@@ -57,11 +57,11 @@ function usersHTML() {
   const rows = data.users.filter(u => !f || (u.name + ' ' + u.email).toLocaleLowerCase('tr').includes(f));
   return `<div class="tblHead"><input id="q" class="search" placeholder="Ad ya da e-postayla ara" value="${esc(filter)}"><span class="grow"></span><small>${rows.length} üye</small></div>
   <div class="tblWrap"><table class="tbl">
-    <thead><tr><th>Üye</th><th>Giriş</th><th>Katıldı</th><th>Son görülme</th><th>Admin</th><th>Durum</th><th></th></tr></thead>
+    <thead><tr><th>Üye</th><th>Giriş</th><th>Katıldı</th><th>Son görülme</th><th>Rol</th><th>Durum</th><th></th></tr></thead>
     <tbody>${rows.map(u => `<tr class="${u.disabled ? 'off' : ''}">
       <td><div class="person">${u.avatar ? `<img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i style="background:hsl(${hue(u.name)} 65% 52%)">${esc(initials(u.name))}</i>`}<span><b>${esc(u.name)}${u.id === data.me ? ' <em>sen</em>' : ''}</b><small>${esc(u.email || 'e-posta yok')}</small></span></div></td>
       <td>${esc(u.provider)}</td><td>${fmtDate(u.time)}</td><td>${ago(u.seen)}</td>
-      <td><label class="sw"><input type="checkbox" data-admin="${u.id}" ${u.admin ? 'checked' : ''} ${u.id === data.me ? 'disabled' : ''}><i></i></label></td>
+      <td><select class="role" data-role="${u.id}" ${u.id === data.me ? 'disabled title="Kendi rolünü değiştiremezsin"' : ''} aria-label="Rol"><option value="member">Üye</option><option value="admin" ${u.admin ? 'selected' : ''}>Admin</option></select></td>
       <td><label class="sw"><input type="checkbox" data-active="${u.id}" ${u.disabled ? '' : 'checked'} ${u.id === data.me ? 'disabled' : ''}><i></i></label><small class="swLbl">${u.disabled ? 'Kapalı' : 'Açık'}</small></td>
       <td>${u.id === data.me ? '' : `<button class="link danger" data-del="${u.id}" data-name="${esc(u.name)}">Sil</button>`}</td>
     </tr>`).join('') || '<tr><td colspan="7" class="empty">Henüz üye yok.</td></tr>'}</tbody>
@@ -98,7 +98,7 @@ $('#body').addEventListener('input', e => { if (e.target.id === 'q') { filter = 
 $('#body').addEventListener('change', async e => {
   const t = e.target;
   try {
-    if (t.dataset.admin) { await post('/api/admin/user', { id: t.dataset.admin, admin: t.checked }); toast(t.checked ? 'Admin yapıldı' : 'Adminlik kaldırıldı'); }
+    if (t.dataset.role) { const a = t.value === 'admin'; await post('/api/admin/user', { id: t.dataset.role, admin: a }); toast(a ? 'Admin yapıldı' : 'Artık üye'); }
     if (t.dataset.active) { await post('/api/admin/user', { id: t.dataset.active, disabled: !t.checked }); toast(t.checked ? 'Hesap açıldı' : 'Hesap kapatıldı: artık giriş yapamaz'); }
     if (t.id === 'reqLogin') { await post('/api/admin/settings', { requireLogin: t.checked }); toast(t.checked ? 'Giriş artık zorunlu' : 'Giriş zorunluluğu kalktı'); }
   } catch (x) { t.checked = !t.checked; toast(x.message); }
