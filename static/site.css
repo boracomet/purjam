@@ -19,7 +19,7 @@ code { font-size: 12px; background: var(--soft); padding: 1px 5px; border-radius
 .siteTop { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 20px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--txt); font-weight: 600; font-size: 15px; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 22px; height: 22px; }
+.brand img { width: auto; height: 22px; }
 .crumb { color: var(--dim); padding-left: 14px; border-left: 1px solid var(--line); }
 .who { color: var(--dim); font-size: 13px; }
 

@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 3 58 58" role="img" aria-label="PurJam">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48.75 -6 268.5 268.5" role="img" aria-label="PurJam">
   <title>PurJam</title>
-  <!-- A P built from five shapes: a square, two quarter circles, a circle and a triangle -->
-  <rect x="12" y="5" width="18" height="18" rx="5" fill="#2f80ff"/>
-  <path d="M30 5a18 18 0 0 1 18 18H30z" fill="#ff8a1f"/>
-  <path d="M30 23h18a18 18 0 0 1-18 18z" fill="#ff4d4d"/>
-  <circle cx="21" cy="32" r="9" fill="#1fc37a"/>
-  <path d="M14.5 43h13a2.5 2.5 0 0 1 2.2 3.7l-6.5 11.4a2.5 2.5 0 0 1-4.4 0l-6.5-11.4a2.5 2.5 0 0 1 2.2-3.7z" fill="#ff5fb0"/>
+  <path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/>
+  <path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/>
+  <path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/>
+  <path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/>
+  <path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/>
 </svg>

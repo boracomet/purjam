@@ -1,6 +1,13 @@
 # PurJam
 
-<img src="static/logo.svg" width="72" alt="PurJam logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/purjam-logo-outline.svg">
+  <img src="static/purjam-logo.svg" height="96" alt="PurJam logo">
+</picture>
+
+| Color | Outline (light background) | Outline (dark background) |
+| :---: | :---: | :---: |
+| <img src="static/purjam-logo.svg" height="64" alt="PurJam logo in color"> | <img src="static/purjam-logo-outline-dark.svg" height="64" alt="PurJam outline logo, dark stroke"> | <img src="static/purjam-logo-outline.svg" height="64" alt="PurJam outline logo, white stroke"> |
 
 PurJam (formerly ADHD Canvas)
 

@@ -5,7 +5,7 @@ body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Se
   background-image: radial-gradient(circle, #cdcdcd .65px, transparent 1.15px); background-size: 22px 22px; -webkit-font-smoothing: antialiased; }
 .pgTop { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .pgBrand { display: flex; align-items: center; gap: 8px; color: var(--txt); text-decoration: none; font-weight: 500; }
-.pgBrand img { width: 22px; height: 22px; }
+.pgBrand img { width: auto; height: 22px; }
 .pgMeta { margin-left: auto; font-size: 12px; color: var(--dim); }
 main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
 .pgHead h1 { font-size: 30px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 4px; }
