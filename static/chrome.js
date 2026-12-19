@@ -199,10 +199,12 @@ function placeDoc(wx, wy) {
   setTool('select');
 }
 // Opening a spec (new or double-clicked) brings it to the middle at 100 %.
+// Like FigJam: zoom in so the spec reads comfortably (about 100–125 %), but
+// never so far that it no longer fits the window; its top sits under the bar.
 function zoomToSpec(c) {
-  const z = Math.max(S.view.z, 1), top = 70;
-  const h = Math.min(SPEC_H, (innerHeight - top - 90) / z);
-  animateView({ z, x: innerWidth / 2 - (c.x + SPEC_W / 2) * z, y: top + (innerHeight - top - 90 - h * z) / 2 - c.y * z });
+  const el = cardEls.get(c.id), w = el?.offsetWidth || SPEC_W;
+  const z = Math.min(1.25, Math.max(S.view.z, 1), (innerWidth - 80) / w);
+  animateView({ z, x: innerWidth / 2 - (c.x + w / 2) * z, y: 96 - c.y * z });
 }
 const _renderDocEditor2 = renderDocEditor;
 renderDocEditor = function (c) {

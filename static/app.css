@@ -1125,3 +1125,18 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .zoom #zoomOut:hover, .zoom #zoomIn:hover { background: var(--hover); color: var(--txt); }
 .pill.bottom-help#helpBtn { width: 40px; height: 40px; min-width: 40px; padding: 0; border: 0; border-radius: 12px; box-shadow: var(--shadow); background: var(--panel); }
 .pill.bottom-help#helpBtn:hover { background: var(--hover); color: var(--txt); }
+
+/* Specs, FigJam style: the card at rest and while editing look the same.
+   No fixed height (it grows with the text), no blue box, no footer. */
+.card.doc { min-height: 0; max-height: none; }
+.specPage { min-height: 150px; }
+.noteOverlay.inline .editDoc { min-height: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.06); outline: 1.5px solid var(--accent); outline-offset: 1px; }
+.inline .editDoc .dBlocks { min-height: 150px; }
+.inline .editDoc .eFoot, .inline .editDoc .dAdd { display: none; }
+.inline .editDoc .eTitle:focus { color: var(--txt); }
+.noteOverlay.inline .editDoc { width: 340px !important; max-height: none; overflow: visible; background: #ececec !important; }
+[data-theme="dark"] .noteOverlay.inline .editDoc { background: #383838 !important; }
+.inline .editDoc .dIn:not(.t-h1):not(.t-h2):not(.t-h3) { font-size: 13.5px; }
+.inline .editDoc .dDel { opacity: 0; }
+.inline .editDoc .dRow:hover .dDel { opacity: .6; }
+.inline .editDoc .dBlocks { padding: 20px 8px 20px 16px; }
