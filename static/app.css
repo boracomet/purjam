@@ -1763,3 +1763,27 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .tlSep2 { height: 1px; margin: 6px 0; background: rgba(255,255,255,.12); }
 @media (max-width: 700px) { .top-left.open { width: min(240px, 80vw); } }
 .top-left .icon:focus:not(:focus-visible), .tlPage:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+/* ---------- comment pins keep one small size on screen at every zoom, as in FigJam.
+   The pin scales around its point (bottom-left), so it never drifts off its spot. ---------- */
+.card.pinCard { width: 32px; height: 32px; scale: calc(1 / var(--z, 1)); transform-origin: 0 100%; }
+.card.pinCard .pinBubble { width: 32px; height: 32px; padding: 4px; border-radius: 16px 16px 16px 3px; }
+.card.pinCard .pinBubble i { width: 24px; height: 24px; font-size: 11px; font-weight: 600; }
+.pinCount { right: -5px; top: -5px; min-width: 15px; height: 15px; font-size: 9.5px; }
+/* the hover preview grows out of the pin: the avatar stays exactly where it was */
+.pinPeek { --pin: 32px; transform: none !important; grid-template-columns: 24px minmax(0, max-content); gap: 8px; align-items: start;
+  padding: 4px 12px 4px 4px; min-width: 0; max-width: 260px; border-radius: 16px 16px 16px 3px;
+  clip-path: inset(calc(100% - var(--pin)) calc(100% - var(--pin)) 0 0 round 16px 16px 16px 3px); }
+.card.pinCard:hover .pinPeek { transform: none !important; clip-path: inset(0 0 0 0 round 16px 16px 16px 3px); }
+.pinPeek .pkAv { width: 24px; height: 24px; font-size: 11px; font-weight: 600; }
+.pinPeek .pkBody { gap: 1px; padding: 4px 0 4px; }
+.pinPeek .pkHead { gap: 6px; font-size: 12px; line-height: 16px; }
+.pinPeek .pkHead b { font-weight: 600; }
+.pinPeek .pkHead time { font-size: 11px; }
+.pinPeek .pkText { font-size: 12px; line-height: 16px; max-width: 210px; }
+.pinPeek .pkMore { font-size: 11px; line-height: 16px; margin-top: 1px; }
+.pinCompose .pinBubble { width: 32px; height: 32px; padding: 4px; border-radius: 16px 16px 16px 3px; }
+.pinCompose .pinBubble i { width: 24px; height: 24px; font-size: 11px; font-weight: 600; }
+/* name row centred on the avatar, text under it */
+.pinPeek .pkBody { gap: 0; padding: 4px 0 8px; }
+.pinPeek .pkHead { line-height: 24px; }

@@ -248,7 +248,7 @@ const docSwatch = i => i ? `var(--c${i - 1})` : '#e4e4e4'; // spec colors: 0 pla
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
   if (c.kind === 'player') return { w: 300, h: 250 };
-  if (c.kind === 'pin') return { w: 36, h: 36 };
+  if (c.kind === 'pin') return { w: 32, h: 32 };
   if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
   if (c.image || c.kind === 'section' || c.kind === 'shape') return { w: c.w || 300, h: c.h || 200 };
