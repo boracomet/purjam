@@ -116,12 +116,13 @@ function placeText(wx, wy) {
 
 /* ---------- comment pins ---------- */
 function pinCardHTML(c) {
+  const initial = n => ([...(n || '?').trim()][0] || '?').toLocaleUpperCase(LOCALE); // FigJam shows one letter
   const n = c.comments?.length || 0, who = c.comments?.[0]?.who || c.author || '';
   const first = c.comments?.[0];
   // hovering the pin opens it into a preview, like FigJam: avatar, name, time, the first words
-  const peek = first ? `<span class="pinPeek" aria-hidden="true"><span class="pkAv" style="background:${nameColor(who)}">${esc(initials(who))}</span>
+  const peek = first ? `<span class="pinPeek" aria-hidden="true"><span class="pkAv" style="background:${nameColor(who)}">${esc(initial(who))}</span>
     <span class="pkBody"><span class="pkHead"><b>${esc(who)}</b><time>${esc(ago(first.time))}</time></span><span class="pkText">${esc(first.text)}</span>${n > 1 ? `<span class="pkMore">${n - 1} yanıt</span>` : ''}</span></span>` : '';
-  return `<span class="pinBubble"><i style="background:${nameColor(who)}">${esc(initials(who))}</i></span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}${peek}`;
+  return `<span class="pinBubble"><i style="background:${nameColor(who)}">${esc(initial(who))}</i></span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}${peek}`;
 }
 let pinAt = null;
 function openPinCompose(e) {

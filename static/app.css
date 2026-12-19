@@ -1978,3 +1978,22 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .sx .sxOpt > .chev { width: 14px; height: 14px; fill: none; stroke: var(--dim); stroke-width: 2; flex: none; }
 .sx #shInv { margin: 8px 16px 0; }
 .sx #shInv:empty { display: none; }
+
+/* ---------- Comment hover card, measured off FigJam (2x capture):
+   12px padding with 48px on the right, 24px avatar centred on the two lines,
+   8px to the text, 12px type on 16px lines, name and time 4px apart.
+   It stays anchored at the pin's corner and grows up and to the right. ---------- */
+.pinPeek { grid-template-columns: 24px minmax(0, max-content); column-gap: 8px; row-gap: 0; align-items: center;
+  padding: 12px 48px 12px 12px; max-width: 320px; background: var(--panel); color: var(--txt);
+  box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 4px 14px rgba(0,0,0,.08); }
+.pinPeek .pkAv { align-self: center; width: 24px; height: 24px; font-size: 12px; font-weight: 400; }
+.pinPeek .pkBody { padding: 0; gap: 0; display: flex; flex-direction: column; }
+.pinPeek .pkHead { gap: 4px; font-size: 12px; line-height: 16px; }
+.pinPeek .pkHead b { font-weight: 500; }
+.pinPeek .pkHead time { font-size: 12px; color: var(--dim); }
+.pinPeek .pkText { font-size: 12px; line-height: 16px; max-width: 240px; }
+.pinPeek .pkMore { font-size: 12px; line-height: 16px; margin-top: 0; color: var(--dim); }
+/* FigJam sets the comment card in 11px type; the avatar initial is 13px */
+.pinPeek .pkHead, .pinPeek .pkHead time, .pinPeek .pkText, .pinPeek .pkMore { font-size: 11px; }
+.pinPeek .pkAv { font-size: 13px; font-weight: 400; }
+.card.pinCard .pinBubble i, .pinCompose .pinBubble i { font-size: 13px; font-weight: 400; }
