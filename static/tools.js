@@ -202,6 +202,23 @@ const W_ICON = {
   file: '<path d="M14.5 4.5l-8 8a3.5 3.5 0 0 0 5 5l8-8a2.3 2.3 0 0 0-3.3-3.3l-7.8 7.8a1 1 0 0 0 1.5 1.5l7-7"/>',
 };
 const wIcon = k => `<svg class="wIco" viewBox="0 0 24 24">${W_ICON[k]}</svg>`;
+// what each tool looks like once it is on the canvas, in miniature
+const W_ART = {
+  kanban: () => `<span class="mini mKanban">${['#ffd966', '#80caff', '#85e0a3'].map((c, i) => `<i><b style="background:${c}"></b>${'<u></u>'.repeat(3 - i)}</i>`).join('')}</span>`,
+  cal: () => `<span class="mini mCal"><b>${new Date().toLocaleDateString('tr', { month: 'long' })}</b><span>${Array.from({ length: 21 }, (_, i) => `<i${i === 9 ? ' class="t"' : i === 4 || i === 15 ? ' class="e"' : ''}></i>`).join('')}</span></span>`,
+  tasks: () => `<span class="mini mNote c2"><b>Görevler</b><i class="ck on"></i><i class="ck"></i><i class="ck"></i></span>`,
+  route: () => `<span class="mini mRoute"><svg viewBox="0 0 92 64"><path d="M14 50 C30 50 30 16 46 16 S62 48 78 46" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/></svg>${[[14, 50], [46, 16], [78, 46]].map(([x, y], i) => `<b style="left:${x - 7}px;top:${y - 7}px">${i + 1}</b>`).join('')}</span>`,
+  brain: () => `<span class="mini mDump"><i class="c0"></i><i class="c3"></i><i class="c1"></i></span>`,
+  timer: () => `<span class="mini mTimer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="14" class="p"/></svg><b>25:00</b></span>`,
+  spark: () => `<span class="mini mSpark"><b>✨ Şimdi ne?</b><i></i><i></i></span>`,
+  sun: () => `<span class="mini mToday"><b>Bugün</b><i class="ck on"></i><i class="ck"></i></span>`,
+  headset: () => `<span class="mini mVoice">${['#7b61ff', '#f24822', '#14ae5c'].map((c, i) => `<i style="background:${c}"${i === 0 ? ' class="talk"' : ''}>${'ABC'[i]}</i>`).join('')}</span>`,
+  gif: () => `<span class="mini mGif"><b>GIF</b></span>`,
+  image: () => `<span class="mini mImg"><svg viewBox="0 0 92 64"><circle cx="66" cy="18" r="7" fill="#ffd966"/><path d="M0 64 L28 30 L50 52 L64 40 L92 64z" fill="#85c88a"/><path d="M0 64 L28 30 L44 48 L20 64z" fill="#5ea765"/></svg></span>`,
+  file: () => `<span class="mini mFile"><i>PDF</i><span><b>Sunum.pdf</b><small>2,4 MB</small></span></span>`,
+  vinyl: () => `<span class="mini mDeck"><i></i><b></b></span>`,
+};
+const wArt = k => W_ART[k] ? W_ART[k]() : `<span class="wArt">${wIcon(k)}</span>`;
 const WIDGETS = () => [
   ['Kanban', 'kanban', () => $('#kanbanBtn').click()], ['Takvim', 'cal', () => $('#calBtn').click()],
   ['Görev listesi', 'tasks', () => setTool('tasks')], ['Odak rotası', 'route', () => setTool('route')],
@@ -209,6 +226,7 @@ const WIDGETS = () => [
   ['Şimdi ne?', 'spark', () => $('#nowBtn').click()], ['Bugün', 'sun', () => $('#todayBtn').click()],
   ['Sesli sohbet', 'headset', () => $('#voiceBtn').click()], ['GIF', 'gif', () => $('#gifBtn').click()],
   ['Resim', 'image', () => $('#imageBtn').click()], ['Dosya', 'file', () => $('#fileIn').click()],
+  ['Plak çalar', 'vinyl', () => { if (S.board?.cards.some(c => c.kind === 'player')) { toast('Plak çalar zaten canvasta'); return; } const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 125) }); }],
 ];
 let plusTab = 'all', plusQ = '';
 // Components live in the "+" panel (the side panel has no Components tab).
@@ -235,7 +253,7 @@ function renderPlus() {
   }
   if (want('widgets')) {
     const w = WIDGETS().filter(x => hit(x[0]) && (focusOn() || !['route', 'spark', 'sun'].includes(x[1])));
-    if (w.length) groups.push(['Araçlar', 'Canvasa ekle ya da aç', w.map(([n, k]) => tile('wd', n, `<span class="wArt">${wIcon(k)}</span>`, n)).join('')]);
+    if (w.length) groups.push(['Araçlar', 'Canvasa ekle ya da aç', w.map(([n, k]) => tile('wd', n, wArt(k), n)).join('')]);
   }
   if (want('stickers')) {
     const s = STAMPS.filter(x => !q || q.length < 2);
@@ -244,7 +262,7 @@ function renderPlus() {
   pop.innerHTML = `<div class="ppTop"><label class="ppSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Düşündüğünden fazlası burada" value="${esc(plusQ)}" aria-label="Ara"></label>
       <button class="icon" data-pt="close" aria-label="Kapat">${I.x}</button></div>
     <div class="ppTabs">${PLUS_TABS.map(([k, n]) => `<button data-ptab="${k}" class="${k === plusTab ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="pkBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
+    <div class="ppBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
 }
 async function useTemplate(t) {
   const c = viewCenter(), cols = Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / 3);

@@ -1787,3 +1787,71 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 /* name row centred on the avatar, text under it */
 .pinPeek .pkBody { gap: 0; padding: 4px 0 8px; }
 .pinPeek .pkHead { line-height: 24px; }
+
+/* ---------- "+" panel: tools shown as they look on the canvas ---------- */
+.ppBody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.mini { position: relative; display: block; width: 92px; height: 64px; border-radius: 6px; overflow: hidden; text-align: left; font-style: normal;
+  background: var(--panel); box-shadow: 0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,.06); transition: transform .15s ease; }
+.ptTile:hover .mini { transform: translateY(-2px); }
+.mini b { font-weight: 600; }
+/* kanban: three columns with coloured headers and cards */
+.mKanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; background: var(--bg); }
+.mKanban i { display: grid; align-content: start; gap: 3px; padding: 3px; border-radius: 4px; background: var(--panel); }
+.mKanban i b { height: 5px; border-radius: 3px; }
+.mKanban i u { height: 9px; border-radius: 2px; background: var(--hover); box-shadow: 0 0 0 .5px var(--border); }
+/* calendar: month name and a grid with today and a couple of plans */
+.mCal { padding: 6px 7px; }
+.mCal > b { display: block; font-size: 8px; text-transform: capitalize; margin-bottom: 4px; color: var(--txt); }
+.mCal > span { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.mCal i { height: 9px; border-radius: 2px; background: var(--hover); }
+.mCal i.t { background: var(--accent); }
+.mCal i.e { background: #ffd966; }
+/* sticky notes */
+.mNote, .mToday, .mSpark { display: grid; align-content: start; gap: 4px; padding: 7px 8px; color: var(--ink); }
+.mNote { background: var(--c2); box-shadow: 0 1px 3px rgba(0,0,0,.15); border-radius: 2px; width: 64px; }
+.mNote > b, .mToday > b, .mSpark > b { font-size: 8px; }
+.mini .ck { display: flex; align-items: center; gap: 4px; height: 7px; }
+.mini .ck::before { content: ''; width: 6px; height: 6px; border-radius: 1.5px; box-shadow: inset 0 0 0 1px currentColor; opacity: .6; flex: none; }
+.mini .ck::after { content: ''; flex: 1; height: 3px; border-radius: 2px; background: currentColor; opacity: .25; }
+.mini .ck.on::before { background: currentColor; opacity: .8; }
+.mToday { color: var(--txt); }
+.mSpark { background: linear-gradient(135deg, #fff4d6, #ffe0f0); color: #3a2a00; }
+.mSpark i { height: 4px; border-radius: 2px; background: currentColor; opacity: .2; }
+.mSpark i + i { width: 60%; }
+/* focus route: dashed path through numbered stops */
+.mRoute { background: var(--bg); }
+.mRoute svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mRoute b { position: absolute; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 8px; }
+/* brain dump: a little fan of notes */
+.mDump { background: none; box-shadow: none; overflow: visible; }
+.mDump i { position: absolute; top: 10px; width: 36px; height: 36px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.mDump i.c0 { left: 10px; background: var(--c0); transform: rotate(-8deg); }
+.mDump i.c3 { left: 28px; background: var(--c3); transform: rotate(3deg); z-index: 1; }
+.mDump i.c1 { left: 46px; background: var(--c1); transform: rotate(10deg); }
+/* timer chip */
+.mTimer { display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--bg); }
+.mTimer svg { width: 24px; height: 24px; transform: rotate(-90deg); }
+.mTimer circle { fill: none; stroke: var(--border); stroke-width: 3; }
+.mTimer circle.p { stroke: var(--accent); stroke-dasharray: 88; stroke-dashoffset: 30; stroke-linecap: round; }
+.mTimer b { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--txt); }
+/* voice bubble: avatars, the speaker ringed in green */
+.mVoice { display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.mVoice i { width: 24px; height: 24px; margin-left: -5px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 9px; box-shadow: 0 0 0 2px var(--panel); }
+.mVoice i.talk { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #14ae5c; z-index: 1; }
+/* gif, image, file */
+.mGif { background: linear-gradient(135deg, #ff7eb3, #ff9a5a 45%, #ffd966); }
+.mGif b { position: absolute; left: 6px; bottom: 6px; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,.55); color: #fff; font-size: 8px; letter-spacing: .04em; }
+.mImg { background: #cfe8ff; }
+.mImg svg { width: 100%; height: 100%; display: block; }
+.mFile { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.mFile > i { width: 22px; height: 28px; border-radius: 3px; background: #e5484d; color: #fff; font-size: 6.5px; font-weight: 700; display: grid; place-items: end center; padding-bottom: 3px; }
+.mFile span { display: grid; min-width: 0; }
+.mFile span b { font-size: 8px; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mFile span small { font-size: 7px; color: var(--dim); }
+/* turntable */
+.mDeck { background: linear-gradient(145deg, #c9925c, #a8703f); }
+.mDeck i { position: absolute; left: 8px; top: 8px; width: 48px; height: 48px; border-radius: 50%;
+  background: radial-gradient(circle, #f2b84b 0 22%, #111 23% 25%, transparent 26%), repeating-radial-gradient(circle, #141414 0 1.5px, #222 1.5px 3px); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.mDeck b { position: absolute; right: 18px; top: 9px; width: 3px; height: 36px; border-radius: 2px; background: #ddd; transform-origin: 1.5px 0; transform: rotate(24deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+.mDeck b::before { content: ''; position: absolute; left: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #e8e8e8; }
+.ptTile:hover .mDeck i { animation: ttSpin 1.8s linear infinite; }
