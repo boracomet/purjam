@@ -1,0 +1,58 @@
+'use strict';
+// Sign-in and sign-up page (/login, /signup).
+(async () => {
+  const $ = s => document.querySelector(s);
+  const q = new URLSearchParams(location.search);
+  const signup = location.pathname === '/signup';
+  const next = (q.get('next') || '/').startsWith('/') && !(q.get('next') || '').startsWith('//') ? (q.get('next') || '/') : '/';
+  const invite = q.get('invite') || (next.match(/invite=(\w+)/) || [])[1] || '';
+  const show = (el, on = true) => { el.hidden = !on; };
+  const err = m => { $('#err').textContent = m; show($('#err'), !!m); };
+
+  let me = {};
+  try { me = await fetch('/api/me').then(r => r.json()); } catch {}
+  if (me.user) { location.replace(next); return; }
+
+  document.title = (signup ? 'Kayıt ol' : 'Giriş') + ' · PurJam';
+  $('#title').textContent = signup ? 'PurJam hesabını oluştur' : "PurJam'e giriş yap";
+  $('#lead').textContent = signup
+    ? (me.hasUsers ? 'Ücretsiz. Adın her canvasta aynı görünür, davet gönderebilirsin.' : 'İlk hesap bu sunucunun admini olur.')
+    : 'Canvaslarına ve ekibine kaldığın yerden devam et.';
+  if (signup) {
+    show($('#nameRow'));
+    $('#whoLbl').textContent = 'E-posta';
+    $('#who').type = 'email'; $('#who').autocomplete = 'email';
+    $('#pass').autocomplete = 'new-password'; $('#pass').placeholder = 'En az 6 karakter';
+    $('#go').textContent = 'Hesap oluştur';
+    if (me.requireLogin && me.hasUsers) { show($('#invRow')); $('#invite').value = invite; }
+  }
+  const keep = new URLSearchParams({ next }); if (invite) keep.set('invite', invite);
+  $('#switch').innerHTML = signup
+    ? `Hesabın var mı? <a href="/login?${keep}">Giriş yap</a>`
+    : `Hesabın yok mu? <a href="/signup?${keep}">Kayıt ol</a>`;
+  if (me.requireLogin) show($('#fine'), false);
+  if (me.google) {
+    show($('#google')); show($('#or'));
+    $('#google').href = '/auth/google?' + keep;
+  }
+  if (q.get('error')) err(q.get('error'));
+  (signup ? $('#name') : $('#who')).focus();
+
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    err('');
+    const body = signup
+      ? { name: $('#name').value, email: $('#who').value, password: $('#pass').value, invite: $('#invite').value || invite }
+      : { name: $('#who').value, password: $('#pass').value };
+    if (signup && !body.email) { err('E-posta adresini yaz'); return; }
+    $('#go').disabled = true;
+    try {
+      const r = await fetch(signup ? '/api/register' : '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Olmadı, tekrar dene');
+      if (j.user?.name) localStorage.name = j.user.name;
+      if (j.token && j.canvas) { localStorage['tok:' + j.canvas] = j.token; location.replace('/#c=' + j.canvas); return; }
+      location.replace(next);
+    } catch (x) { err(x.message); $('#go').disabled = false; }
+  });
+})();

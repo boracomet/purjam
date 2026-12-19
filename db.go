@@ -1,0 +1,90 @@
+package main
+
+import (
+	"database/sql"
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	_ "github.com/jackc/pgx/v5/stdlib"
+	_ "modernc.org/sqlite"
+)
+
+// The database. By default PurJam keeps everything in one SQLite file
+// (data/purjam.db), which needs no setup. With DATABASE_URL set to a
+// postgres:// address it uses Postgres instead, for running several servers
+// or keeping data off the machine.
+//
+// The data is stored as a few JSON documents in one key/value table: the
+// canvases with their components, the accounts, the published pages and the
+// GIF library. On the first start with a database, the JSON files of older
+// versions (canvases.json, accounts.json, ...) are read once and copied in;
+// the files themselves are left where they are.
+
+var (
+	db     *sql.DB
+	dbKind string // "sqlite" or "postgres"
+)
+
+func openDB() {
+	url := os.Getenv("DATABASE_URL")
+	var err error
+	if strings.HasPrefix(url, "postgres://") || strings.HasPrefix(url, "postgresql://") {
+		dbKind = "postgres"
+		db, err = sql.Open("pgx", url)
+	} else {
+		dbKind = "sqlite"
+		path := filepath.Join(dataDir, "purjam.db")
+		if strings.HasPrefix(url, "sqlite:") {
+			path = strings.TrimPrefix(strings.TrimPrefix(url, "sqlite:"), "//")
+		}
+		db, err = sql.Open("sqlite", "file:"+path+"?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=synchronous(NORMAL)")
+		if err == nil {
+			db.SetMaxOpenConns(1)
+		}
+	}
+	if err == nil {
+		err = db.Ping()
+	}
+	if err == nil {
+		_, err = db.Exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL, t BIGINT NOT NULL)`)
+	}
+	if err != nil {
+		log.Fatalf("veritabanı açılamadı (%s): %v", dbKind, err)
+	}
+	log.Printf("veritabanı: %s", dbKind)
+}
+
+func dbGet(k string) ([]byte, bool) {
+	var v string
+	if err := db.QueryRow(`SELECT v FROM kv WHERE k = $1`, k).Scan(&v); err != nil {
+		return nil, false
+	}
+	return []byte(v), true
+}
+
+func dbPut(k string, v []byte) error {
+	_, err := db.Exec(`INSERT INTO kv (k, v, t) VALUES ($1, $2, $3) ON CONFLICT (k) DO UPDATE SET v = excluded.v, t = excluded.t`, k, string(v), time.Now().UnixMilli())
+	if err != nil {
+		log.Printf("kaydedilemedi (%s): %v", k, err)
+	}
+	return err
+}
+
+// readStore reads a document from the database, or the first time from the
+// JSON file an older version wrote, copying it into the database.
+func readStore(key, legacyFile string) ([]byte, bool) {
+	if v, ok := dbGet(key); ok {
+		return v, true
+	}
+	raw, err := os.ReadFile(filepath.Join(dataDir, legacyFile))
+	if err != nil {
+		return nil, false
+	}
+	if dbPut(key, raw) == nil {
+		log.Printf("%s veritabanına taşındı", legacyFile)
+	}
+	return raw, true
+}

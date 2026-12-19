@@ -8,8 +8,9 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"net/mail"
 	"os"
-	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -27,8 +28,14 @@ import (
 type User struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
-	PassHash string `json:"passHash"`
+	Email    string `json:"email,omitempty"`
+	PassHash string `json:"passHash,omitempty"`
+	Google   string `json:"google,omitempty"` // Google account id ("sub")
+	Avatar   string `json:"avatar,omitempty"`
+	Admin    bool   `json:"admin,omitempty"`
+	Disabled bool   `json:"disabled,omitempty"`
 	Time     int64  `json:"time"`
+	Seen     int64  `json:"seen,omitempty"`
 }
 
 type Invite struct {
@@ -51,14 +58,49 @@ var (
 
 const sessionCookie = "acs"
 
-func accountsPath() string { return filepath.Join(dataDir, "accounts.json") }
-
 func loadAccounts() {
-	if raw, err := os.ReadFile(accountsPath()); err == nil {
+	if raw, ok := readStore("accounts", "accounts.json"); ok {
 		if err := json.Unmarshal(raw, &accounts); err != nil {
-			log.Fatalf("accounts.json bozuk: %v", err)
+			log.Fatalf("hesaplar okunamadı: %v", err)
 		}
 	}
+	authMu.Lock()
+	if ensureAdmin() {
+		saveAccounts()
+	}
+	authMu.Unlock()
+}
+
+// ensureAdmin makes sure someone can open the admin panel: everyone whose
+// email is in ADMIN_EMAILS is an admin, and with no admin at all the oldest
+// account becomes one. Called with authMu held; reports a change.
+func ensureAdmin() bool {
+	changed := false
+	for _, e := range strings.Split(os.Getenv("ADMIN_EMAILS"), ",") {
+		e = strings.TrimSpace(e)
+		for _, u := range accounts.Users {
+			if e != "" && strings.EqualFold(u.Email, e) && !u.Admin {
+				u.Admin, changed = true, true
+			}
+		}
+	}
+	for _, u := range accounts.Users {
+		if u.Admin && !u.Disabled {
+			return changed
+		}
+	}
+	if len(accounts.Users) > 0 {
+		oldest := accounts.Users[0]
+		for _, u := range accounts.Users {
+			if u.Time < oldest.Time {
+				oldest = u
+			}
+		}
+		oldest.Admin, oldest.Disabled = true, false
+		log.Printf("%s admin yapıldı", oldest.Name)
+		return true
+	}
+	return changed
 }
 
 // saveAccounts is called with authMu held.
@@ -71,10 +113,8 @@ func saveAccounts() {
 		}
 	}
 	accounts.Invites = keep
-	raw, _ := json.MarshalIndent(&accounts, "", "  ")
-	if err := os.WriteFile(accountsPath()+".tmp", raw, 0o600); err == nil {
-		os.Rename(accountsPath()+".tmp", accountsPath())
-	}
+	raw, _ := json.Marshal(&accounts)
+	dbPut("accounts", raw)
 }
 
 func sign(s string) string {
@@ -106,7 +146,11 @@ func currentUser(c *gin.Context) *User {
 	authMu.Lock()
 	defer authMu.Unlock()
 	for _, u := range accounts.Users {
-		if u.ID == parts[0] {
+		if u.ID == parts[0] && !u.Disabled {
+			if now := nowMs(); now-u.Seen > 5*60*1000 {
+				u.Seen = now
+				saveAccounts()
+			}
 			return u
 		}
 	}
@@ -127,14 +171,14 @@ func userJSON(u *User) any {
 	if u == nil {
 		return nil
 	}
-	return gin.H{"id": u.ID, "name": u.Name}
+	return gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "admin": u.Admin, "avatar": u.Avatar}
 }
 
 func me(c *gin.Context) {
 	u := currentUser(c)
 	authMu.Lock()
 	defer authMu.Unlock()
-	c.JSON(200, gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0})
+	c.JSON(200, gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0, "google": googleEnabled()})
 }
 
 func findInvite(code string) *Invite {
@@ -160,12 +204,17 @@ func inviteGrant(iv *Invite) gin.H {
 }
 
 func register(c *gin.Context) {
-	var req struct{ Name, Password, Invite string }
+	var req struct{ Name, Email, Password, Invite string }
 	if c.ShouldBindJSON(&req) != nil {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
 	name := strings.TrimSpace(req.Name)
+	email, ok := cleanEmail(req.Email)
+	if !ok {
+		c.JSON(400, gin.H{"error": "E-posta adresi geçersiz"})
+		return
+	}
 	if n := len([]rune(name)); n < 2 || n > 32 {
 		c.JSON(400, gin.H{"error": "Ad 2–32 karakter olmalı"})
 		return
@@ -192,9 +241,15 @@ func register(c *gin.Context) {
 			c.JSON(409, gin.H{"error": "Bu ad alınmış"})
 			return
 		}
+		if email != "" && strings.EqualFold(u.Email, email) {
+			authMu.Unlock()
+			c.JSON(409, gin.H{"error": "Bu e-postayla bir hesap var, giriş yap"})
+			return
+		}
 	}
-	u := &User{ID: randomID(), Name: name, PassHash: string(hash), Time: nowMs()}
+	u := &User{ID: randomID(), Name: name, Email: email, PassHash: string(hash), Time: nowMs(), Seen: nowMs()}
 	accounts.Users = append(accounts.Users, u)
+	ensureAdmin()
 	saveAccounts()
 	authMu.Unlock()
 	setSession(c, u)
@@ -211,8 +266,9 @@ func login(c *gin.Context) {
 	}
 	authMu.Lock()
 	var u *User
+	who := strings.TrimSpace(req.Name)
 	for _, x := range accounts.Users {
-		if strings.EqualFold(x.Name, strings.TrimSpace(req.Name)) {
+		if strings.EqualFold(x.Name, who) || (x.Email != "" && strings.EqualFold(x.Email, who)) {
 			u = x
 		}
 	}
@@ -221,9 +277,17 @@ func login(c *gin.Context) {
 		hash = u.PassHash
 	}
 	authMu.Unlock()
+	if u != nil && u.Disabled {
+		c.JSON(403, gin.H{"error": "Bu hesap kapatılmış"})
+		return
+	}
+	if u != nil && hash == "" && u.Google != "" {
+		c.JSON(403, gin.H{"error": "Bu hesap Google ile açıldı: Google ile devam et"})
+		return
+	}
 	if u == nil || bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password)) != nil {
 		time.Sleep(400 * time.Millisecond)
-		c.JSON(403, gin.H{"error": "Ad ya da şifre yanlış"})
+		c.JSON(403, gin.H{"error": "E-posta, ad ya da şifre yanlış"})
 		return
 	}
 	setSession(c, u)
@@ -285,8 +349,8 @@ func acceptInvite(c *gin.Context) {
 }
 
 func setAuthSettings(c *gin.Context) {
-	if currentUser(c) == nil {
-		c.JSON(401, gin.H{"error": "Bu ayar için giriş yap"})
+	if u := currentUser(c); u == nil || !u.Admin {
+		c.JSON(403, gin.H{"error": "Bu ayarı yalnızca adminler değiştirebilir"})
 		return
 	}
 	var req struct {
@@ -301,4 +365,149 @@ func setAuthSettings(c *gin.Context) {
 	saveAccounts()
 	authMu.Unlock()
 	c.JSON(200, gin.H{"requireLogin": req.RequireLogin})
+}
+
+// cleanEmail accepts an empty address (accounts may have none) or a plain one.
+func cleanEmail(s string) (string, bool) {
+	s = strings.ToLower(strings.TrimSpace(s))
+	if s == "" {
+		return "", true
+	}
+	a, err := mail.ParseAddress(s)
+	if err != nil || a.Address != s || len(s) > 200 {
+		return "", false
+	}
+	return s, true
+}
+
+/* ---------- admin ---------- */
+
+func requireAdmin(c *gin.Context) {
+	if u := currentUser(c); u == nil || !u.Admin {
+		c.AbortWithStatusJSON(403, gin.H{"error": "Bu sayfa yalnızca adminler için"})
+	}
+}
+
+func adminOverview(c *gin.Context) {
+	type row struct {
+		ID       string `json:"id"`
+		Name     string `json:"name"`
+		Email    string `json:"email"`
+		Provider string `json:"provider"`
+		Admin    bool   `json:"admin"`
+		Disabled bool   `json:"disabled"`
+		Time     int64  `json:"time"`
+		Seen     int64  `json:"seen"`
+		Avatar   string `json:"avatar"`
+	}
+	authMu.Lock()
+	users := make([]row, 0, len(accounts.Users))
+	for _, u := range accounts.Users {
+		p := "şifre"
+		if u.Google != "" && u.PassHash != "" {
+			p = "Google + şifre"
+		} else if u.Google != "" {
+			p = "Google"
+		}
+		users = append(users, row{u.ID, u.Name, u.Email, p, u.Admin, u.Disabled, u.Time, u.Seen, u.Avatar})
+	}
+	requireLoginOn := accounts.RequireLogin
+	invites := len(accounts.Invites)
+	authMu.Unlock()
+	sort.Slice(users, func(i, j int) bool { return users[i].Time > users[j].Time })
+
+	type cvRow struct {
+		ID     string `json:"id"`
+		Name   string `json:"name"`
+		Cards  int    `json:"cards"`
+		People int    `json:"people"`
+		Locked bool   `json:"locked"`
+		Time   int64  `json:"time"`
+	}
+	mu.Lock()
+	cvs := make([]cvRow, 0, len(canvases))
+	cards := 0
+	for _, cv := range canvases {
+		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Board.People), cv.PassHash != "", cv.Time})
+		cards += len(cv.Board.Cards)
+	}
+	mu.Unlock()
+	pubMu.Lock()
+	pubs := len(publishes)
+	pubMu.Unlock()
+	used, files := blobs.Usage()
+	c.JSON(200, gin.H{
+		"me": currentUser(c).ID, "users": users, "canvases": cvs,
+		"stats": gin.H{"users": len(users), "canvases": len(cvs), "cards": cards, "publishes": pubs, "invites": invites,
+			"db": dbKind, "storage": blobs.Kind(), "used": used, "files": files, "google": googleEnabled(), "requireLogin": requireLoginOn},
+	})
+}
+
+func adminUser(c *gin.Context) {
+	var req struct {
+		ID       string `json:"id"`
+		Admin    *bool  `json:"admin"`
+		Disabled *bool  `json:"disabled"`
+		Delete   bool   `json:"delete"`
+	}
+	if c.ShouldBindJSON(&req) != nil {
+		c.JSON(400, gin.H{"error": "Geçersiz istek"})
+		return
+	}
+	me := currentUser(c)
+	if req.ID == me.ID && (req.Delete || (req.Admin != nil && !*req.Admin) || (req.Disabled != nil && *req.Disabled)) {
+		c.JSON(400, gin.H{"error": "Kendi admin hesabını kapatamaz ya da silemezsin"})
+		return
+	}
+	authMu.Lock()
+	defer authMu.Unlock()
+	for i, u := range accounts.Users {
+		if u.ID != req.ID {
+			continue
+		}
+		switch {
+		case req.Delete:
+			accounts.Users = append(accounts.Users[:i], accounts.Users[i+1:]...)
+		default:
+			if req.Admin != nil {
+				u.Admin = *req.Admin
+			}
+			if req.Disabled != nil {
+				u.Disabled = *req.Disabled
+			}
+		}
+		saveAccounts()
+		c.JSON(200, gin.H{"ok": true})
+		return
+	}
+	c.JSON(404, gin.H{"error": "Hesap bulunamadı"})
+}
+
+func adminSettings(c *gin.Context) {
+	var req struct {
+		RequireLogin *bool `json:"requireLogin"`
+		Demos        bool  `json:"demos"`
+	}
+	if c.ShouldBindJSON(&req) != nil {
+		c.JSON(400, gin.H{"error": "Geçersiz istek"})
+		return
+	}
+	if req.RequireLogin != nil {
+		authMu.Lock()
+		accounts.RequireLogin = *req.RequireLogin
+		saveAccounts()
+		authMu.Unlock()
+	}
+	if req.Demos {
+		mu.Lock()
+		n := addDemoCanvases()
+		if n > 0 {
+			broadcastList()
+			scheduleSave()
+		}
+		mu.Unlock()
+		c.JSON(200, gin.H{"added": n})
+		return
+	}
+	c.JSON(200, gin.H{"ok": true})
 }

@@ -10,7 +10,24 @@ const demo = document.getElementById('demo');
 const stage = document.getElementById('stage');
 const caption = document.getElementById('demo-caption');
 const chips = [...document.querySelectorAll('.demo-steps li')];
+const chipBtns = chips.map((li) => li.querySelector('button'));
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- faces: DiceBear "Notionists" (CC0), drawn from a seed -----------------
+const FACE_BG = ['ffd43b', '8ce0b8', '9fd2ff', 'ffb3c4', 'ffc98f', 'd6e4ff', 'c3f0e0', 'ffe3a3'];
+function face(seed, bg = 'transparent') {
+  return `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(seed)}&backgroundColor=${bg}`;
+}
+function paintFaces(root = document) {
+  root.querySelectorAll('img[data-face]').forEach((img) => {
+    const src = face(img.dataset.face, img.dataset.bg);
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+  });
+}
+const NAMES = ['Ece', 'Deniz', 'Selin', 'Arda', 'Mert', 'Zeynep', 'Kaan', 'Ela', 'Can', 'Ayşe', 'Bora', 'Lina', 'Umut', 'Nil', 'Efe', 'Defne'];
+const rand = (n) => Math.floor(Math.random() * n);
 
 // ---- language ---------------------------------------------------------------
 const LANGS = ['tr', 'en'];
@@ -47,6 +64,7 @@ function applyLang(next) {
   swap('[data-i18n-content]', (n) => n.getAttribute('content'), (n, v) => n.setAttribute('content', v));
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   renderCompare();
+  document.querySelectorAll('#room .task').forEach((t, i) => { t.textContent = D.roomTasks[i % D.roomTasks.length]; });
 }
 document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.lang === lang) return;
@@ -84,7 +102,7 @@ function template(L) {
   return `
   <div class="d-bar d-left"><img src="/static/logo.svg" alt=""><b>${D.board}</b><span class="d-sep wide-only"></span><span class="wide-only">${D.canvases}</span></div>
   <div class="d-bar d-right">
-    <span class="d-faces wide-only"><i style="--c:#bfe8c8">E</i><i style="--c:#fde79a">S</i></span>
+    <span class="d-faces wide-only"><img class="face" data-face="Ece" data-bg="bfe8c8" alt="" style="--c:#bfe8c8"><img class="face" data-face="Selin" data-bg="fde79a" alt="" style="--c:#fde79a"></span>
     <button class="d-next" data-k="next" tabindex="-1">${D.next}</button>
     <span class="d-timer" data-k="timer"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><b data-k="time">25:00</b></span>
     <span class="d-share wide-only">${D.share}</span>
@@ -106,13 +124,14 @@ function template(L) {
     </ul>
   </div>
   <div class="d-pop" data-k="pop"><small>${D.next}</small><b data-k="popTitle">…</b><span data-k="popMeta"></span></div>
-  <div class="d-cursor ece" data-k="ece">${ICON.cursor}<span>Ece</span></div>
+  <div class="d-cursor ece" data-k="ece">${ICON.cursor}<span><img class="face" data-face="Ece" data-bg="ffffff" alt="">Ece</span></div>
   <div class="d-cursor me" data-k="me">${ICON.cursor}</div>`;
 }
 
 // ---- clock: advances only while the demo is visible -----------------------
 const ABORT = Symbol('abort');
 let clock = 0, last = 0, visible = true, gen = 0, instant = false;
+let fast = false, skipTo = -1; // set when a step chip is clicked: run quietly up to that step
 let timers = [];
 
 function active() { return visible && !document.hidden; }
@@ -128,7 +147,7 @@ function tick(t) {
   due.forEach((x) => x.res());
 }
 function wait(ms) {
-  if (instant) return Promise.resolve();
+  if (instant || fast) return Promise.resolve();
   const g = gen;
   return new Promise((res, rej) => timers.push({ at: clock + ms, res: () => (g === gen ? res() : rej(ABORT)), rej }));
 }
@@ -172,7 +191,15 @@ async function type(node, text, per = 65) {
   node.classList.remove('typing');
 }
 function phase(i) {
-  chips.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('done', j < i); });
+  if (fast && i >= skipTo) { // reached the chosen step: show it settled, then animate again
+    fast = false; skipTo = -1;
+    void stage.offsetWidth;
+    if (!instant) stage.classList.remove('instant');
+  }
+  chips.forEach((c, j) => {
+    c.classList.toggle('on', j === i); c.classList.toggle('done', j < i);
+    if (j === i) chipBtns[j].setAttribute('aria-current', 'step'); else chipBtns[j].removeAttribute('aria-current');
+  });
   caption.textContent = i >= 0 ? D.captions[i] : D.intro;
 }
 
@@ -180,7 +207,7 @@ async function newNote(cur, color, pos, title, body, who) {
   await move(cur, pos[0] + 46, pos[1] + 54, 750);
   await click(cur);
   const n = el(`<div class="dn ${color}"><div class="dn-head">${D.note}</div><div class="dn-title"></div><div class="dn-body"></div>
-    <div class="dn-foot"><i>${who[0]}</i>${who} · ${D.now}</div><span class="badge"></span></div>`);
+    <div class="dn-foot"><img class="face" src="${face(who === 'Ece' ? 'Ece' : 'Sen', 'ffffff')}" alt="">${who} · ${D.now}</div><span class="badge"></span></div>`);
   n.style.left = pos[0] + 'px';
   n.style.top = pos[1] + 'px';
   n.dataset.x = pos[0]; n.dataset.y = pos[1];
@@ -391,10 +418,11 @@ function fit() {
 function build() {
   abortAll(); // stop jobs left from the last round (e.g. the focus timer)
   L = pickLayout();
-  stage.className = `stage ${L.name}${instant ? ' instant' : ''}`;
+  stage.className = `stage ${L.name}${instant || fast ? ' instant' : ''}`;
   stage.style.width = L.w + 'px';
   stage.style.height = L.h + 'px';
   stage.innerHTML = template(L);
+  paintFaces(stage);
   K = {};
   stage.querySelectorAll('[data-k]').forEach((n) => { K[n.dataset.k] = n; });
   fit();
@@ -424,6 +452,40 @@ new IntersectionObserver(([e]) => {
 document.addEventListener('visibilitychange', () => stage.classList.toggle('paused', !active()));
 reduce.addEventListener('change', () => { if (reduce.matches && !instant) abortAll(); });
 
+// a step chip restarts the demo and plays from that step
+chipBtns.forEach((b, i) => b.addEventListener('click', () => {
+  if (instant) return; // reduced motion keeps its still frame
+  skipTo = i; fast = i > 0;
+  abortAll();
+}));
+
+// ---- body-doubling room: six random faces, one shuffle button --------------
+const room = document.getElementById('room');
+function fillRoom(animate) {
+  const pool = [...NAMES].sort(() => Math.random() - .5).slice(0, 6);
+  const tasks = DEMO[lang].roomTasks;
+  const html = pool.map((n, i) => `<div class="tile${i === 1 ? ' talk' : ''}" style="--c:#${FACE_BG[(i + rand(3)) % FACE_BG.length]}">
+    <img class="face" data-face="${n}-${rand(9999)}" alt=""><small>${n}</small><span class="task">${tasks[i % tasks.length]}</span></div>`).join('');
+  if (!animate || reduce.matches) { room.innerHTML = html; paintFaces(room); return; }
+  room.querySelectorAll('.tile').forEach((t) => t.classList.add('pop'));
+  setTimeout(() => { room.innerHTML = html; paintFaces(room); }, 180);
+}
+document.getElementById('shuffle').addEventListener('click', () => fillRoom(true));
+// whoever "talks" moves around now and then
+setInterval(() => {
+  if (reduce.matches || document.hidden) return;
+  const tiles = room.querySelectorAll('.tile');
+  tiles.forEach((t) => t.classList.remove('talk'));
+  if (tiles.length) tiles[rand(tiles.length)].classList.add('talk');
+}, 2600);
+
+// ---- a strip of faces in the final call to action --------------------------
+const strip = document.getElementById('marquee');
+const stripFaces = Array.from({ length: 14 }, (_, i) => `<img class="face" data-face="purjam-${i * 7 + 3}" data-bg="${FACE_BG[i % FACE_BG.length]}" alt="">`).join('');
+strip.innerHTML = stripFaces + stripFaces; // twice, so the loop is seamless
+
 applyLang(lang);
+fillRoom(false);
+paintFaces();
 requestAnimationFrame(tick);
 run();

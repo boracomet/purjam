@@ -23,6 +23,8 @@ func env(key, def string) string {
 func main() {
 	addr := env("ADDR", ":8080")
 	loadData(env("DATA", "data"))
+	openBlobs()
+	seedDemosOnce()
 	loadAccounts()
 	loadGifs()
 	loadPublishes()
@@ -54,6 +56,27 @@ func main() {
 		c.Header("Cache-Control", "no-cache")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", page)
 	})
+	page := func(name string) gin.HandlerFunc {
+		return func(c *gin.Context) {
+			raw, err := fs.ReadFile(static, name)
+			if err != nil {
+				c.Status(http.StatusNotFound)
+				return
+			}
+			c.Header("Cache-Control", "no-cache")
+			c.Header("X-Frame-Options", "DENY")
+			c.Data(http.StatusOK, "text/html; charset=utf-8", raw)
+		}
+	}
+	r.GET("/login", page("auth.html"))
+	r.GET("/signup", page("auth.html"))
+	r.GET("/admin", page("admin.html"))
+	r.GET("/auth/google", googleStart)
+	r.GET("/auth/google/callback", googleCallback)
+	admin := r.Group("/api/admin", requireAdmin)
+	admin.GET("/overview", adminOverview)
+	admin.POST("/user", adminUser)
+	admin.POST("/settings", adminSettings)
 	r.StaticFS("/static", http.FS(static))
 	r.GET("/p/:slug", publishPage(static))
 	r.POST("/api/p/:slug", viewPublish)
@@ -79,7 +102,7 @@ func main() {
 	in.POST("/api/canvas/:id/file", uploadFile)
 	in.GET("/files/:name", serveCanvasFile)
 	in.POST("/api/settings", setAuthSettings)
-	in.Static("/uploads", uploadsDir())
+	in.GET("/uploads/:name", func(c *gin.Context) { serveImage(c, c.Param("name")) })
 	in.GET("/api/gifs", searchGifs)
 	in.GET("/api/gifs/library", gifLibrary)
 	in.POST("/api/gifs/use", useGif)

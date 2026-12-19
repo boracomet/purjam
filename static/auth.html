@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giriş · PurJam</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="authPage">
+<header class="siteTop"><a class="brand" href="/welcome"><img src="/static/logo.svg" alt=""><span>PurJam</span></a></header>
+<main class="authWrap">
+  <h1 id="title">PurJam'e giriş yap</h1>
+  <p class="lead" id="lead">Canvaslarına ve ekibine kaldığın yerden devam et.</p>
+  <div class="err" id="err" role="alert" hidden></div>
+
+  <a class="gBtn" id="google" href="/auth/google" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+    <span>Google ile devam et</span>
+  </a>
+  <div class="or" id="or" hidden><span>ya da</span></div>
+
+  <form id="form" novalidate>
+    <label class="fld" id="nameRow" hidden><span>Adın</span><input id="name" maxlength="32" autocomplete="name" placeholder="Canvasta görünecek ad"></label>
+    <label class="fld"><span id="whoLbl">E-posta ya da ad</span><input id="who" autocomplete="username" placeholder="ornek@posta.com" required></label>
+    <label class="fld"><span>Şifre</span><input id="pass" type="password" autocomplete="current-password" placeholder="Şifren" required></label>
+    <label class="fld" id="invRow" hidden><span>Davet kodu</span><input id="invite" placeholder="Davet bağlantısındaki kod"></label>
+    <button class="primary big" id="go" type="submit">Giriş yap</button>
+  </form>
+
+  <p class="switch" id="switch"></p>
+  <p class="fine" id="fine">Hesap açmadan da devam edebilirsin: <a href="/">canvaslara misafir olarak gir</a>.</p>
+</main>
+<script src="/static/auth.js"></script>
+</body>
+</html>

@@ -56,10 +56,8 @@ func allowedMedia(u string) bool {
 	return false
 }
 
-func gifPath() string { return filepath.Join(dataDir, "gifs.json") }
-
 func loadGifs() {
-	if raw, err := os.ReadFile(gifPath()); err == nil {
+	if raw, ok := readStore("gifs", "gifs.json"); ok {
 		json.Unmarshal(raw, &gifRecent)
 	}
 }
@@ -178,22 +176,17 @@ func gifLibrary(c *gin.Context) {
 	for _, g := range out {
 		seen[g.URL] = true
 	}
-	files, _ := filepath.Glob(filepath.Join(uploadsDir(), "*.gif"))
-	type f struct {
-		name string
-		t    int64
-	}
-	fs := []f{}
-	for _, p := range files {
-		if st, err := os.Stat(p); err == nil {
-			fs = append(fs, f{filepath.Base(p), st.ModTime().UnixMilli()})
+	fs := []blobInfo{}
+	for _, x := range blobs.List("uploads") {
+		if strings.HasSuffix(x.Name, ".gif") {
+			fs = append(fs, x)
 		}
 	}
-	sort.Slice(fs, func(i, j int) bool { return fs[i].t > fs[j].t })
+	sort.Slice(fs, func(i, j int) bool { return fs[i].Time > fs[j].Time })
 	for _, x := range fs {
-		u := "/uploads/" + x.name
+		u := "/uploads/" + x.Name
 		if !seen[u] {
-			out = append(out, Gif{URL: u, Time: x.t})
+			out = append(out, Gif{URL: u, Time: x.Time})
 		}
 	}
 	prov, _ := gifProvider()
@@ -217,7 +210,7 @@ func useGif(c *gin.Context) {
 	gifRecent = keep
 	raw, _ := json.Marshal(gifRecent)
 	gifMu.Unlock()
-	os.WriteFile(gifPath(), raw, 0o644)
+	dbPut("gifs", raw)
 	c.JSON(200, gin.H{"ok": true})
 }
 

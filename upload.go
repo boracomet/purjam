@@ -2,22 +2,19 @@ package main
 
 import (
 	"io"
+	"log"
 	"net/http"
-	"os"
-	"path/filepath"
 
 	"github.com/gin-gonic/gin"
 )
 
-// Image upload for image cards. Files go to data/uploads under a random name;
+// Image upload for image cards. Files go to uploads/ (disk or bucket, blob.go) under a random name;
 // only PNG, JPEG, GIF and WebP are kept, sniffed from the bytes, not the name.
 // A locked canvas needs its access token to upload.
 
 const maxUpload = 15 << 20
 
 var imageExt = map[string]string{"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp"}
-
-func uploadsDir() string { return filepath.Join(dataDir, "uploads") }
 
 func uploadImage(c *gin.Context) {
 	mu.Lock()
@@ -47,24 +44,17 @@ func uploadImage(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Yalnızca PNG, JPEG, GIF ya da WebP resim"})
 		return
 	}
-	if err := os.MkdirAll(uploadsDir(), 0o755); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Kaydedilemedi"})
+	rest, err := io.ReadAll(io.LimitReader(f, maxUpload))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Dosya okunamadı"})
 		return
 	}
 	name := randomID() + ext
-	out, err := os.Create(filepath.Join(uploadsDir(), name))
-	if err != nil {
+	if err := blobs.Put("uploads/"+name, append(head[:n:n], rest...), http.DetectContentType(head[:n])); err != nil {
+		log.Printf("resim kaydedilemedi: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Kaydedilemedi"})
 		return
 	}
-	defer out.Close()
-	if _, err := out.Write(head[:n]); err == nil {
-		_, err = io.Copy(out, f)
-	}
-	if err != nil {
-		os.Remove(out.Name())
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Kaydedilemedi"})
-		return
-	}
+	rememberBlob("uploads/" + name)
 	c.JSON(http.StatusOK, gin.H{"url": "/uploads/" + name})
 }

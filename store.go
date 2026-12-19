@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// All canvases are kept in one JSON file (data/canvases.json). Saves are
+// All canvases are kept as one JSON document in the database (db.go). Saves are
 // debounced so a drag does not write the file on every frame. People and
 // leases are not saved. A board.json from the single-board version becomes
 // the first canvas.
@@ -19,6 +19,7 @@ var (
 	dataDir   string
 	saveMu    sync.Mutex
 	saveTimer *time.Timer
+	lastSaved string
 )
 
 type saved struct {
@@ -72,7 +73,8 @@ func loadData(dir string) {
 		}
 	}
 
-	if raw, err := os.ReadFile(filepath.Join(dir, "canvases.json")); err == nil {
+	openDB()
+	if raw, ok := readStore("canvases", "canvases.json"); ok {
 		var s saved
 		if err := json.Unmarshal(raw, &s); err != nil {
 			log.Fatalf("canvases.json bozuk: %v", err)
@@ -135,12 +137,10 @@ func saveNow() {
 		log.Printf("kaydedilemedi: %v", err)
 		return
 	}
-	path := filepath.Join(dataDir, "canvases.json")
-	if err := os.WriteFile(path+".tmp", raw, 0o644); err != nil {
-		log.Printf("kaydedilemedi: %v", err)
+	if string(raw) == lastSaved {
 		return
 	}
-	if err := os.Rename(path+".tmp", path); err != nil {
-		log.Printf("kaydedilemedi: %v", err)
+	if dbPut("canvases", raw) == nil {
+		lastSaved = string(raw)
 	}
 }

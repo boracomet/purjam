@@ -94,9 +94,12 @@ func publish(id, canvas string, m Command) {
 		broadcast(marshal(map[string]any{"token": canvasToken(cv), "canvas": cv.ID, "locked": cv.PassHash != ""}), cv.ID)
 		return
 	case "canvasDelete":
-		if len(canvases) < 2 {
+		// Only the canvas the command names, so a stale tab cannot delete
+		// whatever canvas it happens to be on; a copy is kept in backups.
+		if len(canvases) < 2 || m.ID != cv.ID {
 			return
 		}
+		backupNow("del")
 		keep := []*Canvas{}
 		for _, c := range canvases {
 			if c != cv {

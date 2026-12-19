@@ -96,7 +96,7 @@ function weekTotal(start) { const w = myWins(); let n = 0; for (let i = 0; i < 7
 function weeklySummary() {
   if (!S.board || !S.name) return;
   const thisWeek = dayKey(weekStart());
-  if (localStorage.weekShown === thisWeek) return;
+  if (localStorage.weekShown === thisWeek || !focusOn()) return;
   const last = weekTotal(addDays(weekStart(), -7));
   localStorage.weekShown = thisWeek;
   if (!last) return;
@@ -108,7 +108,7 @@ function weeklySummary() {
 let winsToday = null;
 function cheerWins() {
   const n = myWins()[today()] || 0;
-  if (winsToday !== null && n > winsToday) {
+  if (winsToday !== null && n > winsToday && focusOn()) {
     if (n === 1) toast(streak() > 1 ? `Bugünün ilk işi ✓ · ${streak()} günlük seri 🔥` : 'Bugünün ilk işi ✓ Harika başlangıç');
     else if (n % 5 === 0) { toast(`Bugün ${n} iş bitti! 🌟`); confetti(70); }
   }
@@ -647,7 +647,8 @@ function accountModal() {
   modal(`<h2>Hesap</h2><p><b>${esc(u.name)}</b> olarak giriş yaptın ✓</p>
     <div style="display:grid;gap:6px">
       <button data-act="invite" data-keep style="text-align:left">✉️ Bu canvasa davet bağlantısı oluştur <small style="color:var(--dim)">(7 gün geçerli, şifresiz açar)</small></button>
-      <label class="toggleRow"><input type="checkbox" id="reqLogin" ${S.auth?.requireLogin ? 'checked' : ''}> 🔐 Uygulamaya giriş zorunlu olsun <small>Hesabı olmayan kimse canvasları göremez; yeni hesaplar davetle açılır.</small></label>
+      ${u.admin ? `<a class="btnLink" href="/admin">Admin paneli: üyeler, canvaslar, depolama</a>` : ''}
+      <label class="toggleRow" ${u.admin ? '' : 'hidden'}><input type="checkbox" id="reqLogin" ${S.auth?.requireLogin ? 'checked' : ''}> 🔐 Uygulamaya giriş zorunlu olsun <small>Hesabı olmayan kimse canvasları göremez; yeni hesaplar davetle açılır.</small></label>
       <div id="invOut"></div>
     </div>
     <div class="mFoot"><button data-act="logout">Çıkış yap</button><span class="grow"></span><button class="primary" data-close>Tamam</button></div>`, async act => {
@@ -770,6 +771,7 @@ function moreKeys(e, typing) {
   }
   if ((k === 'delete' || k === 'backspace') && S.multi.size > 1) { deleteMany(); return true; }
   if (S.focus) return false;
+  if ((k === 'w' || k === 'j') && !focusOn()) { toast('Bu araç odak modunda: menüden Odak modunu aç'); return true; }
   if (k === 'w') { whatNow(); return true; }
   if (k === 'j') { toggleToday(); return true; }
   if (k === 'x' && S.sel && plainCard(card(S.sel))) { breakDown(card(S.sel)); return true; }

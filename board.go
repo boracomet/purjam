@@ -4,8 +4,6 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
-	"os"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -65,8 +63,8 @@ type CalItem struct {
 
 var (
 	drawPath = regexp.MustCompile(`^M[0-9MLQ .\-]*$`)
-	dateRe = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
-	timeRe = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
+	dateRe   = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
+	timeRe   = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
 )
 
 // KCol is one kanban column; KItem is a small card inside it.
@@ -411,7 +409,7 @@ func (b *BoardState) apply(client string, m Command) bool {
 		if !fileName.MatchString(strings.TrimPrefix(m.Image, "/files/")) || !strings.HasPrefix(m.Image, "/files/") {
 			return false
 		}
-		if _, err := os.Stat(filepath.Join(filesDir(), strings.TrimPrefix(m.Image, "/files/"))); err != nil {
+		if !blobExists("files/" + strings.TrimPrefix(m.Image, "/files/")) {
 			return false
 		}
 		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Dosya"), Done: []bool{}, Kind: "file", File: m.Image,

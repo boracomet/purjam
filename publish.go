@@ -14,9 +14,10 @@ import (
 	"encoding/json"
 	"io"
 	"io/fs"
+	"log"
 	"mime"
 	"net/http"
-	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -41,15 +42,11 @@ type Publish struct {
 var (
 	pubMu     sync.Mutex
 	publishes []*Publish
-	fileName  = regexp.MustCompile(`^[a-f0-9]{16,40}(\.[a-z0-9]{1,8})?$`)
+	fileName  = regexp.MustCompile(`^[a-f0-9][a-f0-9-]{15,40}(\.[a-z0-9]{1,8})?$`)
 )
 
-func publishPath() string { return filepath.Join(dataDir, "publish.json") }
-func filesDir() string    { return filepath.Join(dataDir, "files") }
-
 func loadPublishes() {
-	raw, err := os.ReadFile(publishPath())
-	if err == nil {
+	if raw, ok := readStore("publishes", "publish.json"); ok {
 		json.Unmarshal(raw, &publishes)
 	}
 }
@@ -64,10 +61,8 @@ func savePublishes() {
 		}
 	}
 	publishes = keep
-	raw, _ := json.MarshalIndent(publishes, "", "  ")
-	if os.WriteFile(publishPath()+".tmp", raw, 0o600) == nil {
-		os.Rename(publishPath()+".tmp", publishPath())
-	}
+	raw, _ := json.Marshal(publishes)
+	dbPut("publishes", raw)
 }
 
 func hexToken(n int) string {
@@ -293,30 +288,55 @@ func publishMedia(c *gin.Context) {
 		return
 	}
 	if dir == "files" {
-		sendFile(c, filepath.Join(filesDir(), name), title)
+		sendFile(c, "files/"+name, title)
 		return
 	}
-	c.Header("Cache-Control", "private, max-age=3600")
-	c.File(filepath.Join(uploadsDir(), name))
+	serveImage(c, name)
 }
 
 // sendFile serves a stored file as a download, whatever is inside it.
-func sendFile(c *gin.Context, path, title string) {
-	f, err := os.Open(path)
+func sendFile(c *gin.Context, key, title string) {
+	if title == "" {
+		title = path.Base(key)
+	}
+	c.Header("Content-Security-Policy", "sandbox")
+	c.Header("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": title}))
+	serveBlob(c, key, "application/octet-stream", "private, no-cache")
+}
+
+// serveImage serves an uploaded image (only the four image types are ever
+// stored under uploads/).
+func serveImage(c *gin.Context, name string) {
+	if !fileName.MatchString(name) {
+		c.Status(404)
+		return
+	}
+	ct := map[string]string{".png": "image/png", ".jpg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp"}[path.Ext(name)]
+	if ct == "" {
+		ct = "application/octet-stream"
+	}
+	serveBlob(c, "uploads/"+name, ct, "private, max-age=86400, immutable")
+}
+
+// serveBlob streams a stored file from disk or the bucket.
+func serveBlob(c *gin.Context, key, ctype, cache string) {
+	r, size, mod, err := blobs.Get(key)
 	if err != nil {
 		c.Status(404)
 		return
 	}
-	defer f.Close()
-	if title == "" {
-		title = filepath.Base(path)
-	}
+	defer r.Close()
 	c.Header("X-Content-Type-Options", "nosniff")
-	c.Header("Content-Security-Policy", "sandbox")
-	c.Header("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": title}))
-	c.Header("Content-Type", "application/octet-stream")
-	st, _ := f.Stat()
-	http.ServeContent(c.Writer, c.Request, "", st.ModTime(), f)
+	c.Header("Cache-Control", cache)
+	if rs, ok := r.(io.ReadSeeker); ok {
+		c.Header("Content-Type", ctype)
+		http.ServeContent(c.Writer, c.Request, "", mod, rs)
+		return
+	}
+	if !mod.IsZero() {
+		c.Header("Last-Modified", mod.UTC().Format(http.TimeFormat))
+	}
+	c.DataFromReader(200, size, ctype, r, nil)
 }
 
 // uploadFile stores any file for a file card (up to 25 MB).
@@ -346,21 +366,19 @@ func uploadFile(c *gin.Context) {
 	if !regexp.MustCompile(`^\.[a-z0-9]{1,8}$`).MatchString(ext) {
 		ext = ""
 	}
-	os.MkdirAll(filesDir(), 0o755)
+	data, err := io.ReadAll(io.LimitReader(f, max+1))
+	if err != nil || len(data) > max {
+		c.JSON(400, gin.H{"error": "Dosya okunamadı (en çok 25 MB)"})
+		return
+	}
 	name := hexToken(12) + ext
-	out, err := os.Create(filepath.Join(filesDir(), name))
-	if err != nil {
+	if err := blobs.Put("files/"+name, data, "application/octet-stream"); err != nil {
+		log.Printf("dosya kaydedilemedi: %v", err)
 		c.JSON(500, gin.H{"error": "Kaydedilemedi"})
 		return
 	}
-	n, err := io.Copy(out, f)
-	out.Close()
-	if err != nil {
-		os.Remove(out.Name())
-		c.JSON(500, gin.H{"error": "Kaydedilemedi"})
-		return
-	}
-	c.JSON(200, gin.H{"url": "/files/" + name, "size": n, "name": cut(fh.Filename, 120)})
+	rememberBlob("files/" + name)
+	c.JSON(200, gin.H{"url": "/files/" + name, "size": len(data), "name": cut(fh.Filename, 120)})
 }
 
 // serveCanvasFile lets people on the canvas download a file card's file.
@@ -381,7 +399,7 @@ func serveCanvasFile(c *gin.Context) {
 		}
 	}
 	mu.Unlock()
-	sendFile(c, filepath.Join(filesDir(), name), title)
+	sendFile(c, "files/"+name, title)
 }
 
 func publishPage(static fs.FS) gin.HandlerFunc {

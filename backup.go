@@ -13,11 +13,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Automatic backups: a copy of canvases.json every hour into data/backups.
+// Automatic backups: a copy of the canvases every hour into data/backups.
 // The last 48 hours are kept whole, then one copy a day for 30 days. A canvas
 // can be put back as it was in any of them ("yesterday's version").
 
-var backupName = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}_\d{2}(-\d{4}-pre)?$`)
+var backupName = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}_\d{2}(-\d{4}-(pre|del))?$`)
 
 func backupDir() string { return filepath.Join(dataDir, "backups") }
 
@@ -46,8 +46,8 @@ func backupNow(suffix string) string {
 		return name
 	}
 	saveNow()
-	raw, err := os.ReadFile(filepath.Join(dataDir, "canvases.json"))
-	if err != nil {
+	raw, ok := dbGet("canvases")
+	if !ok {
 		return ""
 	}
 	if err := os.WriteFile(path, raw, 0o644); err != nil {

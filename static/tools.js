@@ -205,7 +205,7 @@ function renderPlus() {
     if (c.length) groups.push(['Bileşenler', 'Kaydettiğin kartlar, her canvasta', c.map(k => tile('comp', k.id, `<span class="compArt" style="background:var(--c${k.color})"><b>${esc(k.title)}</b>${esc(k.body.split('\n').slice(0, 3).map(l => (k.tasks ? '☐ ' : '') + l).join('\n'))}</span>`, k.name)).join('')]);
   }
   if (want('widgets')) {
-    const w = WIDGETS().filter(x => hit(x[0]));
+    const w = WIDGETS().filter(x => hit(x[0]) && (focusOn() || !['route', 'spark', 'sun'].includes(x[1])));
     if (w.length) groups.push(['Araçlar', 'Canvasa ekle ya da aç', w.map(([n, k]) => tile('wd', n, `<span class="wArt">${wIcon(k)}</span>`, n)).join('')]);
   }
   if (want('stickers')) {

@@ -1,4 +1,6 @@
 'use strict';
+function focusOn() { return localStorage.focusMode === '1'; }
+document.documentElement.classList.toggle('focus-on', localStorage.focusMode === '1');
 // PurJam (formerly ADHD Canvas): full-screen live canvases of notes, task lists and images (the
 // notebook ported from my.pursae.com's team board) with ADHD tools: focus
 // route, timer and calm sounds, brain dump, calm mode; plus Figma-like layers
@@ -54,7 +56,7 @@ const S = {
   drag: null, pan: null, link: null, resize: null,
   focus: null,
   calm: localStorage.calm === '1',
-  side: localStorage.side ?? 'canvases', drawer: localStorage.drawer || '',
+  side: localStorage.side ?? 'canvases', drawer: (localStorage.drawer === 'route' && localStorage.focusMode !== '1') ? 'notes' : (localStorage.drawer || ''),
   search: '', name: localStorage.name || '',
   color: localStorage.color != null ? +localStorage.color : Math.floor(Math.random() * PEER_COLORS.length),
   space: false, ctxPop: '', lastColor: 0,
@@ -415,7 +417,7 @@ function paintCard(el, c, lockedBy, handles, routeIdx) {
   }
   const chips = [];
   if (c.finished) chips.push('<span class="chip done">✓ Bitti</span>');
-  if (c.energy) chips.push(`<span class="chip" title="${ENERGY[c.energy]} enerji">${'⚡'.repeat(c.energy)}</span>`);
+  if (c.energy) chips.push(`<span class="chip en" title="${ENERGY[c.energy]} enerji">${'⚡'.repeat(c.energy)}</span>`);
   if (c.minutes) chips.push(`<span class="chip">${c.minutes} dk</span>`);
   if (c.due) chips.push(`<span class="chip due${c.due < today() && !c.finished ? ' late' : ''}" title="Son tarih: ${esc(longDate(c.due))}">📅 ${esc(shortDate(c.due))}</span>`);
   if (lockedBy) chips.push(`<span class="chip lockc">✎ ${esc(S.board.people[lockedBy]?.name || '')}</span>`);
@@ -450,7 +452,7 @@ function renderEditor() {
     <input class="eTitle" aria-label="Kart başlığı" maxlength="80" value="${esc(c.title)}">
     <div class="eGif"></div>
     <div class="eBodyWrap"></div>
-    <div class="eMeta"><button class="gifPick" data-a="gif" title="GIF ekle">GIF</button><span>Enerji</span>${[1, 2, 3].map(e => `<button class="en" data-energy="${e}" title="${ENERGY[e]} enerji">${'⚡'.repeat(e)}</button>`).join('')}
+    <div class="eMeta"><button class="gifPick" data-a="gif" title="GIF ekle">GIF</button><span class="enLbl">Enerji</span>${[1, 2, 3].map(e => `<button class="en" data-energy="${e}" title="${ENERGY[e]} enerji">${'⚡'.repeat(e)}</button>`).join('')}
       <span class="grow"></span><label title="Son tarih: takvim planlayıcıda da görünür">📅 <input type="date" class="eDue" value="${c.due || ''}" aria-label="Son tarih"></label><label>⏱ <input type="number" class="eMin" min="0" max="600" step="5" placeholder="dk" value="${c.minutes || ''}" aria-label="Tahmini süre (dakika)"></label></div>
     <div class="eFoot"></div></div>`;
   buildBody(c); buildFoot(); syncEditor(c); editorGif(c);
@@ -824,7 +826,7 @@ function canvasMenu() {
     if (act === 'png') exportPNG();
     if (act === 'pdf') exportPNG(true);
     if (act === 'md') copyMarkdown();
-    if (act === 'delete') confirmBox(`“${c.name}” silinsin mi?`, `${c.cards} öğe kalıcı olarak silinir. Bu geri alınamaz.`, 'Kalıcı olarak sil', () => send({ type: 'canvasDelete' }));
+    if (act === 'delete') confirmBox(`“${c.name}” silinsin mi?`, `${c.cards} öğe kalıcı olarak silinir. Bu geri alınamaz.`, 'Kalıcı olarak sil', () => send({ type: 'canvasDelete', id: S.canvas }));
   });
 }
 function renameCanvas() { const c = current(); askText('Canvas adı', c?.name || '', v => send({ type: 'canvasRename', name: v })); }
@@ -909,7 +911,7 @@ function renderDrawer() {
 function setDrawer(tab) { S.drawer = S.drawer === tab ? '' : tab; localStorage.drawer = S.drawer; renderDrawer(); }
 $('#drawerBtn').onclick = () => setDrawer(S.drawer || 'notes');
 $('#drawer').addEventListener('click', e => {
-  const t = e.target.closest('[data-tab]'); if (t) { S.drawer = t.dataset.tab; localStorage.drawer = S.drawer; renderDrawer(); return; }
+  const t = e.target.closest('[data-tab]'); if (t) { S.drawer = t.dataset.tab === 'route' && !focusOn() ? 'notes' : t.dataset.tab; localStorage.drawer = S.drawer; renderDrawer(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed) { flyTo(ed.dataset.edit); startEditing(ed.dataset.edit); return; }
   const go = e.target.closest('[data-go]'); if (go) { S.sel = go.dataset.go; flyTo(go.dataset.go); render(); return; }
   const r = [...S.board.route];

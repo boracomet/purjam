@@ -10,6 +10,8 @@ export const EN = {
   'nav.compare': 'Compare',
   'nav.pricing': 'Pricing',
   'nav.faq': 'FAQ',
+  'nav.features': 'Features',
+  'nav.who': 'Who it’s for',
   'cta.start': 'Get started',
   'cta.free': 'Start for free',
   'cta.how': 'How it works',
@@ -17,9 +19,10 @@ export const EN = {
   'hero.eyebrow': 'An ADHD-friendly shared canvas',
   'hero.title': 'Everything in your head, on <em>one calm</em> canvas.',
   'hero.lead': 'PurJam turns scattered thoughts into notes, notes into small steps, and steps into a focus route. On your own or with friends.',
+  'hero.badge': 'New · Completely free for everyone',
   'hero.tiny': 'No credit card · Nothing to install · Runs in your browser',
 
-  'demo.label': 'PurJam in one minute',
+  'demo.label': 'PurJam in one minute: click a step to watch from there',
   'demo.alt': 'PurJam in use: notes are added, an image is dropped in, notes are linked with arrows, a search runs, "What now?" picks the next task, the task is split into steps and a focus timer starts.',
   'demo.s1': 'Notes', 'demo.s2': 'Image', 'demo.s3': 'Flow', 'demo.s4': 'Search',
   'demo.s5': 'What now?', 'demo.s6': 'Steps', 'demo.s7': 'Focus',
@@ -49,7 +52,8 @@ export const EN = {
   'room.eyebrow': 'Body-doubling room',
   'room.title': 'You’re not alone. Someone else is working too.',
   'room.body': 'Body doubling: starting is easier when someone is beside you. Join the room and work while others focus on their own things. Turn on voice chat for up to 6 people if you like.',
-  'room.status': '4 people working together · 🎙️ voice on',
+  'room.status': '6 people working together · 🎙️ voice on',
+  'room.shuffle': '🎲 Shuffle faces',
 
   'tools.eyebrow': 'Familiar canvas tools',
   'tools.title': 'Notes, shapes, sections, docs, GIFs.',
@@ -104,6 +108,23 @@ export const EN = {
   'end.body': 'Write your first note and leave the rest to PurJam.',
   'end.fine': 'Free · No credit card needed',
   'foot.tag': 'A calm canvas for ADHD brains.',
+  'foot.faces': 'Faces:',
+
+  'who.eyebrow': 'Who it’s for',
+  'who.title': 'For anyone whose attention wanders.',
+  'who.lead': 'No diagnosis needed. If your head is in ten places at once, there’s room for you in PurJam.',
+  'who.p1': 'Students',
+  'who.p1b': 'Homework, exams and projects on one canvas. “What now?” tells you where to start.',
+  'who.p2': 'Developers',
+  'who.p2b': 'A route instead of forty open tabs: fix the bug, open the PR, take a break.',
+  'who.p3': 'Designers',
+  'who.p3b': 'Reference images, ideas and to-dos in the same place, in plain sight.',
+  'who.p4': 'Freelancers',
+  'who.p4b': 'Break client work into small steps and see your day in the Today panel.',
+  'who.p5': 'Parents',
+  'who.p5b': 'School forms, bills, groceries: the household’s mental load in one place.',
+  'who.p6': 'Groups of friends',
+  'who.p6b': 'Meet in the body-doubling room and focus together over voice chat.',
 };
 
 // Strings drawn inside the animated demo.
@@ -131,6 +152,7 @@ export const DEMO = {
     split: '✂️ Adımlara böl',
     steps: ['Slaytları aç', 'Başlığı yaz', '3 ana madde ekle'],
     lofi: 'Lo-fi · yağmurlu kafe',
+    roomTasks: ['Tez', 'Kod', 'Mail', 'Çizim', 'Fatura', 'Okuma'],
     toast: '🎉 1. durak bitti! Sıradaki: Faturayı öde',
   },
   en: {
@@ -156,6 +178,7 @@ export const DEMO = {
     split: '✂️ Split into steps',
     steps: ['Open the slides', 'Write the title', 'Add 3 key points'],
     lofi: 'Lo-fi · rainy café',
+    roomTasks: ['Thesis', 'Code', 'Email', 'Sketch', 'Bills', 'Reading'],
     toast: '🎉 Stop 1 done! Next: Pay the bill',
   },
 };

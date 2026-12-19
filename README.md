@@ -13,10 +13,41 @@ The notebook/board model was ported from the `my.pursae.com` team board. The fro
 go run .
 ```
 
-Open `http://localhost:8080` in the browser. Settings:
+Open `http://localhost:8080` in the browser. Settings (environment variables, all optional):
 
-- `ADDR=:8090`: listen address;
-- `DATA=data`: data folder.
+| Variable | What it does |
+|---|---|
+| `ADDR=:8090` | Listen address |
+| `DATA=data` | Data folder |
+| `DATABASE_URL` | Empty: SQLite in `data/purjam.db` (no setup). `postgres://user:pass@host/db`: Postgres instead |
+| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Keep uploaded images and files in an S3-compatible bucket (Cloudflare R2, AWS S3, MinIO, B2). Without `S3_BUCKET` they go to the data folder on disk |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turn on "Continue with Google" |
+| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect; defaults to the request's host) |
+| `ADMIN_EMAILS` | Comma-separated emails that are always admins |
+| `GIPHY_API_KEY` | GIF search through GIPHY |
+
+### Database
+
+By default everything is kept in one SQLite file, `data/purjam.db`, which needs no setup and is enough for a team on one server. For several servers, or to keep the data off the machine, set `DATABASE_URL` to a Postgres address; the table is created on first start. Older versions kept JSON files (`canvases.json`, `accounts.json`, `publish.json`, `gifs.json`): on the first start with the database they are copied in once and left where they are, so they can be deleted after checking.
+
+### File storage (R2 / S3)
+
+Uploaded images (`uploads/…`) and file cards (`files/…`) go to the bucket when `S3_BUCKET` is set, otherwise to `data/uploads` and `data/files`. Files are always served through PurJam, so canvas passwords and published-page keys still decide who can open them, and the bucket can stay private. For Cloudflare R2:
+
+```bash
+S3_BUCKET=purjam S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com \
+S3_ACCESS_KEY_ID=… S3_SECRET_ACCESS_KEY=… ./bin/adhd-canvas
+```
+
+For AWS leave `S3_ENDPOINT` empty and set `S3_REGION` (e.g. `eu-central-1`). Requests are signed with AWS Signature Version 4 using the standard library only.
+
+### Google sign-in
+
+1. In Google Cloud console → APIs & Services → Credentials, create an **OAuth client ID** of type "Web application".
+2. Add the authorised redirect URI `<PUBLIC_URL>/auth/google/callback` (for local use, `http://localhost:8080/auth/google/callback`).
+3. Start the server with `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+A Google sign-in finds the account by its Google id, then by a verified email (so an existing password account with the same email is linked), and otherwise opens a new account, under the same invite rule as signing up with a password.
 
 Single binary: `go build -o bin/adhd-canvas .`. Static files are embedded with `embed`, so restart the server after changing a file in `static/`.
 
@@ -24,10 +55,9 @@ What lives in the data folder (`data/`):
 
 | File | Contents |
 |---|---|
-| `canvases.json` | All canvases, cards, components |
-| `accounts.json` | Accounts (bcrypt), invites, the "login required" setting. Created when the first account is made |
-| `backups/` | Automatic hourly backups |
-| `uploads/` | Uploaded images |
+| `purjam.db` | SQLite database: canvases, cards, components, accounts, published pages, the GIF library (not used with `DATABASE_URL`) |
+| `backups/` | Automatic hourly backups, plus one before every canvas deletion and restore |
+| `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
 | `secret.key` | Key that signs canvas tokens and sessions |
 
 ## Canvas and collaboration
@@ -57,12 +87,15 @@ What lives in the data folder (`data/`):
 - **Pen** (`M`, the pen on the toolbar): draw freehand. Pick one of eight colors and a thin, medium or highlighter stroke in the bar above the pen. Lines are smoothed and saved as one card each, so they move, copy and delete like any card.
 - **Text** (`T` on the toolbar): click anywhere and type. Plain text with no box around it.
 - **Comment pins** (the speech bubble on the toolbar): click anywhere, write a comment (`@` to mention someone) and press Enter. A pin with your initials stays on the canvas; click it to open the thread.
+- **Example canvases**: three canvases are added on first start to show real use: a student's term plan (week's tasks, exam calendar, group project kanban, lecture notes, study routine), a software team's sprint (sprint board, spec with acceptance criteria and API table, architecture diagram, retro, release calendar) and a creative agency's campaign (brief, idea voting with stamps, moodboard and colors, deliverables, content calendar, user journey). All people and companies in them are made up. Delete them freely; the admin panel can add them back.
 - **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers, templates (daily plan, retro, weekly plan, brainstorm, meeting notes), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
 - **Voice chat** (headset button, top right; up to 6 people, audio only): joining drops a voice bubble on the canvas showing everyone in it; the bubble pops when the last person leaves. Whoever is talking gets a green ring (in the bubble and on the avatars at the top right). Two modes: open mic (with a sensitivity slider so background noise isn't sent) and push-to-talk (default key `` ` ``, changeable; holding the mic button in the bottom-left dock also works). `⌘⇧M` mutes. The settings panel picks the microphone and speaker, mic level, a live test meter, echo cancellation and noise suppression. Audio goes directly between browsers (WebRTC); the server only relays the setup messages. Connections use Google's public STUN server (`stun.l.google.com`) to find a route. The mic only works on `localhost` or `https`; on very strict networks a TURN server may be needed.
 - **Shapes and connectors** (`S`, or the shape button on the toolbar): a FigJam-style bar with a color, four connector styles (elbow, curved, arrow, plain line) and shapes (square, circle, diamond, triangle, inverted triangle, pill, cylinder, plus star, hexagon, parallelogram, speech bubble, plus sign and arrow under "More shapes"). Click to place a shape or drag to draw it (Shift keeps the sides equal); double-click or press Enter to type inside it. Picking a connector while a link is selected changes that link.
 - **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "Kütüphanem" (My library) tab, which holds GIFs you uploaded or used, still works.
 
-## ADHD tools
+## ADHD tools (focus mode)
+
+These tools stay hidden until someone turns on **focus mode** (main menu → "Odak modunu aç", or `⇧F`), so people who use PurJam like a plain whiteboard aren't pushed into them. Off by default; the choice is kept per browser. With it off, energy labels, the break-down button, route numbers and line, the focus-route tab, streak cheers and the weekly summary are hidden, and "What now" and "Today" leave the menu.
 
 - **"What should I do now?"** (`W`, ✨ top right): asks for your energy and how much time you have. Picks the single best-fitting job from due dates, energy, time estimate and the route, and brings it to the center of the screen. "Başla" (Start) sets the timer to that job.
 - **Break it down** (`X` or ✂ on a card): splits a big job into 3–12 small steps, typed by hand or taken from templates such as writing, cleaning or email. The steps open as a linked task list next to the card.
@@ -72,11 +105,12 @@ What lives in the data folder (`data/`):
 - **Gentle reminders**: a browser notification for notes due today and calendar plans in the next 10 minutes. After a long stretch with no activity (25 min), or after 1.5 hours of nonstop work, the app asks "Mola ister misin?" (Want a break?).
 - **Focus route** (`O`), **focus timer** with calm music (loops, YouTube), **brain dump** (`B`), **calm mode** (`S`), confetti.
 
-## Accounts and invites
+## Accounts, sign-in and admin
 
 Optional. Without any account, everyone types a name, as before.
 
-- In the people menu, "Giriş yap / hesap aç" (Sign in / create account) creates an account. A signed-in person's name comes from the account and shows a ✓ in the people list.
+- **Sign-up and sign-in pages**: `/signup` (name, email, password) and `/login` (email or name, password), plus "Continue with Google" when it is configured. "Giriş yap / hesap aç" in the app goes there and comes back to the same canvas. A signed-in person's name comes from the account and shows a ✓ in the people list.
+- **Admin**: the first account is the admin (and anyone in `ADMIN_EMAILS`). With no admin left, the oldest account becomes one. Admins see "Admin paneli" in the main menu, at `/admin`: member count, canvases, cards, storage used, database and storage type; the member list (search, sign-in type, joined, last seen) with switches to make someone admin or turn an account off, and delete; the canvas list; and settings (login required, Google sign-in status with setup help, add the example canvases again). Only admins can change "login required".
 - **Invite link**: creates a 7-day link to the canvas you are on. The link opens the canvas even when it has a password.
 - **"Uygulamaya giriş zorunlu"** (Login required to use the app): when on, no one without an account can see the canvases, images or search. New accounts can then only be opened with an invite. The session cookie is signed, lasts 30 days and is HttpOnly.
 

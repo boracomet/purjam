@@ -12,9 +12,12 @@ const MENU = () => [
     ['Canvas ayarları', '', () => canvasMenu()],
   ]],
   ['Odak', [
-    ['Şimdi ne yapayım?', 'W', () => $('#nowBtn').click()],
-    ['Bugün', 'J', () => $('#todayBtn').click()],
-    ['Odak rotasını başlat', 'O', () => $('#focusBtn').click()],
+    [focusOn() ? 'Odak modunu kapat' : 'Odak modunu aç', '⇧F', () => setFocusMode(!focusOn())],
+    ...(focusOn() ? [
+      ['Şimdi ne yapayım?', 'W', () => $('#nowBtn').click()],
+      ['Bugün', 'J', () => $('#todayBtn').click()],
+      ['Odak rotasını başlat', 'O', () => $('#focusBtn').click()],
+    ] : []),
     ['Ara ve atla', '⌘K', () => $('#searchBtn').click()],
   ]],
   ['Görünüm', [
@@ -31,6 +34,7 @@ const MENU = () => [
   ]],
   ['', [
     [S.user ? `Hesap: ${S.user.name}` : 'Giriş yap / hesap aç', '', () => accountModal()],
+    ...(S.user?.admin ? [['Admin paneli', '', () => { location.href = '/admin'; }]] : []),
     ['Ses ayarları', '', () => openVoicePanel()],
     ['Kısayollar', '?', () => $('#helpBtn').click()],
   ]],
@@ -270,3 +274,26 @@ async function publishModal(sec) {
   });
   draw();
 }
+
+/* ---------- focus mode ----------
+   The ADHD tools (What now, Today, focus route, energy, break down, streaks)
+   stay out of the way until someone turns focus mode on. */
+function setFocusMode(on) {
+  localStorage.focusMode = on ? '1' : '0';
+  document.documentElement.classList.toggle('focus-on', on);
+  if (!on && S.drawer === 'route') { S.drawer = localStorage.drawer = 'notes'; }
+  render?.(); renderDrawer?.();
+  toast(on ? 'Odak modu açık: Şimdi ne?, Bugün, odak rotası, enerji ve parçalama hazır' : 'Odak modu kapalı');
+}
+addEventListener('keydown', e => {
+  if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'f' && !e.target.closest('input, textarea, [contenteditable]') && $('#modal').hidden) {
+    e.preventDefault(); e.stopImmediatePropagation(); setFocusMode(!focusOn());
+  }
+}, true);
+
+/* Sign-in and sign-up have their own pages now (/login, /signup). */
+authModal = function (mode) {
+  const q = new URLSearchParams({ next: location.pathname + location.hash });
+  if (S.invite) q.set('invite', S.invite);
+  location.href = (mode === 'login' ? '/login?' : '/signup?') + q;
+};

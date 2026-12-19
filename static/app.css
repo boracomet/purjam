@@ -1101,3 +1101,19 @@ body.tool-comment #stage { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://
 .penArt { width: 24px !important; height: 42px !important; transform: translateY(7px); }
 .penTool:hover .penArt { transform: translateY(3px); }
 .penTool.on .penArt { transform: translateY(0); }
+
+/* focus mode: ADHD tools only when it is on */
+html:not(.focus-on) [data-c="energy"],
+html:not(.focus-on) [data-c="split"],
+html:not(.focus-on) .chip.en,
+html:not(.focus-on) .rBadge,
+html:not(.focus-on) .drawer [data-tab="route"],
+html:not(.focus-on) #focusBtn,
+html:not(.focus-on) .eMeta .en,
+html:not(.focus-on) .eMeta .enLbl,
+html:not(.focus-on) .tdStreak,
+html:not(.focus-on) #routeLayer { display: none !important; }
+
+/* connectors sit above sections, below every other card */
+#links { z-index: 1; }
+.card.section { z-index: 0 !important; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · PurJam</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="adminPage">
+<header class="siteTop">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt=""><span>PurJam</span></a>
+  <span class="crumb">Admin paneli</span>
+  <span class="grow"></span>
+  <span class="who" id="who"></span>
+  <a class="ghost" href="/">Canvaslara dön</a>
+</header>
+<main class="adminWrap">
+  <div class="err" id="err" role="alert" hidden></div>
+  <section class="stats" id="stats"></section>
+  <nav class="aTabs" role="tablist">
+    <button data-tab="users" class="on" role="tab">Üyeler</button>
+    <button data-tab="canvases" role="tab">Canvaslar</button>
+    <button data-tab="settings" role="tab">Ayarlar</button>
+  </nav>
+  <section id="body"></section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/admin.js"></script>
+</body>
+</html>
