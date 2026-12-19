@@ -268,8 +268,8 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 .timer .track { stroke: rgba(255,255,255,.1); }
 .timer .ring { stroke: var(--sun); stroke-linecap: round; stroke-dasharray: 327; stroke-dashoffset: 82; }
 .timer span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 26px var(--mono); font-variant-numeric: tabular-nums; }
-.route { display: flex; align-items: center; }
-.route i { width: 42px; border-top: 2px dashed rgba(255,255,255,.25); }
+.mock-focus .route { display: flex; align-items: center; }
+.mock-focus .route i { width: 42px; border-top: 2px dashed rgba(255,255,255,.25); }
 .stop { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: rgba(255,255,255,.1); color: #a9acb6; }
 .stop.done { background: var(--mint); color: #06331f; }
 .stop.now { background: var(--sun); color: var(--ink); box-shadow: 0 0 0 6px rgba(255,212,59,.18); }
