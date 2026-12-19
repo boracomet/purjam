@@ -217,10 +217,13 @@ function animateView(to, ms = 450) {
   };
   animateView.raf = requestAnimationFrame(step);
 }
+const SPEC_DEF = { w: 340, h: 457 };
+const docSwatch = i => i ? `var(--c${i - 1})` : '#e4e4e4'; // spec colors: 0 plain, 1–6 the note colors // a FigJam spec's default size
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
   if (c.kind === 'pin') return { w: 36, h: 36 };
   if (c.kind === 'draw') return { w: c.w, h: c.h };
+  if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
   if (c.image || c.kind === 'section' || c.kind === 'shape') return { w: c.w || 300, h: c.h || 200 };
   if (c.cols || c.kind) { const el = cardEls.get(c.id); return el && el.offsetWidth ? { w: el.offsetWidth, h: el.offsetHeight } : (c.cols ? { w: c.cols.length * 242 + 184, h: 320 } : c.kind === 'doc' ? { w: 380, h: 300 } : { w: 880, h: 640 }); }
   return { w: CARD_W, h: CARD_H };
@@ -379,18 +382,18 @@ function applyTilt(id) {
 function updateCard(el, c, i) {
   const r = rectOf(c);
   el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
-  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else { el.style.width = ''; el.style.height = ''; }
+  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
   el.style.zIndex = i + 1;
   el.hidden = !!c.hidden;
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc' : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
 
-  const handles = S.sel === c.id && (c.image || c.kind === 'section' || c.kind === 'shape') && !c.locked ? 'sel' : '';
+  const handles = S.sel === c.id && (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'doc') && !c.locked && S.editing !== c.id ? 'sel' : '';
   if ((c.cols && S.kb.drag?.card === c.id) || (c.kind && S.cal.drag?.card === c.id)) return; // keep the DOM still while an item is dragged
   const kbState = c.cols ? [S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
   const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.input?.card === c.id && S.cal.input.date, S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
@@ -408,7 +411,7 @@ function paintCard(el, c, lockedBy, handles, routeIdx) {
   if (c.kind === 'pin') { el.innerHTML = pinCardHTML(c); return; }
   if (c.kind === 'section') { el.innerHTML = `<div class="secTitle" title="Çift tıkla: adını değiştir">${esc(c.title)}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`; return; }
   if (c.kind === 'shape') { el.innerHTML = shapeHTML(c, handles); return; }
-  if (c.kind === 'doc') { el.innerHTML = docHTML(c, lockedBy); return; }
+  if (c.kind === 'doc') { el.innerHTML = docHTML(c, lockedBy) + (handles ? ['w', 'e', 's', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''); return; }
   if (c.cols) { renderKanban(el, c, lockedBy); return; }
   if (c.kind === 'calendar') { renderCalendar(el, c, lockedBy); return; }
   if (c.image) {
@@ -574,7 +577,7 @@ function renderCtx() {
       <span class="sep"></span>`;
     bar.innerHTML = c.image || c.cols || (c.kind && c.kind !== 'doc')
       ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
-      : `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button>
+      : `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${c.kind === 'doc' ? docSwatch(c.color) : `var(--c${c.color})`}"></i></button>
         <button data-c="energy" title="Enerji: ${ENERGY[c.energy] || 'yok'} (tıkla: değiştir)"><span class="enIco">${I.bolt}${c.energy ? `<b>${c.energy}</b>` : ''}</span></button>
         <button data-c="finish" class="${c.finished ? 'on' : ''}" title="${c.finished ? 'Yeniden aç' : 'Bitti olarak işaretle'}">${I.check}</button>
         <span class="sep"></span>${common}
@@ -591,6 +594,7 @@ function renderCtx() {
   bar.querySelector('.ctxPop.shared')?.remove();
   if (S.ctxPop === 'colors' && c.kind === 'shape') bar.insertAdjacentHTML('beforeend', shapeColorPop(c));
   else if (S.ctxPop === 'shapeKind' && c.kind === 'shape') bar.insertAdjacentHTML('beforeend', shapeKindPop(c));
+  else if (S.ctxPop === 'colors' && c.kind === 'doc') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared">${['Renksiz', ...COLORS].map((n, i) => `<button data-color="${i}" class="${(c.color || 0) === i ? 'on' : ''}" style="background:${docSwatch(i)}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`);
   else if (S.ctxPop === 'colors') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared">${COLORS.map((n, i) => `<button data-color="${i}" class="${c.color === i ? 'on' : ''}" style="background:var(--c${i})" title="${n}" aria-label="${n}"></button>`).join('')}</div>`);
   if (S.ctxPop === 'stamp') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared stamps">${STAMPS.map(e => `<button data-stampc="${e}" title="${e} bas / kaldır">${e}</button>`).join('')}</div>`);
   bar.hidden = false;
@@ -1065,6 +1069,14 @@ stage.addEventListener('pointermove', e => {
   } else if (S.resize) {
     const R = S.resize, dx = (e.clientX - R.sx) / S.view.z;
     const ratio = R.ow / R.oh, west = R.corner.includes('w'), north = R.corner.includes('n');
+    if (card(R.id)?.kind === 'doc') { // specs: sides change the width, the bottom the (minimum) height
+      const dy = (e.clientY - R.sy) / S.view.z;
+      if (R.corner !== 's') R.w = Math.round(Math.max(200, R.ow + (west ? -dx : dx)));
+      if (R.corner.includes('s')) R.h = Math.round(Math.max(160, R.oh + dy));
+      R.x = Math.round(west ? R.ox + R.ow - R.w : R.ox); R.y = R.oy;
+      const el = cardEls.get(R.id); el.style.left = R.x + 'px'; el.style.setProperty('--w', R.w); el.style.setProperty('--h', R.h);
+      renderLinks(); return;
+    }
     if (card(R.id)?.kind === 'section') { // sections resize freely
       const dy = (e.clientY - R.sy) / S.view.z;
       R.w = Math.round(Math.max(160, R.ow + (west ? -dx : dx))); R.h = Math.round(Math.max(120, R.oh + (north ? -dy : dy)));

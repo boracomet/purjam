@@ -108,20 +108,23 @@ renderDocEditor = function (c) {
   const first = $('.dIn.t-h1', ov);
   if (first && !first.value) first.placeholder = 'Başlıksız';
   placeInlineDoc();
-  requestAnimationFrame(() => { if (first && !first.value) first.focus(); });
+  $$('#editor .dIn').forEach(grow); // measure the lines at the spec's own width
+  requestAnimationFrame(() => { $$('#editor .dIn').forEach(grow); if (first && !first.value) first.focus(); });
 };
 function placeInlineDoc() {
   const ov = $('#editor');
   if (ov.hidden || !ov.classList.contains('inline')) return;
   const el = cardEls.get(edState?.id), ed = $('.editDoc', ov);
   if (!el || !ed) return;
-  const r = el.getBoundingClientRect();
+  const r = el.getBoundingClientRect(), c = card(edState.id);
   ed.style.transform = `translate(${r.left}px, ${r.top}px) scale(${S.view.z})`;
+  ed.style.setProperty('--w', c?.w || SPEC_DEF.w); ed.style.setProperty('--h', c?.h || SPEC_DEF.h);
+  ed.className = ed.className.replace(/\bdc\d\b/g, '').trim() + ' dc' + (c?.color || 0);
 }
 const _closeEditor = closeEditor;
 closeEditor = function () { $('#editor').classList.remove('inline'); _closeEditor(); };
 const _applyView = applyView;
-applyView = function () { _applyView(); placeInlineDoc(); };
+applyView = function () { _applyView(); document.documentElement.style.setProperty('--z', S.view.z); placeInlineDoc(); };
 // A click anywhere off the spec finishes editing, as in FigJam.
 document.addEventListener('pointerdown', e => {
   const ov = $('#editor');
@@ -201,10 +204,12 @@ function placeDoc(wx, wy) {
 // Opening a spec (new or double-clicked) brings it to the middle at 100 %.
 // Like FigJam: zoom in so the spec reads comfortably (about 100–125 %), but
 // never so far that it no longer fits the window; its top sits under the bar.
+// Like FigJam: zoom until the document inside reads at full size (or the
+// spec fills the window's width), with its header just under the top bar.
 function zoomToSpec(c) {
-  const el = cardEls.get(c.id), w = el?.offsetWidth || SPEC_W;
-  const z = Math.min(1.25, Math.max(S.view.z, 1), (innerWidth - 80) / w);
-  animateView({ z, x: innerWidth / 2 - (c.x + w / 2) * z, y: 96 - c.y * z });
+  const w = c.w || SPEC_DEF.w, k = (w - 12) / 760;
+  const z = Math.min(4, 1 / k, (innerWidth - 80) / w);
+  animateView({ z, x: innerWidth / 2 - (c.x + w / 2) * z, y: 72 - c.y * z });
 }
 const _renderDocEditor2 = renderDocEditor;
 renderDocEditor = function (c) {

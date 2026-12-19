@@ -1140,3 +1140,71 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .inline .editDoc .dDel { opacity: 0; }
 .inline .editDoc .dRow:hover .dDel { opacity: .6; }
 .inline .editDoc .dBlocks { padding: 20px 8px 20px 16px; }
+
+/* Specs: resize from the sides and the bottom, and a frame color */
+.card.doc .handle.w { left: -7px; top: 50%; margin-top: -10px; width: 8px; height: 20px; cursor: ew-resize; }
+.card.doc .handle.e { right: -7px; top: 50%; margin-top: -10px; width: 8px; height: 20px; cursor: ew-resize; }
+.card.doc .handle.s { bottom: -7px; left: 50%; margin-left: -10px; width: 20px; height: 8px; cursor: ns-resize; }
+.card.doc .specPage { min-height: 150px; }
+.card.doc { --docFrame: #ececec; background: var(--docFrame) !important; }
+[data-theme="dark"] .card.doc { --docFrame: #383838; }
+.dc1 { --docFrame: var(--c0) !important; } .dc2 { --docFrame: var(--c1) !important; } .dc3 { --docFrame: var(--c2) !important; }
+.dc4 { --docFrame: var(--c3) !important; } .dc5 { --docFrame: var(--c4) !important; } .dc6 { --docFrame: var(--c5) !important; }
+.card.doc[class*="dc"]:not(.dc0) .specHead { color: #333; }
+.noteOverlay.inline .editDoc { background: var(--docFrame, #ececec) !important; }
+[data-theme="dark"] .noteOverlay.inline .editDoc:not([class*="dc"]), [data-theme="dark"] .noteOverlay.inline .editDoc.dc0 { --docFrame: #383838; }
+.noteOverlay.inline .editDoc[class*="dc"]:not(.dc0) .specIco, .noteOverlay.inline .editDoc[class*="dc"]:not(.dc0) .eTitle { color: #333; }
+.dSwatch.gray { background: #d9d9d9 !important; }
+
+/* ===== Specs 1:1 with FigJam =====
+   A spec is a big document (760px wide) shown scaled down inside a frame.
+   The frame is see-through (the dots show), the header goes blue when selected,
+   and opening it zooms the canvas until the document is at full size.
+   --w / --h: the card size in canvas px, set from JS. */
+.card.doc { --w: 340; --h: 457; --k: calc((var(--w) - 12) / 760);
+  width: calc(var(--w) * 1px) !important; height: calc(var(--h) * 1px) !important; min-height: 0 !important; max-height: none;
+  padding: 0 6px 6px; border-radius: 6px; background: rgba(255,255,255,.45) !important; border: 1px solid #e2e2e2; box-shadow: none; }
+[data-theme="dark"] .card.doc { background: rgba(255,255,255,.03) !important; border-color: #3d3d3d; }
+.card.doc .specHead { height: 30px; padding: 0 3px; gap: 5px; font-size: 12px; color: #8c8c8c; }
+.card.doc .specHead svg { width: 13px; height: 13px; stroke-width: 1.7; }
+.card.doc.sel, .card.doc.editing { outline: none !important; }
+.card.doc.sel .specHead, .card.doc.editing .specHead { color: var(--accent); }
+.card.doc .specPage { zoom: var(--k); width: 760px; flex: 1; min-height: 0; padding: 44px 48px; border-radius: 3px; box-shadow: none; background: var(--panel); }
+.card.doc .specTitle { font-size: 42px; font-weight: 700; margin: 0 0 14px; line-height: 1.2; letter-spacing: -.01em; }
+.card.doc .specTitle.ph { color: #b3b3b3; }
+.card.doc .specPh { font-size: 17px; color: #b3b3b3; }
+.card.doc .docBody { font-size: 17px; line-height: 1.6; }
+/* frame colors tint the see-through frame */
+.card.doc.dc1 { background: color-mix(in srgb, var(--c0) 70%, transparent) !important; } .card.doc.dc2 { background: color-mix(in srgb, var(--c1) 70%, transparent) !important; }
+.card.doc.dc3 { background: color-mix(in srgb, var(--c2) 70%, transparent) !important; } .card.doc.dc4 { background: color-mix(in srgb, var(--c3) 70%, transparent) !important; }
+.card.doc.dc5 { background: color-mix(in srgb, var(--c4) 70%, transparent) !important; } .card.doc.dc6 { background: color-mix(in srgb, var(--c5) 70%, transparent) !important; }
+
+/* the in-place editor is the same frame, page and type */
+.noteOverlay.inline .editDoc { --w: 340; --h: 457; --k: calc((var(--w) - 12) / 760);
+  width: calc(var(--w) * 1px) !important; min-height: calc(var(--h) * 1px) !important; padding: 0 6px 6px; border-radius: 6px;
+  background: rgba(255,255,255,.45) !important; border: 1px solid #e2e2e2; outline: none; box-shadow: none; grid-template-rows: 30px 1fr; }
+[data-theme="dark"] .noteOverlay.inline .editDoc { background: rgba(255,255,255,.03) !important; border-color: #3d3d3d; }
+.noteOverlay.inline .editDoc.dc1 { background: color-mix(in srgb, var(--c0) 70%, transparent) !important; } .noteOverlay.inline .editDoc.dc2 { background: color-mix(in srgb, var(--c1) 70%, transparent) !important; }
+.noteOverlay.inline .editDoc.dc3 { background: color-mix(in srgb, var(--c2) 70%, transparent) !important; } .noteOverlay.inline .editDoc.dc4 { background: color-mix(in srgb, var(--c3) 70%, transparent) !important; }
+.noteOverlay.inline .editDoc.dc5 { background: color-mix(in srgb, var(--c4) 70%, transparent) !important; } .noteOverlay.inline .editDoc.dc6 { background: color-mix(in srgb, var(--c5) 70%, transparent) !important; }
+.inline .editDoc .specIco { height: 30px; padding-left: 3px; color: var(--accent); }
+.inline .editDoc .specIco svg { width: 13px; height: 13px; }
+.inline .editDoc .eTitle, .inline .editDoc .eTitle:focus { height: 30px; padding: 0 5px; font-size: 12px; color: var(--accent); }
+.inline .editDoc .dBlocks { zoom: var(--k); width: 760px; margin: 0; padding: 44px 48px !important; min-height: calc((var(--h) - 38) / var(--k) * 1px) !important; border-radius: 3px; box-shadow: none; gap: 4px; }
+.inline .editDoc .dIn.t-h1 { font-size: 42px !important; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.inline .editDoc .dIn.t-h2 { font-size: 30px !important; } .inline .editDoc .dIn.t-h3 { font-size: 23px !important; }
+.inline .editDoc .dIn:not(.t-h1):not(.t-h2):not(.t-h3), .inline .editDoc .dCell { font-size: 17px !important; line-height: 1.6; }
+.inline .editDoc .dIn::placeholder { color: #b3b3b3; }
+/* the spec's header keeps one size on screen at any zoom, as in FigJam */
+:root { --z: 1; }
+.card.doc .specHead, .inline .editDoc .specIco, .inline .editDoc .eTitle, .inline .editDoc .eTitle:focus { --hz: calc(1 / max(var(--z), .7)); height: calc(30px * var(--hz)); font-size: calc(12px * var(--hz)); }
+.noteOverlay.inline .editDoc { grid-template-rows: calc(30px / max(var(--z), .7)) 1fr; }
+.card.doc .specHead svg, .inline .editDoc .specIco svg { width: calc(13px / max(var(--z), .7)); height: calc(13px / max(var(--z), .7)); }
+/* the closed spec uses the editor's type sizes, so opening it changes nothing */
+.card.doc .docBody { font-size: 17px; line-height: 1.6; color: var(--txt); }
+.card.doc .docBody h1 { font-size: 42px; margin: 10px 0 6px; } .card.doc .docBody h2 { font-size: 30px; margin: 22px 0 6px; line-height: 1.25; }
+.card.doc .docBody h3 { font-size: 23px; margin: 16px 0 4px; } .card.doc .docBody p { margin: 0 0 6px; }
+.card.doc .docBody .li { font-size: 17px; padding: 3px 0; } .card.doc .docBody .todo input { width: 16px; height: 16px; margin-right: 10px; }
+.card.doc .docBody blockquote { font-size: 17px; margin: 8px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--dim); }
+.card.doc .docBody table { width: auto; font-size: 17px; border-collapse: collapse; margin: 6px 0; }
+.card.doc .docBody th, .card.doc .docBody td { padding: 10px 14px; min-width: 150px; text-align: left; border: 1px solid var(--border); }

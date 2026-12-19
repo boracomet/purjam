@@ -513,7 +513,7 @@ func (b *BoardState) apply(client string, m Command) bool {
 			release(c)
 		}
 	case "resize":
-		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" {
+		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" {
 			return false
 		}
 		c.W, c.H = clampF(m.W, 40, 4000), clampF(m.H, 40, 4000)
@@ -540,6 +540,8 @@ func (b *BoardState) apply(client string, m Command) bool {
 		if m.Data.Color != nil {
 			if c.Kind == "shape" {
 				c.Color = clampInt(*m.Data.Color, 0, shapeColors-1)
+			} else if c.Kind == "doc" { // 0 is the plain gray spec, 1–6 the note colors
+				c.Color = clampInt(*m.Data.Color, 0, colorCount)
 			} else {
 				c.Color = clampInt(*m.Data.Color, 0, colorCount-1)
 			}
