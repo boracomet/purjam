@@ -1297,3 +1297,5 @@ html:not(.focus-on) #routeLayer { display: none !important; }
 .ptActs [role=button] { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--panel); color: var(--icon); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .ptActs [role=button]:hover { color: var(--txt); background: var(--hover); }
 .ptActs svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+/* top-left mark: the logo as outlines in one color, like FigJam's menu mark */
+.appMark svg.logo.mono { width: 15px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linejoin: round; color: var(--txt); }
