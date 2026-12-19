@@ -145,7 +145,7 @@ renderPeople = function () {
   <div class="shCard shMore">
     <button class="shOpt" data-pp="lock"><span class="shOptIco">${I.lock}</span><span class="shName">${c?.locked ? 'Canvas şifresini değiştir' : 'Canvasa şifre koy'}<small>Bağlantıyı bilen biri şifreyi de bilmeli</small></span>${CHEV}</button>
     <button class="shOpt" data-pp="pubhelp"><span class="shOptIco">${GLOBE}</span><span class="shName">Bir bölümü web sayfası olarak yayınla<small>Bölümü seç, üstteki çubuktan “Yayınla”ya bas. Geçici bağlantı, istersen şifreli.</small></span>${CHEV}</button>
-    <button class="shOpt" data-pp="account"><span class="shOptIco">👤</span><span class="shName">${S.user ? `Hesap: ${esc(S.user.name)}` : 'Giriş yap ya da hesap aç'}<small>Davet göndermek için hesap gerekir</small></span>${CHEV}</button>
+    <button class="shOpt" data-pp="account"><span class="shOptIco">${I.user}</span><span class="shName">${S.user ? `Hesap: ${esc(S.user.name)}` : 'Giriş yap ya da hesap aç'}<small>Davet göndermek için hesap gerekir</small></span>${CHEV}</button>
   </div>`;
 };
 const _togglePeople = togglePeople;

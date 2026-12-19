@@ -309,7 +309,7 @@ function renderComments(focus) {
   if (pop.dataset.key !== key) {
     const draft = $('#cmIn', pop)?.value || '';
     pop.dataset.key = key;
-    pop.innerHTML = `<div class="tpHead"><b>💬 Yorumlar</b><small>${esc(c.title)}</small><button class="icon" data-cm="close" aria-label="Kapat">${I.x}</button></div>
+    pop.innerHTML = `<div class="tpHead"><b>Yorumlar</b><small>${esc(c.title)}</small><button class="icon" data-cm="close" aria-label="Kapat">${I.x}</button></div>
       <div class="cmList">${list.length ? list.map(cm => `<div class="cmItem"><span class="peer" style="background:${nameColor(cm.who)}">${esc(initials(cm.who))}</span>
         <div><div class="cmMeta"><b>${esc(cm.who)}</b><small>${esc(ago(cm.time))}</small>${cm.who === S.name ? `<button class="kx" data-cmdel="${cm.id}" title="Sil" aria-label="Yorumu sil">${I.x}</button>` : ''}</div><p>${mentionHTML(cm.text)}</p></div></div>`).join('') : '<div class="tdEmpty">Henüz yorum yok. Bir soru sor ya da @ ile birini an.</div>'}</div>
       <div class="cmSuggest" hidden></div>

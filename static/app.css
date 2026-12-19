@@ -1009,3 +1009,95 @@ button:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 1px; 
 .pageIco::before { content: none; }
 .pageIco svg { position: absolute; inset: 0; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
 .pageIco b { position: absolute; left: 2.5px; top: 7.5px; width: 14px; height: 14px; display: grid; place-items: center; font-size: 9.5px; font-weight: 500; line-height: 1; }
+
+/* ---------- pen ---------- */
+.toolbar { overflow: visible; }
+.toolbar .penTool { position: relative; width: 44px; overflow: hidden; align-items: end; padding: 0; border-radius: 8px; }
+.toolbar .penTool.on { background: transparent; }
+.penArt { width: 26px !important; height: 46px !important; transform: translateY(14px); transition: transform .18s ease; stroke-width: 1.2 !important; }
+.penTool:hover .penArt { transform: translateY(9px); }
+.penTool.on .penArt { transform: translateY(3px); }
+.penBody { fill: #fff; stroke: #c9c9c9; }
+.penCone { fill: #f3f3f3; stroke: #c9c9c9; }
+.penShine { stroke: #ececec; stroke-width: 3 !important; fill: none; }
+.penBand { fill: var(--pen, #1e1e1e); stroke: none; }
+.penTool .penCone { fill: var(--pen, #1e1e1e); }
+[data-theme="dark"] .penBody { fill: #e9e9e9; }
+.penLive { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 25; pointer-events: none; }
+.penLive path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+body.tool-pen #stage { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='3.5' fill='%231e1e1e' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 11 11, crosshair; }
+.penPop { position: fixed; z-index: 60; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 12px; }
+.penPop button { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; }
+.penPop button:hover { background: var(--hover); }
+.penPop button.on { background: var(--accent-soft); }
+.penPop .pc i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.penPop .ps i { border-radius: 50%; display: block; }
+.penPop .sep { width: 1px; height: 20px; margin: 0 4px; background: var(--border); }
+.card.drawCard { background: none; box-shadow: none; padding: 0; border-radius: 0; overflow: visible; }
+.drawSvg { display: block; overflow: visible; pointer-events: none; }
+.drawSvg path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; }
+.card.drawCard.sel { outline: 1px dashed var(--accent) !important; }
+
+/* ---------- text ---------- */
+.shapeText.isText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; text-align: left; padding: 0 2px; font-size: 20px; font-weight: 400; line-height: 1.3; white-space: pre-wrap; }
+.shapeText.isText .ph { color: var(--dim); }
+body.tool-text #stage { cursor: text; }
+body.tool-comment #stage { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 3a10 10 0 0 1 0 20H3V13A10 10 0 0 1 13 3z' fill='%230d99ff' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 3 23, crosshair; }
+
+/* ---------- comment pins ---------- */
+.card.pinCard { width: 36px; height: 36px; padding: 0; background: none; box-shadow: none; overflow: visible; }
+.pinBubble { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 50% 4px; color: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.18); border: 2px solid #fff; }
+.pinCount { position: absolute; right: -6px; top: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--txt); color: var(--panel); font-size: 10px; display: grid; place-items: center; }
+.pinCompose { position: fixed; z-index: 70; display: flex; align-items: flex-start; gap: 10px; }
+.pcBox { width: 320px; background: var(--panel); border-radius: 12px; box-shadow: 0 0 0 1.5px var(--accent), 0 8px 24px rgba(0,0,0,.12); overflow: hidden; }
+.pcBox textarea { display: block; width: 100%; border: 0; resize: none; padding: 12px 14px 8px; font: inherit; font-size: 14px; background: none; color: var(--txt); outline: none; }
+.pcFoot { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--border); }
+.pcFoot button { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; color: var(--icon); }
+.pcFoot button:hover { background: var(--hover); }
+.pcFoot svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pcFoot .pcSend { border-radius: 50%; background: var(--accent); color: #fff; }
+.pcFoot .pcSend:hover { background: var(--accent); filter: brightness(1.05); }
+.pcFoot .pcSend:disabled { background: var(--hover); color: var(--dim); }
+
+/* ---------- "+" panel ---------- */
+.toolbar .plusBtn { border-radius: 50%; background: var(--hover); margin-left: 4px; }
+.toolbar .plusBtn.on { background: var(--accent); color: #fff; }
+.plusPop { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 60; width: min(560px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 150px)); display: flex; flex-direction: column; border-radius: 16px; padding: 0; overflow: hidden; }
+.ppTop { display: flex; align-items: center; gap: 8px; padding: 18px 18px 10px; }
+.ppSearch { flex: 1; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ppSearch svg { width: 18px; height: 18px; fill: none; stroke: var(--icon); stroke-width: 1.6; }
+.ppSearch input { flex: 1; border: 0; background: none; font: inherit; font-size: 14px; color: var(--txt); outline: none; }
+.ppTabs { display: flex; gap: 2px; padding: 0 18px 10px; border-bottom: 1px solid var(--border); }
+.ppTabs button { height: 30px; padding: 0 10px; border-radius: 7px; font-size: 13px; color: var(--dim); }
+.ppTabs button.on { background: var(--hover); color: var(--txt); font-weight: 500; }
+.ppBody { overflow: auto; padding: 14px 18px 18px; display: grid; gap: 14px; }
+.ppGroup { background: var(--bg); border-radius: 12px; padding: 16px 18px 12px; }
+.ppGroup h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.ppGroup p { margin: 2px 0 12px; font-size: 12.5px; color: var(--dim); }
+.ptGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.ptTile { display: grid; justify-items: center; gap: 6px; padding: 8px 6px; border-radius: 10px; text-align: center; }
+.ptTile:hover { background: var(--panel); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.ptArt { width: 100%; height: 74px; display: grid; place-items: center; }
+.ptName { font-size: 12.5px; color: var(--txt); }
+.ptTile small { font-size: 11px; color: var(--dim); line-height: 1.3; }
+.tplArt { width: 92px; height: 64px; background: var(--panel); border-radius: 6px; box-shadow: 0 0 0 1px var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; }
+.tplArt i { border-radius: 2px; }
+.compArt { width: 84px; height: 70px; border-radius: 4px; padding: 6px; font-size: 8px; line-height: 1.3; text-align: left; white-space: pre-line; overflow: hidden; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.compArt b { display: block; font-size: 9px; }
+.wArt { width: 52px; height: 52px; border-radius: 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--border); display: grid; place-items: center; color: var(--txt); }
+.wIco { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.emojiArt.big { font-size: 40px; }
+.ppEmpty { color: var(--dim); text-align: center; padding: 30px; }
+
+/* context bar: line icons */
+.ctxBar .enIco { display: inline-flex; align-items: center; gap: 1px; }
+.ctxBar .enIco b, .ctxBar .cmN { font-size: 11px; font-weight: 500; margin-left: 2px; }
+.ctxBar button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.stampB.cm svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; vertical-align: -2px; }
+.shOptIco svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.card.drawCard svg.drawSvg { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.card.pinCard .social, .card.drawCard .social { display: none; }
+.toolbar .penTool { width: 42px; height: 40px; }
+.penArt { width: 24px !important; height: 42px !important; transform: translateY(7px); }
+.penTool:hover .penArt { transform: translateY(3px); }
+.penTool.on .penArt { transform: translateY(0); }

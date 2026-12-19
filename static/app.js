@@ -15,6 +15,11 @@ const CARD_W = 260, CARD_H = 240;
 const SEND_MS = 33; // pointer and drag updates, ~30 a second
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I = {
+  smile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>',
+  bubble: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 0 16H4v-8a8 8 0 0 1 8-8z"/></svg>',
+  scissors: '<svg viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4L19 17M8.6 15.6L19 7"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
@@ -212,6 +217,8 @@ function animateView(to, ms = 450) {
 }
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
+  if (c.kind === 'pin') return { w: 36, h: 36 };
+  if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.image || c.kind === 'section' || c.kind === 'shape') return { w: c.w || 300, h: c.h || 200 };
   if (c.cols || c.kind) { const el = cardEls.get(c.id); return el && el.offsetWidth ? { w: el.offsetWidth, h: el.offsetHeight } : (c.cols ? { w: c.cols.length * 242 + 184, h: 320 } : c.kind === 'doc' ? { w: 380, h: 300 } : { w: 880, h: 640 }); }
   return { w: CARD_W, h: CARD_H };
@@ -370,13 +377,13 @@ function applyTilt(id) {
 function updateCard(el, c, i) {
   const r = rectOf(c);
   el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
-  if (c.image || c.kind === 'section' || c.kind === 'shape') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else { el.style.width = ''; el.style.height = ''; }
+  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else { el.style.width = ''; el.style.height = ''; }
   el.style.zIndex = i + 1;
   el.hidden = !!c.hidden;
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc' : c.kind === 'file' ? 'fileCard' : 'c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc' : c.kind === 'file' ? 'fileCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
@@ -395,6 +402,8 @@ function updateCard(el, c, i) {
 }
 function paintCard(el, c, lockedBy, handles, routeIdx) {
   if (c.kind === 'file') { el.innerHTML = fileCardHTML(c); return; }
+  if (c.kind === 'draw') { el.innerHTML = drawCardHTML(c); return; }
+  if (c.kind === 'pin') { el.innerHTML = pinCardHTML(c); return; }
   if (c.kind === 'section') { el.innerHTML = `<div class="secTitle" title="Çift tıkla: adını değiştir">${esc(c.title)}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`; return; }
   if (c.kind === 'shape') { el.innerHTML = shapeHTML(c, handles); return; }
   if (c.kind === 'doc') { el.innerHTML = docHTML(c, lockedBy); return; }
@@ -562,14 +571,14 @@ function renderCtx() {
       <button data-c="hide" title="Gizle (Katmanlar'dan geri açılır)">${I.eyeOff}</button>
       <span class="sep"></span>`;
     bar.innerHTML = c.image || c.cols || (c.kind && c.kind !== 'doc')
-      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}<button data-c="stamp" title="Damga bas">☺</button><button data-c="comment" title="Yorumlar">💬${c.comments?.length ? ' ' + c.comments.length : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
+      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
       : `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button>
-        <button data-c="energy" title="Enerji: ${ENERGY[c.energy] || 'yok'} (tıkla: değiştir)">${c.energy ? '⚡'.repeat(c.energy) : '⚡ –'}</button>
+        <button data-c="energy" title="Enerji: ${ENERGY[c.energy] || 'yok'} (tıkla: değiştir)"><span class="enIco">${I.bolt}${c.energy ? `<b>${c.energy}</b>` : ''}</span></button>
         <button data-c="finish" class="${c.finished ? 'on' : ''}" title="${c.finished ? 'Yeniden aç' : 'Bitti olarak işaretle'}">${I.check}</button>
         <span class="sep"></span>${common}
-        <button data-c="stamp" title="Damga bas">☺</button>
-        <button data-c="comment" title="Yorumlar (@ ile kişi an)">💬${c.comments?.length ? ' ' + c.comments.length : ''}</button>
-        <button data-c="split" title="Küçük adımlara böl (X)">✂</button>
+        <button data-c="stamp" title="Damga bas">${I.smile}</button>
+        <button data-c="comment" title="Yorumlar (@ ile kişi an)">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>
+        <button data-c="split" title="Küçük adımlara böl (X)">${I.scissors}</button>
         <button data-c="comp" class="${c.comp ? 'on' : ''}" title="${c.comp ? 'Bileşen kopyası' : 'Bileşen yap'}">${I.comp}${c.comp ? ' ▾' : ''}</button>
         <button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button>
         <button data-c="del" title="Sil (Delete)" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>
@@ -1605,7 +1614,7 @@ function socialHTML(c) {
   const mine = marks.filter(m => m.who === S.name).length;
   let html = Object.entries(groups).map(([e, who]) => `<button class="stampB${who.includes(S.name) ? ' on' : ''}" data-stamp="${e}" title="${esc(who.join(', '))}">${e}<b>${who.length > 1 ? who.length : ''}</b></button>`).join('');
   if (v?.open) html += `<button class="voteB${mine ? ' on' : ''}" data-vote title="${mine ? `Bu karta ${mine} oy verdin · sağ tık: geri al` : 'Oy ver'}">🗳️ ${marks.length || '+'}</button>${mine ? '<button class="voteB minus" data-unvote title="Oyunu geri al">−</button>' : ''}`;
-  if (c.comments?.length) html = `<button class="stampB cm" data-comments title="${c.comments.length} yorum">💬<b>${c.comments.length}</b></button>` + html;
+  if (c.comments?.length) html = `<button class="stampB cm" data-comments title="${c.comments.length} yorum">${I.bubble}<b>${c.comments.length}</b></button>` + html;
   else if (v && marks.length) html += `<span class="voteB res" title="${esc(marks.map(m => m.who).join(', '))}">🗳️ ${marks.length}</span>`;
   return html ? `<div class="social">${html}</div>` : '';
 }

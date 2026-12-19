@@ -1,0 +1,270 @@
+/* PurJam tools in the FigJam style: the pen, the text tool, comment pins
+   dropped anywhere, and the "+" panel (search, stickers, templates,
+   components and widgets). Loaded after chrome.js. */
+
+/* ---------- pen ---------- */
+const PEN_COLORS = [['Siyah', '#1e1e1e'], ['Gri', '#8c8c8c'], ['Kırmızı', '#f24822'], ['Turuncu', '#ff9e42'], ['Sarı', '#ffcd29'], ['Yeşil', '#14ae5c'], ['Mavi', '#0d99ff'], ['Pembe', '#ff24bd']];
+const PEN_SIZES = { 1: 3, 2: 6, 3: 18 }; // 3 is the highlighter
+S.pen = { color: +(localStorage.penColor || 0), size: +(localStorage.penSize || 1) };
+
+function drawCardHTML(c) {
+  const col = (PEN_COLORS[c.color] || PEN_COLORS[0])[1], sz = c.minutes || 1;
+  return `<svg class="drawSvg" viewBox="0 0 ${c.w} ${c.h}" width="100%" height="100%"><path d="${esc(c.body)}" stroke="${col}" stroke-width="${PEN_SIZES[sz]}"${sz === 3 ? ' stroke-opacity=".45"' : ''}/></svg>`;
+}
+
+let stroke = null;
+function penDown(e) {
+  if (S.tool !== 'pen' || e.button !== 0 || S.space || S.locked) return;
+  if (e.target.closest('.panel, .pill, #penPop, #ctx')) return;
+  e.stopPropagation(); e.preventDefault();
+  stage.setPointerCapture?.(e.pointerId);
+  const svg = $('#penLive');
+  svg.innerHTML = `<path stroke="${PEN_COLORS[S.pen.color][1]}" stroke-width="${PEN_SIZES[S.pen.size] * S.view.z}"${S.pen.size === 3 ? ' stroke-opacity=".45"' : ''}/>`;
+  svg.hidden = false;
+  stroke = { id: e.pointerId, pts: [[e.clientX, e.clientY]] };
+}
+function smooth(pts) { // quadratic curves through the midpoints: soft lines, few points
+  if (pts.length < 3) return `M${pts.map(p => p.join(' ')).join(' L')}`;
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x, y] = pts[i], [nx, ny] = pts[i + 1];
+    d += ` Q${x} ${y} ${+((x + nx) / 2).toFixed(1)} ${+((y + ny) / 2).toFixed(1)}`;
+  }
+  const l = pts[pts.length - 1];
+  return d + ` L${l[0]} ${l[1]}`;
+}
+addEventListener('pointermove', e => {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  const l = stroke.pts[stroke.pts.length - 1];
+  if (Math.hypot(e.clientX - l[0], e.clientY - l[1]) < 2) return;
+  stroke.pts.push([e.clientX, e.clientY]);
+  $('#penLive path').setAttribute('d', smooth(stroke.pts));
+});
+addEventListener('pointerup', e => {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  const pts = stroke.pts.map(([x, y]) => [(x - S.view.x) / S.view.z, (y - S.view.y) / S.view.z]);
+  stroke = null;
+  if (pts.length === 1) pts.push([pts[0][0] + 0.5, pts[0][1] + 0.5]); // a dot
+  const pad = PEN_SIZES[S.pen.size];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+  const w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
+  const rel = pts.map(([x, y]) => [+(x - x0).toFixed(1), +(y - y0).toFixed(1)]);
+  send({ type: 'draw', name: smooth(rel), x: Math.round(x0 * 10) / 10, y: Math.round(y0 * 10) / 10, w: Math.ceil(w), h: Math.ceil(h), color: S.pen.color, index: S.pen.size });
+  setTimeout(() => { $('#penLive').hidden = true; $('#penLive').innerHTML = ''; }, 120);
+});
+stage.addEventListener('pointerdown', penDown, true);
+
+function renderPenPop() {
+  const pop = $('#penPop');
+  pop.hidden = S.tool !== 'pen';
+  if (pop.hidden) return;
+  pop.innerHTML = PEN_COLORS.map(([n, c], i) => `<button class="pc${i === S.pen.color ? ' on' : ''}" data-pc="${i}" title="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('') +
+    '<span class="sep"></span>' + [1, 2, 3].map(s => `<button class="ps${s === S.pen.size ? ' on' : ''}" data-ps="${s}" title="${['İnce', 'Orta', 'Fosforlu'][s - 1]}"><i style="width:${[4, 7, 14][s - 1]}px;height:${[4, 7, 14][s - 1]}px;background:${PEN_COLORS[S.pen.color][1]};opacity:${s === 3 ? .45 : 1}"></i></button>`).join('');
+  const b = $('#penTool').getBoundingClientRect();
+  pop.style.left = Math.max(8, b.left + b.width / 2 - pop.offsetWidth / 2) + 'px';
+  pop.style.top = b.top - pop.offsetHeight - 12 + 'px';
+}
+$('#penPop').addEventListener('pointerdown', e => e.stopPropagation());
+$('#penPop').addEventListener('click', e => {
+  const c = e.target.closest('[data-pc]'), s = e.target.closest('[data-ps]');
+  if (c) { S.pen.color = localStorage.penColor = +c.dataset.pc; $('#penTool').style.setProperty('--pen', PEN_COLORS[S.pen.color][1]); }
+  if (s) S.pen.size = localStorage.penSize = +s.dataset.ps;
+  renderPenPop();
+});
+
+/* ---------- text ---------- */
+const _shapeHTML = shapeHTML;
+shapeHTML = function (c, handles) {
+  if (c.shape !== 'text') return _shapeHTML(c, handles);
+  const col = c.color > 1 ? (SHAPE_COLORS[c.color] || SHAPE_COLORS[0])[2] : 'var(--txt)';
+  return `<div class="shapeText isText" style="color:${col}">${esc(c.title || '') || '<span class="ph">Yazı</span>'}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`;
+};
+function placeText(wx, wy) {
+  send({ type: 'shape', item: 'text', x: Math.round(wx), y: Math.round(wy - 16), w: 260, h: 40, color: 0 });
+  setTool('select');
+  const before = new Set(S.board.cards.map(c => c.id));
+  const wait = setInterval(() => {
+    const c = S.board?.cards.find(c => c.kind === 'shape' && c.shape === 'text' && !before.has(c.id));
+    if (c) { clearInterval(wait); S.sel = c.id; render(); editShapeText(c); }
+  }, 40);
+  setTimeout(() => clearInterval(wait), 1500);
+}
+
+/* ---------- comment pins ---------- */
+function pinCardHTML(c) {
+  const n = c.comments?.length || 0, who = c.comments?.[0]?.who || c.author || '';
+  return `<span class="pinBubble" style="background:${nameColor(who)}">${esc(initials(who))}</span>${n > 1 ? `<span class="pinCount">${n}</span>` : ''}`;
+}
+let pinAt = null;
+function openPinCompose(e) {
+  const w = toWorld(e.clientX, e.clientY);
+  pinAt = { x: Math.round(w.x), y: Math.round(w.y - 36), sx: e.clientX, sy: e.clientY };
+  const box = $('#pinCompose');
+  box.innerHTML = `<span class="pinBubble" style="background:${nameColor(S.name)}">${esc(initials(S.name || '?'))}</span>
+    <div class="pcBox"><textarea rows="2" maxlength="1000" placeholder="Yorum ekle… @ ile birini an" aria-label="Yorum"></textarea>
+    <div class="pcFoot"><button data-pi="emoji" title="Emoji" aria-label="Emoji">${'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>'}</button>
+      <button data-pi="at" title="Birini an" aria-label="Birini an"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.3 6.7"/></svg></button>
+      <span class="grow"></span><button class="pcSend" data-pi="send" title="Gönder (Enter)" aria-label="Gönder" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div>`;
+  box.hidden = false;
+  box.style.left = Math.min(e.clientX - 18, innerWidth - 380) + 'px';
+  box.style.top = Math.min(e.clientY - 36, innerHeight - 150) + 'px';
+  setTool('select');
+  requestAnimationFrame(() => $('#pinCompose textarea').focus());
+}
+function closePinCompose() { $('#pinCompose').hidden = true; pinAt = null; }
+function sendPin() {
+  const v = $('#pinCompose textarea').value.trim();
+  if (!v || !pinAt) return;
+  send({ type: 'pin', name: v, x: pinAt.x, y: pinAt.y });
+  closePinCompose();
+}
+$('#pinCompose').addEventListener('pointerdown', e => e.stopPropagation());
+$('#pinCompose').addEventListener('input', e => { $('#pinCompose .pcSend').disabled = !e.target.value.trim(); });
+$('#pinCompose').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPin(); }
+  if (e.key === 'Escape') { e.stopPropagation(); closePinCompose(); }
+});
+$('#pinCompose').addEventListener('click', e => {
+  const a = e.target.closest('[data-pi]')?.dataset.pi, t = $('#pinCompose textarea');
+  if (a === 'send') sendPin();
+  if (a === 'emoji' || a === 'at') { t.setRangeText(a === 'at' ? '@' : '🙂', t.selectionStart, t.selectionEnd, 'end'); t.focus(); t.dispatchEvent(new Event('input', { bubbles: true })); }
+});
+document.addEventListener('pointerdown', e => { if (!$('#pinCompose').hidden && !e.target.closest('#pinCompose')) closePinCompose(); });
+// A click (not a drag) on a pin opens its thread.
+let pinPress = null;
+stage.addEventListener('pointerdown', e => { const p = e.target.closest('.card.pinCard'); pinPress = p ? { id: p.dataset.id, x: e.clientX, y: e.clientY } : null; }, true);
+addEventListener('pointerup', e => {
+  if (!pinPress) return;
+  const p = pinPress; pinPress = null;
+  if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) setTimeout(() => openComments(card(p.id)), 0);
+});
+
+/* Text and comment tools act on the canvas before cards do, like the spec tool. */
+stage.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || S.space || e.target.closest('.panel, .pill, #ctx')) return;
+  if (S.tool === 'text') { e.stopPropagation(); const w = toWorld(e.clientX, e.clientY); placeText(w.x, w.y); }
+  else if (S.tool === 'comment') { e.stopPropagation(); e.preventDefault(); openPinCompose(e); }
+}, true);
+
+/* ---------- "+" panel ---------- */
+const PLUS_TABS = [['all', 'Tümü'], ['stickers', 'Çıkartmalar'], ['templates', 'Şablonlar'], ['components', 'Bileşenler'], ['widgets', 'Araçlar']];
+const PLUS_TEMPLATES = [
+  { name: 'Günlük plan', desc: 'Bugünün 3 işi, mola ve not', color: 2, notes: [
+    { title: 'Bugünün 3 işi', body: '1. iş\n2. iş\n3. iş', tasks: true, color: 2 }, { title: 'Mola', body: 'Su iç, esne, 5 dakika ekransız.', color: 3 }, { title: 'Aklımdakiler', body: '', color: 0 }] },
+  { name: 'Retrospektif', desc: 'İyi gitti, zorladı, deneyeceğiz', color: 1, notes: [
+    { title: 'İyi gitti 🙂', body: '', color: 2 }, { title: 'Zorladı 😮‍💨', body: '', color: 3 }, { title: 'Deneyeceğiz 🧪', body: '', color: 1 }] },
+  { name: 'Haftalık plan', desc: 'Beş gün, her biri bir not', color: 4, notes: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'].map((d, i) => ({ title: d, body: '', tasks: true, color: i % 5 })) },
+  { name: 'Beyin fırtınası', desc: 'Soru ve dört boş fikir', color: 0, notes: [
+    { title: 'Soru', body: 'Neyi çözmek istiyoruz?', color: 1 }, ...[1, 2, 3, 4].map(i => ({ title: `Fikir ${i}`, body: '', color: 0 }))] },
+  { name: 'Toplantı notu', desc: 'Kim, konu, kararlar, sonraki adım', color: 1, notes: [
+    { title: 'Toplantı', body: 'Kim:\nKonu:\nKararlar:\nSonraki adım:', color: 1 }] },
+];
+const W_ICON = {
+  kanban: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M14.5 4v16"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  tasks: '<path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"/>',
+  route: '<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6" stroke-dasharray="2.5 2.5"/>',
+  brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+  timer: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  headset: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
+  gif: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 10H8a1.5 1.5 0 0 0-1.5 1.5v1A1.5 1.5 0 0 0 8 14h1.5v-2M12 10v4M15 14v-4h2.5M15 12h2"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  file: '<path d="M14.5 4.5l-8 8a3.5 3.5 0 0 0 5 5l8-8a2.3 2.3 0 0 0-3.3-3.3l-7.8 7.8a1 1 0 0 0 1.5 1.5l7-7"/>',
+};
+const wIcon = k => `<svg class="wIco" viewBox="0 0 24 24">${W_ICON[k]}</svg>`;
+const WIDGETS = () => [
+  ['Kanban', 'kanban', () => $('#kanbanBtn').click()], ['Takvim', 'cal', () => $('#calBtn').click()],
+  ['Görev listesi', 'tasks', () => setTool('tasks')], ['Odak rotası', 'route', () => setTool('route')],
+  ['Beyin boşaltma', 'brain', () => $('#dumpBtn').click()], ['Zamanlayıcı', 'timer', () => $('#timerChip').click()],
+  ['Şimdi ne?', 'spark', () => $('#nowBtn').click()], ['Bugün', 'sun', () => $('#todayBtn').click()],
+  ['Sesli sohbet', 'headset', () => $('#voiceBtn').click()], ['GIF', 'gif', () => $('#gifBtn').click()],
+  ['Resim', 'image', () => $('#imageBtn').click()], ['Dosya', 'file', () => $('#fileIn').click()],
+];
+let plusTab = 'all', plusQ = '';
+function togglePlus(open = $('#plusPop').hidden) {
+  $('#plusPop').hidden = !open;
+  $('#plusBtn').classList.toggle('on', open);
+  if (open) { plusQ = ''; renderPlus(); requestAnimationFrame(() => $('#plusPop input').focus()); }
+}
+function tile(kind, key, art, name, sub = '') {
+  return `<button class="ptTile" data-pt="${kind}" data-key="${esc(key)}"><span class="ptArt">${art}</span><span class="ptName">${esc(name)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+}
+function renderPlus() {
+  const pop = $('#plusPop'), q = plusQ.toLocaleLowerCase('tr'), hit = s => !q || s.toLocaleLowerCase('tr').includes(q);
+  const groups = [];
+  const want = t => plusTab === 'all' || plusTab === t;
+  if (want('templates')) {
+    const t = PLUS_TEMPLATES.filter(x => hit(x.name + x.desc));
+    if (t.length) groups.push(['Şablonlar', 'Hazır düzenlerle hemen başla', t.map((x, i) => tile('tpl', i, `<span class="tplArt">${x.notes.slice(0, 4).map(n => `<i style="background:var(--c${n.color})"></i>`).join('')}</span>`, x.name, x.desc)).join('')]);
+  }
+  if (want('components') && S.components?.length) {
+    const c = S.components.filter(k => hit(k.name + k.title));
+    if (c.length) groups.push(['Bileşenler', 'Kaydettiğin kartlar, her canvasta', c.map(k => tile('comp', k.id, `<span class="compArt" style="background:var(--c${k.color})"><b>${esc(k.title)}</b>${esc(k.body.split('\n').slice(0, 3).map(l => (k.tasks ? '☐ ' : '') + l).join('\n'))}</span>`, k.name)).join('')]);
+  }
+  if (want('widgets')) {
+    const w = WIDGETS().filter(x => hit(x[0]));
+    if (w.length) groups.push(['Araçlar', 'Canvasa ekle ya da aç', w.map(([n, k]) => tile('wd', n, `<span class="wArt">${wIcon(k)}</span>`, n)).join('')]);
+  }
+  if (want('stickers')) {
+    const s = STAMPS.filter(x => !q || q.length < 2);
+    if (s.length) groups.push(['Çıkartmalar', 'Canvasa büyük bir emoji bırak', s.map(e => tile('stk', e, `<span class="emojiArt big">${e}</span>`, '')).join('')]);
+  }
+  pop.innerHTML = `<div class="ppTop"><label class="ppSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Düşündüğünden fazlası burada" value="${esc(plusQ)}" aria-label="Ara"></label>
+      <button class="icon" data-pt="close" aria-label="Kapat">${I.x}</button></div>
+    <div class="ppTabs">${PLUS_TABS.map(([k, n]) => `<button data-ptab="${k}" class="${k === plusTab ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="ppBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
+}
+async function useTemplate(t) {
+  const c = viewCenter(), cols = Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / 3);
+  const W = cols * (CARD_W + 30) + 50, H = rows * (CARD_H + 30) + 80;
+  const x0 = Math.round(c.x - W / 2), y0 = Math.round(c.y - H / 2);
+  send({ type: 'section', x: x0, y: y0, w: W, h: H, name: t.name, color: t.color });
+  for (const [i, n] of t.notes.entries()) {
+    const before = new Set(S.board.cards.map(k => k.id));
+    send({ type: 'create', x: x0 + 25 + (i % 3) * (CARD_W + 30), y: y0 + 55 + Math.floor(i / 3) * (CARD_H + 30), tasks: !!n.tasks, color: n.color });
+    const k = await new Promise(res => { const t0 = Date.now(), iv = setInterval(() => { const f = S.board.cards.find(x => !before.has(x.id) && !x.kind); if (f || Date.now() - t0 > 1500) { clearInterval(iv); res(f); } }, 30); });
+    if (!k) break;
+    send({ type: 'write', id: k.id, data: { title: n.title, body: n.body } });
+    send({ type: 'release', id: k.id });
+  }
+  stopEditing?.();
+  toast(`“${t.name}” şablonu eklendi`);
+}
+$('#plusPop').addEventListener('pointerdown', e => e.stopPropagation());
+$('#plusPop').addEventListener('input', e => { if (e.target.matches('.ppSearch input')) { plusQ = e.target.value; const pos = e.target.selectionStart; renderPlus(); const i = $('#plusPop input'); i.focus(); i.setSelectionRange(pos, pos); } });
+$('#plusPop').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); togglePlus(false); } });
+$('#plusPop').addEventListener('click', e => {
+  const tab = e.target.closest('[data-ptab]');
+  if (tab) { plusTab = tab.dataset.ptab; renderPlus(); return; }
+  const b = e.target.closest('[data-pt]'); if (!b) return;
+  const k = b.dataset.key, kind = b.dataset.pt;
+  if (kind === 'close') { togglePlus(false); return; }
+  togglePlus(false);
+  const c = viewCenter();
+  if (kind === 'tpl') useTemplate(PLUS_TEMPLATES[+k]);
+  if (kind === 'comp') send({ type: 'instance', comp: k, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) });
+  if (kind === 'wd') WIDGETS().find(w => w[0] === k)?.[2]();
+  if (kind === 'stk') send({ type: 'shape', item: 'text', name: k, x: Math.round(c.x - 50), y: Math.round(c.y - 50), w: 100, h: 100, color: 0 });
+});
+document.addEventListener('pointerdown', e => { if (!$('#plusPop').hidden && !e.target.closest('#plusPop, #plusBtn')) togglePlus(false); });
+$('#plusBtn').onclick = () => togglePlus();
+
+/* ---------- wiring ---------- */
+const _setToolT = setTool;
+setTool = function (t) {
+  _setToolT(t);
+  renderPenPop();
+  $('#penTool')?.style.setProperty('--pen', PEN_COLORS[S.pen.color][1]);
+  if (t === 'text') toast('Yazıyı koymak istediğin yere tıkla');
+  if (t === 'comment') toast('Yorum bırakmak istediğin yere tıkla');
+};
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]') || !$('#modal').hidden) return;
+  const k = e.key.toLowerCase();
+  if (k === 'm') { e.preventDefault(); e.stopImmediatePropagation(); setTool(S.tool === 'pen' ? 'select' : 'pen'); }
+  if (e.key === 'Escape' && ['pen', 'text', 'comment'].includes(S.tool)) setTool('select');
+}, true);
+addEventListener('resize', renderPenPop);
