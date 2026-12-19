@@ -595,7 +595,6 @@ function addTable() {
 
 /* ---------- bottom bar wiring and FigJam-style tooltips ---------- */
 $('#tableBtn').onclick = () => addTable();
-$('#widgetBtn').onclick = e => { e.stopPropagation(); plusTab = 'widgets'; togglePlus(true); };
 addEventListener('keydown', e => {
   if (e.target.closest('input, textarea, [contenteditable]') || !$('#modal').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.shiftKey && e.key.toLowerCase() === 't' && !S.locked) { e.preventDefault(); e.stopImmediatePropagation(); addTable(); }
