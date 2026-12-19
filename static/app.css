@@ -1712,3 +1712,8 @@ body.tool-text #stage { cursor: text; }
 .pinCompose .pinBubble i { width: 32px; height: 32px; font-size: 13px; }
 /* the selection bar steps aside while a comment opens its preview */
 body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transition: opacity .1s; }
+
+/* the shelf shows only while the deck is selected */
+.playerCard:not(.sel) .plShelf { display: none; }
+/* after a record change the disc keeps spinning: the swap runs first, then the spin */
+.tt.spin.swap .ttDisc { animation: ttSwap .9s cubic-bezier(.5,0,.3,1), ttSpin 1.8s linear .9s infinite; }

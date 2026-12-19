@@ -131,6 +131,7 @@ function plMute(on) { P.muted = on; localStorage.plMute = on ? '1' : '0'; P.play
 function plSwap(changing) {
   if (!changing || Date.now() - (P.swapAt || 0) < 1500) return;
   P.swapAt = Date.now();
+  setTimeout(plPaint, 950); // repaint once the effect is over, so no one keeps the swap look
   $$('.tt').forEach(t => { t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap'); setTimeout(() => t.classList.remove('swap'), 900); });
   setTimeout(plCrackle, 450);
 }
@@ -231,7 +232,7 @@ function plShelfHTML() {
 }
 function plCardHTML(c) {
   const p = plState(), r = plRec(p.cur);
-  return `${ttHTML(true)}${S.sel === c?.id ? plShelfHTML() : ''}<div class="plcFoot"><div class="plcTxt"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small></div>${plControls()}</div>`;
+  return `${ttHTML(true)}${plShelfHTML()}<div class="plcFoot"><div class="plcTxt"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small></div>${plControls()}</div>`;
 }
 function plPaint() {
   const box = $('#mPlayer');
