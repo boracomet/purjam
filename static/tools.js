@@ -126,7 +126,7 @@ function pinCardHTML(c) {
 let pinAt = null;
 function openPinCompose(e) {
   const w = toWorld(e.clientX, e.clientY);
-  pinAt = { x: Math.round(w.x), y: Math.round(w.y - 36), sx: e.clientX, sy: e.clientY };
+  pinAt = { x: Math.round(w.x), y: Math.round(w.y - 40), sx: e.clientX, sy: e.clientY };
   const box = $('#pinCompose');
   box.innerHTML = `<span class="pinBubble"><i style="background:${nameColor(S.name)}">${esc(initials(S.name || '?'))}</i></span>
     <div class="pcBox"><textarea rows="2" maxlength="1000" placeholder="Yorum ekle… @ ile birini an" aria-label="Yorum"></textarea>
