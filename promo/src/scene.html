@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>PurJam Promo</title>
+<style>
+  /* Local @fontsource/inter (latin + latin-ext for full Turkish support) */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-700-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-ext-800-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    src: url('../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* Local @fontsource/patrick-hand for handwritten-ish sticky notes */
+  @font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #1e1e1e;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    color: #ffffff;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background: #1e1e1e;
+    overflow: hidden;
+  }
+
+  /* Continuous whiteboard dot grid */
+  #dot-grid-layer {
+    position: absolute;
+    inset: -240px;
+    width: 1560px;
+    height: 2400px;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Ambient calm blue glow */
+  #ambient-glow {
+    position: absolute;
+    width: 1140px;
+    height: 1140px;
+    left: -30px;
+    top: 390px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 153, 255, 0.24) 0%, rgba(13, 153, 255, 0.08) 38%, rgba(13, 153, 255, 0) 70%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Soft vignette */
+  #vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 74% 68% at 50% 48%, rgba(30, 30, 30, 0) 38%, rgba(12, 12, 12, 0.72) 100%);
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Safe-area scene caption header (top >= 120px, sides >= 80px, font >= 64px) */
+  .scene-caption-wrap {
+    position: absolute;
+    top: 134px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 20;
+  }
+
+  .caption-accent {
+    width: 60px;
+    height: 6px;
+    border-radius: 999px;
+    background: #0d99ff;
+    margin-bottom: 18px;
+    box-shadow: 0 0 22px rgba(13, 153, 255, 0.58);
+  }
+
+  .scene-caption {
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #f8fafc;
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.52);
+  }
+
+  .scene-caption .hl {
+    color: #0d99ff;
+  }
+
+  /* Consistent floating PurJam bottom dock (bottom >= 120px safe area) */
+  .board-dock {
+    position: absolute;
+    bottom: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 92px;
+    padding: 0 26px;
+    background: rgba(34, 34, 34, 0.95);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 30;
+  }
+
+  .dock-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a3a3a3;
+  }
+
+  .dock-btn.active {
+    background: rgba(13, 153, 255, 0.2);
+    color: #0d99ff;
+    box-shadow: inset 0 0 0 1.5px rgba(13, 153, 255, 0.5);
+  }
+
+  .dock-sep {
+    width: 1.5px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.11);
+    margin: 0 4px;
+  }
+
+  /* ================= SCENE 1: OPENING HERO ================= */
+  #s1-crosshair {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #s1-logo-group {
+    position: absolute;
+    left: 540px;
+    top: 900px;
+    width: 0;
+    height: 0;
+  }
+
+  #s1-logo-svg-wrap {
+    position: absolute;
+    left: -85.5px;
+    top: -128.25px;
+    width: 171px;
+    height: 256.5px;
+    transform-origin: 85.5px 128.25px;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
+  }
+
+  #s1-wordmark-mask {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    top: 1090px;
+    height: 168px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  #s1-wordmark {
+    font-size: 128px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #ffffff;
+    text-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  #s1-tagline-pill {
+    position: absolute;
+    left: 50%;
+    top: 1282px;
+    transform: translateX(-50%);
+    padding: 18px 38px;
+    border-radius: 999px;
+    background: rgba(38, 38, 38, 0.94);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 34px;
+    font-weight: 500;
+    color: #e4e4e7;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  }
+
+  .blue-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0d99ff;
+    box-shadow: 0 0 14px rgba(13, 153, 255, 0.85);
+    flex-shrink: 0;
+  }
+
+  /* ================= SCENE 2: STICKY NOTES + TODO + DRAWING ================= */
+  .sticky {
+    position: absolute;
+    border-radius: 26px;
+    padding: 34px 36px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .sticky-yellow {
+    background: linear-gradient(160deg, #FEF3C7 0%, #FDE68A 100%);
+    color: #1f2937;
+  }
+  .sticky-mint {
+    background: linear-gradient(160deg, #D1FAE5 0%, #A7F3D0 100%);
+    color: #064e3b;
+  }
+  .sticky-sky {
+    background: linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 100%);
+    color: #0c4a6e;
+  }
+  .sticky-peach {
+    background: linear-gradient(160deg, #FFEDD5 0%, #FED7AA 100%);
+    color: #7c2d12;
+  }
+
+  .sticky-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .sticky-title {
+    font-family: 'Patrick Hand', 'Inter', sans-serif;
+    font-size: 56px;
+    line-height: 1.06;
+    letter-spacing: 0.005em;
+  }
+
+  .sticky-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: rgba(31, 41, 55, 0.12);
+    color: #1f2937;
+  }
+
+  .todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 38px;
+    font-weight: 600;
+    color: #1f2937;
+    position: relative;
+  }
+
+  .todo-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    border: 3.5px solid rgba(31, 41, 55, 0.38);
+    background: rgba(255, 255, 255, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .todo-text {
+    position: relative;
+    line-height: 1.18;
+  }
+
+  .todo-strike {
+    position: absolute;
+    left: 0;
+    top: 52%;
+    height: 4px;
+    background: rgba(31, 41, 55, 0.58);
+    border-radius: 2px;
+    width: 0%;
+  }
+
+  .hand-lines {
+    font-family: 'Patrick Hand', 'Inter', sans-serif;
+    font-size: 42px;
+    line-height: 1.34;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .shape-card {
+    position: absolute;
+    background: #262626;
+    border: 3px solid #0d99ff;
+    border-radius: 26px;
+    padding: 28px 34px;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48), 0 0 0 6px rgba(13, 153, 255, 0.13);
+    color: #f8fafc;
+  }
+
+  .sel-handle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 3.5px solid #0d99ff;
+  }
+
+  /* Multiplayer cursor (tag >= 30px) */
+  .cursor-el {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .cursor-tag {
+    position: absolute;
+    left: 26px;
+    top: 30px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44);
+  }
+
+  /* ================= SCENE 3: COLLAB, VOICE CHAT, COMMENTS ================= */
+  #s3-voice-pill {
+    position: absolute;
+    left: 50%;
+    top: 294px;
+    transform: translateX(-50%);
+    background: rgba(36, 36, 36, 0.96);
+    border: 2px solid rgba(13, 153, 255, 0.58);
+    border-radius: 999px;
+    padding: 20px 38px 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.54), 0 0 44px rgba(13, 153, 255, 0.2);
+    z-index: 25;
+    white-space: nowrap;
+  }
+
+  .avatar-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    border: 3.5px solid #242424;
+    position: relative;
+  }
+
+  .avatar + .avatar {
+    margin-left: -16px;
+  }
+
+  .voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 46px;
+  }
+
+  .wave-bar {
+    width: 7px;
+    border-radius: 999px;
+    background: #0d99ff;
+  }
+
+  .voice-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .voice-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .voice-sub {
+    font-size: 30px;
+    font-weight: 500;
+    color: #2ce09a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.1;
+  }
+
+  .live-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2ce09a;
+    flex-shrink: 0;
+  }
+
+  #s3-comment-card {
+    position: absolute;
+    left: 196px;
+    top: 1185px;
+    width: 796px;
+    background: #282828;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 30px;
+    padding: 34px 38px;
+    box-shadow: 0 30px 66px rgba(0, 0, 0, 0.58);
+    z-index: 26;
+  }
+
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .comment-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #0d99ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 30px;
+  }
+
+  .comment-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .comment-time {
+    font-size: 30px;
+    color: #9ca3af;
+    margin-left: auto;
+  }
+
+  .comment-body {
+    font-size: 36px;
+    line-height: 1.35;
+    color: #f1f5f9;
+    margin-bottom: 24px;
+  }
+
+  .comment-reply {
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.09);
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+    color: #9ca3af;
+  }
+
+  #s3-reaction {
+    position: absolute;
+    left: 112px;
+    top: 916px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: #262626;
+    border: 2.5px solid #e95429;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+    z-index: 28;
+  }
+
+  /* ================= SCENE 4: FOCUS TIMER ================= */
+  #s4-timer-wrap {
+    position: absolute;
+    left: 540px;
+    top: 688px;
+    width: 600px;
+    height: 600px;
+    margin-left: -300px;
+    margin-top: -300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #s4-timer-disc {
+    position: absolute;
+    inset: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #2b2b2b 0%, #222222 100%);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 38px 90px rgba(0, 0, 0, 0.64), inset 0 2px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  #s4-timer-center {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .focus-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: rgba(13, 153, 255, 0.16);
+    border: 1.5px solid rgba(13, 153, 255, 0.38);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #38bdf8;
+  }
+
+  #s4-clock {
+    font-size: 138px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .cycle-dots {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .cycle-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .cycle-dot.done {
+    background: #0d99ff;
+    box-shadow: 0 0 14px rgba(13, 153, 255, 0.75);
+  }
+
+  #s4-task-card {
+    position: absolute;
+    left: 84px;
+    top: 1062px;
+    width: 912px;
+    background: #262626;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 32px;
+    padding: 38px 42px;
+    box-shadow: 0 30px 68px rgba(0, 0, 0, 0.54);
+  }
+
+  .task-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .task-kicker {
+    font-size: 30px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .break-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(44, 224, 154, 0.15);
+    color: #2ce09a;
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  .task-title {
+    font-size: 46px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  #s4-progress-fill {
+    height: 100%;
+    width: 55%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0d99ff 0%, #3fc7ff 100%);
+  }
+
+  #s4-dnd-pill {
+    position: absolute;
+    left: 50%;
+    top: 1472px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 42px;
+    border-radius: 999px;
+    background: rgba(38, 38, 38, 0.94);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    font-size: 34px;
+    font-weight: 500;
+    color: #e4e4e7;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.48);
+    white-space: nowrap;
+  }
+
+  /* ================= SCENE 5: SHARE CANVAS WITH LINK ================= */
+  #s5-window {
+    position: absolute;
+    left: 80px;
+    top: 294px;
+    width: 920px;
+    height: 1140px;
+    border-radius: 34px;
+    background: #212121;
+    border: 2px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 38px 94px rgba(0, 0, 0, 0.64);
+    overflow: hidden;
+  }
+
+  .win-topbar {
+    height: 108px;
+    padding: 0 28px;
+    background: #272727;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .win-board-name {
+    font-size: 34px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-right: auto;
+  }
+
+  .win-avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  .mini-av {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    border: 3px solid #272727;
+  }
+
+  .mini-av + .mini-av {
+    margin-left: -10px;
+  }
+
+  #s5-share-btn {
+    padding: 15px 32px;
+    border-radius: 16px;
+    background: #0d99ff;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(13, 153, 255, 0.45);
+    transform-origin: center;
+  }
+
+  .win-canvas {
+    position: relative;
+    width: 100%;
+    height: 1032px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.6px, transparent 1.6px);
+    background-size: 30px 30px;
+  }
+
+  #s5-modal {
+    position: absolute;
+    left: 38px;
+    top: 230px;
+    width: 844px;
+    background: #2b2b2b;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+    padding: 40px 40px;
+    box-shadow: 0 38px 86px rgba(0, 0, 0, 0.74);
+    z-index: 20;
+  }
+
+  .modal-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-sub {
+    font-size: 30px;
+    color: #b4bac4;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #1e1e1e;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 14px 14px 14px 22px;
+  }
+
+  .link-text {
+    font-size: 30px;
+    font-weight: 500;
+    color: #f1f5f9;
+    flex: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  #s5-copy-btn {
+    padding: 18px 28px;
+    border-radius: 14px;
+    background: #0d99ff;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  #s5-toast {
+    position: absolute;
+    left: 50%;
+    top: 1510px;
+    transform: translateX(-50%);
+    padding: 20px 42px;
+    border-radius: 999px;
+    background: #242424;
+    border: 2.5px solid #2ce09a;
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.58);
+    white-space: nowrap;
+    z-index: 35;
+  }
+
+  /* ================= SCENE 6: END CARD ================= */
+  #s6-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 80px;
+  }
+
+  #s6-logo-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+
+  #s6-logo-svg {
+    filter: drop-shadow(0 26px 56px rgba(0, 0, 0, 0.52));
+  }
+
+  #s6-brand {
+    font-size: 124px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  #s6-sub {
+    font-size: 40px;
+    font-weight: 500;
+    color: #c4cad4;
+    text-align: center;
+    line-height: 1.32;
+    margin-bottom: 68px;
+    max-width: 840px;
+  }
+
+  #s6-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 86px;
+    border-radius: 999px;
+    background: #0d99ff;
+    color: #ffffff;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    box-shadow: 0 24px 64px rgba(13, 153, 255, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  #s6-sheen {
+    position: absolute;
+    top: -20px;
+    left: -180px;
+    width: 130px;
+    height: 180px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.44) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-24deg);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Continuous Whiteboard Dot Grid -->
+  <svg id="dot-grid-layer" width="1560" height="2400" viewBox="0 0 1560 2400">
+    <defs>
+      <pattern id="dotPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+        <circle cx="18" cy="18" r="1.9" fill="#ffffff" fill-opacity="0.11" />
+      </pattern>
+    </defs>
+    <rect width="1560" height="2400" fill="url(#dotPattern)" />
+  </svg>
+
+  <!-- Calm ambient blue backlight -->
+  <div id="ambient-glow"></div>
+
+  <!-- =========================================================
+       SCENE 1: OPENING — 5 LOGO PIECES ASSEMBLE -> HERO SCALE UP
+       ========================================================= -->
+  <div id="scene1" class="scene">
+    <svg id="s1-crosshair" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g id="s1-guides" stroke="#0d99ff" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 10">
+        <line x1="540" y1="300" x2="540" y2="1520" />
+        <line x1="160" y1="900" x2="920" y2="900" />
+      </g>
+      <circle id="s1-ring1" cx="540" cy="900" r="90" fill="none" stroke="#0d99ff" stroke-width="4" opacity="0" />
+      <circle id="s1-ring2" cx="540" cy="900" r="90" fill="none" stroke="#3fc7ff" stroke-width="2.5" opacity="0" />
+      <circle id="s1-ping" cx="540" cy="900" r="30" fill="none" stroke="#ffffff" stroke-width="3" opacity="0" />
+    </svg>
+
+    <div id="s1-logo-group">
+      <div id="s1-logo-svg-wrap">
+        <svg width="171" height="257" viewBox="0 0 171 256.5" fill="none" style="overflow:visible;">
+          <g id="s1-outline-guide" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2.5" stroke-dasharray="6 6" fill="none">
+            <path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" />
+            <path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" />
+            <path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" />
+            <path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" />
+            <path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" />
+          </g>
+          <g id="lp1"><path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/></g>
+          <g id="lp2"><path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/></g>
+          <g id="lp3"><path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/></g>
+          <g id="lp4"><path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/></g>
+          <g id="lp5"><path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s1-wordmark-mask">
+      <div id="s1-wordmark">PurJam</div>
+    </div>
+
+    <div id="s1-tagline-pill">
+      <span class="blue-dot"></span>
+      <span>DEHB dostu ortak çalışma alanı</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 2: STICKY NOTES, TO-DO CHECK & DRAWING
+       ========================================================= -->
+  <div id="scene2" class="scene">
+    <div id="s2-cap" class="scene-caption-wrap">
+      <div class="caption-accent"></div>
+      <div class="scene-caption">Dağınık zihne<br /><span class="hl">düzenli</span> bir alan</div>
+    </div>
+
+    <!-- Drawn SVG connectors & doodles -->
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;z-index:12;pointer-events:none;">
+      <!-- Hand-drawn arrow from Fikirler up to Bugünün 3 işi -->
+      <path id="s2-arrow-path" d="M 514 918 C 468 886, 448 844, 438 794" fill="none" stroke="#0d99ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" />
+      <path id="s2-arrow-head" d="M 464 806 L 437 790 L 428 820" fill="none" stroke="#0d99ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80" />
+      <!-- Playful hand-drawn underline under Mola title -->
+      <path id="s2-doodle" d="M 122 1196 Q 178 1186 232 1195" fill="none" stroke="#0d99ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140" />
+      <!-- Micro burst particles when todo 1 is checked -->
+      <g id="s2-burst" opacity="0">
+        <circle cx="148" cy="472" r="7" fill="#0d99ff" />
+        <circle cx="186" cy="486" r="6" fill="#2ce09a" />
+        <circle cx="110" cy="486" r="6" fill="#3fc7ff" />
+        <circle cx="190" cy="534" r="5" fill="#0d99ff" />
+        <circle cx="106" cy="534" r="5" fill="#2ce09a" />
+      </g>
+    </svg>
+
+    <!-- Sticky Note 1: Bugünün 3 işi (Yellow) -->
+    <div id="s2-note1" class="sticky sticky-yellow" style="left: 84px; top: 356px; width: 580px;">
+      <div class="sticky-head">
+        <div class="sticky-title">Bugünün 3 işi</div>
+        <div id="s2-todo-count" class="sticky-badge">0 / 3</div>
+      </div>
+      <div class="todo-list">
+        <div class="todo-item">
+          <div id="s2-cb1" class="todo-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path id="s2-ck1" d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="28" stroke-dashoffset="28" />
+            </svg>
+          </div>
+          <div id="s2-t1" class="todo-text">Sunumu bitir<div id="s2-st1" class="todo-strike"></div></div>
+        </div>
+        <div class="todo-item">
+          <div id="s2-cb2" class="todo-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path id="s2-ck2" d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="28" stroke-dashoffset="28" />
+            </svg>
+          </div>
+          <div id="s2-t2" class="todo-text">Tasarımı paylaş<div id="s2-st2" class="todo-strike"></div></div>
+        </div>
+        <div class="todo-item">
+          <div class="todo-box"></div>
+          <div class="todo-text">10 dk yürüyüş</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Note 2: Fikirler (Mint) -->
+    <div id="s2-note2" class="sticky sticky-mint" style="left: 520px; top: 790px; width: 476px;">
+      <div class="sticky-head" style="margin-bottom:14px;">
+        <div class="sticky-title">Fikirler</div>
+      </div>
+      <div class="hand-lines">
+        <div>• Renkli not kartları</div>
+        <div>• Hızlı kısayollar</div>
+        <div>• Sakin odak modu</div>
+      </div>
+    </div>
+
+    <!-- Sticky Note 3: Mola (Sky Blue) -->
+    <div id="s2-note3" class="sticky sticky-sky" style="left: 86px; top: 1098px; width: 430px;">
+      <div class="sticky-head" style="margin-bottom:16px;">
+        <div class="sticky-title">Mola</div>
+      </div>
+      <div class="hand-lines">
+        <div>• Bir bardak su iç</div>
+        <div>• 5 dk derin nefes</div>
+      </div>
+    </div>
+
+    <!-- Clean geometric shape card -->
+    <div id="s2-shape" class="shape-card" style="left: 492px; top: 1368px; width: 500px;">
+      <div class="sel-handle" style="left:-9px;top:-9px;"></div>
+      <div class="sel-handle" style="right:-9px;top:-9px;"></div>
+      <div class="sel-handle" style="left:-9px;bottom:-9px;"></div>
+      <div class="sel-handle" style="right:-9px;bottom:-9px;"></div>
+      <div style="font-size:30px;font-weight:700;color:#0d99ff;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;">Öncelik Kartı</div>
+      <div style="font-size:36px;font-weight:600;color:#ffffff;line-height:1.25;">Önce en küçük adımı tamamla</div>
+    </div>
+
+    <!-- Cursor: Selin -->
+    <div id="s2-cursor" class="cursor-el">
+      <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+        <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#0d99ff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="cursor-tag" style="background:#0d99ff;">Selin</div>
+    </div>
+
+    <!-- Minimal Bottom Board Dock -->
+    <div class="board-dock">
+      <div class="dock-btn active">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 3: REALTIME TEAM — CURSORS, VOICE CHAT & COMMENTS
+       ========================================================= -->
+  <div id="scene3" class="scene">
+    <div id="s3-cap" class="scene-caption-wrap">
+      <div class="caption-accent"></div>
+      <div class="scene-caption">Ekibinle <span class="hl">aynı anda</span></div>
+    </div>
+
+    <!-- Floating Voice Chat Bubble with Avatars -->
+    <div id="s3-voice-pill">
+      <div class="avatar-row">
+        <div class="avatar" style="background:#0d99ff; z-index:3;">
+          E
+          <div id="s3-speak-ring" style="position:absolute;inset:-9px;border-radius:50%;border:3.5px solid #0d99ff;opacity:0.75;"></div>
+        </div>
+        <div class="avatar" style="background:#2ce09a; color:#064e3b; z-index:2;">M</div>
+        <div class="avatar" style="background:#f59e0b; color:#451a03; z-index:1;">D</div>
+      </div>
+      <div class="voice-meta">
+        <div class="voice-title">Sesli sohbet</div>
+        <div class="voice-sub"><span class="live-dot"></span>3 kişi bağlı</div>
+      </div>
+      <div class="voice-wave">
+        <div id="wb1" class="wave-bar" style="height:16px;"></div>
+        <div id="wb2" class="wave-bar" style="height:34px;"></div>
+        <div id="wb3" class="wave-bar" style="height:24px;"></div>
+        <div id="wb4" class="wave-bar" style="height:40px;"></div>
+        <div id="wb5" class="wave-bar" style="height:18px;"></div>
+      </div>
+    </div>
+
+    <!-- Connectors & freehand highlight SVG -->
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;z-index:15;pointer-events:none;">
+      <line id="s3-snap-line" x1="80" y1="502" x2="1000" y2="502" stroke="#0d99ff" stroke-width="2.5" stroke-dasharray="8 8" opacity="0" />
+      <path id="s3-conn" d="M 526 680 C 540 680, 540 680, 554 680" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="5" stroke-dasharray="7 7" />
+      <!-- Mert's live freehand underline under "Beta daveti aç" -->
+      <path id="s3-mert-stroke" d="M 124 720 Q 252 706 384 718" fill="none" stroke="#2ce09a" stroke-width="7" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
+    </svg>
+
+    <!-- Peach Sticky Note -->
+    <div id="s3-sticky" class="sticky sticky-peach" style="left: 82px; top: 488px; width: 446px;">
+      <div class="sticky-head" style="margin-bottom:14px;">
+        <div class="sticky-title" style="font-size:52px;">Lansman notları</div>
+      </div>
+      <div class="hand-lines" style="font-size:40px;">
+        <div>• Demo akışını çiz</div>
+        <div>• Beta daveti aç</div>
+        <div>• Sesli prova</div>
+      </div>
+    </div>
+
+    <!-- Draggable Flowchart Card (dragged into place by Ece) -->
+    <div id="s3-card" class="shape-card" style="left: 552px; top: 502px; width: 446px; padding: 30px 32px;">
+      <div class="sel-handle" style="left:-9px;top:-9px;"></div>
+      <div class="sel-handle" style="right:-9px;top:-9px;"></div>
+      <div class="sel-handle" style="left:-9px;bottom:-9px;"></div>
+      <div class="sel-handle" style="right:-9px;bottom:-9px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <span class="blue-dot"></span>
+        <span style="font-size:30px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;">YENİ AKIŞ</span>
+      </div>
+      <div style="font-size:40px;font-weight:700;color:#ffffff;line-height:1.2;margin-bottom:22px;">Hızlı başlangıç şablonu</div>
+      <div style="display:flex;gap:12px;">
+        <span style="padding:8px 18px;border-radius:999px;background:rgba(13,153,255,0.18);color:#38bdf8;font-size:30px;font-weight:600;">Tasarım</span>
+        <span style="padding:8px 18px;border-radius:999px;background:rgba(44,224,154,0.18);color:#2ce09a;font-size:30px;font-weight:600;">Hazır</span>
+      </div>
+    </div>
+
+    <!-- Reaction chip -->
+    <div id="s3-reaction">Harika! +1</div>
+
+    <!-- Comment Pin -->
+    <div id="s3-pin" style="position:absolute;left:445px;top:1055px;z-index:27;">
+      <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+        <path d="M34 5C17.984 5 5 17.984 5 34C5 50.016 17.984 63 34 63H63V34C63 17.984 50.016 5 34 5Z" fill="#0d99ff" stroke="#ffffff" stroke-width="4"/>
+        <text x="34" y="44" text-anchor="middle" fill="#ffffff" font-family="Inter" font-size="30" font-weight="800">E</text>
+      </svg>
+    </div>
+
+    <!-- Comment Thread Card -->
+    <div id="s3-comment-card">
+      <div class="comment-header">
+        <div class="comment-avatar">E</div>
+        <div class="comment-name">Ece</div>
+        <div class="comment-time">şimdi</div>
+      </div>
+      <div class="comment-body">Harika fikir, bunu hemen ana akışa ekleyelim!</div>
+      <div class="comment-reply">Yanıtla...</div>
+    </div>
+
+    <!-- 3 Live Team Cursors -->
+    <div id="s3-cur-ece" class="cursor-el">
+      <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+        <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#0d99ff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="cursor-tag" style="background:#0d99ff;">Ece</div>
+    </div>
+    <div id="s3-cur-mert" class="cursor-el">
+      <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+        <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#2ce09a" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="cursor-tag" style="background:#10b981;">Mert</div>
+    </div>
+    <div id="s3-cur-deniz" class="cursor-el">
+      <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+        <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#e95429" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="cursor-tag" style="background:#e95429;">Deniz</div>
+    </div>
+
+    <div class="board-dock">
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </div>
+      <div class="dock-btn active">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 4: FOCUS TIMER (25:00) & CALM FLOW
+       ========================================================= -->
+  <div id="scene4" class="scene">
+    <div id="s4-cap" class="scene-caption-wrap">
+      <div class="caption-accent"></div>
+      <div class="scene-caption">Odaklan, mola ver,<br /><span class="hl">devam et</span></div>
+    </div>
+
+    <!-- Softly dimmed background notes (distractions quieted) -->
+    <div id="s4-bg-left" class="sticky sticky-yellow" style="left:-180px;top:520px;width:300px;height:240px;opacity:0.16;transform:rotate(-8deg);filter:blur(3px);"></div>
+    <div id="s4-bg-right" class="sticky sticky-mint" style="right:-180px;top:640px;width:300px;height:230px;opacity:0.16;transform:rotate(7deg);filter:blur(3px);"></div>
+
+    <!-- Centerpiece Focus Timer Ring (600x600) -->
+    <div id="s4-timer-wrap">
+      <div id="s4-timer-halo" style="position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle, rgba(13,153,255,0.28) 0%, rgba(13,153,255,0) 70%);"></div>
+      <div id="s4-timer-disc"></div>
+      <svg width="600" height="600" viewBox="0 0 600 600" style="position:absolute;inset:0;transform:rotate(-90deg);overflow:visible;">
+        <defs>
+          <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle cx="300" cy="300" r="268" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="18" />
+        <circle id="s4-ring-arc" cx="300" cy="300" r="268" fill="none" stroke="#0d99ff" stroke-width="18" stroke-linecap="round" stroke-dasharray="1683.89" stroke-dashoffset="0" filter="url(#ringGlow)" />
+        <circle id="s4-ring-tip" cx="568" cy="300" r="13" fill="#ffffff" stroke="#0d99ff" stroke-width="6" />
+      </svg>
+
+      <div id="s4-timer-center">
+        <div class="focus-tag"><span class="blue-dot"></span>ODAK MODU</div>
+        <div id="s4-clock">25:00</div>
+        <div class="cycle-dots">
+          <div class="cycle-dot done"></div>
+          <div class="cycle-dot done"></div>
+          <div class="cycle-dot"></div>
+          <div class="cycle-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focused Task Card -->
+    <div id="s4-task-card">
+      <div class="task-top">
+        <div class="task-kicker">Şu anki odak</div>
+        <div class="break-pill"><span class="live-dot"></span>5 dk mola sonra</div>
+      </div>
+      <div class="task-title">Sunum taslağını tamamla</div>
+      <div class="progress-track">
+        <div id="s4-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Calm notification silenced pill -->
+    <div id="s4-dnd-pill">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0d99ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/>
+        <path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/>
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+        <line x1="2" y1="2" x2="22" y2="22"/>
+      </svg>
+      <span>Bildirimler sessizde</span>
+    </div>
+
+    <div class="board-dock">
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="dock-btn active">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 5: SHARE CANVAS WITH A LINK
+       ========================================================= -->
+  <div id="scene5" class="scene">
+    <div id="s5-cap" class="scene-caption-wrap">
+      <div class="caption-accent"></div>
+      <div class="scene-caption">Tek <span class="hl">bağlantıyla</span> paylaş</div>
+    </div>
+
+    <div id="s5-window">
+      <div class="win-topbar">
+        <svg width="34" height="51" viewBox="0 0 171 256.5" fill="none">
+          <path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/>
+          <path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/>
+          <path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/>
+          <path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/>
+          <path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/>
+        </svg>
+        <div class="win-board-name">Ürün Planı</div>
+        <div class="win-avatars">
+          <div class="mini-av" style="background:#0d99ff;z-index:3;">E</div>
+          <div class="mini-av" style="background:#2ce09a;color:#064e3b;z-index:2;">M</div>
+          <div id="s5-can-av" class="mini-av" style="background:#f59e0b;color:#451a03;z-index:1;opacity:0;transform:scale(0.3);">C</div>
+        </div>
+        <div id="s5-share-btn">Paylaş</div>
+      </div>
+
+      <div class="win-canvas">
+        <!-- Mini board contents (all text >= 30px) -->
+        <div class="sticky sticky-yellow" style="left:44px;top:46px;width:390px;padding:26px 28px;transform:rotate(-1.8deg);opacity:0.88;">
+          <div class="sticky-title" style="font-size:44px;margin-bottom:10px;">Bugünün 3 işi</div>
+          <div style="font-size:30px;font-weight:600;color:#374151;line-height:1.38;">✓ Sunum<br/>✓ Tasarım<br/>○ Yürüyüş</div>
+        </div>
+        <div class="sticky sticky-mint" style="left:495px;top:64px;width:380px;padding:26px 28px;transform:rotate(1.8deg);opacity:0.88;">
+          <div class="sticky-title" style="font-size:44px;margin-bottom:10px;">Fikirler</div>
+          <div class="hand-lines" style="font-size:34px;">• Hızlı paylaşım<br/>• Odak modu</div>
+        </div>
+        <div class="sticky sticky-sky" style="left:48px;top:695px;width:335px;padding:24px 28px;transform:rotate(1.4deg);opacity:0.86;">
+          <div class="sticky-title" style="font-size:42px;">Mola · 5 dk</div>
+        </div>
+        <div class="sticky sticky-peach" style="left:426px;top:688px;width:360px;padding:24px 28px;transform:rotate(-1.5deg);opacity:0.86;">
+          <div class="sticky-title" style="font-size:42px;margin-bottom:6px;">Lansman</div>
+          <div class="hand-lines" style="font-size:32px;">• Beta daveti</div>
+        </div>
+        <div style="position:absolute;right:40px;bottom:38px;padding:14px 28px;border-radius:999px;background:#282828;border:2px solid rgba(13,153,255,0.48);font-size:32px;font-weight:700;display:flex;align-items:center;gap:12px;opacity:0.94;">
+          <span class="blue-dot"></span>24:56
+        </div>
+
+        <!-- Dim veil when Share modal opens -->
+        <div id="s5-veil" style="position:absolute;inset:0;background:rgba(15,15,15,0.56);opacity:0;"></div>
+
+        <!-- Share Link Modal -->
+        <div id="s5-modal">
+          <div class="modal-title">Bu canvası paylaş</div>
+          <div class="modal-sub">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d99ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Bağlantıya sahip herkes katılabilir</span>
+          </div>
+          <div class="link-row">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d99ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <div class="link-text">purjam.app/c/odak-alani</div>
+            <div id="s5-copy-btn">Kopyala</div>
+          </div>
+        </div>
+
+        <!-- New teammate cursor joining via link -->
+        <div id="s5-cur-can" class="cursor-el" style="opacity:0;">
+          <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+            <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+          </svg>
+          <div class="cursor-tag" style="background:#f59e0b;color:#1f2937;">Can · katıldı!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selin cursor clicking Share & Copy -->
+    <div id="s5-cur-selin" class="cursor-el">
+      <svg width="38" height="42" viewBox="0 0 34 38" fill="none">
+        <path d="M3 2.5L30 16.5L16.5 20.5L11.5 34.5L3 2.5Z" fill="#0d99ff" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="cursor-tag" style="background:#0d99ff;">Selin</div>
+    </div>
+
+    <!-- Confirmation Toast -->
+    <div id="s5-toast">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2ce09a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Bağlantı kopyalandı</span>
+    </div>
+
+    <div class="board-dock">
+      <div class="dock-btn active">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </div>
+      <div class="dock-btn">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 6: END CARD (LOGO + PURJAM + ÜCRETSİZ BAŞLA)
+       ========================================================= -->
+  <div id="scene6" class="scene">
+    <div id="s6-center">
+      <div id="s6-logo-lockup">
+        <svg id="s6-logo-svg" width="260" height="390" viewBox="0 0 171 256.5" fill="none">
+          <path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/>
+          <path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/>
+          <path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/>
+          <path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/>
+          <path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/>
+        </svg>
+        <div id="s6-brand">PurJam</div>
+      </div>
+      <div id="s6-sub">Dağınık düşünceler, tek düzenli alan.</div>
+      <div id="s6-cta">
+        <span>Ücretsiz başla</span>
+        <div id="s6-sheen"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Vignette Overlay -->
+  <div id="vignette"></div>
+</div>
+
+<script>
+// ==================== DETERMINISTIC EASING & HELPERS ====================
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, t0, t1) => clamp((t - t0) / Math.max(1e-6, t1 - t0), 0, 1);
+
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOutCubic = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOutQuint = (x) => 1 - Math.pow(1 - x, 5);
+const easeOutBack = (x, s = 1.45) => {
+  const c3 = s + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+};
+const easeOutSpring = (x) => {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  return 1 - Math.exp(-7.2 * x) * Math.cos(6.4 * x);
+};
+
+// Beat times relative to music start (172.00s) — UNCHANGED from Revision 1
+const BEATS = [
+  0.78, 1.72, 2.66, 3.16, 3.61, 4.08,
+  4.50, 4.99, 5.43, 5.92, 6.36, 6.82, 7.26, 7.74,
+  8.21, 8.69, 9.14, 9.61, 10.06, 10.52, 10.95, 11.44,
+  11.88, 12.38, 12.83, 13.29, 13.74, 14.23, 14.66, 15.13,
+  15.60, 16.07, 16.52, 17.01, 17.44, 17.93, 18.35, 18.83,
+  19.26, 19.69, 20.09, 20.53, 20.89, 21.12, 21.80, 22.27,
+  22.98, 23.66, 24.12, 24.55, 25.06, 25.55
+];
+
+function beatPulse(t, decay = 0.18) {
+  let peak = 0;
+  for (let i = 0; i < BEATS.length; i++) {
+    const dt = t - BEATS[i];
+    if (dt >= 0 && dt < decay * 3) {
+      const v = Math.exp(-dt / decay);
+      if (v > peak) peak = v;
+    }
+  }
+  return peak;
+}
+
+function sceneEnvelope(t, start, end, enterDur = 0.34, exitDur = 0.24) {
+  if (t < start - 0.05 || t > end + exitDur + 0.05) {
+    return { visible: false, opacity: 0, enter: 0, exit: 0 };
+  }
+  const enter = start === 0 ? 1 : easeOutCubic(norm(t, start, start + enterDur));
+  const exit = end > 99 ? 0 : easeInOutCubic(norm(t, end, end + exitDur));
+  const opacity = clamp(enter * (1 - exit), 0, 1);
+  return { visible: opacity > 0.001, opacity, enter, exit };
+}
+
+const $ = (id) => document.getElementById(id);
+
+const els = {
+  dotGrid: $('dot-grid-layer'),
+  glow: $('ambient-glow'),
+  // Scene 1
+  s1: $('scene1'),
+  s1Guides: $('s1-guides'),
+  s1Outline: $('s1-outline-guide'),
+  s1Ring1: $('s1-ring1'),
+  s1Ring2: $('s1-ring2'),
+  s1Ping: $('s1-ping'),
+  s1LogoGroup: $('s1-logo-group'),
+  s1LogoWrap: $('s1-logo-svg-wrap'),
+  lp: [$('lp1'), $('lp2'), $('lp3'), $('lp4'), $('lp5')],
+  s1Wordmark: $('s1-wordmark'),
+  s1Tagline: $('s1-tagline-pill'),
+  // Scene 2
+  s2: $('scene2'),
+  s2Cap: $('s2-cap'),
+  s2Note1: $('s2-note1'),
+  s2Note2: $('s2-note2'),
+  s2Note3: $('s2-note3'),
+  s2Shape: $('s2-shape'),
+  s2ArrowPath: $('s2-arrow-path'),
+  s2ArrowHead: $('s2-arrow-head'),
+  s2Doodle: $('s2-doodle'),
+  s2Burst: $('s2-burst'),
+  s2Cb1: $('s2-cb1'), s2Ck1: $('s2-ck1'), s2St1: $('s2-st1'), s2T1: $('s2-t1'),
+  s2Cb2: $('s2-cb2'), s2Ck2: $('s2-ck2'), s2St2: $('s2-st2'), s2T2: $('s2-t2'),
+  s2TodoCount: $('s2-todo-count'),
+  s2Cursor: $('s2-cursor'),
+  // Scene 3
+  s3: $('scene3'),
+  s3Cap: $('s3-cap'),
+  s3Voice: $('s3-voice-pill'),
+  s3SpeakRing: $('s3-speak-ring'),
+  wb: [$('wb1'), $('wb2'), $('wb3'), $('wb4'), $('wb5')],
+  s3Sticky: $('s3-sticky'),
+  s3Card: $('s3-card'),
+  s3Snap: $('s3-snap-line'),
+  s3Conn: $('s3-conn'),
+  s3MertStroke: $('s3-mert-stroke'),
+  s3Reaction: $('s3-reaction'),
+  s3Pin: $('s3-pin'),
+  s3Comment: $('s3-comment-card'),
+  s3CurEce: $('s3-cur-ece'),
+  s3CurMert: $('s3-cur-mert'),
+  s3CurDeniz: $('s3-cur-deniz'),
+  // Scene 4
+  s4: $('scene4'),
+  s4Cap: $('s4-cap'),
+  s4TimerWrap: $('s4-timer-wrap'),
+  s4TimerHalo: $('s4-timer-halo'),
+  s4RingArc: $('s4-ring-arc'),
+  s4RingTip: $('s4-ring-tip'),
+  s4Clock: $('s4-clock'),
+  s4Task: $('s4-task-card'),
+  s4Prog: $('s4-progress-fill'),
+  s4Dnd: $('s4-dnd-pill'),
+  s4BgL: $('s4-bg-left'),
+  s4BgR: $('s4-bg-right'),
+  // Scene 5
+  s5: $('scene5'),
+  s5Cap: $('s5-cap'),
+  s5Window: $('s5-window'),
+  s5ShareBtn: $('s5-share-btn'),
+  s5Veil: $('s5-veil'),
+  s5Modal: $('s5-modal'),
+  s5CopyBtn: $('s5-copy-btn'),
+  s5Toast: $('s5-toast'),
+  s5CanAv: $('s5-can-av'),
+  s5CurSelin: $('s5-cur-selin'),
+  s5CurCan: $('s5-cur-can'),
+  // Scene 6
+  s6: $('scene6'),
+  s6Lockup: $('s6-logo-lockup'),
+  s6Sub: $('s6-sub'),
+  s6Cta: $('s6-cta'),
+  s6Sheen: $('s6-sheen'),
+};
+
+const PIECE_CONFIG = [
+  { t: 0.78, dx: -230, dy: -180, rot: -22, cx: 43, cy: 43 },
+  { t: 1.72, dx: 240,  dy: -165, rot: 20,  cx: 128, cy: 43 },
+  { t: 2.66, dx: -260, dy: 20,   rot: -16, cx: 43, cy: 128 },
+  { t: 3.16, dx: 260,  dy: 40,   rot: 18,  cx: 128, cy: 128 },
+  { t: 3.61, dx: -40,  dy: 250,  rot: -18, cx: 43, cy: 214 },
+];
+
+function bezier2D(p0, p1, p2, p3, u) {
+  const m = 1 - u;
+  const x = m*m*m*p0[0] + 3*m*m*u*p1[0] + 3*m*u*u*p2[0] + u*u*u*p3[0];
+  const y = m*m*m*p0[1] + 3*m*m*u*p1[1] + 3*m*u*u*p2[1] + u*u*u*p3[1];
+  return [x, y];
+}
+
+// ==================== MAIN FRAME RENDERER ====================
+window.renderAt = function(t) {
+  const bp = beatPulse(t, 0.18);
+
+  // 1. Continuous subtle dot-grid camera drift across scenes
+  let gridX = 0, gridY = 0, gridScale = 1.0;
+  if (t < 8.21) {
+    gridScale = lerp(1.08, 1.0, easeOutCubic(norm(t, 0, 4.5))) + (t >= 4.5 ? 0.03 * easeOutCubic(norm(t, 4.5, 5.2)) : 0);
+    gridY = lerp(0, -18, norm(t, 4.5, 8.21));
+  } else if (t < 11.88) {
+    const u = easeInOutCubic(norm(t, 8.21, 8.75));
+    gridX = lerp(0, -90, u) - (t - 8.21) * 8;
+    gridY = lerp(-18, -50, u) - (t - 8.21) * 5;
+  } else if (t < 15.60) {
+    const u = easeInOutCubic(norm(t, 11.88, 12.40));
+    gridX = lerp(-120, -240, u) - (t - 11.88) * 10;
+    gridY = lerp(-68, -20, u);
+  } else if (t < 19.26) {
+    const u = easeInOutCubic(norm(t, 15.60, 16.20));
+    gridX = lerp(-277, -180, u);
+    gridY = lerp(-20, -90, u);
+    gridScale = lerp(1.0, 1.09, u);
+  } else if (t < 22.98) {
+    const u = easeInOutCubic(norm(t, 19.26, 19.80));
+    gridX = lerp(-180, -60, u);
+    gridY = lerp(-90, -30, u);
+    gridScale = lerp(1.09, 0.98, u);
+  } else {
+    const u = easeOutCubic(norm(t, 22.98, 23.60));
+    gridX = lerp(-60, 0, u);
+    gridY = lerp(-30, 0, u);
+    gridScale = lerp(0.98, 1.02, u);
+  }
+  els.dotGrid.style.transform = `translate3d(${gridX.toFixed(2)}px, ${gridY.toFixed(2)}px, 0) scale(${gridScale.toFixed(4)})`;
+
+  // Ambient glow choreography
+  let glowOp = 0.0;
+  let glowY = 390;
+  let glowScale = 1.0;
+  if (t < 8.21) {
+    const charge = norm(t, 3.6, 4.48) * 0.35;
+    const dropGlow = t >= 4.50 ? (0.85 + 0.15 * bp) * (1 - 0.35 * norm(t, 5.2, 8.21)) : charge;
+    glowOp = dropGlow;
+    glowY = t >= 4.95 ? lerp(390, 270, easeOutCubic(norm(t, 4.95, 5.65))) : 390;
+    glowScale = t >= 4.50 ? lerp(0.85, 1.18, easeOutCubic(norm(t, 4.50, 5.20))) : lerp(0.6, 0.9, norm(t, 0.8, 4.48));
+  } else if (t < 15.60) {
+    glowOp = 0.32 + 0.08 * bp;
+    glowY = 430;
+    glowScale = 1.05;
+  } else if (t < 19.26) {
+    glowOp = 0.65 + 0.14 * bp;
+    glowY = 180;
+    glowScale = 1.02 + 0.04 * Math.sin((t - 15.6) * 2.5);
+  } else if (t < 22.98) {
+    glowOp = 0.38 + 0.06 * bp;
+    glowY = 400;
+    glowScale = 1.05;
+  } else {
+    const u = easeOutCubic(norm(t, 22.98, 23.60));
+    glowOp = lerp(0.38, 0.78, u) + 0.05 * Math.sin(t * 2.2);
+    glowY = 360;
+    glowScale = 1.16;
+  }
+  els.glow.style.opacity = glowOp.toFixed(3);
+  els.glow.style.transform = `translate3d(0, ${(glowY - 390).toFixed(1)}px, 0) scale(${glowScale.toFixed(3)})`;
+
+  // ==================== SCENE 1 (0.00s .. 8.21s) ====================
+  const e1 = sceneEnvelope(t, 0.0, 8.21, 0.2, 0.26);
+  els.s1.style.opacity = e1.opacity.toFixed(4);
+  if (e1.visible) {
+    const exitScale = lerp(1, 1.07, e1.exit);
+    els.s1.style.transform = `scale(${exitScale.toFixed(4)})`;
+
+    const guideIn = easeOutCubic(norm(t, 0.08, 0.72));
+    const guideOut = 1 - easeOutCubic(norm(t, 4.35, 4.75));
+    els.s1Guides.style.opacity = (guideIn * guideOut).toFixed(3);
+    els.s1Outline.style.opacity = (guideIn * guideOut * 0.9).toFixed(3);
+
+    let lastPingT = -1;
+    let lastPingX = 540, lastPingY = 900;
+    for (let i = 0; i < 5; i++) {
+      const cfg = PIECE_CONFIG[i];
+      const u = norm(t, cfg.t, cfg.t + 0.38);
+      if (t >= cfg.t) {
+        lastPingT = cfg.t;
+        lastPingX = 540 + (cfg.cx - 85.5) * 1.22;
+        lastPingY = 900 + (cfg.cy - 128.25) * 1.22;
+      }
+      if (u <= 0) {
+        els.lp[i].style.opacity = '0';
+      } else {
+        const s = easeOutBack(u, 1.35);
+        const op = clamp(u * 3.5, 0, 1);
+        const tx = lerp(cfg.dx, 0, s);
+        const ty = lerp(cfg.dy, 0, s);
+        const rot = lerp(cfg.rot, 0, s);
+        const sc = lerp(0.45, 1.0, s);
+        els.lp[i].style.opacity = op.toFixed(3);
+        els.lp[i].setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) translate(${cfg.cx} ${cfg.cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cfg.cx} ${-cfg.cy})`);
+      }
+    }
+
+    if (lastPingT > 0 && t < 4.48) {
+      const pu = norm(t, lastPingT + 0.14, lastPingT + 0.56);
+      els.s1Ping.setAttribute('cx', lastPingX.toFixed(1));
+      els.s1Ping.setAttribute('cy', lastPingY.toFixed(1));
+      els.s1Ping.setAttribute('r', lerp(24, 125, easeOutCubic(pu)).toFixed(1));
+      els.s1Ping.setAttribute('opacity', ((1 - pu) * 0.42).toFixed(3));
+    } else {
+      els.s1Ping.setAttribute('opacity', '0');
+    }
+
+    let logoScale = 1.22;
+    let logoY = 900;
+    if (t >= 4.08 && t < 4.50) {
+      const au = easeInOutCubic(norm(t, 4.08, 4.50));
+      logoScale = lerp(1.22, 1.08, au);
+    } else if (t >= 4.50) {
+      const su = norm(t, 4.50, 5.18);
+      const spring = easeOutSpring(su);
+      logoScale = lerp(1.08, 1.84, spring);
+      const hover = norm(t, 5.30, 5.80) * Math.sin((t - 5.30) * 2.6) * 5.5;
+      const breathe = 1 + 0.016 * bp * norm(t, 5.20, 5.50);
+      logoScale *= breathe;
+      const shiftU = easeOutCubic(norm(t, 4.92, 5.58));
+      logoY = lerp(900, 760, shiftU) + hover;
+    }
+
+    els.s1LogoGroup.style.top = `${logoY.toFixed(2)}px`;
+    els.s1LogoWrap.style.transform = `scale(${logoScale.toFixed(4)})`;
+
+    if (t >= 4.50 && t < 5.90) {
+      const r1 = norm(t, 4.50, 5.45);
+      els.s1Ring1.setAttribute('cy', logoY.toFixed(1));
+      els.s1Ring1.setAttribute('r', lerp(120, 540, easeOutCubic(r1)).toFixed(1));
+      els.s1Ring1.setAttribute('opacity', ((1 - r1) * 0.55).toFixed(3));
+      const r2 = norm(t, 4.62, 5.75);
+      els.s1Ring2.setAttribute('cy', logoY.toFixed(1));
+      els.s1Ring2.setAttribute('r', lerp(100, 640, easeOutCubic(r2)).toFixed(1));
+      els.s1Ring2.setAttribute('opacity', ((1 - r2) * 0.34).toFixed(3));
+    } else {
+      els.s1Ring1.setAttribute('opacity', '0');
+      els.s1Ring2.setAttribute('opacity', '0');
+    }
+
+    const wu = easeOutQuint(norm(t, 4.98, 5.62));
+    els.s1Wordmark.style.transform = `translate3d(0, ${lerp(140, 0, wu).toFixed(2)}px, 0)`;
+    els.s1Wordmark.style.opacity = clamp(wu * 1.4, 0, 1).toFixed(3);
+
+    const tu = easeOutCubic(norm(t, 5.58, 6.12));
+    els.s1Tagline.style.opacity = tu.toFixed(3);
+    els.s1Tagline.style.transform = `translate3d(-50%, ${lerp(24, 0, tu).toFixed(2)}px, 0)`;
+  }
+
+  // ==================== SCENE 2 (8.21s .. 11.88s) ====================
+  const e2 = sceneEnvelope(t, 8.21, 11.88, 0.30, 0.24);
+  els.s2.style.opacity = e2.opacity.toFixed(4);
+  if (e2.visible) {
+    const enterY = lerp(24, 0, e2.enter);
+    const exitX = lerp(0, -60, e2.exit);
+    els.s2.style.transform = `translate3d(${exitX.toFixed(2)}px, ${enterY.toFixed(2)}px, 0)`;
+
+    const capU = easeOutCubic(norm(t, 8.21, 8.65));
+    els.s2Cap.style.opacity = capU.toFixed(3);
+    els.s2Cap.style.transform = `translate3d(0, ${lerp(28, 0, capU).toFixed(2)}px, 0)`;
+
+    // Sticky Note 1: Bugünün 3 işi
+    const n1 = norm(t, 8.24, 8.68);
+    const n1s = easeOutBack(n1, 1.35);
+    els.s2Note1.style.opacity = clamp(n1 * 3, 0, 1).toFixed(3);
+    els.s2Note1.style.transform = `scale(${lerp(0.68, 1, n1s).toFixed(4)}) rotate(${lerp(-7, -1.8, n1s).toFixed(2)}deg)`;
+
+    // Sticky Note 2: Fikirler
+    const n2 = norm(t, 8.69, 9.12);
+    const n2s = easeOutBack(n2, 1.4);
+    els.s2Note2.style.opacity = clamp(n2 * 3, 0, 1).toFixed(3);
+    els.s2Note2.style.transform = `scale(${lerp(0.64, 1, n2s).toFixed(4)}) rotate(${lerp(8, 1.8, n2s).toFixed(2)}deg)`;
+
+    // Sticky Note 3: Mola
+    const n3 = norm(t, 9.14, 9.56);
+    const n3s = easeOutBack(n3, 1.4);
+    els.s2Note3.style.opacity = clamp(n3 * 3, 0, 1).toFixed(3);
+    els.s2Note3.style.transform = `scale(${lerp(0.64, 1, n3s).toFixed(4)}) rotate(${lerp(-6, -1.4, n3s).toFixed(2)}deg)`;
+
+    // Shape card
+    const sh = norm(t, 9.58, 9.98);
+    const shs = easeOutBack(sh, 1.25);
+    els.s2Shape.style.opacity = clamp(sh * 3, 0, 1).toFixed(3);
+    els.s2Shape.style.transform = `scale(${lerp(0.76, 1, shs).toFixed(4)})`;
+
+    // Hand-drawn blue arrow & doodle strokes
+    const ar = easeOutCubic(norm(t, 9.28, 9.76));
+    els.s2ArrowPath.setAttribute('stroke-dashoffset', (220 * (1 - ar)).toFixed(1));
+    const ah = easeOutCubic(norm(t, 9.68, 9.92));
+    els.s2ArrowHead.setAttribute('stroke-dashoffset', (80 * (1 - ah)).toFixed(1));
+    const dd = easeOutCubic(norm(t, 9.50, 9.98));
+    els.s2Doodle.setAttribute('stroke-dashoffset', (140 * (1 - dd)).toFixed(1));
+
+    // Cursor "Selin" checks item 1 (10.06s) and item 2 (10.95s), then rests in open space
+    const curIn = easeOutCubic(norm(t, 9.20, 9.55));
+    let cx = 690, cy = 720, cScale = 1.0;
+    if (t < 10.06) {
+      const u = easeInOutCubic(norm(t, 9.20, 10.02));
+      [cx, cy] = bezier2D([700, 710], [500, 500], [290, 485], [148, 508], u);
+    } else if (t < 10.24) {
+      cx = 148; cy = 508;
+      cScale = 1 - 0.16 * Math.sin(norm(t, 10.06, 10.24) * Math.PI);
+    } else if (t < 10.95) {
+      const u = easeInOutCubic(norm(t, 10.26, 10.90));
+      [cx, cy] = bezier2D([148, 508], [186, 542], [176, 566], [148, 578], u);
+    } else if (t < 11.14) {
+      cx = 148; cy = 578;
+      cScale = 1 - 0.16 * Math.sin(norm(t, 10.95, 11.14) * Math.PI);
+    } else {
+      const u = easeOutCubic(norm(t, 11.14, 11.88));
+      [cx, cy] = bezier2D([148, 578], [210, 720], [260, 790], [292, 825], u);
+    }
+    els.s2Cursor.style.opacity = curIn.toFixed(3);
+    els.s2Cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
+
+    // Todo 1 check
+    const c1 = easeOutCubic(norm(t, 10.06, 10.34));
+    if (c1 > 0) {
+      els.s2Cb1.style.background = '#0d99ff';
+      els.s2Cb1.style.borderColor = '#0d99ff';
+      els.s2Cb1.style.transform = `scale(${(1 + 0.14 * Math.sin(c1 * Math.PI)).toFixed(3)})`;
+      els.s2Ck1.setAttribute('stroke-dashoffset', (28 * (1 - c1)).toFixed(1));
+      els.s2St1.style.width = `${(c1 * 100).toFixed(1)}%`;
+      els.s2T1.style.opacity = lerp(1, 0.55, c1).toFixed(3);
+    } else {
+      els.s2Cb1.style.background = 'rgba(255,255,255,0.58)';
+      els.s2Cb1.style.borderColor = 'rgba(31,41,55,0.38)';
+      els.s2Cb1.style.transform = 'scale(1)';
+      els.s2Ck1.setAttribute('stroke-dashoffset', '28');
+      els.s2St1.style.width = '0%';
+      els.s2T1.style.opacity = '1';
+    }
+
+    const bu = norm(t, 10.06, 10.52);
+    if (bu > 0 && bu < 1) {
+      els.s2Burst.setAttribute('opacity', ((1 - bu) * 0.95).toFixed(3));
+      const bsc = lerp(0.6, 1.48, easeOutCubic(bu));
+      els.s2Burst.setAttribute('transform', `translate(148 508) scale(${bsc.toFixed(3)}) translate(-148 -508)`);
+    } else {
+      els.s2Burst.setAttribute('opacity', '0');
+    }
+
+    // Todo 2 check
+    const c2 = easeOutCubic(norm(t, 10.95, 11.24));
+    if (c2 > 0) {
+      els.s2Cb2.style.background = '#0d99ff';
+      els.s2Cb2.style.borderColor = '#0d99ff';
+      els.s2Cb2.style.transform = `scale(${(1 + 0.14 * Math.sin(c2 * Math.PI)).toFixed(3)})`;
+      els.s2Ck2.setAttribute('stroke-dashoffset', (28 * (1 - c2)).toFixed(1));
+      els.s2St2.style.width = `${(c2 * 100).toFixed(1)}%`;
+      els.s2T2.style.opacity = lerp(1, 0.55, c2).toFixed(3);
+    } else {
+      els.s2Cb2.style.background = 'rgba(255,255,255,0.58)';
+      els.s2Cb2.style.borderColor = 'rgba(31,41,55,0.38)';
+      els.s2Cb2.style.transform = 'scale(1)';
+      els.s2Ck2.setAttribute('stroke-dashoffset', '28');
+      els.s2St2.style.width = '0%';
+      els.s2T2.style.opacity = '1';
+    }
+
+    els.s2TodoCount.textContent = t >= 10.95 ? '2 / 3' : (t >= 10.06 ? '1 / 3' : '0 / 3');
+  }
+
+  // ==================== SCENE 3 (11.88s .. 15.60s) ====================
+  const e3 = sceneEnvelope(t, 11.88, 15.60, 0.30, 0.24);
+  els.s3.style.opacity = e3.opacity.toFixed(4);
+  if (e3.visible) {
+    const enterX = lerp(45, 0, e3.enter);
+    const exitScale = lerp(1, 0.95, e3.exit);
+    els.s3.style.transform = `translate3d(${enterX.toFixed(2)}px, 0, 0) scale(${exitScale.toFixed(4)})`;
+
+    const capU = easeOutCubic(norm(t, 11.88, 12.30));
+    els.s3Cap.style.opacity = capU.toFixed(3);
+    els.s3Cap.style.transform = `translate3d(0, ${lerp(28, 0, capU).toFixed(2)}px, 0)`;
+
+    const vu = norm(t, 12.16, 12.60);
+    const vs = easeOutBack(vu, 1.35);
+    els.s3Voice.style.opacity = clamp(vu * 3, 0, 1).toFixed(3);
+    els.s3Voice.style.transform = `translate3d(-50%, ${lerp(-24, 0, vs).toFixed(2)}px, 0) scale(${lerp(0.86, 1, vs).toFixed(4)})`;
+
+    const ringPulse = 1 + 0.14 * Math.sin(t * 9.5);
+    els.s3SpeakRing.style.transform = `scale(${ringPulse.toFixed(3)})`;
+    els.s3SpeakRing.style.opacity = (0.45 + 0.45 * Math.abs(Math.sin(t * 9.5))).toFixed(3);
+    for (let i = 0; i < 5; i++) {
+      const h = 12 + 30 * (0.35 + 0.65 * Math.abs(Math.sin(t * (7.2 + i * 1.9) + i * 1.3))) * (0.75 + 0.35 * bp);
+      els.wb[i].style.height = `${clamp(h, 10, 44).toFixed(1)}px`;
+    }
+
+    const stU = easeOutBack(norm(t, 11.95, 12.40), 1.2);
+    els.s3Sticky.style.opacity = clamp(norm(t, 11.95, 12.22), 0, 1).toFixed(3);
+    els.s3Sticky.style.transform = `scale(${lerp(0.84, 1, stU).toFixed(4)}) rotate(-1.4deg)`;
+
+    const dragU = easeInOutCubic(norm(t, 12.20, 13.20));
+    const cardDx = lerp(38, 0, dragU);
+    const cardDy = lerp(64, 0, dragU);
+    els.s3Card.style.opacity = clamp(norm(t, 11.98, 12.26), 0, 1).toFixed(3);
+    els.s3Card.style.transform = `translate3d(${cardDx.toFixed(1)}px, ${cardDy.toFixed(1)}px, 0)`;
+
+    const snapOp = norm(t, 13.08, 13.22) * (1 - norm(t, 13.35, 13.72));
+    els.s3Snap.setAttribute('opacity', (snapOp * 0.75).toFixed(3));
+    els.s3Conn.setAttribute('opacity', easeOutCubic(norm(t, 13.12, 13.50)).toFixed(3));
+
+    // Ece drags card -> drops pin at (478, 1088) -> rests cleanly at (790, 1066)
+    let ex, ey;
+    if (t < 13.22) {
+      ex = 740 + cardDx;
+      ey = 655 + cardDy;
+    } else if (t < 14.02) {
+      const u = easeInOutCubic(norm(t, 13.22, 13.86));
+      [ex, ey] = bezier2D([740, 655], [660, 840], [560, 990], [478, 1088], u);
+    } else {
+      const u = easeOutCubic(norm(t, 14.04, 14.70));
+      [ex, ey] = bezier2D([478, 1088], [600, 1070], [710, 1066], [790, 1066], u);
+    }
+    els.s3CurEce.style.opacity = clamp(norm(t, 12.05, 12.30), 0, 1).toFixed(3);
+    els.s3CurEce.style.transform = `translate3d(${ex.toFixed(1)}px, ${ey.toFixed(1)}px, 0)`;
+
+    // Mert draws green underline (124 -> 384, y ≈ 718) -> glides into open gap (565, 920)
+    const mu = easeInOutCubic(norm(t, 12.55, 13.45));
+    const [mx, my] = t < 12.55
+      ? bezier2D([460, 960], [310, 860], [200, 770], [124, 720], easeOutCubic(norm(t, 12.10, 12.55)))
+      : (t < 13.45
+          ? [lerp(124, 384, mu), 720 - Math.sin(mu * Math.PI) * 12]
+          : bezier2D([384, 718], [460, 790], [520, 870], [565, 916], easeOutCubic(norm(t, 13.45, 14.35))));
+    els.s3CurMert.style.opacity = clamp(norm(t, 12.12, 12.38), 0, 1).toFixed(3);
+    els.s3CurMert.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+    els.s3MertStroke.setAttribute('stroke-dashoffset', (280 * (1 - mu)).toFixed(1));
+
+    // Deniz glides to trigger reaction "+1" -> rests cleanly below at (130, 1004)
+    const du = easeInOutCubic(norm(t, 12.35, 13.45));
+    const [dx, dy] = bezier2D([100, 1280], [112, 1150], [120, 1065], [130, 1004], du);
+    els.s3CurDeniz.style.opacity = clamp(norm(t, 12.25, 12.55), 0, 1).toFixed(3);
+    els.s3CurDeniz.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+
+    const rx = norm(t, 13.42, 13.78);
+    const rxs = easeOutBack(rx, 1.5);
+    els.s3Reaction.style.opacity = clamp(rx * 3, 0, 1).toFixed(3);
+    els.s3Reaction.style.transform = `scale(${lerp(0.5, 1, rxs).toFixed(4)}) translate3d(0, ${lerp(18, 0, rxs).toFixed(1)}px, 0)`;
+
+    const pinU = norm(t, 13.84, 14.18);
+    const pinS = easeOutBack(pinU, 1.55);
+    els.s3Pin.style.opacity = clamp(pinU * 3, 0, 1).toFixed(3);
+    els.s3Pin.style.transform = `scale(${lerp(0.3, 1, pinS).toFixed(4)})`;
+
+    const comU = norm(t, 14.02, 14.44);
+    const comS = easeOutBack(comU, 1.25);
+    els.s3Comment.style.opacity = clamp(comU * 2.8, 0, 1).toFixed(3);
+    els.s3Comment.style.transform = `scale(${lerp(0.86, 1, comS).toFixed(4)}) translate3d(0, ${lerp(24, 0, comS).toFixed(1)}px, 0)`;
+  }
+
+  // ==================== SCENE 4 (15.60s .. 19.26s) ====================
+  const e4 = sceneEnvelope(t, 15.60, 19.26, 0.32, 0.24);
+  els.s4.style.opacity = e4.opacity.toFixed(4);
+  if (e4.visible) {
+    const sc = lerp(0.94, 1, e4.enter) * lerp(1, 1.05, e4.exit);
+    els.s4.style.transform = `scale(${sc.toFixed(4)})`;
+
+    const capU = easeOutCubic(norm(t, 15.60, 16.04));
+    els.s4Cap.style.opacity = capU.toFixed(3);
+    els.s4Cap.style.transform = `translate3d(0, ${lerp(28, 0, capU).toFixed(2)}px, 0)`;
+
+    const twU = easeOutBack(norm(t, 15.66, 16.22), 1.18);
+    const breathe = 1 + 0.014 * bp;
+    els.s4TimerWrap.style.opacity = clamp(norm(t, 15.66, 15.96), 0, 1).toFixed(3);
+    els.s4TimerWrap.style.transform = `scale(${(lerp(0.80, 1, twU) * breathe).toFixed(4)})`;
+    els.s4TimerHalo.style.opacity = (0.65 + 0.35 * bp).toFixed(3);
+
+    const C = 2 * Math.PI * 268; // 1683.89
+    const sweepFrac = lerp(0.98, 0.78, easeInOutCubic(norm(t, 15.80, 19.20)));
+    els.s4RingArc.setAttribute('stroke-dashoffset', (C * (1 - sweepFrac)).toFixed(2));
+    const angle = sweepFrac * Math.PI * 2;
+    const tipX = 300 + 268 * Math.cos(angle);
+    const tipY = 300 + 268 * Math.sin(angle);
+    els.s4RingTip.setAttribute('cx', tipX.toFixed(2));
+    els.s4RingTip.setAttribute('cy', tipY.toFixed(2));
+
+    let clockStr = '25:00';
+    if (t >= 18.35) clockStr = '24:57';
+    else if (t >= 17.44) clockStr = '24:58';
+    else if (t >= 16.52) clockStr = '24:59';
+    els.s4Clock.textContent = clockStr;
+
+    const drift = easeOutCubic(norm(t, 15.65, 17.50));
+    els.s4BgL.style.transform = `translate3d(${lerp(18, -24, drift).toFixed(1)}px, 0, 0) rotate(-8deg)`;
+    els.s4BgR.style.transform = `translate3d(${lerp(-18, 24, drift).toFixed(1)}px, 0, 0) rotate(7deg)`;
+
+    const tkU = easeOutCubic(norm(t, 16.42, 16.92));
+    els.s4Task.style.opacity = tkU.toFixed(3);
+    els.s4Task.style.transform = `translate3d(0, ${lerp(36, 0, tkU).toFixed(1)}px, 0)`;
+    els.s4Prog.style.width = `${lerp(42, 72, easeInOutCubic(norm(t, 16.60, 19.10))).toFixed(1)}%`;
+
+    const dndU = easeOutCubic(norm(t, 17.30, 17.78));
+    els.s4Dnd.style.opacity = dndU.toFixed(3);
+    els.s4Dnd.style.transform = `translate3d(-50%, ${lerp(24, 0, dndU).toFixed(1)}px, 0)`;
+  }
+
+  // ==================== SCENE 5 (19.26s .. 22.98s) ====================
+  const e5 = sceneEnvelope(t, 19.26, 22.98, 0.30, 0.24);
+  els.s5.style.opacity = e5.opacity.toFixed(4);
+  if (e5.visible) {
+    const enterY = lerp(34, 0, e5.enter);
+    const exitScale = lerp(1, 0.94, e5.exit);
+    els.s5.style.transform = `translate3d(0, ${enterY.toFixed(2)}px, 0) scale(${exitScale.toFixed(4)})`;
+
+    const capU = easeOutCubic(norm(t, 19.26, 19.68));
+    els.s5Cap.style.opacity = capU.toFixed(3);
+    els.s5Cap.style.transform = `translate3d(0, ${lerp(28, 0, capU).toFixed(2)}px, 0)`;
+
+    const wU = easeOutCubic(norm(t, 19.26, 19.68));
+    els.s5Window.style.opacity = wU.toFixed(3);
+    els.s5Window.style.transform = `scale(${lerp(0.94, 1, wU).toFixed(4)})`;
+
+    // Cursor "Selin" glides to Paylaş (896, 350) -> clicks -> glides to Kopyala (808, 835) -> clicks -> rests inside right margin (835, 975)
+    let sx, sy, sClick = 1.0;
+    if (t < 19.95) {
+      const u = easeInOutCubic(norm(t, 19.38, 19.92));
+      [sx, sy] = bezier2D([620, 920], [740, 680], [840, 480], [892, 352], u);
+    } else if (t < 20.14) {
+      sx = 892; sy = 352;
+      sClick = 1 - 0.16 * Math.sin(norm(t, 19.95, 20.14) * Math.PI);
+    } else if (t < 21.12) {
+      const u = easeInOutCubic(norm(t, 20.22, 21.05));
+      [sx, sy] = bezier2D([892, 352], [875, 560], [840, 720], [805, 832], u);
+    } else if (t < 21.30) {
+      sx = 805; sy = 832;
+      sClick = 1 - 0.16 * Math.sin(norm(t, 21.12, 21.30) * Math.PI);
+    } else {
+      const u = easeOutCubic(norm(t, 21.32, 22.10));
+      [sx, sy] = bezier2D([805, 832], [820, 900], [826, 948], [830, 972], u);
+    }
+    els.s5CurSelin.style.opacity = clamp(norm(t, 19.35, 19.55), 0, 1).toFixed(3);
+    els.s5CurSelin.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${sClick.toFixed(3)})`;
+
+    const sbPress = (t >= 19.95 && t <= 20.16) ? 1 - 0.08 * Math.sin(norm(t, 19.95, 20.16) * Math.PI) : 1;
+    els.s5ShareBtn.style.transform = `scale(${sbPress.toFixed(3)})`;
+
+    const mIn = norm(t, 20.06, 20.42);
+    const mOut = norm(t, 21.82, 22.16);
+    const mVis = clamp(easeOutBack(mIn, 1.3), 0, 1.15) * (1 - easeInOutCubic(mOut));
+    const mOp = clamp(mIn * 3, 0, 1) * (1 - easeInOutCubic(mOut));
+    els.s5Veil.style.opacity = (mOp * 0.85).toFixed(3);
+    els.s5Modal.style.opacity = mOp.toFixed(3);
+    els.s5Modal.style.transform = `scale(${lerp(0.88, 1, clamp(mVis, 0, 1.06)).toFixed(4)}) translate3d(0, ${lerp(24, 0, clamp(mIn, 0, 1)).toFixed(1)}px, 0)`;
+
+    if (t >= 21.12) {
+      els.s5CopyBtn.style.background = '#2ce09a';
+      els.s5CopyBtn.style.color = '#064e3b';
+      els.s5CopyBtn.textContent = 'Kopyalandı ✓';
+    } else {
+      els.s5CopyBtn.style.background = '#0d99ff';
+      els.s5CopyBtn.style.color = '#ffffff';
+      els.s5CopyBtn.textContent = 'Kopyala';
+    }
+
+    const toastU = easeOutBack(norm(t, 21.16, 21.56), 1.3);
+    els.s5Toast.style.opacity = clamp(norm(t, 21.16, 21.38), 0, 1).toFixed(3);
+    els.s5Toast.style.transform = `translate3d(-50%, ${lerp(34, 0, toastU).toFixed(1)}px, 0)`;
+
+    const canAvU = easeOutBack(norm(t, 21.62, 22.02), 1.5);
+    els.s5CanAv.style.opacity = clamp(norm(t, 21.62, 21.85), 0, 1).toFixed(3);
+    els.s5CanAv.style.transform = `scale(${lerp(0.3, 1, canAvU).toFixed(4)})`;
+
+    const canCurU = easeOutCubic(norm(t, 21.88, 22.62));
+    const [canX, canY] = bezier2D([680, 560], [520, 490], [390, 460], [315, 450], canCurU);
+    els.s5CurCan.style.opacity = clamp(norm(t, 21.88, 22.12), 0, 1).toFixed(3);
+    els.s5CurCan.style.transform = `translate3d(${canX.toFixed(1)}px, ${canY.toFixed(1)}px, 0)`;
+  }
+
+  // ==================== SCENE 6: END CARD (22.98s .. 26.20s) ====================
+  const e6 = sceneEnvelope(t, 22.98, 999, 0.30, 0.0);
+  els.s6.style.opacity = e6.opacity.toFixed(4);
+  if (e6.visible) {
+    const lU = norm(t, 22.98, 23.48);
+    const lS = easeOutSpring(lU);
+    const gentleHover = norm(t, 23.60, 24.20) * Math.sin((t - 23.60) * 2.0) * 4;
+    els.s6Lockup.style.opacity = clamp(lU * 2.5, 0, 1).toFixed(3);
+    els.s6Lockup.style.transform = `scale(${lerp(0.84, 1, lS).toFixed(4)}) translate3d(0, ${gentleHover.toFixed(2)}px, 0)`;
+
+    const subU = easeOutCubic(norm(t, 23.18, 23.56));
+    els.s6Sub.style.opacity = subU.toFixed(3);
+    els.s6Sub.style.transform = `translate3d(0, ${lerp(22, 0, subU).toFixed(1)}px, 0)`;
+
+    const ctaU = norm(t, 23.26, 23.66);
+    const ctaS = easeOutBack(ctaU, 1.3);
+    els.s6Cta.style.opacity = clamp(ctaU * 2.5, 0, 1).toFixed(3);
+    els.s6Cta.style.transform = `scale(${lerp(0.82, 1, ctaS).toFixed(4)})`;
+
+    const shU = easeInOutCubic(norm(t, 24.10, 24.95));
+    els.s6Sheen.style.left = `${lerp(-180, 620, shU).toFixed(1)}px`;
+  }
+};
+
+window.renderAt(0);
+</script>
+</body>
+</html>

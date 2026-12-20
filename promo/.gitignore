@@ -1,0 +1,5 @@
+node_modules/
+work/
+.venv/
+assets/music-source.mp4
+*.log
