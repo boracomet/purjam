@@ -489,3 +489,11 @@ fillRoom(false);
 paintFaces();
 requestAnimationFrame(tick);
 run();
+
+// GitHub star count next to the repo link; stays hidden when it is unknown.
+fetch('/api/github-stars').then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || typeof j.stars !== 'number') return;
+  const el = document.getElementById('ghStars');
+  el.querySelector('b').textContent = j.stars >= 1000 ? (j.stars / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(j.stars);
+  el.hidden = false;
+}).catch(() => {});

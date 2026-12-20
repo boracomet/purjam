@@ -1,71 +1,60 @@
-# PurJam
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="static/purjam-logo-outline.svg">
-  <img src="static/purjam-logo.svg" height="96" alt="PurJam logo">
+  <img src="static/purjam-logo.svg" height="88" alt="PurJam logo">
 </picture>
 
-| Color | Outline (light background) | Outline (dark background) |
-| :---: | :---: | :---: |
-| <img src="static/purjam-logo.svg" height="64" alt="PurJam logo in color"> | <img src="static/purjam-logo-outline-dark.svg" height="64" alt="PurJam outline logo, dark stroke"> | <img src="static/purjam-logo-outline.svg" height="64" alt="PurJam outline logo, white stroke"> |
+# PurJam
 
-PurJam (formerly ADHD Canvas)
+**Everything in your head, on one calm canvas.**
 
-A full-screen, live-shared note canvas built with Go + Gin, in the spirit of FigJam, with tools for people with ADHD.
-The notebook/board model was ported from the `my.pursae.com` team board. The front end is plain JS with no build step.
+A realtime, FigJam-style canvas made for people with ADHD: notes, small steps,
+a focus timer, "What now?", comments and voice chat, together, live.
 
-## Running
+[**purjam.com**](https://purjam.com) ·
+[Download](https://github.com/boracomet/purjam/releases/latest) ·
+[Run with Docker](#docker-and-hosting) ·
+[Benchmark](#benchmark)
 
-```bash
-go run .
-```
+[![Release](https://img.shields.io/github/v/release/boracomet/purjam?color=0d99ff&label=release)](https://github.com/boracomet/purjam/releases/latest)
+![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
+![Single binary](https://img.shields.io/badge/single%20binary-41%20MB-1e1e1e)
+![SQLite or Postgres](https://img.shields.io/badge/db-SQLite%20%7C%20Postgres-336791)
+![TR / EN](https://img.shields.io/badge/i18n-TR%20%7C%20EN-e95429)
 
-Open `http://localhost:8080` in the browser. Settings (environment variables, all optional):
+<br>
 
-| Variable | What it does |
+<img src="docs/media/demo.gif" width="860" alt="PurJam in one minute: notes are added, an image is dropped in, notes are linked, a search runs, What now? picks the next task, it is split into steps and the focus timer starts">
+
+<sub>PurJam in one minute (sped up 1.5×). Full promo video: <a href="promo/out/purjam-promo.mp4">promo/out/purjam-promo.mp4</a></sub>
+
+</div>
+
+## A look around
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/canvas-agency.png" alt="A creative agency canvas: brief, idea voting with reactions, moodboard, delivery kanban and content calendar"><br><sub><b>Team canvas</b>: brief, idea voting with reactions, moodboard, kanban and calendar</sub></td>
+<td width="50%"><img src="docs/media/canvas-student.png" alt="A student canvas: this week's tasks with time estimates, an exam calendar, a project board and class notes"><br><sub><b>Student plan</b>: tasks with time estimates, exam calendar, project board, notes</sub></td>
+</tr>
+<tr>
+<td><img src="docs/media/canvas-team.png" alt="A software team canvas: sprint board, spec document, architecture flow diagram and release calendar"><br><sub><b>Sprint</b>: board, spec doc, architecture diagram, release calendar</sub></td>
+<td><img src="docs/media/landing.png" alt="The PurJam landing page"><br><sub><b>Landing page</b>, in Turkish and English</sub></td>
+</tr>
+</table>
+
+### What is inside
+
+| | |
 |---|---|
-| `ADDR=:8090` | Listen address |
-| `DATA=data` | Data folder |
-| `DATABASE_URL` | Empty: SQLite in `data/purjam.db` (no setup). `postgres://user:pass@host/db`: Postgres instead |
-| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Keep uploaded images and files in an S3-compatible bucket (Cloudflare R2, AWS S3, MinIO, B2). Without `S3_BUCKET` they go to the data folder on disk |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turn on "Continue with Google" |
-| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect; defaults to the request's host) |
-| `ADMIN_EMAILS` | Comma-separated emails that are always admins |
-| `GIPHY_API_KEY` | GIF search through GIPHY |
-
-### Database
-
-By default everything is kept in one SQLite file, `data/purjam.db`, which needs no setup and is enough for a team on one server. For several servers, or to keep the data off the machine, set `DATABASE_URL` to a Postgres address; the table is created on first start. Older versions kept JSON files (`canvases.json`, `accounts.json`, `publish.json`, `gifs.json`): on the first start with the database they are copied in once and left where they are, so they can be deleted after checking.
-
-### File storage (R2 / S3)
-
-Uploaded images (`uploads/…`) and file cards (`files/…`) go to the bucket when `S3_BUCKET` is set, otherwise to `data/uploads` and `data/files`. Files are always served through PurJam, so canvas passwords and published-page keys still decide who can open them, and the bucket can stay private. For Cloudflare R2:
-
-```bash
-S3_BUCKET=purjam S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com \
-S3_ACCESS_KEY_ID=… S3_SECRET_ACCESS_KEY=… ./bin/adhd-canvas
-```
-
-For AWS leave `S3_ENDPOINT` empty and set `S3_REGION` (e.g. `eu-central-1`). Requests are signed with AWS Signature Version 4 using the standard library only.
-
-### Google sign-in
-
-1. In Google Cloud console → APIs & Services → Credentials, create an **OAuth client ID** of type "Web application".
-2. Add the authorised redirect URI `<PUBLIC_URL>/auth/google/callback` (for local use, `http://localhost:8080/auth/google/callback`).
-3. Start the server with `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
-
-A Google sign-in finds the account by its Google id, then by a verified email (so an existing password account with the same email is linked), and otherwise opens a new account, under the same invite rule as signing up with a password.
-
-Single binary: `go build -o bin/adhd-canvas .`. Static files are embedded with `embed`, so restart the server after changing a file in `static/`.
-
-What lives in the data folder (`data/`):
-
-| File | Contents |
-|---|---|
-| `purjam.db` | SQLite database: canvases, cards, components, accounts, published pages, the GIF library (not used with `DATABASE_URL`) |
-| `backups/` | Automatic hourly backups, plus one before every canvas deletion and restore |
-| `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
-| `secret.key` | Key that signs canvas tokens and sessions |
+| 🧠 **Brain dump to steps** | Sticky notes, task cards with time estimates, "What now?" picks the next thing, big tasks split into small steps |
+| ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
+| 👥 **Live together** | Live cursors, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
+| 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, docs, images and files, components |
+| 🔗 **Sharing** | Link access (off / view / edit), guests, invites, password-locked canvases, published read-only sections |
+| 🔐 **Accounts** | Email + password or Google, admin panel, an account page with export and delete, first-run `/setup` with a token |
+| 📦 **Easy to host** | One static Go binary (UI and SQLite inside), or Docker; Postgres and S3/R2 by environment variables |
 
 ## Install in a minute
 
@@ -146,6 +135,59 @@ On a PaaS (Railway, Render, Fly.io, Koyeb, Heroku-style) build from the
 Every setting is listed in `.env.example`. After deploying, open `/setup` and
 create the admin with the setup token from the log, `SETUP_TOKEN`, or
 `docker compose exec purjam /app/purjam setup-token`.
+
+## Running from source
+
+```bash
+go run .
+```
+
+Open `http://localhost:8080` in the browser. Settings (environment variables, all optional):
+
+| Variable | What it does |
+|---|---|
+| `ADDR=:8090` | Listen address |
+| `DATA=data` | Data folder |
+| `DATABASE_URL` | Empty: SQLite in `data/purjam.db` (no setup). `postgres://user:pass@host/db`: Postgres instead |
+| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Keep uploaded images and files in an S3-compatible bucket (Cloudflare R2, AWS S3, MinIO, B2). Without `S3_BUCKET` they go to the data folder on disk |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turn on "Continue with Google" |
+| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect; defaults to the request's host) |
+| `ADMIN_EMAILS` | Comma-separated emails that are always admins |
+| `GIPHY_API_KEY` | GIF search through GIPHY |
+
+### Database
+
+By default everything is kept in one SQLite file, `data/purjam.db`, which needs no setup and is enough for a team on one server. For several servers, or to keep the data off the machine, set `DATABASE_URL` to a Postgres address; the table is created on first start. Older versions kept JSON files (`canvases.json`, `accounts.json`, `publish.json`, `gifs.json`): on the first start with the database they are copied in once and left where they are, so they can be deleted after checking.
+
+### File storage (R2 / S3)
+
+Uploaded images (`uploads/…`) and file cards (`files/…`) go to the bucket when `S3_BUCKET` is set, otherwise to `data/uploads` and `data/files`. Files are always served through PurJam, so canvas passwords and published-page keys still decide who can open them, and the bucket can stay private. For Cloudflare R2:
+
+```bash
+S3_BUCKET=purjam S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com \
+S3_ACCESS_KEY_ID=… S3_SECRET_ACCESS_KEY=… ./bin/adhd-canvas
+```
+
+For AWS leave `S3_ENDPOINT` empty and set `S3_REGION` (e.g. `eu-central-1`). Requests are signed with AWS Signature Version 4 using the standard library only.
+
+### Google sign-in
+
+1. In Google Cloud console → APIs & Services → Credentials, create an **OAuth client ID** of type "Web application".
+2. Add the authorised redirect URI `<PUBLIC_URL>/auth/google/callback` (for local use, `http://localhost:8080/auth/google/callback`).
+3. Start the server with `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+A Google sign-in finds the account by its Google id, then by a verified email (so an existing password account with the same email is linked), and otherwise opens a new account, under the same invite rule as signing up with a password.
+
+Single binary: `go build -o bin/adhd-canvas .`. Static files are embedded with `embed`, so restart the server after changing a file in `static/`.
+
+What lives in the data folder (`data/`):
+
+| File | Contents |
+|---|---|
+| `purjam.db` | SQLite database: canvases, cards, components, accounts, published pages, the GIF library (not used with `DATABASE_URL`) |
+| `backups/` | Automatic hourly backups, plus one before every canvas deletion and restore |
+| `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
+| `secret.key` | Key that signs canvas tokens and sessions |
 
 ## Canvas and collaboration
 
@@ -240,3 +282,12 @@ On narrow screens the toolbar scrolls sideways and the panels take the full widt
 - **Publish a section:** select a section and press **Yayınla** in its bar. It becomes a read-only web page at `/p/<slug>`, open for 1, 7 or 30 days, with an optional password (stored as a bcrypt hash; **Rastgele** makes one). The page always shows the section as it is now. Publishing again replaces the old link; **Yayından kaldır** closes it. Links live in `data/publish.json`.
 - **File cards:** drop any file (up to 25 MB) on the canvas, or pick it with the image button. Images become image cards; other files become file cards with a download button. Files are kept in `data/files/` and are always served as downloads, never opened in the browser.
 - **Spec tool:** pick the document tool, click where the spec should go; the view glides in and you type right on the canvas.
+
+## Brand
+
+| Color | Outline (light background) | Outline (dark background) |
+| :---: | :---: | :---: |
+| <img src="static/purjam-logo.svg" height="64" alt="PurJam logo in color"> | <img src="static/purjam-logo-outline-dark.svg" height="64" alt="PurJam outline logo, dark stroke"> | <img src="static/purjam-logo-outline.svg" height="64" alt="PurJam outline logo, white stroke"> |
+
+PurJam was called ADHD Canvas before. The link preview image is `static/og.png` (sources in `promo/og`).
+

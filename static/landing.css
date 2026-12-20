@@ -452,3 +452,14 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 .try-link { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
 .try-link:hover { color: var(--ink); text-decoration-color: currentColor; }
 .cta-box .fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* GitHub link with the star count (top right) */
+.ghLink { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; padding: 6px 8px; border-radius: 10px; }
+.ghLink:hover { background: var(--paper); }
+.ghMark { width: 22px; height: 22px; }
+.ghStars { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; }
+.ghStars[hidden] { display: none; }
+.ghStars svg { width: 17px; height: 17px; }
+.ghSep { width: 1px; height: 22px; background: var(--line); margin-right: 4px; }
+@media (max-width: 960px) { .ghLink { margin-left: auto; } .ghLink + .lang { margin-left: 0; } }
+@media (max-width: 640px) { .ghStars { display: none !important; } .ghLink { padding: 4px; } }

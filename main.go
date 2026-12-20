@@ -161,6 +161,7 @@ func main() {
 	r.GET("/api/sounds", listSounds)
 	r.Static("/sounds", soundsDir)
 	r.GET("/api/me", me)
+	r.GET("/api/github-stars", githubStars)
 	r.POST("/api/register", register)
 	r.POST("/api/login", login)
 	r.POST("/api/logout", logout)
