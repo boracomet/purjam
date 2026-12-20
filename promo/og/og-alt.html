@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;background:#fff;position:relative;color:#1e1e1e;
+ background-image:radial-gradient(#d9d9d9 1.6px,transparent 1.7px);background-size:28px 28px;background-position:14px 14px}
+.brand{position:absolute;left:86px;top:200px;display:flex;align-items:center;gap:30px}
+.brand svg{width:96px;height:144px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.08))}
+.word{font-size:118px;font-weight:800;letter-spacing:-4px;line-height:1}
+.tag{position:absolute;left:92px;top:378px;font-size:31px;color:#6b6b6b;font-weight:500;letter-spacing:-.3px;line-height:1.35}
+.tag b{color:#1e1e1e;font-weight:600}
+.url{position:absolute;left:92px;bottom:58px;font-size:22px;color:#8a8a8a;font-weight:600;letter-spacing:.3px}
+.note{position:absolute;width:190px;height:190px;padding:20px 20px;font-size:23px;font-weight:600;line-height:1.25;border-radius:4px;
+ box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.10)}
+.n1{left:760px;top:70px;background:#fff1a8;transform:rotate(-4deg)}
+.n2{left:965px;top:150px;background:#ffc4e8;transform:rotate(3deg)}
+.n3{left:780px;top:330px;background:#b8ecff;transform:rotate(2deg)}
+.n4{left:985px;top:395px;background:#c6f5df;transform:rotate(-3deg);width:170px;height:170px}
+.note small{display:block;margin-top:12px;font-size:16px;font-weight:500;color:rgba(0,0,0,.5)}
+.chk{display:flex;gap:8px;align-items:center;font-size:18px;font-weight:500;margin-top:10px}
+.box{width:18px;height:18px;border:2px solid rgba(0,0,0,.45);border-radius:4px;display:inline-block}
+.box.on{background:#1e1e1e;border-color:#1e1e1e;position:relative}
+.box.on:after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.cur{position:absolute;display:flex;align-items:flex-start}
+.cur span{margin:18px 0 0 -4px;padding:5px 11px;border-radius:6px 14px 14px 14px;color:#fff;font-size:17px;font-weight:600}
+svg.arrows{position:absolute;inset:0}
+.stamp{position:absolute;left:1105px;top:118px;font-size:44px;transform:rotate(12deg)}
+.chip{position:absolute;left:640px;top:520px;background:#1e1e1e;color:#fff;border-radius:999px;padding:10px 18px;font-size:19px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+</style></head><body>
+<svg class="arrows" viewBox="0 0 1200 630"><defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e1e1e"/></marker></defs>
+<path d="M905 250 C 905 300, 890 310, 880 330" stroke="#1e1e1e" stroke-width="3" fill="none" marker-end="url(#h)"/>
+<path d="M975 450 C 960 450, 980 470, 985 470" stroke="#1e1e1e" stroke-width="3" fill="none" marker-end="url(#h)" opacity="0"/>
+<path d="M968 440 Q 978 470 990 475" stroke="#1e1e1e" stroke-width="3" fill="none" marker-end="url(#h)"/>
+<path d="M950 155 Q 965 150 975 170" stroke="#1e1e1e" stroke-width="3" fill="none" marker-end="url(#h)"/>
+</svg>
+<div class="brand"><svg viewBox="0 0 171 256.5"><path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/><path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/><path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/><path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/><path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/></svg><div class="word">PurJam</div></div>
+<div class="tag">Everything in your head,<br><b>on one calm canvas.</b></div>
+<div class="url">purjam.com</div>
+<div class="note n1">Pay the bill<small>💸 today · 5 min</small></div>
+<div class="note n2">Big idea ✨<div class="chk"><i class="box on"></i>sketch it</div><div class="chk"><i class="box"></i>first step</div></div>
+<div class="note n3">Call mom 📞<small>after lunch</small></div>
+<div class="note n4">Focus 🎧<small style="font-size:30px;color:#1e1e1e;font-weight:700;margin-top:6px">25:00</small></div>
+<div class="stamp">❤️</div>
+<div class="cur" style="left:700px;top:250px"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2L24 13L13 16L8 27Z" fill="#0d99ff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span style="background:#0d99ff">Bora</span></div>
+<div class="cur" style="left:1080px;top:330px"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2L24 13L13 16L8 27Z" fill="#14ae5c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span style="background:#14ae5c">Emma</span></div>
+<div class="chip">✨ What now?</div>
+</body></html>

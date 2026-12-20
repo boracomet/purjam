@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"embed"
+	"html"
 	"io/fs"
 	"log"
 	"net/http"
@@ -16,6 +18,11 @@ var staticFS embed.FS
 
 // version is set at release time: -ldflags "-X main.version=0.1.0".
 var version = "dev"
+
+// withOrigin fills __ORIGIN__ (the link preview tags) with this site's address.
+func withOrigin(c *gin.Context, page []byte) []byte {
+	return bytes.ReplaceAll(page, []byte("__ORIGIN__"), []byte(html.EscapeString(publicURL(c))))
+}
 
 func env(key, def string) string {
 	if v := os.Getenv(key); v != "" {
@@ -83,7 +90,7 @@ func main() {
 	landing, _ := fs.ReadFile(static, "landing.html")
 	app := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-cache")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", index)
+		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, index))
 	}
 	// Someone not signed in gets the landing page; it sends a canvas or
 	// invite link (#c=…, #invite=…) on to the app, which lets guests in
@@ -94,7 +101,7 @@ func main() {
 			return
 		}
 		c.Header("Cache-Control", "no-cache")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", landing)
+		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, landing))
 	})
 	r.GET("/app", app)
 	r.GET("/try", startTrial)
@@ -105,7 +112,7 @@ func main() {
 			return
 		}
 		c.Header("Cache-Control", "no-cache")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", page)
+		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, page))
 	})
 	page := func(name string) gin.HandlerFunc {
 		return func(c *gin.Context) {
@@ -116,7 +123,7 @@ func main() {
 			}
 			c.Header("Cache-Control", "no-cache")
 			c.Header("X-Frame-Options", "DENY")
-			c.Data(http.StatusOK, "text/html; charset=utf-8", raw)
+			c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, raw))
 		}
 	}
 	r.GET("/setup", func(c *gin.Context) {
