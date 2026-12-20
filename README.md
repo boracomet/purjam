@@ -27,7 +27,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 
 <img src="docs/media/demo.gif" width="860" alt="PurJam in one minute: notes are added, an image is dropped in, notes are linked, a search runs, What now? picks the next task, it is split into steps and the focus timer starts">
 
-<sub>PurJam in one minute (sped up 1.5×). Full promo video: <a href="promo/out/purjam-promo.mp4">promo/out/purjam-promo.mp4</a></sub>
+<sub>PurJam in one minute, with Bora and Emma on the same canvas (sped up 1.5×). <a href="docs/media/demo.mp4">Watch it as a sharper MP4</a> · <a href="https://purjam.com">try it free at purjam.com</a></sub>
 
 </div>
 
@@ -203,7 +203,7 @@ What lives in the data folder (`data/`):
   - PNG download;
   - PDF (print dialog);
   - Markdown copy of tasks and notes.
-- **History**: the canvas settings menu has "Geçmiş" (History), which restores the canvas to how it was at any backup. The current state is backed up first, so a restore can itself be reversed.
+- **History**: the canvas settings menu has "History", which restores the canvas to how it was at any backup. The current state is backed up first, so a restore can itself be reversed.
 
 ## Card types
 
@@ -220,13 +220,13 @@ What lives in the data folder (`data/`):
 - **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers, templates (daily plan, retro, weekly plan, brainstorm, meeting notes), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
 - **Voice chat** (headset button, top right; up to 6 people, audio only): joining drops a voice bubble on the canvas showing everyone in it; the bubble pops when the last person leaves. Whoever is talking gets a green ring (in the bubble and on the avatars at the top right). Two modes: open mic (with a sensitivity slider so background noise isn't sent) and push-to-talk (default key `` ` ``, changeable; holding the mic button in the bottom-left dock also works). `⌘⇧M` mutes. The settings panel picks the microphone and speaker, mic level, a live test meter, echo cancellation and noise suppression. Audio goes directly between browsers (WebRTC); the server only relays the setup messages. Connections use Google's public STUN server (`stun.l.google.com`) to find a route. The mic only works on `localhost` or `https`; on very strict networks a TURN server may be needed.
 - **Shapes and connectors** (`S`, or the shape button on the toolbar): a FigJam-style bar with a color, four connector styles (elbow, curved, arrow, plain line) and shapes (square, circle, diamond, triangle, inverted triangle, pill, cylinder, plus star, hexagon, parallelogram, speech bubble, plus sign and arrow under "More shapes"). Click to place a shape or drag to draw it (Shift keeps the sides equal); double-click or press Enter to type inside it. Picking a connector while a link is selected changes that link.
-- **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "Kütüphanem" (My library) tab, which holds GIFs you uploaded or used, still works.
+- **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "My library" tab, which holds GIFs you uploaded or used, still works.
 
 ## ADHD tools (focus mode)
 
-These tools stay hidden until someone turns on **focus mode** (main menu → "Odak modunu aç", or `⇧F`), so people who use PurJam like a plain whiteboard aren't pushed into them. Off by default; the choice is kept per browser. With it off, energy labels, the break-down button, route numbers and line, the focus-route tab, streak cheers and the weekly summary are hidden, and "What now" and "Today" leave the menu.
+These tools stay hidden until someone turns on **focus mode** (main menu → Focus → "Turn on focus mode", or `⇧F`), so people who use PurJam like a plain whiteboard aren't pushed into them. Off by default; the choice is kept per browser. With it off, energy labels, the break-down button, route numbers and line, the focus-route tab, streak cheers and the weekly summary are hidden, and "What now" and "Today" leave the menu.
 
-- **"What should I do now?"** (`W`, ✨ top right): asks for your energy and how much time you have. Picks the single best-fitting job from due dates, energy, time estimate and the route, and brings it to the center of the screen. "Başla" (Start) sets the timer to that job.
+- **"What should I do now?"** (`W`, ✨ top right): asks for your energy and how much time you have. Picks the single best-fitting job from due dates, energy, time estimate and the route, and brings it to the center of the screen. "Start" sets the timer to that job.
 - **Break it down** (`X` or ✂ on a card): splits a big job into 3–12 small steps, typed by hand or taken from templates such as writing, cleaning or email. The steps open as a linked task list next to the card.
 - **Today panel** (`J`): notes due today or overdue, today's calendar plans and the route steps in one list, with checkboxes.
 - **Body-doubling room**: when you start the timer, others see what you are working on and how many minutes are left (🎧 on your avatar). "Ben de" (Me too) starts a session together. You can turn sharing off in the Today panel.
@@ -238,10 +238,10 @@ These tools stay hidden until someone turns on **focus mode** (main menu → "Od
 
 Optional. Without any account, everyone types a name, as before.
 
-- **Sign-up and sign-in pages**: `/signup` (name, email, password) and `/login` (email or name, password), plus "Continue with Google" when it is configured. "Giriş yap / hesap aç" in the app goes there and comes back to the same canvas. A signed-in person's name comes from the account and shows a ✓ in the people list.
+- **Sign-up and sign-in pages**: `/signup` (name, email, password) and `/login` (email or name, password), plus "Continue with Google" when it is configured. "Log in / sign up" in the app goes there and comes back to the same canvas. A signed-in person's name comes from the account and shows a ✓ in the people list.
 - **Admin**: the first account is the admin (and anyone in `ADMIN_EMAILS`). With no admin left, the oldest account becomes one. Admins see "Admin paneli" in the main menu, at `/admin`: member count, canvases, cards, storage used, database and storage type; the member list (search, sign-in type, joined, last seen) with switches to make someone admin or turn an account off, and delete; the canvas list; and settings (login required, Google sign-in status with setup help, add the example canvases again). Only admins can change "login required".
 - **Invite link**: creates a 7-day link to the canvas you are on. The link opens the canvas even when it has a password.
-- **"Uygulamaya giriş zorunlu"** (Login required to use the app): when on, no one without an account can see the canvases, images or search. New accounts can then only be opened with an invite. The session cookie is signed, lasts 30 days and is HttpOnly.
+- **Login required**: when on, no one without an account can see the canvases, images or search. New accounts can then only be opened with an invite. The session cookie is signed, lasts 30 days and is HttpOnly.
 
 ## Phone
 
@@ -279,7 +279,7 @@ On narrow screens the toolbar scrolls sideways and the panels take the full widt
 
 ## Publishing and files
 
-- **Publish a section:** select a section and press **Yayınla** in its bar. It becomes a read-only web page at `/p/<slug>`, open for 1, 7 or 30 days, with an optional password (stored as a bcrypt hash; **Rastgele** makes one). The page always shows the section as it is now. Publishing again replaces the old link; **Yayından kaldır** closes it. Links live in `data/publish.json`.
+- **Publish a section:** select a section and press **Publish** in its bar. It becomes a read-only web page at `/p/<slug>`, open for 1, 7 or 30 days, with an optional password (stored as a bcrypt hash; **Random** makes one). The page always shows the section as it is now. Publishing again replaces the old link; **Unpublish** closes it. Links live in `data/publish.json`.
 - **File cards:** drop any file (up to 25 MB) on the canvas, or pick it with the image button. Images become image cards; other files become file cards with a download button. Files are kept in `data/files/` and are always served as downloads, never opened in the browser.
 - **Spec tool:** pick the document tool, click where the spec should go; the view glides in and you type right on the canvas.
 

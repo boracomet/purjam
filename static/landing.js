@@ -26,7 +26,7 @@ function paintFaces(root = document) {
     img.decoding = 'async';
   });
 }
-const NAMES = ['Ece', 'Deniz', 'Selin', 'Arda', 'Mert', 'Zeynep', 'Kaan', 'Ela', 'Can', 'Ayşe', 'Bora', 'Lina', 'Umut', 'Nil', 'Efe', 'Defne'];
+const NAMES = ['Emma', 'Deniz', 'Selin', 'Arda', 'Mert', 'Zeynep', 'Kaan', 'Ela', 'Can', 'Ayşe', 'Bora', 'Lina', 'Umut', 'Nil', 'Efe', 'Defne'];
 const rand = (n) => Math.floor(Math.random() * n);
 
 // ---- language ---------------------------------------------------------------
@@ -102,7 +102,7 @@ function template(L) {
   return `
   <div class="d-bar d-left"><img src="/static/purjam-logo.svg" alt=""><b>${D.board}</b><span class="d-sep wide-only"></span><span class="wide-only">${D.canvases}</span></div>
   <div class="d-bar d-right">
-    <span class="d-faces wide-only"><img class="face" data-face="Ece" data-bg="bfe8c8" alt="" style="--c:#bfe8c8"><img class="face" data-face="Selin" data-bg="fde79a" alt="" style="--c:#fde79a"></span>
+    <span class="d-faces wide-only"><img class="face" data-face="Emma" data-bg="bfe8c8" alt="" style="--c:#bfe8c8"><img class="face" data-face="Selin" data-bg="fde79a" alt="" style="--c:#fde79a"></span>
     <button class="d-next" data-k="next" tabindex="-1">${D.next}</button>
     <span class="d-timer" data-k="timer"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><b data-k="time">25:00</b></span>
     <span class="d-share wide-only">${D.share}</span>
@@ -124,7 +124,7 @@ function template(L) {
     </ul>
   </div>
   <div class="d-pop" data-k="pop"><small>${D.next}</small><b data-k="popTitle">…</b><span data-k="popMeta"></span></div>
-  <div class="d-cursor ece" data-k="ece">${ICON.cursor}<span><img class="face" data-face="Ece" data-bg="ffffff" alt="">Ece</span></div>
+  <div class="d-cursor ece" data-k="ece">${ICON.cursor}<span><img class="face" data-face="Emma" data-bg="ffffff" alt="">Emma</span></div>
   <div class="d-cursor me" data-k="me">${ICON.cursor}</div>`;
 }
 
@@ -207,7 +207,7 @@ async function newNote(cur, color, pos, title, body, who) {
   await move(cur, pos[0] + 46, pos[1] + 54, 750);
   await click(cur);
   const n = el(`<div class="dn ${color}"><div class="dn-head">${D.note}</div><div class="dn-title"></div><div class="dn-body"></div>
-    <div class="dn-foot"><img class="face" src="${face(who === 'Ece' ? 'Ece' : 'Sen', 'ffffff')}" alt="">${who} · ${D.now}</div><span class="badge"></span></div>`);
+    <div class="dn-foot"><img class="face" src="${face(who === 'Emma' ? 'Emma' : 'Bora', 'ffffff')}" alt="">${who} · ${D.now}</div><span class="badge"></span></div>`);
   n.style.left = pos[0] + 'px';
   n.style.top = pos[1] + 'px';
   n.dataset.x = pos[0]; n.dataset.y = pos[1];
@@ -263,11 +263,11 @@ async function scene() {
   phase(-1);
   await wait(900);
 
-  // 1. Notes. Ece adds one at the same time.
+  // 1. Notes. Emma adds one at the same time.
   phase(0);
   const eceJob = (async () => {
     await wait(2600);
-    return newNote(ece, 'g', L.n4, ...D.n4, 'Ece');
+    return newNote(ece, 'g', L.n4, ...D.n4, 'Emma');
   })();
   eceJob.catch(() => {});
   const n1 = await newNote(me, 'y', L.n1, ...D.n1, D.you);

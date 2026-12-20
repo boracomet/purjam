@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{font-family:Inter,-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;background:#fff;position:relative;color:#1e1e1e;
+ background-image:radial-gradient(#d9d9d9 1.6px,transparent 1.7px);background-size:28px 28px;background-position:14px 14px}
+.brand{position:absolute;left:80px;top:150px;display:flex;align-items:center;gap:28px}
+.brand svg{width:88px;height:132px}
+.word{font-size:108px;font-weight:800;letter-spacing:-4px;line-height:1}
+.tag{position:absolute;left:86px;top:312px;font-size:30px;color:#6b6b6b;font-weight:500;letter-spacing:-.3px;line-height:1.35}
+.tag b{color:#1e1e1e;font-weight:600}
+.feats{position:absolute;left:86px;top:420px;display:flex;gap:10px;flex-wrap:wrap;width:640px}
+.feats span{background:#fff;border:1.5px solid #e3e3e3;border-radius:999px;padding:8px 15px;font-size:18px;font-weight:600;color:#1e1e1e;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.feats span.go{background:#00add8;border-color:#00add8;color:#fff}
+.url{position:absolute;left:86px;bottom:44px;font-size:20px;color:#8a8a8a;font-weight:600;line-height:1.45}
+.url b{color:#0d99ff;font-weight:700}
+.note{position:absolute;padding:18px;font-size:21px;font-weight:600;line-height:1.25;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.10)}
+.note small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:rgba(0,0,0,.5)}
+.chk{display:flex;gap:8px;align-items:center;font-size:17px;font-weight:500;margin-top:9px}
+.box{width:17px;height:17px;border:2px solid rgba(0,0,0,.45);border-radius:4px;display:inline-block;position:relative}
+.box.on{background:#1e1e1e;border-color:#1e1e1e}
+.box.on:after{content:"";position:absolute;left:3.5px;top:0;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.n1{left:770px;top:56px;width:180px;height:170px;background:#fff1a8;transform:rotate(-4deg)}
+.n2{left:980px;top:70px;width:200px;height:186px;background:#ffc4e8;transform:rotate(3deg)}
+.n3{left:780px;top:300px;width:172px;height:160px;background:#b8ecff;transform:rotate(2deg)}
+.voice{position:absolute;left:1005px;top:315px;background:#fff;border-radius:22px;padding:16px 18px 14px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 30px rgba(0,0,0,.14);width:225px}
+.voice:after{content:"";position:absolute;left:34px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.vh{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#14ae5c}
+.vh i{width:9px;height:9px;border-radius:50%;background:#14ae5c;box-shadow:0 0 0 4px rgba(20,174,92,.18)}
+.av{display:flex;margin-top:12px}
+.av b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:700;border:3px solid #fff;margin-right:-9px}
+.av b.talk{box-shadow:0 0 0 3px #14ae5c}
+.wave{display:flex;gap:3px;align-items:center;margin-left:22px}
+.wave s{display:block;width:4px;border-radius:2px;background:#14ae5c}
+.cm{position:absolute;left:955px;top:500px;display:flex;align-items:flex-end;gap:10px}
+.pin{width:40px;height:40px;border-radius:50% 50% 50% 4px;background:#0d99ff;color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.bub{background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:500;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 22px rgba(0,0,0,.12);max-width:220px;line-height:1.3}
+.bub b{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+.cur{position:absolute;display:flex;align-items:flex-start}
+.cur span{margin:18px 0 0 -4px;padding:5px 11px;border-radius:6px 14px 14px 14px;color:#fff;font-size:16px;font-weight:600}
+.timer{position:absolute;left:770px;top:512px;background:#1e1e1e;color:#fff;border-radius:999px;padding:9px 17px;font-size:18px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+svg.arrows{position:absolute;inset:0}
+</style></head><body>
+<svg class="arrows" viewBox="0 0 1280 640"><defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e1e1e"/></marker></defs>
+<path d="M870 228 C 875 262, 865 276, 862 296" stroke="#1e1e1e" stroke-width="3" fill="none" marker-end="url(#h)"/>
+</svg>
+<div class="brand"><svg viewBox="0 0 171 256.5"><path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/><path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/><path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/><path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/><path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/></svg><div class="word">PurJam</div></div>
+<div class="tag"><b>Open-source FigJam alternative,</b><br>rewritten in Go. One binary.</div>
+<div class="feats"><span class="go">Go</span><span>Realtime</span><span>Self-hosted</span><span>Voice chat</span><span>ADHD-friendly</span></div>
+<div class="url">github.com/boracomet/purjam<br><b>purjam.com</b> · full free trial</div>
+<div class="note n1">Pay the bill<small>today · 5 min</small></div>
+<div class="note n2">Big idea ✨<div class="chk"><i class="box on"></i>sketch it</div><div class="chk"><i class="box on"></i>share it</div><div class="chk"><i class="box"></i>first step</div></div>
+<div class="note n3">Call mom 📞<small>after lunch</small></div>
+<div class="voice"><div class="vh"><i></i>Voice chat · 3 people</div>
+ <div class="av"><b class="talk" style="background:#0d99ff">B</b><b style="background:#e95429">E</b><b style="background:#ad70fb">L</b>
+  <div class="wave"><s style="height:10px"></s><s style="height:22px"></s><s style="height:14px"></s><s style="height:26px"></s><s style="height:12px"></s></div></div></div>
+<div class="cm"><div class="pin">E</div><div class="bub"><b>Emma</b>Love this, let's do it Friday 🙌</div></div>
+<div class="timer">⏱ Focus 25:00</div>
+<div class="cur" style="left:720px;top:236px"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2L24 13L13 16L8 27Z" fill="#0d99ff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span style="background:#0d99ff">Bora</span></div>
+<div class="cur" style="left:1175px;top:236px"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2L24 13L13 16L8 27Z" fill="#e95429" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span style="background:#e95429">Emma</span></div>
+</body></html>
