@@ -65,6 +65,14 @@ const (
 	roleView  = "view"
 )
 
+// linkRole is a link setting: "off" (only invited accounts) or a role.
+func linkRole(r string) string {
+	if r == "off" {
+		return "off"
+	}
+	return cleanRole(r)
+}
+
 func cleanRole(r string) string {
 	if r == roleEdit {
 		return roleEdit
@@ -91,6 +99,9 @@ func roleOf(c *Canvas, uid string) string {
 		}
 		if r, ok := c.Members[uid]; ok {
 			return r
+		}
+		if c.LinkRole == "off" {
+			return "" // only invited accounts
 		}
 		return cleanRole(c.LinkRole)
 	}
@@ -201,7 +212,8 @@ func cleanName(name, def string) string {
 }
 
 func newCanvas(name, owner string) *Canvas {
-	c := &Canvas{ID: randomID(), Name: cleanName(name, "Yeni canvas"), Time: nowMs(), Board: emptyBoard(), Owner: owner, LinkRole: roleView, Guests: roleView}
+	// New canvases are private: only the people the owner invites get in.
+	c := &Canvas{ID: randomID(), Name: cleanName(name, "Yeni canvas"), Time: nowMs(), Board: emptyBoard(), Owner: owner, LinkRole: "off", Guests: "off"}
 	canvases = append(canvases, c)
 	return c
 }

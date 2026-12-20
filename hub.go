@@ -121,7 +121,7 @@ func accessInfo(cv *Canvas) map[string]any {
 		ms = append(ms, member{uid, n.Name, n.Email, n.Avatar, r})
 	}
 	sort.Slice(ms, func(i, j int) bool { return ms[i].Name < ms[j].Name })
-	return map[string]any{"linkRole": cleanRole(cv.LinkRole), "guests": cv.Guests, "members": ms}
+	return map[string]any{"linkRole": linkRole(cv.LinkRole), "guests": cv.Guests, "members": ms}
 }
 
 // Viewers may look around, talk and comment, but not change the canvas.
@@ -176,7 +176,7 @@ func publish(id, canvas string, m Command) {
 			cv.Guests = m.Item
 		}
 		if m.Name != "" {
-			cv.LinkRole = cleanRole(m.Name)
+			cv.LinkRole = linkRole(m.Name)
 		}
 		scheduleSave()
 		kickGuests(cv)
@@ -235,32 +235,7 @@ func publish(id, canvas string, m Command) {
 			return
 		}
 		backupNow("del")
-		keep := []*Canvas{}
-		for _, c := range canvases {
-			if c != cv {
-				keep = append(keep, c)
-			}
-		}
-		canvases = keep
-		// Everyone on it goes to a canvas of their own (a guest to none).
-		hub.Lock()
-		var here []*client
-		for _, c := range hub.clients {
-			if c.canvas == cv.ID {
-				here = append(here, c)
-			}
-		}
-		hub.Unlock()
-		for _, c := range here {
-			to := ""
-			if !isGuest(c.uid) {
-				to = homeCanvas(c.uid).ID
-			}
-			select {
-			case c.send <- marshal(map[string]string{"gone": cv.ID, "to": to}):
-			default:
-			}
-		}
+		removeCanvas(cv, "")
 		scheduleSave()
 		broadcastList()
 		return
@@ -367,6 +342,17 @@ func boardSocket(c *gin.Context) {
 	if cv == nil || roleOf(cv, uid) == "" {
 		if isGuest(uid) { // a guest needs a link to a canvas that lets guests in
 			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil && !closedToLinks(cv)})
+			mu.Unlock()
+			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
+			conn.Write(wctx, websocket.MessageText, msg)
+			done()
+			conn.Close(4003, "no access")
+			return
+		}
+		if cv != nil { // an account opened a canvas that is not open to it: say so, offer its own
+			home := homeCanvas(uid)
+			scheduleSave()
+			msg := marshal(map[string]any{"noAccess": true, "known": !closedToLinks(cv), "home": home.ID})
 			mu.Unlock()
 			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
 			conn.Write(wctx, websocket.MessageText, msg)
@@ -489,20 +475,58 @@ func unlockCanvas(c *gin.Context) {
 	c.JSON(200, gin.H{"token": token})
 }
 
-// kickGuests closes guest tabs on a canvas that no longer lets guests in, and
-// tells guest tabs their new role otherwise. Called with mu held.
+// kickGuests closes the tabs of guests, and of accounts that are not members,
+// on a canvas that no longer lets them in. Called with mu held.
 func kickGuests(cv *Canvas) {
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
-		if c.canvas != cv.ID || !isGuest(c.uid) || c.uid == cv.Owner {
+		if c.canvas != cv.ID || c.uid == cv.Owner {
 			continue
 		}
-		if cv.Guests == "off" {
+		if _, member := cv.Members[c.uid]; !isGuest(c.uid) && (member || cv.LinkRole != "off") {
+			continue
+		}
+		if !isGuest(c.uid) || cv.Guests == "off" {
+			msg := map[string]any{"noAccess": true, "known": true}
+			if !isGuest(c.uid) {
+				msg["home"] = homeCanvas(c.uid).ID
+			}
 			select {
-			case c.send <- marshal(map[string]any{"noAccess": true, "known": true}):
+			case c.send <- marshal(msg):
 			default:
 			}
+		}
+	}
+}
+
+// removeCanvas takes the canvas out of the list and sends everyone on it to a
+// canvas of their own (a guest, or the account named gone, to none). Called
+// with mu held; the caller saves.
+func removeCanvas(cv *Canvas, gone string) {
+	keep := []*Canvas{}
+	for _, c := range canvases {
+		if c != cv {
+			keep = append(keep, c)
+		}
+	}
+	canvases = keep
+	hub.Lock()
+	var here []*client
+	for _, c := range hub.clients {
+		if c.canvas == cv.ID {
+			here = append(here, c)
+		}
+	}
+	hub.Unlock()
+	for _, c := range here {
+		to := ""
+		if !isGuest(c.uid) && c.uid != gone {
+			to = homeCanvas(c.uid).ID
+		}
+		select {
+		case c.send <- marshal(map[string]string{"gone": cv.ID, "to": to}):
+		default:
 		}
 	}
 }

@@ -21,7 +21,7 @@ function applyRole() {
 
 const _onMessageAcc = onMessage;
 onMessage = function (m) {
-  if (m.noAccess) { noAccessScreen(m.known); return; }
+  if (m.noAccess) { noAccessScreen(m.known, m.home); return; }
   if (m.role) { const was = S.role; S.role = m.role; if (was !== m.role) { applyRole(); if (S.board && was && m.role !== was) toast(m.role === 'view' ? 'Artık bu canvası yalnızca görüntüleyebilirsin' : 'Artık bu canvası düzenleyebilirsin'); } }
   if ('access' in m || m.role) { S.access = m.access || null; if (!$('#peoplePop').hidden) renderPeople(); }
   if (m.denied) { deniedToast(m.denied); return; }
@@ -46,6 +46,13 @@ function deniedToast(type) {
 function noAccessScreen(known) {
   S.locked = 'noaccess'; S.board = null; clearCards();
   S.ws?.close();
+  if (S.user && home) { // signed in, but this canvas is not open to them
+    modal(`<h2>${known ? 'Bu canvasa erişimin yok' : 'Canvas bulunamadı'}</h2>
+      <p>${known ? 'Canvasın sahibi onu yalnızca davet ettiği kişilere açtı. Girmek için sahibinden seni davet etmesini iste.' : 'Bağlantı yanlış olabilir ya da canvas silinmiş.'}</p>
+      <div class="mFoot"><span class="grow"></span><a class="mBtn primary" href="/app#c=${esc(home)}" data-home>Canvaslarıma dön</a></div>`, null, { required: true });
+    document.querySelector('[data-home]')?.addEventListener('click', e => { e.preventDefault(); location.hash = 'c=' + home; location.reload(); });
+    return;
+  }
   const next = encodeURIComponent('/' + location.hash);
   modal(`<h2>${known ? 'Bu canvas için giriş yapman gerekiyor' : 'Canvas bulunamadı'}</h2>
     <p>${known ? 'Canvasın sahibi misafirlere kapattı. Hesabınla giriş yap ya da hesap aç; sahibi seni ekleyince canvas listende görünür.' : 'Bağlantı yanlış olabilir ya da canvas silinmiş.'}</p>
@@ -162,7 +169,7 @@ renderPeople = function () {
   const me = (role) => row(av(meName, S.user?.avatar, PEER_COLORS[S.color % 8]), `<span class="who">${esc(meName)}</span> <i>(sen)</i>`, `<span class="sxRoleTxt">${role}</span>`);
   let rows = '';
   if (owner && a) {
-    rows += row(SH_I.globe, 'Bağlantıya sahip hesaplar', sel('data-acc="link"', a.linkRole, ROLES), 'Giriş yapıp bağlantıyı açan herkes');
+    rows += row(SH_I.globe, 'Bağlantıya sahip hesaplar', sel('data-acc="link"', a.linkRole, [['off', 'giremez'], ...ROLES]), 'Giriş yapıp bağlantıyı açan herkes');
     rows += row(SH_I.guest, 'Misafirler', sel('data-acc="guests"', a.guests || 'view', [['off', 'giremez'], ...ROLES]), 'Hesabı olmadan bağlantıyı açanlar');
     rows += me('sahip');
     a.members.forEach((m, i) => {
@@ -196,7 +203,7 @@ renderPeople = function () {
 };
 $('#peoplePop').addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.acc === 'link') { send({ type: 'canvasAccess', name: t.value }); toast(t.value === 'edit' ? 'Bağlantıyla gelen hesaplar düzenleyebilir' : 'Bağlantıyla gelen hesaplar görüntüleyebilir'); }
+  if (t.dataset.acc === 'link') { send({ type: 'canvasAccess', name: t.value }); toast({ off: 'Yalnızca davet ettiklerin girebilir', view: 'Bağlantıyla gelen hesaplar görüntüleyebilir', edit: 'Bağlantıyla gelen hesaplar düzenleyebilir' }[t.value]); }
   if (t.dataset.acc === 'guests') { send({ type: 'canvasAccess', item: t.value }); toast({ off: 'Misafirler artık giremez', view: 'Misafirler görüntüleyebilir', edit: 'Misafirler düzenleyebilir' }[t.value]); }
   if (t.dataset.mem) {
     const m = S.access?.members.find(x => x.id === t.dataset.mem);

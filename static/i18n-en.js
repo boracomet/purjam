@@ -257,3 +257,40 @@ EN_RX = [
   [/^(\d+) yanıt$/, (_, n) => n === '1' ? '1 reply' : n + ' replies'],
   [/^(\d+) örnek canvas eklendi$/, '$1 example canvases added'], [/^(\d+)\/(\d+)$/, '$1/$2'],
 ];
+
+/* account page (/account) */
+Object.assign(EN, {
+  'Hesabım · PurJam': 'My account · PurJam', 'Hesabım': 'My account', 'Profil': 'Profile', 'Canvaslarım': 'My canvases', 'Benimle paylaşılanlar': 'Shared with me', 'Plan ve veriler': 'Plan and data',
+  'Plan': 'Plan', 'Ücretsiz': 'Free', 'Depolama': 'Storage', 'Profil fotoğrafı': 'Profile photo', 'PNG, JPEG, GIF ya da WebP · en çok 5 MB': 'PNG, JPEG, GIF or WebP · up to 5 MB',
+  'Kaldır': 'Remove', 'Değiştir': 'Change', 'Fotoğraf yükle': 'Upload photo', 'Hesap bilgileri': 'Account details', 'Ad': 'Name', 'E-posta': 'Email',
+  'Mevcut şifren (e-postayı değiştirmek için)': 'Your current password (to change your email)', 'Kaydet': 'Save', 'Şifreyi değiştir': 'Change password', 'Şifre belirle': 'Set a password',
+  'Hesabın Google ile açıldı. Şifre belirlersen e-postan ve şifrenle de girebilirsin.': 'Your account was created with Google. Set a password to also sign in with your email and password.',
+  'Mevcut şifre': 'Current password', 'Yeni şifre': 'New password', 'En az 6 karakter': 'At least 6 characters', 'Oturum': 'Session', 'Çıkış yap': 'Log out', 'Bu tarayıcıdaki oturumu kapatır.': 'Ends the session in this browser.',
+  'Kapalı · yalnızca davetliler': 'Off · invited people only', 'Görüntüleyebilir': 'Can view', 'Düzenleyebilir': 'Can edit', 'Giremez': 'No access', 'Canvas ara': 'Search canvases',
+  'Canvas': 'Canvas', 'Bağlantıyla gelen hesaplar': 'Accounts with the link', 'Kişiler': 'People', 'Oluşturuldu': 'Created', 'Aç': 'Open', 'Sil': 'Delete', 'yalnızca sen': 'only you',
+  'Giriş yapıp bağlantıyı açanlar': 'People who sign in and open the link', 'Canvas adı': 'Canvas name', 'Adını değiştirmek için yaz, Enter’a bas': 'Type to rename, press Enter', 'Şifreyi kaldır': 'Remove password', '🔒 şifreli': '🔒 locked',
+  'Eşleşen canvas yok.': 'No matching canvas.', 'Henüz canvasın yok.': 'You have no canvases yet.', 'Sahibi': 'Owner', 'Yetkin': 'Your access', 'Kart': 'Cards', 'Listemden çıkar': 'Remove from my list', 'Seninle paylaşılan bir canvas yok.': 'Nothing is shared with you.',
+  'Planın': 'Your plan', 'Senin canvaslarındaki resimler ve dosyalar sayılır. Kart, yazı ve çizimler yer kaplamaz.': 'Images and files on your canvases count. Cards, text and drawings take no space.',
+  'En çok yer kaplayanlar': 'Taking the most space', 'Daha fazla alan': 'More space', 'Ücretli planlar yakında. Şimdilik tüm özellikler ücretsiz.': 'Paid plans are coming. For now everything is free.', 'Yakında': 'Coming soon',
+  'Verilerin': 'Your data', 'Verilerimi indir': 'Download my data', 'Hesap bilgilerin, sahibi olduğun bütün canvaslar ve bileşenlerin tek bir JSON dosyasında.': 'Your account details, every canvas you own and your components in one JSON file.', 'İndir': 'Download',
+  'Hesabı ve verilerimi sil': 'Delete my account and data', 'Onay için şifren': 'Your password, to confirm', 'Hesabımı kalıcı olarak sil': 'Delete my account permanently',
+  'Profil fotoğrafın güncellendi': 'Profile photo updated', 'Profil fotoğrafı kaldırıldı': 'Profile photo removed', 'Kaydedildi': 'Saved', 'Şifren değişti': 'Password changed', 'Canvasın adı değişti': 'Canvas renamed',
+  'Şifre kaldırıldı': 'Password removed', 'Canvas silindi': 'Canvas deleted', 'Listenden çıkarıldı': 'Removed from your list', 'Yalnızca davet ettiklerin girebilir': 'Only people you invite can get in',
+  'Hesabın ve bütün canvasların kalıcı olarak silinsin mi? Bu geri alınamaz.': 'Delete your account and all your canvases permanently? This can’t be undone.',
+  'Hesabım: profil, canvaslar, depolama': 'My account: profile, canvases, storage', 'Admin paneli': 'Admin panel',
+  'Önce giriş yap': 'Sign in first', 'Ad 2–32 karakter olmalı': 'Name must be 2–32 characters', 'E-posta adresi geçersiz': 'Invalid email address', 'Bu ad alınmış': 'That name is taken', 'Bu e-postayla başka bir hesap var': 'Another account uses this email',
+  'E-postayı değiştirmek için mevcut şifren gerekli': 'Your current password is needed to change your email', 'Şifreyle giren bir hesabın e-postası boş bırakılamaz': 'An account that signs in with a password needs an email',
+  'Yeni şifre en az 6 karakter olmalı': 'The new password must be at least 6 characters', 'Mevcut şifre yanlış': 'Current password is wrong', 'Şifre yanlış': 'Wrong password', 'Onay için hesap adını yaz': 'Type your account name to confirm',
+  'Tek admin sensin: önce admin panelinden başka birini admin yap': 'You are the only admin: make someone else an admin first', 'Bunu yalnızca canvasın sahibi yapabilir': 'Only the canvas owner can do this',
+  'Bu canvasa erişimin yok': 'You don’t have access to this canvas', 'Canvasın sahibi onu yalnızca davet ettiği kişilere açtı. Girmek için sahibinden seni davet etmesini iste.': 'Its owner opened it only to people they invite. Ask the owner to invite you.', 'Canvaslarıma dön': 'Back to my canvases',
+  'Hesabın, sahibi olduğun': 'Your account, the', 've bileşenlerin silinir; paylaşılan canvaslardan çıkarılırsın. Bu geri alınamaz.': 'you own and your components are deleted, and you leave shared canvases. This can’t be undone.',
+  'Kişileri tek tek eklemek, çıkarmak ya da rollerini değiştirmek için canvası aç ve sağ üstteki': 'To add or remove people one by one or change their roles, open the canvas and press', '’a bas.': 'at the top right.',
+  'Resim çok büyük ya da okunamadı (en çok 5 MB)': 'The image is too big or unreadable (up to 5 MB)', 'Yalnızca PNG, JPEG, GIF ya da WebP resim': 'Only PNG, JPEG, GIF or WebP images', 'Kopyala': 'Copy',
+});
+EN_RX.push(
+  [/^(\d+) canvas$/, '$1 canvases'], [/^(\d+) kart$/, '$1 cards'], [/^(\d+) kişi$/, '$1 people'], [/^(\d+) kişi içeride$/, '$1 inside now'], [/^· (\d+) dosya$/, '· $1 files'],
+  [/^(.+) depolama$/, '$1 storage'], [/^(.+) içinden · (\d+) dosya$/, 'of $1 · $2 files'], [/^(.+) \/ (.+) kullanılıyor$/, '$1 of $2 used'],
+  [/^Giriş: (.+) · Katıldın: (.+)$/, (_, a, b) => `Sign-in: ${a.replace('şifre', 'password')} · Joined: ${b}`], [/^Onay için hesap adını yaz: (.+)$/, 'Type your account name to confirm: $1'],
+  [/^“(.+)” silinsin mi\? İçindeki (\d+) kart da silinir\.$/, 'Delete “$1”? Its $2 cards go with it.'], [/^“(.+)” canvasının şifresi kaldırılsın mı\?$/, 'Remove the password from “$1”?'],
+  [/^“(.+)” listenden çıkarılsın mı\? Tekrar girmek için yeni bir davet gerekebilir\.$/, 'Remove “$1” from your list? You may need a new invite to get back in.'],
+);

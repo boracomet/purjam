@@ -647,6 +647,7 @@ function accountModal() {
   modal(`<h2>Hesap</h2><p><b>${esc(u.name)}</b> olarak giriş yaptın ✓</p>
     <div style="display:grid;gap:6px">
       <button data-act="invite" data-keep style="text-align:left">✉️ Bu canvasa davet bağlantısı oluştur <small style="color:var(--dim)">(7 gün geçerli, şifresiz açar)</small></button>
+      <a class="btnLink" href="/account">Hesabım: profil, canvaslar, depolama</a>
       ${u.admin ? `<a class="btnLink" href="/admin">Admin paneli: üyeler, canvaslar, depolama</a>` : ''}
       <label class="toggleRow" ${u.admin ? '' : 'hidden'}><input type="checkbox" id="reqLogin" ${S.auth?.requireLogin ? 'checked' : ''}> 🔐 Uygulamaya giriş zorunlu olsun <small>Hesabı olmayan kimse canvasları göremez; yeni hesaplar davetle açılır.</small></label>
       <div id="invOut"></div>

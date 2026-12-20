@@ -2001,3 +2001,9 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 /* Trial bar: never cut the warning; wrap to a second line when it does not fit */
 .trialBar { height: auto; min-height: 44px; padding: 6px 6px 6px 14px; max-width: min(680px, calc(100vw - 24px)); }
 .trialBar .tbTxt { white-space: normal; overflow: visible; text-overflow: clip; line-height: 17px; text-wrap: pretty; }
+
+/* Voice chat bubble tail: one clean SVG shape whose outline joins the bubble's border */
+.callBubble::after { content: none; }
+.callBubble .cbTail { position: absolute; left: 24px; bottom: -18px; width: 26px; height: 18px; overflow: visible; pointer-events: none; }
+.callBubble .cbTail .fill { fill: var(--panel); stroke: none; }
+.callBubble .cbTail .line { fill: none; stroke: var(--border); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }

@@ -228,7 +228,7 @@ function renderCall(force) {
   if (force || el.dataset.key !== key) {
     el.dataset.key = key;
     const state = id => { const e = V.pcs.get(id); return !V.on || id === S.me || !e ? '' : e.pc.connectionState === 'connected' ? '' : e.pc.connectionState === 'failed' ? ' · bağlanamadı' : ' · bağlanıyor…'; };
-    el.innerHTML = `<div class="cbHead" title="Sürükleyerek taşı">${I_HEAD}<b>Sesli sohbet</b><span class="cbTime">${since(call.since)}</span><span class="cbCount">${ppl.length}/${MAX_VOICE}</span></div>
+    el.innerHTML = `<svg class="cbTail" viewBox="0 0 26 18" aria-hidden="true"><path class="fill" d="M3 -1.5V0C4.6 6.5 4 11.6 1.2 16.2 8.4 15.6 15.4 10.4 22 0V-1.5Z"/><path class="line" d="M3 0C4.6 6.5 4 11.6 1.2 16.2 8.4 15.6 15.4 10.4 22 0"/></svg><div class="cbHead" title="Sürükleyerek taşı">${I_HEAD}<b>Sesli sohbet</b><span class="cbTime">${since(call.since)}</span><span class="cbCount">${ppl.length}/${MAX_VOICE}</span></div>
       <div class="cbPeople">${ppl.map(([id, p]) => `<div class="cbPerson" title="${esc(p.name)}${state(id)}">
         <span class="peer cbFace${V_SPEAK.has(id) ? ' speaking' : ''}${state(id) ? ' waiting' : ''}" data-pid="${id}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}${p.muted ? `<i class="cbMuted">${I_MICOFF}</i>` : ''}</span>
         <small>${id === S.me ? 'Sen' : esc(p.name)}</small></div>`).join('')}</div>

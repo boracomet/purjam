@@ -41,6 +41,7 @@ const MENU = () => [
   ]],
   ['', [
     [S.user ? `Hesap: ${S.user.name}` : 'Giriş yap / hesap aç', '', () => accountModal()],
+    ...(S.user ? [['Hesabım', '', () => { location.href = '/account'; }]] : []),
     ...(S.user?.admin ? [['Admin paneli', '', () => { location.href = '/admin'; }]] : []),
     ['Ses ayarları', '', () => openVoicePanel()],
     ['Kısayollar', '?', () => $('#helpBtn').click()],

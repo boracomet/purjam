@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hesabım · PurJam</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+<link rel="alternate icon" href="/static/favicon.ico">
+<link rel="apple-touch-icon" href="/static/favicon-180.png">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/i18n.js"></script>
+<script src="/static/i18n-en.js"></script>
+</head>
+<body class="adminPage accountPage">
+<header class="siteTop">
+  <a class="brand" href="/"><img src="/static/purjam-logo.svg" alt=""><span>PurJam</span></a>
+  <span class="crumb">Hesabım</span>
+  <span class="grow"></span>
+  <span class="who" id="who"></span>
+  <a class="ghost" id="adminLink" href="/admin" hidden>Admin paneli</a>
+  <a class="ghost" href="/">Canvaslara dön</a>
+</header>
+<main class="adminWrap">
+  <div class="err" id="err" role="alert" hidden></div>
+  <section class="stats" id="stats"></section>
+  <nav class="aTabs" role="tablist">
+    <button data-tab="profile" class="on" role="tab">Profil</button>
+    <button data-tab="canvases" role="tab">Canvaslarım</button>
+    <button data-tab="shared" role="tab">Benimle paylaşılanlar</button>
+    <button data-tab="data" role="tab">Plan ve veriler</button>
+  </nav>
+  <section id="body"></section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/account.js"></script>
+</body>
+</html>
