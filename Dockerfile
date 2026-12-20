@@ -2,7 +2,7 @@
 # Build:  docker build -t purjam .
 # Run:    docker run -p 8080:8080 -v purjam-data:/data --env-file .env purjam
 
-FROM golang:1.27-alpine AS build
+FROM golang:1.27.5-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
