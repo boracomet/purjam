@@ -128,6 +128,9 @@ document.querySelector('.aTabs').addEventListener('click', e => { const b = e.ta
 $('#body').addEventListener('input', e => { if (e.target.id === 'q') { filter = e.target.value; render(); } });
 $('#body').addEventListener('change', async e => {
   const t = e.target;
+  // only the switches and role menus save on change; text fields wait for Kaydet,
+  // so leaving one must not reload the page and wipe what was typed
+  if (!t.dataset.role && !t.dataset.active && t.id !== 'reqLogin') return;
   try {
     if (t.dataset.role) { const a = t.value === 'admin'; await post('/api/admin/user', { id: t.dataset.role, admin: a }); toast(a ? 'Admin yapıldı' : 'Artık üye'); }
     if (t.dataset.active) { await post('/api/admin/user', { id: t.dataset.active, disabled: !t.checked }); toast(t.checked ? 'Hesap açıldı' : 'Hesap kapatıldı: artık giriş yapamaz'); }
