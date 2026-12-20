@@ -75,6 +75,16 @@ func main() {
 		if !strings.HasPrefix(c.Request.URL.Path, "/p/") && !strings.HasPrefix(c.Request.URL.Path, "/api/p/") {
 			h.Set("X-Frame-Options", "DENY")
 		}
+		// The app's own scripts and styles change with every release: browsers and
+		// a CDN in front (Cloudflare) must check back, or a deploy shows up hours
+		// late. Images, fonts and sounds may be kept for a day.
+		if p := c.Request.URL.Path; strings.HasPrefix(p, "/static/") {
+			if strings.HasSuffix(p, ".js") || strings.HasSuffix(p, ".css") || strings.HasSuffix(p, ".html") {
+				h.Set("Cache-Control", "no-cache")
+			} else {
+				h.Set("Cache-Control", "public, max-age=86400")
+			}
+		}
 		// JSON bodies stay small; multipart uploads set their own larger limits.
 		if c.Request.Method == http.MethodPost && strings.HasPrefix(c.ContentType(), "application/json") {
 			c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 1<<20)
