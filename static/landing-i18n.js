@@ -109,7 +109,8 @@ export const EN = {
   'end.body': 'Write your first note and leave the rest to PurJam.',
   'end.fine': 'Free · No credit card needed',
   'foot.tag': 'A calm canvas for ADHD brains.',
-  'foot.faces': 'Faces:',
+  'foot.free': 'PurJam is a free project.',
+  'foot.support': 'For help with anything, write to <a href="mailto:support@purjam.com">support@purjam.com</a>.',
 
   'who.eyebrow': 'Who it’s for',
   'who.title': 'For anyone whose attention wanders.',

@@ -45,6 +45,7 @@ const MENU = () => [
     ['Kısayollar', '?', () => $('#helpBtn').click()],
     ['Ses ayarları', '', () => openVoicePanel()],
     ['GitHub ve sürüm notları', '', () => window.open('https://github.com/boracomet/purjam', '_blank', 'noopener')],
+    ['Destek: support@purjam.com', '', () => { location.href = 'mailto:support@purjam.com'; }],
     ...(S.user ? [
       '-',
       ['Davet bağlantısı oluştur', '', () => quickInvite()],
