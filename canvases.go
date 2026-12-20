@@ -190,11 +190,11 @@ func claimCanvases(owner string) bool {
 		if c.Owner == "" && owner != "" {
 			c.Owner, changed = owner, true
 		}
-		if c.LinkRole == "" {
-			c.LinkRole, changed = roleView, true
+		if c.LinkRole == "" { // like a new canvas: only invited people
+			c.LinkRole, changed = "off", true
 		}
 		if c.Guests == "" {
-			c.Guests, changed = roleView, true
+			c.Guests, changed = "off", true
 		}
 	}
 	return changed

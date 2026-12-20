@@ -311,7 +311,7 @@ func addDemoCanvases(owner string) int {
 	n := 0
 	for _, make := range []func() *Canvas{demoStudent, demoSoftware, demoAgency} {
 		cv := make()
-		cv.Owner, cv.LinkRole, cv.Guests = owner, roleView, roleView
+		cv.Owner, cv.LinkRole, cv.Guests = owner, "off", "off"
 		exists := false
 		for _, c := range canvases {
 			if c.Name == cv.Name && c.Owner == owner {
