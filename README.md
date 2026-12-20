@@ -67,6 +67,25 @@ What lives in the data folder (`data/`):
 | `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
 | `secret.key` | Key that signs canvas tokens and sessions |
 
+## Docker and hosting
+
+The image is a single static Go binary (SQLite is pure Go, no CGO). Data
+(database, uploads, backups, the secret key) lives in `/data`: mount a volume
+there, or use Postgres and an S3/R2 bucket on a platform whose disk is not
+persistent.
+
+```bash
+cp .env.example .env          # fill in PUBLIC_URL and what you need
+docker compose up -d          # SQLite in the purjam-data volume
+docker compose --profile postgres up -d   # with Postgres: also set DATABASE_URL in .env
+```
+
+On a PaaS (Railway, Render, Fly.io, Koyeb, Heroku-style) build from the
+`Dockerfile`. The platform's `PORT` is picked up automatically. Set
+`PUBLIC_URL`, and for Postgres `DATABASE_URL=postgres://user:pass@host:5432/db?sslmode=require`.
+Every setting is listed in `.env.example`. Create the first account right
+after deploying: the first account on an empty server is the admin.
+
 ## Canvas and collaboration
 
 - **Infinite canvas.** Pan with the hand tool, Space or two fingers. Zoom with ⌘/Ctrl + wheel or a pinch. `F` fits everything.

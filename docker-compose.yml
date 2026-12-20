@@ -1,0 +1,35 @@
+# Local or single-server deployment.
+#   SQLite (default):     docker compose up -d
+#   With Postgres:        docker compose --profile postgres up -d
+#                         and set DATABASE_URL in .env (see .env.example)
+services:
+  purjam:
+    build: .
+    image: purjam
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - purjam-data:/data
+
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: purjam
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: purjam
+    volumes:
+      - purjam-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U purjam"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  purjam-data:
+  purjam-pg:

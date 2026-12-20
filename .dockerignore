@@ -1,0 +1,11 @@
+.git
+data/
+bin/
+promo/
+adhdcanvas
+.env
+.env.*
+!.env.example
+.claude/
+.DS_Store
+*.log

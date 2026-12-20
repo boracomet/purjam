@@ -23,6 +23,9 @@ func env(key, def string) string {
 
 func main() {
 	addr := env("ADDR", ":8080")
+	if os.Getenv("ADDR") == "" && os.Getenv("PORT") != "" { // PaaS (Railway, Render, Fly, Heroku…) hand out PORT
+		addr = ":" + os.Getenv("PORT")
+	}
 	loadData(env("DATA", "data"))
 	openBlobs()
 	loadConfig()
