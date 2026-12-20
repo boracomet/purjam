@@ -192,6 +192,13 @@ func afterSignup(u *User) {
 		claimCanvases(u.ID)
 		claimComponents(u.ID)
 	}
+	mine := false
+	for _, c := range canvases {
+		mine = mine || (c.Owner == u.ID && c.Name == "İlk canvasım")
+	}
+	if !mine { // everyone starts with an empty canvas of their own, next to the how-to board and examples
+		newCanvas("İlk canvasım", u.ID)
+	}
 	homeCanvas(u.ID)
 	scheduleSave()
 }
