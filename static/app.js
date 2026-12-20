@@ -714,10 +714,12 @@ function renderLinks() {
 // FigJam-style: up to three overlapping avatars, "+N" for the rest, and a
 // chevron that opens the full list with names.
 const MAX_FACES = 3;
+// an account's photo when it has one (Google photos need no-referrer), else initials
+const peerFace = p => p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(${esc(JSON.stringify(initials(p.name)))}))">` : esc(initials(p.name));
 function renderPeers() {
   const ppl = Object.entries(S.board.people).sort(([a], [b]) => (b === S.me) - (a === S.me));
   const extra = ppl.length - MAX_FACES;
-  const face = ([id, p]) => `<span data-pid="${id}" class="peer${id === S.me ? ' me' : ''}${p.focus ? ' focusing' : ''}${p.voice ? ' inVoice' : ''}${p.muted ? ' muted' : ''}${V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}" title="${esc(p.name)}${id === S.me ? ' (sen)' : ''}">${esc(initials(p.name))}</span>`;
+  const face = ([id, p]) => `<span data-pid="${id}" class="peer${id === S.me ? ' me' : ''}${p.focus ? ' focusing' : ''}${p.voice ? ' inVoice' : ''}${p.muted ? ' muted' : ''}${V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}" title="${esc(p.name)}${id === S.me ? ' (sen)' : ''}">${peerFace(p)}</span>`;
   const html = `<button class="faces" id="peopleBtn" aria-haspopup="true" aria-expanded="${!$('#peoplePop').hidden}" title="Bu canvastaki kişiler (${ppl.length})">
       ${ppl.slice(0, extra > 0 ? MAX_FACES - 1 : MAX_FACES).map(face).join('')}${extra > 0 ? `<span class="peer more">+${extra + 1}</span>` : ''}
       <span class="chev"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span></button>`;
@@ -732,7 +734,7 @@ function renderPeople() {
     <div class="ppList">${ppl.map(([id, p]) => {
       const e = editing(id);
       return `<button class="ppRow" data-pid="${id}" ${id === S.me ? '' : `title="${esc(p.name)} imlecine git"`}>
-        <span class="peer${V_SPEAK.has(id) ? ' speaking' : ''}" data-pid="${id}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span>
+        <span class="peer${V_SPEAK.has(id) ? ' speaking' : ''}" data-pid="${id}" style="background:${PEER_COLORS[p.color % 8]}">${peerFace(p)}</span>
         <span class="ppName"><b>${esc(p.name)}${p.verified ? ' <span class="vf" title="Hesapla giriş yaptı">✓</span>' : ''}${id === S.me ? ' <i>(sen)</i>' : ''}</b><small>${p.focus && p.until > Date.now() ? `🎧 ${esc(p.focus)} · ${Math.ceil((p.until - Date.now()) / 60000)} dk` : e ? `✎ ${esc(e.title)} düzenliyor` : id === S.me ? (S.user ? 'Rengini değiştir' : 'Adını ve rengini değiştir') : 'Canvasta'}</small></span></button>`;
     }).join('')}</div>
     <div class="ppFoot">

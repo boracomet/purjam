@@ -641,6 +641,16 @@ function signedIn(j) {
   toast(`Hoş geldin ${S.name} ✓`);
   if (S.ws && S.ws.readyState === 1) send({ type: 'join', name: S.name, color: S.color }); else connect();
 }
+// the account menu's actions, without a dialog
+async function logOut() { await api('/api/logout'); localStorage.removeItem('name'); localStorage.removeItem('nameMine'); location.reload(); }
+async function quickInvite() {
+  try {
+    const j = await api('/api/invite', { canvas: S.canvas, token: token(S.canvas) });
+    const link = `${location.origin}/#invite=${j.code}`;
+    await navigator.clipboard?.writeText(link);
+    toast('Davet bağlantısı kopyalandı · 7 gün geçerli');
+  } catch (e) { toast(e.message); }
+}
 function accountModal() {
   const u = S.user;
   if (!u) return authModal(S.auth?.hasUsers ? 'login' : 'register', false);

@@ -319,3 +319,4 @@ Object.assign(EN, {
   'Güçlü şifre ✓': 'Strong password ✓', 'Güçlü bir şifre seç': 'Choose a strong password',
   'Çok fazla istek: biraz bekleyip yeniden dene': 'Too many requests: wait a moment and try again',
 });
+Object.assign(EN, { 'Yardım ve hesap': 'Help and account', 'Hesap ayarları': 'Account settings', 'Davet bağlantısı oluştur': 'Create invite link', 'GitHub ve sürüm notları': 'GitHub and release notes', 'Davet bağlantısı kopyalandı · 7 gün geçerli': 'Invite link copied · valid for 7 days' });

@@ -455,7 +455,7 @@ func boardSocket(c *gin.Context) {
 			return
 		default:
 			if m.Type == "join" && user != nil { // an account's name cannot be changed here
-				m.Name, m.Verified = user.Name, true
+				m.Name, m.Verified, m.Avatar = user.Name, true, userCard(user.ID).Avatar
 			}
 			publish(id, canvas, m)
 		}

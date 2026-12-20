@@ -136,14 +136,14 @@ const SH_I = {
   chev: '<svg class="chev" viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg>',
 };
 const roleSelect = (attr, val, opts) => `<select class="shRole" ${attr}>${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
-const avatarHTML = (name, avatar, i) => avatar ? `<span class="peer"><img src="${esc(avatar)}" alt=""></span>` : `<span class="peer" style="background:${PEER_COLORS[i % 8]}">${esc(initials(name))}</span>`;
+const avatarHTML = (name, avatar, i) => avatar ? `<span class="peer"><img src="${esc(avatar)}" alt="" referrerpolicy="no-referrer"></span>` : `<span class="peer" style="background:${PEER_COLORS[i % 8]}">${esc(initials(name))}</span>`;
 renderPeople = function () {
   const pop = $('#peoplePop'), c = current(), owner = S.role === 'owner', a = S.access;
   pop.classList.add('sharePop', 'sx');
   const ROLES = [['view', 'görüntüleyebilir'], ['edit', 'düzenleyebilir']];
   const sel = (attr, val, opts) => `<span class="sxSel"><select ${attr}>${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select>${SH_I.chev}</span>`;
   const row = (ico, name, right, tip = '') => `<div class="sxRow"${tip ? ` title="${esc(tip)}"` : ''}><span class="sxIco">${ico}</span><span class="sxName">${name}</span>${right}</div>`;
-  const av = (name, avatar, color) => avatar ? `<span class="sxAv"><img src="${esc(avatar)}" alt=""></span>` : `<span class="sxAv" style="background:${color}">${esc(initials(name || '?'))}</span>`;
+  const av = (name, avatar, color) => avatar ? `<span class="sxAv"><img src="${esc(avatar)}" alt="" referrerpolicy="no-referrer"></span>` : `<span class="sxAv" style="background:${color}">${esc(initials(name || '?'))}</span>`;
   const meName = S.user?.name || S.name || 'Sen';
   const me = (role) => row(av(meName, S.user?.avatar, PEER_COLORS[S.color % 8]), `<span class="who">${esc(meName)}</span> <i>(sen)</i>`, `<span class="sxRoleTxt">${role}</span>`);
   let rows = '';

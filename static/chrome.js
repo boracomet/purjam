@@ -39,12 +39,19 @@ const MENU = () => [
     ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
     ['Geçmiş: önceki haline dön', '', () => historyModal()],
   ]],
-  ['', [
-    [S.user ? `Hesap: ${S.user.name}` : 'Giriş yap / hesap aç', '', () => accountModal()],
-    ...(S.user ? [['Hesabım', '', () => { location.href = '/account'; }]] : []),
-    ...(S.user?.admin ? [['Admin paneli', '', () => { location.href = '/admin'; }]] : []),
-    ['Ses ayarları', '', () => openVoicePanel()],
+  ['', S.user ? [] : [['Giriş yap / hesap aç', '', () => accountModal()]]],
+  // As FigJam's "Help and account": a submenu, not a dialog
+  ['Yardım ve hesap', [
     ['Kısayollar', '?', () => $('#helpBtn').click()],
+    ['Ses ayarları', '', () => openVoicePanel()],
+    ['GitHub ve sürüm notları', '', () => window.open('https://github.com/boracomet/purjam', '_blank', 'noopener')],
+    ...(S.user ? [
+      '-',
+      ['Davet bağlantısı oluştur', '', () => quickInvite()],
+      ['Hesap ayarları', '', () => { location.href = '/account'; }],
+      ...(S.user.admin ? [['Admin paneli', '', () => { location.href = '/admin'; }]] : []),
+      ['Çıkış yap', '', () => logOut()],
+    ] : []),
   ]],
 ];
 
@@ -57,10 +64,10 @@ function toggleAppMenu(open = $('#appMenu').hidden) {
   if (!open) return;
   // FigJam's main menu: dark, groups open a submenu on hover, items light up blue
   let n = 0;
-  const item = ([label, key]) => `<button role="menuitem" data-am="${n++}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`;
+  const item = it => { const i = n++; if (it === '-') return '<div class="amSep"></div>'; const [label, key] = it; return `<button role="menuitem" data-am="${i}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`; };
   m.innerHTML = MENU().map(([group, items]) => group
     ? `<div class="amSub"><button role="menuitem" aria-haspopup="true" class="amHead"><span>${esc(group)}</span><svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg></button><div class="amPanel" role="menu">${items.map(item).join('')}</div></div>`
-    : `<div class="amSep"></div>${items.map(item).join('')}`).join('');
+    : items.length ? `<div class="amSep"></div>${items.map(item).join('')}` : '').join('');
 }
 $('#appMenuBtn').onclick = e => { e.stopPropagation(); toggleAppMenu(); };
 $('#appMenu').addEventListener('pointerdown', e => e.stopPropagation());

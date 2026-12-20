@@ -99,6 +99,7 @@ type Peer struct {
 	Focus    string   `json:"focus,omitempty"`    // body doubling: what they are working on
 	Until    int64    `json:"until,omitempty"`    // and when their timer ends
 	Verified bool     `json:"verified,omitempty"` // the name comes from an account
+	Avatar   string   `json:"avatar,omitempty"`   // the account's photo, set by the server
 	Voice    bool     `json:"voice,omitempty"`    // in the voice call
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
@@ -152,6 +153,7 @@ type Command struct {
 	Cards    []*Card         `json:"cards"` // "paste": cards copied from any canvas (or FigJam)
 	Links    []*Link         `json:"links"` // "paste": connectors between those cards
 	Verified bool            `json:"-"`     // set by the server for a signed-in account
+	Avatar   string          `json:"-"`     // likewise: the account's photo
 	Data     struct {
 		Title   *string  `json:"title"`
 		Body    *string  `json:"body"`
@@ -310,7 +312,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			if name == "" {
 				name = "Misafir"
 			}
-			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified}
+			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified, Avatar: m.Avatar}
 		}
 		return true
 	}
