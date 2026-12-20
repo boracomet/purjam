@@ -420,6 +420,6 @@ func publishPage(static fs.FS) gin.HandlerFunc {
 		}
 		c.Header("Cache-Control", "no-cache")
 		c.Header("X-Robots-Tag", "noindex")
-		c.Data(200, "text/html; charset=utf-8", page)
+		c.Data(200, "text/html; charset=utf-8", assetVersions(page))
 	}
 }

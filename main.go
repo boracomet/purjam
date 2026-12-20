@@ -8,7 +8,10 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,7 +24,18 @@ var version = "dev"
 
 // withOrigin fills __ORIGIN__ (the link preview tags) with this site's address.
 func withOrigin(c *gin.Context, page []byte) []byte {
-	return bytes.ReplaceAll(page, []byte("__ORIGIN__"), []byte(html.EscapeString(publicURL(c))))
+	return assetVersions(bytes.ReplaceAll(page, []byte("__ORIGIN__"), []byte(html.EscapeString(publicURL(c)))))
+}
+
+// build changes with every start, so each deploy asks for new script and
+// style URLs: a CDN that ignores no-cache (Cloudflare's browser TTL) still
+// serves the new files at once.
+var build = strconv.FormatInt(time.Now().Unix(), 36)
+
+var assetRef = regexp.MustCompile(`((?:src|href)="/static/[^"?]+\.(?:js|css))"`)
+
+func assetVersions(page []byte) []byte {
+	return assetRef.ReplaceAll(page, []byte(`$1?v=`+build+`"`))
 }
 
 func env(key, def string) string {
