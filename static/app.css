@@ -1441,7 +1441,7 @@ body.tool-text #stage { cursor: text; }
 .appMenu { width: 240px; padding: 8px; border-radius: 12px; background: #1e1e1e; color: #fff; border: 0; overflow: visible; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
 .appMenu button { height: 32px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: #fff; background: none; }
 .appMenu button:hover, .appMenu .amSub:hover > .amHead, .appMenu .amSub:focus-within > .amHead { background: var(--accent); color: #fff; }
-.appMenu kbd { color: rgba(255,255,255,.55); background: none; border: 0; box-shadow: none; }
+.appMenu kbd { color: rgba(255,255,255,.55); background: none; border: 0; box-shadow: none; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appMenu button:hover kbd { color: rgba(255,255,255,.85); }
 .amHead svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .amSub { position: relative; }
@@ -2010,3 +2010,25 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .callBubble .cbTail .fill { fill: var(--panel); stroke: none; }
 .callBubble .cbTail .line { fill: none; stroke: var(--border); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
 .peer img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* RTL adjustments: keep canvas world coordinates LTR, mirror chrome menus and panels */
+[dir="rtl"] #stage, [dir="rtl"] #world { direction: ltr; }
+[dir="rtl"] .card, [dir="rtl"] .noteOverlay, [dir="rtl"] .modal, [dir="rtl"] .panel, [dir="rtl"] .pill { direction: rtl; }
+[dir="rtl"] .top-left { left: auto; right: 12px; }
+[dir="rtl"] .top-right { right: auto; left: 12px; }
+[dir="rtl"] .appMenu { left: auto; right: 12px; }
+[dir="rtl"] .appMenu button { text-align: right; }
+[dir="rtl"] .amHead svg { transform: scaleX(-1); }
+[dir="rtl"] .amPanel { left: auto; right: calc(100% + 8px); transform: translateX(4px); }
+[dir="rtl"] .amPanel::before { left: auto; right: -10px; }
+[dir="rtl"] .side { left: auto; right: 12px; }
+[dir="rtl"] .drawer { right: auto; left: 12px; }
+[dir="rtl"] .timerPop, [dir="rtl"] .voicePanel { right: auto; left: 12px; }
+[dir="rtl"] .bottom-right { right: auto; left: 60px; }
+[dir="rtl"] .bottom-help { right: auto; left: 12px; }
+[dir="rtl"] .voiceDock { left: auto; right: 16px; }
+[dir="rtl"] .plPick { text-align: right; }
+@media (max-width: 720px) {
+  [dir="rtl"] .top-left { left: auto; right: 8px; }
+  [dir="rtl"] .top-right { right: auto; left: 8px; }
+}

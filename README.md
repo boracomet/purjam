@@ -40,7 +40,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 </tr>
 <tr>
 <td><img src="docs/media/canvas-team.png" alt="A software team canvas: sprint board, spec document, architecture flow diagram and release calendar"><br><sub><b>Sprint</b>: board, spec doc, architecture diagram, release calendar</sub></td>
-<td><img src="docs/media/landing.png" alt="The PurJam landing page"><br><sub><b>Landing page</b>, in Turkish and English</sub></td>
+<td><img src="docs/media/landing.png" alt="The PurJam landing page"><br><sub><b>Landing page</b>, in 136 languages</sub></td>
 </tr>
 </table>
 
@@ -262,6 +262,188 @@ On narrow screens the toolbar scrolls sideways and the panels take the full widt
 | `auth.go` | Accounts, sessions, invites, "login required" |
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `static/` | `index.html`, `app.css`, `app.js` (canvas), `more.js` (ADHD tools, search, export, accounts), `gif.js` (GIF library), `shapes.js` (shapes, connectors), `voice.js` (voice chat) |
+
+## Languages
+
+The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; every other language covers all of the interface and the landing page, and `node scripts/check-lang.cjs <code>` checks a translation file.
+
+Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
+
+<details>
+<summary>All 136 supported languages</summary>
+
+| Language | Native name | Code |
+|---|---|---|
+| Afrikaans | Afrikaans | `af` |
+| Albanian | Shqip | `sq` |
+| Aragonese | Aragonés | `arg` |
+| Armenian | Հայերեն | `hy` |
+| Assamese | অসমীয়া | `as` |
+| Asturian | Asturianu | `ast` |
+| Azerbaijani | Azərbaycan dili | `az` |
+| Bashkir | Башҡорт теле | `ba` |
+| Basque | Euskara | `eu` |
+| Belarusian | Беларуская мова | `bel` |
+| Bengali (Bangladesh) | বাংলা | `bn_BD` |
+| Bengali (India) | বাংলা (ভারত) | `bn_IN` |
+| Bosnian | Bosanski | `bs_BA` |
+| Breton | Brezhoneg | `bre` |
+| Bulgarian | Български | `bg_BG` |
+| Catalan | Català | `ca` |
+| Catalan (Valencian) | Català (Valencià) | `ca_valencia` |
+| Cebuano | Cebuano | `ceb` |
+| Chinese (China) | 简体中文 | `zh_CN` |
+| Corsican | Corsu | `co` |
+| Croatian | Hrvatski | `hr` |
+| Czech | Čeština | `cs_CZ` |
+| Danish | Dansk | `da_DK` |
+| Dutch | Nederlands | `nl_NL` |
+| Dutch (Belgium) | Nederlands (België) | `nl_BE` |
+| Dutch (Formal) | Nederlands (Formeel) | `nl_NL_formal` |
+| English | English | `en` |
+| English (Australia) | English (Australia) | `en_AU` |
+| English (Canada) | English (Canada) | `en_CA` |
+| English (New Zealand) | English (New Zealand) | `en_NZ` |
+| English (South Africa) | English (South Africa) | `en_ZA` |
+| English (UK) | English (UK) | `en_GB` |
+| Esperanto | Esperanto | `eo` |
+| Estonian | Eesti | `et` |
+| Faroese | Føroyskt | `fo` |
+| Finnish | Suomi | `fi` |
+| French (Belgium) | Français de Belgique | `fr_BE` |
+| French (Canada) | Français du Canada | `fr_CA` |
+| French (France) | Français | `fr_FR` |
+| Frisian | Frysk | `fy` |
+| Galician | Galego | `gl_ES` |
+| Georgian | ქართული | `ka_GE` |
+| German | Deutsch | `de_DE` |
+| German (Austria) | Deutsch (Österreich) | `de_AT` |
+| German (Formal) | Deutsch (Sie) | `de_DE_formal` |
+| German (Switzerland, Informal) | Deutsch (Schweiz, Du) | `de_CH_informal` |
+| German (Switzerland) | Deutsch (Schweiz) | `de_CH` |
+| Greek | Ελληνικά | `el` |
+| Gujarati | ગુજરાતી | `gu` |
+| Haitian Creole | Kreyòl ayisyen | `hat` |
+| Hausa | Harshen Hausa | `hau` |
+| Hindi | हिन्दी | `hi_IN` |
+| Hungarian | Magyar | `hu_HU` |
+| Icelandic | Íslenska | `is_IS` |
+| Igbo | Asụsụ Igbo | `ibo` |
+| Indonesian | Bahasa Indonesia | `id_ID` |
+| Irish | Gaeilge | `ga` |
+| Italian | Italiano | `it_IT` |
+| Japanese | 日本語 | `ja` |
+| Javanese | Basa Jawa | `jv_ID` |
+| Kannada | ಕನ್ನಡ | `kn` |
+| Kazakh | Қазақ тілі | `kk` |
+| Kinyarwanda | Ikinyarwanda | `kin` |
+| Korean | 한국어 | `ko_KR` |
+| Kurdish (Kurmanji) | Kurdî | `kmr` |
+| Kyrgyz | Кыргызча | `kir` |
+| Latin | Latina | `la` |
+| Latvian | Latviešu valoda | `lv` |
+| Lingala | Lingála | `lin` |
+| Lithuanian | Lietuvių kalba | `lt_LT` |
+| Luganda | Oluganda | `lug` |
+| Luxembourgish | Lëtzebuergesch | `lb_LU` |
+| Macedonian | Македонски јазик | `mk_MK` |
+| Malagasy | Malagasy | `mg_MG` |
+| Malay | Bahasa Melayu | `ms_MY` |
+| Maltese | Malti | `mlt` |
+| Maori | Te Reo Māori | `mri` |
+| Marathi | मराठी | `mr` |
+| Mongolian | Монгол | `mn` |
+| Montenegrin | Crnogorski jezik | `me_ME` |
+| Myanmar (Burmese) | ဗမာစာ | `my_MM` |
+| Nepali | नेपाली | `ne_NP` |
+| Nigerian Pidgin | Nigerian Pidgin | `pcm` |
+| Norwegian (Bokmål) | Norsk bokmål | `nb_NO` |
+| Norwegian (Nynorsk) | Norsk nynorsk | `nn_NO` |
+| Occitan | Occitan | `oci` |
+| Panjabi (India) | ਪੰਜਾਬੀ | `pa_IN` |
+| Polish | Polski | `pl_PL` |
+| Portuguese (Angola) | Português de Angola | `pt_AO` |
+| Portuguese (Brazil) | Português do Brasil | `pt_BR` |
+| Portuguese (Portugal, AO90) | Português (AO90) | `pt_PT_ao90` |
+| Portuguese (Portugal) | Português | `pt_PT` |
+| Romanian | Română | `ro_RO` |
+| Romansh | Rumantsch | `roh` |
+| Russian | Русский | `ru_RU` |
+| Sardinian | Sardu | `srd` |
+| Scottish Gaelic | Gàidhlig | `gd` |
+| Serbian | Српски језик | `sr_RS` |
+| Shona | ChiShona | `sna` |
+| Sicilian | Sicilianu | `scn` |
+| Slovak | Slovenčina | `sk_SK` |
+| Slovenian | Slovenščina | `sl_SI` |
+| Somali | Afsoomaali | `so_SO` |
+| Spanish (Argentina) | Español de Argentina | `es_AR` |
+| Spanish (Chile) | Español de Chile | `es_CL` |
+| Spanish (Colombia) | Español de Colombia | `es_CO` |
+| Spanish (Costa Rica) | Español de Costa Rica | `es_CR` |
+| Spanish (Dominican Republic) | Español de República Dominicana | `es_DO` |
+| Spanish (Ecuador) | Español de Ecuador | `es_EC` |
+| Spanish (Guatemala) | Español de Guatemala | `es_GT` |
+| Spanish (Honduras) | Español de Honduras | `es_HN` |
+| Spanish (Mexico) | Español de México | `es_MX` |
+| Spanish (Peru) | Español de Perú | `es_PE` |
+| Spanish (Puerto Rico) | Español de Puerto Rico | `es_PR` |
+| Spanish (Spain) | Español | `es_ES` |
+| Spanish (Uruguay) | Español de Uruguay | `es_UY` |
+| Spanish (Venezuela) | Español de Venezuela | `es_VE` |
+| Sundanese | Basa Sunda | `su_ID` |
+| Swahili | Kiswahili | `sw` |
+| Swedish | Svenska | `sv_SE` |
+| Tagalog | Tagalog | `tl` |
+| Tajik | Тоҷикӣ | `tg` |
+| Tatar | Татар теле | `tt_RU` |
+| Telugu | తెలుగు | `te` |
+| Tigrinya | ትግርኛ | `tir` |
+| Turkish | Türkçe | `tr` |
+| Turkmen | Türkmençe | `tuk` |
+| Ukrainian | Українська | `uk` |
+| Uzbek | O‘zbekcha | `uz_UZ` |
+| Venetian | Vèneto | `vec` |
+| Vietnamese | Tiếng Việt | `vi` |
+| Welsh | Cymraeg | `cy` |
+| Wolof | Wolof | `wol` |
+| Xhosa | isiXhosa | `xho` |
+| Yoruba | Yorùbá | `yor` |
+| Zulu | isiZulu | `zul` |
+
+</details>
+
+| Missing language | Code | Why |
+|---|---|---|
+| Yiddish | `yi` | Right-to-left layout not supported yet |
+| Hebrew | `he_IL` | Right-to-left layout not supported yet |
+| Uighur | `ug_CN` | Right-to-left layout not supported yet |
+| Urdu | `ur` | Right-to-left layout not supported yet |
+| Algerian Arabic | `arq` | Right-to-left layout not supported yet |
+| Arabic | `ar` | Right-to-left layout not supported yet |
+| Moroccan Arabic | `ary` | Right-to-left layout not supported yet |
+| Sindhi | `snd` | Right-to-left layout not supported yet |
+| Persian | `fa_IR` | Right-to-left layout not supported yet |
+| Persian (Afghanistan) | `fa_AF` | Right-to-left layout not supported yet |
+| Kurdish (Sorani) | `ckb` | Right-to-left layout not supported yet |
+| Panjabi (Pakistan) | `pa_PK` | Right-to-left layout not supported yet |
+| Pashto | `ps` | Right-to-left layout not supported yet |
+| South Azerbaijani | `azb` | Right-to-left layout not supported yet |
+| Dhivehi | `dv` | Right-to-left layout not supported yet |
+| Sanskrit | `sa_IN` | Not translated yet |
+| Oriya | `ory` | Not translated yet |
+| Tamil | `ta_IN` | Not translated yet |
+| Tamil (Sri Lanka) | `ta_LK` | Not translated yet |
+| Malayalam | `ml_IN` | Not translated yet |
+| Sinhala | `si_LK` | Not translated yet |
+| Thai | `th` | Not translated yet |
+| Lao | `lo` | Not translated yet |
+| Tibetan | `bo` | Not translated yet |
+| Amharic | `am` | Not translated yet |
+| Khmer | `km` | Not translated yet |
+| Chinese (Singapore) | `zh_SG` | Not translated yet |
+| Chinese (Taiwan) | `zh_TW` | Not translated yet |
+| Chinese (Hong Kong) | `zh_HK` | Not translated yet |
 
 ## Keyboard shortcuts
 

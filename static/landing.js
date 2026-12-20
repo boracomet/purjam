@@ -4,7 +4,7 @@
 // a focus session. Light: its own clock only runs while the demo is on
 // screen and the tab is visible; reduced motion shows one still frame.
 
-import { EN, DEMO, COMPARE } from '/static/landing-i18n.js';
+import { STRINGS_TR, DEMO_TR, COMPARE_MARKS, COMPARE_TR } from '/static/landing-i18n.js';
 
 const demo = document.getElementById('demo');
 const stage = document.getElementById('stage');
@@ -30,49 +30,72 @@ const NAMES = ['Emma', 'Deniz', 'Selin', 'Arda', 'Mert', 'Zeynep', 'Kaan', 'Ela'
 const rand = (n) => Math.floor(Math.random() * n);
 
 // ---- language ---------------------------------------------------------------
-const LANGS = ['tr', 'en'];
-function startLang() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (LANGS.includes(q)) return q;
-  try { const saved = localStorage.getItem('purjam-lang'); if (LANGS.includes(saved)) return saved; } catch (_) {}
-  return (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+const _modUrl = new URL(import.meta.url);
+const _ver = _modUrl.search || '';
+const lang = window.detectLang ? window.detectLang(new URLSearchParams(location.search).get('lang')) : 'en';
+const langInfo = window.langMeta ? window.langMeta(lang) : { code: lang, dir: 'ltr' };
+document.documentElement.lang = window.langToHtmlTag ? window.langToHtmlTag(lang) : lang;
+document.documentElement.dir = langInfo.dir || 'ltr';
+
+let LSTR = STRINGS_TR;
+let D = DEMO_TR;
+let C = COMPARE_TR;
+
+if (lang !== 'tr') {
+  try {
+    const mod = await import(`/static/landing-i18n/${encodeURIComponent(lang)}.js${_ver}`);
+    if (mod.STRINGS) LSTR = mod.STRINGS;
+    if (mod.DEMO) D = mod.DEMO;
+    if (mod.COMPARE) C = mod.COMPARE;
+  } catch (err) {
+    console.warn('Could not load landing language', lang, err);
+    if (lang !== 'en') {
+      try {
+        const mod = await import(`/static/landing-i18n/en.js${_ver}`);
+        if (mod.STRINGS) LSTR = mod.STRINGS;
+        if (mod.DEMO) D = mod.DEMO;
+        if (mod.COMPARE) C = mod.COMPARE;
+      } catch (_) {}
+    }
+  }
 }
-let lang = startLang();
-let D = DEMO[lang];
 
 const MARK = { yes: '✓', no: '—', partial: '◐', unknown: '?' };
 function renderCompare() {
-  const i = lang === 'en' ? 2 : 1;
-  const cell = (c) => `<td><span class="mk ${c[0]}" aria-hidden="true">${MARK[c[0]]}</span>${c[i]}</td>`;
-  document.getElementById('cmp-rows').innerHTML = COMPARE.rows
-    .map((r) => `<tr><th scope="row">${lang === 'en' ? r[1] : r[0]}</th>${cell(r[2])}${cell(r[3])}</tr>`).join('');
-  document.getElementById('cmp-pur').innerHTML = COMPARE.pur[lang].map((t) => `<li>${t}</li>`).join('');
-  document.getElementById('cmp-fig').innerHTML = COMPARE.fig[lang].map((t) => `<li>${t}</li>`).join('');
+  const cell = (mk, note) => `<td><span class="mk ${mk}" aria-hidden="true">${MARK[mk]}</span>${note}</td>`;
+  document.getElementById('cmp-rows').innerHTML = C.rows
+    .map((r, idx) => {
+      const m = COMPARE_MARKS[idx] || ['yes', 'yes'];
+      return `<tr><th scope="row">${r[0]}</th>${cell(m[0], r[1])}${cell(m[1], r[2])}</tr>`;
+    }).join('');
+  document.getElementById('cmp-pur').innerHTML = C.pur.map((t) => `<li>${t}</li>`).join('');
+  document.getElementById('cmp-fig').innerHTML = C.fig.map((t) => `<li>${t}</li>`).join('');
 }
 
-function applyLang(next) {
-  lang = next;
-  D = DEMO[lang];
-  document.documentElement.lang = lang;
+function applyLang() {
   const swap = (sel, get, set) => document.querySelectorAll(sel).forEach((n) => {
     const key = n.getAttribute(sel.slice(1, -1));
     if (n.dataset.trOrig === undefined) n.dataset.trOrig = get(n);
-    set(n, lang === 'en' && EN[key] !== undefined ? EN[key] : n.dataset.trOrig);
+    set(n, lang !== 'tr' && LSTR[key] !== undefined ? LSTR[key] : n.dataset.trOrig);
   });
   swap('[data-i18n]', (n) => n.innerHTML, (n, v) => { n.innerHTML = v; });
   swap('[data-i18n-aria]', (n) => n.getAttribute('aria-label'), (n, v) => n.setAttribute('aria-label', v));
   swap('[data-i18n-content]', (n) => n.getAttribute('content'), (n, v) => n.setAttribute('content', v));
-  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   renderCompare();
   document.querySelectorAll('#room .task').forEach((t, i) => { t.textContent = D.roomTasks[i % D.roomTasks.length]; });
 }
-document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.lang === lang) return;
-  applyLang(b.dataset.lang);
-  try { localStorage.setItem('purjam-lang', lang); } catch (_) {}
-  const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
-  abortAll(); // the demo restarts in the new language
-}));
+
+if (window.mountLangPicker) {
+  const host = document.getElementById('langPickerMount');
+  if (host) {
+    window.mountLangPicker(host, {
+      lang,
+      title: LSTR['lang.title'] || 'Dil',
+      searchPlaceholder: LSTR['lang.search'] || 'Dil ara…',
+      emptyText: LSTR['lang.empty'] || 'Sonuç yok',
+    });
+  }
+}
 
 // Positions in stage pixels for a wide and a narrow (phone) frame.
 const LAYOUTS = {
@@ -463,7 +486,7 @@ chipBtns.forEach((b, i) => b.addEventListener('click', () => {
 const room = document.getElementById('room');
 function fillRoom(animate) {
   const pool = [...NAMES].sort(() => Math.random() - .5).slice(0, 6);
-  const tasks = DEMO[lang].roomTasks;
+  const tasks = D.roomTasks;
   const html = pool.map((n, i) => `<div class="tile${i === 1 ? ' talk' : ''}" style="--c:#${FACE_BG[(i + rand(3)) % FACE_BG.length]}">
     <img class="face" data-face="${n}-${rand(9999)}" alt=""><small>${n}</small><span class="task">${tasks[i % tasks.length]}</span></div>`).join('');
   if (!animate || reduce.matches) { room.innerHTML = html; paintFaces(room); return; }
@@ -484,7 +507,7 @@ const strip = document.getElementById('marquee');
 const stripFaces = Array.from({ length: 14 }, (_, i) => `<img class="face" data-face="purjam-${i * 7 + 3}" data-bg="${FACE_BG[i % FACE_BG.length]}" alt="">`).join('');
 strip.innerHTML = stripFaces + stripFaces; // twice, so the loop is seamless
 
-applyLang(lang);
+applyLang();
 fillRoom(false);
 paintFaces();
 requestAnimationFrame(tick);
