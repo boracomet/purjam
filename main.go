@@ -150,6 +150,7 @@ func main() {
 	admin := r.Group("/api/admin", requireAdmin)
 	admin.GET("/overview", adminOverview)
 	admin.POST("/user", adminUser)
+	admin.POST("/canvas", adminCanvas)
 	admin.POST("/settings", adminSettings)
 	admin.GET("/config", adminConfig)
 	admin.POST("/config", adminConfig)

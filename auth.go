@@ -696,3 +696,27 @@ func adminSettings(c *gin.Context) {
 	}
 	c.JSON(200, gin.H{"ok": true})
 }
+
+// adminCanvas deletes any canvas (a backup is taken first); everyone on it is
+// sent to their home canvas.
+func adminCanvas(c *gin.Context) {
+	var req struct {
+		ID     string `json:"id"`
+		Delete bool   `json:"delete"`
+	}
+	if c.ShouldBindJSON(&req) != nil || !req.Delete {
+		c.JSON(400, gin.H{"error": "Geçersiz istek"})
+		return
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	cv := findCanvas(req.ID)
+	if cv == nil {
+		c.JSON(404, gin.H{"error": "Canvas bulunamadı"})
+		return
+	}
+	backupNow("del")
+	removeCanvas(cv, "")
+	scheduleSave()
+	c.JSON(200, gin.H{"ok": true})
+}

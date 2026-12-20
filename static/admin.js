@@ -72,7 +72,7 @@ function usersHTML() {
 function canvasesHTML() {
   return `<div class="tblWrap"><table class="tbl">
     <thead><tr><th>Canvas</th><th>Sahibi</th><th>Kart</th><th>Şu an içeride</th><th>Şifre</th><th>Oluşturuldu</th><th></th></tr></thead>
-    <tbody>${data.canvases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td><a class="link" href="/#c=${esc(c.id)}">Aç</a></td></tr>`).join('')}</tbody>
+    <tbody>${data.canvases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td class="acts2"><a class="link" href="/#c=${esc(c.id)}">Aç</a> <button class="link danger" data-cvdel="${esc(c.id)}" data-name="${esc(c.name)}">Sil</button></td></tr>`).join('')}</tbody>
   </table></div>`;
 }
 
@@ -139,6 +139,10 @@ $('#body').addEventListener('click', async e => {
   const del = e.target.closest('[data-del]');
   if (del && confirm(`${del.dataset.name} hesabı silinsin mi? Bu geri alınamaz; canvaslardaki kartları kalır.`)) {
     try { await post('/api/admin/user', { id: del.dataset.del, delete: true }); toast('Hesap silindi'); load(); } catch (x) { toast(x.message); }
+  }
+  const cvdel = e.target.closest('[data-cvdel]');
+  if (cvdel && confirm(`"${cvdel.dataset.name}" canvası silinsin mi? İçindeki tüm kartlar gider; silmeden önce bir yedek alınır.`)) {
+    try { await post('/api/admin/canvas', { id: cvdel.dataset.cvdel, delete: true }); toast('Canvas silindi'); load(); } catch (x) { toast(x.message); }
   }
   const id = e.target.id, v = s => $('#' + s).value.trim();
   try {

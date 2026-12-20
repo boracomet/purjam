@@ -306,3 +306,4 @@ Object.assign(EN, {
   "Setup token'ı yaz": 'Enter the setup token', 'İlk kurulum için geçerli setup token gerekiyor': 'A valid setup token is needed for the first setup',
   'Önce /setup sayfasında admin hesabını oluştur': 'First create the admin account on the /setup page',
 });
+Object.assign(EN, { 'Canvas silindi': 'Canvas deleted', 'Canvas bulunamadı': 'Canvas not found' });

@@ -95,9 +95,8 @@ func loadData(dir string) {
 	if components == nil {
 		components = seedComponents()
 	}
-	if len(canvases) == 0 {
-		canvases = []*Canvas{{ID: randomID(), Name: "Ana pano", Time: nowMs(), Board: initialBoard()}}
-	}
+	// A fresh server starts with only the example canvases (seedDemosOnce);
+	// an account with no canvas gets one when it first opens the app.
 }
 
 // scheduleSave is called with mu held.
