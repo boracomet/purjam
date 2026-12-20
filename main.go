@@ -14,6 +14,9 @@ import (
 //go:embed static
 var staticFS embed.FS
 
+// version is set at release time: -ldflags "-X main.version=0.1.0".
+var version = "dev"
+
 func env(key, def string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
@@ -162,7 +165,7 @@ func main() {
 	in.GET("/api/gifs/library", gifLibrary)
 	in.POST("/api/gifs/use", useGif)
 
-	log.Printf("PurJam: http://localhost%s", addr)
+	log.Printf("PurJam %s: http://localhost%s", version, addr)
 	if err := r.Run(addr); err != nil {
 		log.Fatal(err)
 	}

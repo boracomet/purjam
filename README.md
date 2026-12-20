@@ -67,6 +67,65 @@ What lives in the data folder (`data/`):
 | `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
 | `secret.key` | Key that signs canvas tokens and sessions |
 
+## Install in a minute
+
+Download the archive for your system from
+[Releases](https://github.com/boracomet/purjam/releases), unpack it and run:
+
+```bash
+./purjam                 # macOS / Linux  (Windows: purjam.exe)
+```
+
+Open http://localhost:8080 and create the first account (it becomes the
+admin). Everything (database, uploads, backups) is kept in a `data` folder
+next to where you start it. Set `ADDR=:3000` for another port, or see
+`.env.example` for every setting. On macOS, if Gatekeeper blocks the
+unsigned binary: `xattr -d com.apple.quarantine purjam`.
+
+## Why Go, and why one binary
+
+- **One file to run.** The server, the whole interface (HTML, JS, CSS,
+  icons, music loops) and the SQLite database engine are compiled into a
+  single executable with `go:embed` and pure-Go SQLite. No Node, no
+  Python, no runtime, no `npm install`, no separate database to set up.
+  Copy it to a server and start it; upgrading is replacing one file.
+- **Realtime is cheap.** Every person on a canvas holds a WebSocket and
+  every pointer move fans out to everyone else. Go's goroutines handle that
+  with one lightweight thread per connection and tiny memory, so a small
+  VPS serves many teams.
+- **Cross-compiles everywhere.** The same code builds for macOS, Linux and
+  Windows on Intel and ARM without CGO, so the release ships five binaries
+  from one command.
+- **Grows when needed.** The same binary switches to Postgres
+  (`DATABASE_URL`) and to an S3/R2 bucket (`S3_BUCKET`) by environment
+  variables, without a rebuild.
+
+## Benchmark
+
+Measured on an Apple M2 Pro (12 cores) with the release build
+(`-trimpath -ldflags="-s -w"`), fresh data folder, SQLite, December 2026.
+The load test opens WebSocket clients on one canvas; each moves its
+pointer 10 times a second and now and then adds a note, and the server
+sends every move to everyone else on the canvas.
+
+| Scenario | Memory (RSS) | CPU | Messages |
+|---|---|---|---|
+| Idle, just started | **22 MB** | ~0 % | — |
+| 10 people on one canvas | ~43 MB peak* | **2.6 %** of one core | 100 in / ~940 out per s |
+| 50 people on one canvas | **41 MB** peak | ~65 % of one core | 500 in / ~25,000 out per s |
+
+\* measured right after the 50-person run; Go keeps freed memory for a while.
+
+| Disk | Size |
+|---|---|
+| Binary (with the whole interface and music loops) | **41 MB** |
+| Docker image (Alpine + binary) | ~50–55 MB |
+| Empty data folder after first start | 0.2 MB |
+| After the load test (≈300 cards, backups) | 4.6 MB |
+
+So 512 MB RAM and a single vCPU are plenty for small teams; uploads and
+backups are what grow the disk over time (put them in S3/R2 if the disk is small).
+
 ## Docker and hosting
 
 The image is a single static Go binary (SQLite is pure Go, no CGO). Data
