@@ -1,5 +1,5 @@
 'use strict';
-// English for the app's interface. Keys are the Turkish text exactly as it
+// English (UK) (en_GB) translations for PurJam.
 // appears on screen (trimmed); i18n.js swaps it when the language is English.
 EN = {
   // ---- general ----
@@ -320,3 +320,6 @@ Object.assign(EN, {
   'Çok fazla istek: biraz bekleyip yeniden dene': 'Too many requests: wait a moment and try again',
 });
 Object.assign(EN, { 'Yardım ve hesap': 'Help and account', 'Hesap ayarları': 'Account settings', 'Davet bağlantısı oluştur': 'Create invite link', 'GitHub ve sürüm notları': 'GitHub and release notes', 'Davet bağlantısı kopyalandı · 7 gün geçerli': 'Invite link copied · valid for 7 days' });
+
+Object.assign(EN, { 'Dil ara…': 'Search languages…', 'Dil seç': 'Choose language' });
+Object.assign(EN, { 'Destek: support@purjam.com': 'Support: support@purjam.com' });

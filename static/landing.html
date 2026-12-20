@@ -28,6 +28,10 @@
   <link rel="preconnect" href="https://api.dicebear.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/static/landing.css">
+  <link rel="stylesheet" href="/static/langpicker.css">
+  <script src="/static/langs.js"></script>
+  <script>(function(){var q=new URLSearchParams(location.search).get('lang');var l=detectLang(q);document.documentElement.lang=langToHtmlTag(l);document.documentElement.dir=langMeta(l).dir||'ltr';})();</script>
+  <script src="/static/langpicker.js"></script>
 </head>
 <body>
   <header class="top">
@@ -47,10 +51,7 @@
         <svg class="ghMark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span class="ghStars" id="ghStars" hidden><i class="ghSep"></i><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M8 1.6l1.95 3.95 4.36.63-3.15 3.08.74 4.34L8 11.55l-3.9 2.05.74-4.34L1.69 6.18l4.36-.63z"/></svg><b></b></span>
       </a>
-      <div class="lang" role="group" aria-label="Dil / Language">
-        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
+      <div class="lpWrap" id="langPickerMount"></div>
       <a class="navLogin" href="/login" data-i18n="nav.login">Giriş yap</a>
       <a class="btn btn-small" href="/try" data-i18n="cta.start">Hemen başla</a>
     </div>
@@ -303,7 +304,9 @@
     <div class="foot-in">
       <span class="foot-brand"><img src="/static/purjam-logo.svg" alt="" width="15" height="22"> PurJam</span>
       <span data-i18n="foot.tag">DEHB'li beyinler için sakin bir tuval.</span>
-      <span class="credit"><span data-i18n="foot.faces">Yüzler:</span> <a href="https://www.dicebear.com" rel="noopener">DiceBear</a> · Notionists (CC0)</span>
+      <span data-i18n="foot.free">PurJam ücretsiz bir projedir.</span>
+      <span data-i18n="foot.support">Herhangi bir konuda destek için <a href="mailto:support@purjam.com">support@purjam.com</a> adresine yaz.</span>
+      <span class="credit"><a href="https://www.dicebear.com" rel="noopener">DiceBear</a> · Notionists (CC0)</span>
     </div>
   </footer>
 

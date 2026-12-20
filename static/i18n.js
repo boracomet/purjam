@@ -1,30 +1,31 @@
 'use strict';
-/* ---------- Turkish / English ----------
-   The interface is written in Turkish. With English chosen, every piece of
-   interface text is swapped for its English as it reaches the page: text
-   nodes and the title, aria-label, placeholder and data-tip attributes, plus
-   confirm/alert/prompt. What people write (stickies, docs, names, comments)
-   is left alone. The choice is kept per browser, shared with the landing page;
-   with none made, the browser's language decides. */
+/* ---------- Internationalization (165 languages) ----------
+   The interface is written in Turkish. With any other language chosen,
+   i18n.js synchronously loads /static/i18n/<code>.js and swaps interface text
+   as it reaches the page: text nodes and the title, aria-label, placeholder
+   and data-tip attributes, plus confirm/alert/prompt. What people write
+   (stickies, docs, names, comments) is left alone. The choice is kept per
+   browser in localStorage 'purjam-lang', shared with the landing page; with
+   none made, the browser's navigator.languages decides (falling back to en). */
 
-const LANGS = ['tr', 'en'];
-const LANG = (() => {
-  try { const s = localStorage.getItem('purjam-lang'); if (LANGS.includes(s)) return s; } catch (_) {}
-  return (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
-})();
-const LOCALE = LANG === 'en' ? 'en-US' : 'tr-TR';
-document.documentElement.lang = LANG;
+const LANG = detectLang();
+const LANG_META = langMeta(LANG);
+const LOCALE = langToLocale(LANG);
+document.documentElement.lang = langToHtmlTag(LANG);
+document.documentElement.dir = LANG_META.dir || 'ltr';
+
 let EN = {}, EN_RX = [];
 
-function setLang(l) {
-  if (!LANGS.includes(l) || l === LANG) return;
-  try { localStorage.setItem('purjam-lang', l); } catch (_) {}
-  location.reload();
+// Load only the chosen language's dictionary synchronously before first render.
+if (LANG !== 'tr') {
+  const selfScript = document.currentScript || document.querySelector('script[src*="/static/i18n.js"]');
+  const qs = selfScript && selfScript.src.includes('?') ? '?' + selfScript.src.split('?')[1] : '';
+  document.write('<script src="/static/i18n/' + encodeURIComponent(LANG) + '.js' + qs + '"><\/script>');
 }
 
-// tr: the English for a piece of interface text, or the text unchanged.
+// tr: the active language's translation for a piece of interface text, or unchanged.
 function tr(s) {
-  if (LANG !== 'en' || typeof s !== 'string') return s;
+  if (LANG === 'tr' || typeof s !== 'string') return s;
   const t = s.trim();
   if (!t) return s;
   let out = look(t);
@@ -41,9 +42,9 @@ function look(t) {
   return undefined;
 }
 
-if (LANG === 'en') {
-  // Where people's own words live: never translated.
-  const USER = '.noteContent, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, textarea, input, [contenteditable], script, style, code, kbd';
+if (LANG !== 'tr') {
+  // Where people's own words (and language picker names) live: never translated.
+  const USER = '.noteContent, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, .lpList, textarea, input, [contenteditable], script, style, code, kbd';
   const ATTRS = ['title', 'aria-label', 'placeholder', 'data-tip'];
   const doText = n => {
     const p = n.parentElement;

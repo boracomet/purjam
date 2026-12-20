@@ -29,10 +29,7 @@ const MENU = () => [
     ['Plak çalar', '', () => { $('#timerChip').click(); }],
     ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
   ]],
-  ['Dil', [
-    ['Türkçe', LANG === 'tr' ? '✓' : '', () => setLang('tr')],
-    ['English', LANG === 'en' ? '✓' : '', () => setLang('en')],
-  ]],
+  ['', [['Dil', (typeof langMeta === 'function' ? langMeta(LANG).native : ''), () => openLangPicker($('#appMenuBtn'))]]],
   ['Dışa aktar', [
     ['PNG olarak indir', '', () => exportPNG()],
     ['PDF olarak kaydet', '', () => exportPNG(true)],
@@ -45,6 +42,7 @@ const MENU = () => [
     ['Kısayollar', '?', () => $('#helpBtn').click()],
     ['Ses ayarları', '', () => openVoicePanel()],
     ['GitHub ve sürüm notları', '', () => window.open('https://github.com/boracomet/purjam', '_blank', 'noopener')],
+    ['Destek: support@purjam.com', '', () => { location.href = 'mailto:support@purjam.com'; }],
     ...(S.user ? [
       '-',
       ['Davet bağlantısı oluştur', '', () => quickInvite()],
@@ -64,7 +62,7 @@ function toggleAppMenu(open = $('#appMenu').hidden) {
   if (!open) return;
   // FigJam's main menu: dark, groups open a submenu on hover, items light up blue
   let n = 0;
-  const item = it => { const i = n++; if (it === '-') return '<div class="amSep"></div>'; const [label, key] = it; return `<button role="menuitem" data-am="${i}"><span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`; };
+  const item = it => { const i = n++; if (it === '-') return '<div class="amSep"></div>'; const [label, key] = it; return `<button role="menuitem" data-am="${i}"><span>${esc(label)}</span>${key ? `<kbd>${esc(key)}</kbd>` : ''}</button>`; };
   m.innerHTML = MENU().map(([group, items]) => group
     ? `<div class="amSub"><button role="menuitem" aria-haspopup="true" class="amHead"><span>${esc(group)}</span><svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg></button><div class="amPanel" role="menu">${items.map(item).join('')}</div></div>`
     : items.length ? `<div class="amSep"></div>${items.map(item).join('')}` : '').join('');
