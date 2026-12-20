@@ -807,7 +807,7 @@ $('#side').addEventListener('click', e => {
   const t = e.target.closest('[data-stab]'); if (t) { S.side = t.dataset.stab; localStorage.side = S.side; renderSide(); return; }
   const s = e.target.closest('[data-s]')?.dataset.s;
   if (s === 'new') { newCanvas(); return; }
-  if (s === 'menu') { canvasMenu(); return; }
+  if (s === 'menu') { const b = e.target.closest('[data-s]'); if ($('#tlMenu').hidden || $('#tlMenu').dataset.for !== 'canvas') canvasMenu(b); else $('#tlMenu').hidden = true; return; }
   if (s === 'mk') { makeComponent(card(S.sel)); return; }
   const go = e.target.closest('[data-go]'); if (go) { switchCanvas(go.dataset.go); return; }
   const l = e.target.closest('[data-l]'), row = e.target.closest('[data-layer]');
@@ -840,28 +840,27 @@ $('#side').addEventListener('drop', e => {
 $('#side').addEventListener('dragend', () => { dragLayer = null; $$('#side .dragOver').forEach(x => x.classList.remove('dragOver')); });
 
 function newCanvas() { askText('Yeni canvas', '', v => send({ type: 'canvasCreate', name: v }), 'Örn. Bu hafta, Ev işleri, Proje X'); }
-function canvasMenu() {
+// As FigJam: a dark menu next to the "…" button, not a dialog. What it offers
+// follows the role: only the owner can lock or delete; others can leave.
+function canvasMenu(anchor) {
   const c = current(); if (!c) return;
-  modal(`<h2>${esc(c.name)}</h2><p>Canvas ayarları</p>
-    <div style="display:grid;gap:4px">
-      <button data-act="rename" style="text-align:left">✎ Yeniden adlandır</button>
-      <button data-act="lock" style="text-align:left">🔒 ${c.locked ? 'Şifreyi değiştir ya da kaldır' : 'Şifre koy'}</button>
-      <button data-act="link" style="text-align:left">🔗 Bağlantıyı kopyala</button>
-      <button data-act="history" style="text-align:left">🕘 Geçmiş: önceki haline dön</button>
-      <button data-act="png" style="text-align:left">🖼 PNG olarak indir</button>
-      <button data-act="pdf" style="text-align:left">📄 PDF olarak kaydet</button>
-      <button data-act="md" style="text-align:left">📋 Görevleri Markdown olarak kopyala</button>
-      <button data-act="delete" style="text-align:left;color:#d93f3f" ${S.canvases.length < 2 ? 'disabled' : ''}>🗑 Canvası sil</button>
-    </div>`, act => {
-    if (act === 'rename') renameCanvas();
-    if (act === 'lock') lockCanvas();
-    if (act === 'link') { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); }
-    if (act === 'history') historyModal();
-    if (act === 'png') exportPNG();
-    if (act === 'pdf') exportPNG(true);
-    if (act === 'md') copyMarkdown();
-    if (act === 'delete') confirmBox(`“${c.name}” silinsin mi?`, `${c.cards} öğe kalıcı olarak silinir. Bu geri alınamaz.`, 'Kalıcı olarak sil', () => send({ type: 'canvasDelete', id: S.canvas }));
-  });
+  anchor = anchor || $('#side [data-s="menu"]') || $('#tlNameMenu') || $('#canvasTitle');
+  const owner = S.role === 'owner' || !S.role, edit = typeof canEditHere !== 'function' || canEditHere();
+  tlMenu(anchor, [
+    { label: 'Bağlantıyı kopyala', run: () => { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); } },
+    '-',
+    edit && { label: 'Yeniden adlandır', run: () => renameCanvas() },
+    owner && { label: c.locked ? 'Şifreyi değiştir ya da kaldır' : 'Şifre koy', run: () => lockCanvas() },
+    edit && { label: 'Geçmiş: önceki haline dön', run: () => historyModal() },
+    '-',
+    { label: 'PNG olarak indir', run: () => exportPNG() },
+    { label: 'PDF olarak kaydet', run: () => exportPNG(true) },
+    { label: 'Görevleri Markdown olarak kopyala', run: () => copyMarkdown() },
+    '-',
+    owner
+      ? { label: 'Canvası sil', danger: true, run: () => confirmBox(`“${c.name}” silinsin mi?`, `${c.cards} öğe kalıcı olarak silinir. Bu geri alınamaz.`, 'Kalıcı olarak sil', () => send({ type: 'canvasDelete', id: S.canvas })) }
+      : { label: 'Listemden çıkar', danger: true, run: () => confirmBox(`“${c.name}” listenden çıkarılsın mı?`, 'Canvas silinmez; bağlantıyla yeniden açabilirsin.', 'Çıkar', () => send({ type: 'canvasLeave' })) },
+  ].filter(Boolean));
 }
 // As FigJam: the name turns into a field right where it is; Enter or a click away saves, Esc cancels.
 function renameCanvas() {

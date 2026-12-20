@@ -80,14 +80,19 @@ function addPage() {
 /* ---------- small dark menus, like FigJam's ---------- */
 function tlMenu(anchor, items) {
   const m = $('#tlMenu');
+  items = items.filter((it, i, a) => it !== '-' || (i > 0 && i < a.length - 1 && a[i - 1] !== '-'));
+  m.dataset.for = anchor?.dataset?.s === 'menu' ? 'canvas' : '';
   m.innerHTML = items.map((it, i) => it === '-' ? '<i class="tlSep2"></i>'
     : `<button data-i="${i}" role="menuitem"${it.off ? ' disabled' : ''}${it.danger ? ' class="danger"' : ''}>${esc(it.label)}</button>`).join('');
   const r = anchor.getBoundingClientRect();
   m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round(r.bottom + 6) + 'px';
   m.hidden = false;
+  const mr = m.getBoundingClientRect(); // keep it on screen
+  if (mr.right > innerWidth - 8) m.style.left = Math.max(8, innerWidth - 8 - mr.width) + 'px';
+  if (mr.bottom > innerHeight - 8) m.style.top = Math.max(8, r.top - 6 - mr.height) + 'px';
   m.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; m.hidden = true; items[+b.dataset.i].run(); };
 }
-addEventListener('pointerdown', e => { if (!$('#tlMenu').hidden && !e.target.closest('#tlMenu, [data-pgm], #tlNameMenu')) $('#tlMenu').hidden = true; }, true);
+addEventListener('pointerdown', e => { if (!$('#tlMenu').hidden && !e.target.closest('#tlMenu, [data-pgm], #tlNameMenu, #side [data-s="menu"]')) $('#tlMenu').hidden = true; }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tlMenu').hidden) { e.stopImmediatePropagation(); $('#tlMenu').hidden = true; } }, true);
 
 function pageMenu(id, anchor) {
@@ -119,7 +124,7 @@ $('#tlNameMenu').onclick = e => {
     { label: 'Bağlantıyı kopyala', run: () => { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); } },
     { label: 'Tüm canvaslar', run: () => { tlSetOpen(false); openSide('canvases'); } },
     '-',
-    { label: 'Canvas ayarları…', run: () => canvasMenu() },
+    { label: 'Canvas ayarları…', run: () => setTimeout(() => canvasMenu($('#tlNameMenu'))) },
   ]);
 };
 $('#tlBody').addEventListener('click', e => {

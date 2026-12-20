@@ -112,27 +112,6 @@ function startViewerPan(e) {
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 }
 
-/* --- the canvas menu: owner things only for the owner --- */
-const _canvasMenuAcc = canvasMenu;
-canvasMenu = function () {
-  _canvasMenuAcc();
-  const c = current(); if (!c) return;
-  const box = $('#modalBox');
-  if (S.role !== 'owner') {
-    box.querySelector('[data-act="lock"]')?.remove();
-    const del = box.querySelector('[data-act="delete"]');
-    if (del) { del.disabled = false; del.dataset.act = 'leave'; del.textContent = '↩ Listemden çıkar'; }
-    if (!canEditHere()) box.querySelector('[data-act="history"]')?.remove();
-  } else box.querySelector('[data-act="delete"]')?.removeAttribute('disabled');
-  if (!canEditHere()) box.querySelector('[data-act="rename"]')?.remove();
-  const p = box.querySelector('p');
-  if (p && c.owner && S.role !== 'owner') p.textContent = `${c.owner} adlı kişinin canvası · ${ROLE_TXT[S.role]}`;
-  const cb = modalCb;
-  modalCb = act => {
-    if (act === 'leave') { confirmBox(`“${c.name}” listenden çıkarılsın mı?`, 'Canvas silinmez; bağlantıyla yeniden açabilirsin.', 'Çıkar', () => send({ type: 'canvasLeave' })); return; }
-    return cb?.(act);
-  };
-};
 const _renameCanvasAcc = renameCanvas;
 renameCanvas = function () { if (canEditHere()) _renameCanvasAcc(); };
 const _newCanvasAcc = newCanvas;

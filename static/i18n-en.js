@@ -307,3 +307,4 @@ Object.assign(EN, {
   'Önce /setup sayfasında admin hesabını oluştur': 'First create the admin account on the /setup page',
 });
 Object.assign(EN, { 'Canvas silindi': 'Canvas deleted', 'Canvas bulunamadı': 'Canvas not found' });
+Object.assign(EN, { 'Canvası sil': 'Delete canvas' });
