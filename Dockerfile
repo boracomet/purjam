@@ -7,7 +7,8 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/purjam .
+ARG VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/purjam .
 
 FROM alpine:3.21
 # ca-certificates: Google sign-in, S3/R2, SMTP and GIF search over TLS; tzdata: local times in logs

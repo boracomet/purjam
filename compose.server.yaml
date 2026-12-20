@@ -1,0 +1,20 @@
+# PurJam on the BAT server (stack "purjam", deployed by the panel from this
+# repo). Traefik (host network, public 80/443) reaches it on 127.0.0.1:8082;
+# the route is /etc/traefik/dynamic/purjam.yml. Secrets (Google, SMTP, S3,
+# SETUP_TOKEN) go in the stack folder's .env, which is not in the repo.
+services:
+  purjam:
+    build: .
+    image: purjam:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-https://purjam.com}
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - purjam-data:/data
+volumes:
+  purjam-data:
