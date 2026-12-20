@@ -1997,3 +1997,7 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .pinPeek .pkHead, .pinPeek .pkHead time, .pinPeek .pkText, .pinPeek .pkMore { font-size: 11px; }
 .pinPeek .pkAv { font-size: 13px; font-weight: 400; }
 .card.pinCard .pinBubble i, .pinCompose .pinBubble i { font-size: 13px; font-weight: 400; }
+
+/* Trial bar: never cut the warning; wrap to a second line when it does not fit */
+.trialBar { height: auto; min-height: 44px; padding: 6px 6px 6px 14px; max-width: min(680px, calc(100vw - 24px)); }
+.trialBar .tbTxt { white-space: normal; overflow: visible; text-overflow: clip; line-height: 17px; text-wrap: pretty; }
