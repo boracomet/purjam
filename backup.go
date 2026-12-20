@@ -150,12 +150,19 @@ func restoreCanvas(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
+	uid := userID(c)
+	mu.Lock()
+	ok := canvasFor(c, req.Token, uid, true) != nil
+	mu.Unlock()
+	if !ok { // decide access before touching the backups
+		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
+		return
+	}
 	s, err := readBackup(req.At)
 	if err != nil {
 		c.JSON(404, gin.H{"error": "Yedek bulunamadı"})
 		return
 	}
-	uid := userID(c)
 	mu.Lock()
 	defer mu.Unlock()
 	cv := canvasFor(c, req.Token, uid, true)

@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -46,6 +47,21 @@ func main() {
 	r := gin.New()
 	r.MaxMultipartMemory = 8 << 20
 	r.Use(gin.Recovery())
+	// Baseline headers: no MIME sniffing, no full URLs (canvas IDs, invite codes)
+	// leaking in Referer, and no framing of the app by other sites (clickjacking).
+	// Published pages (/p/…) may be embedded.
+	r.Use(func(c *gin.Context) {
+		h := c.Writer.Header()
+		h.Set("X-Content-Type-Options", "nosniff")
+		h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		if !strings.HasPrefix(c.Request.URL.Path, "/p/") && !strings.HasPrefix(c.Request.URL.Path, "/api/p/") {
+			h.Set("X-Frame-Options", "DENY")
+		}
+		// JSON bodies stay small; multipart uploads set their own larger limits.
+		if c.Request.Method == http.MethodPost && strings.HasPrefix(c.ContentType(), "application/json") {
+			c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 1<<20)
+		}
+	})
 
 	static, _ := fs.Sub(staticFS, "static")
 	index, err := fs.ReadFile(static, "index.html")

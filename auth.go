@@ -36,6 +36,7 @@ type User struct {
 	Disabled bool   `json:"disabled,omitempty"`
 	Time     int64  `json:"time"`
 	Seen     int64  `json:"seen,omitempty"`
+	Epoch    int    `json:"epoch,omitempty"` // bumped to sign out every browser (password change, disable)
 }
 
 type Invite struct {
@@ -59,6 +60,12 @@ var (
 )
 
 const sessionCookie = "acs"
+
+// dummyHash is compared against when a login names no account (timing).
+var dummyHash = func() string {
+	h, _ := bcrypt.GenerateFromPassword([]byte("purjam-no-such-account"), bcrypt.DefaultCost)
+	return string(h)
+}()
 
 func loadAccounts() {
 	if raw, ok := readStore("accounts", "accounts.json"); ok {
@@ -84,7 +91,8 @@ func ensureAdmin() bool {
 	for _, e := range strings.Split(os.Getenv("ADMIN_EMAILS"), ",") {
 		e = strings.TrimSpace(e)
 		for _, u := range accounts.Users {
-			if e != "" && strings.EqualFold(u.Email, e) && !u.Admin {
+			// only an address Google vouched for: password sign-up never proves an e-mail
+			if e != "" && u.Google != "" && strings.EqualFold(u.Email, e) && !u.Admin {
 				u.Admin, changed = true, true
 			}
 		}
@@ -213,7 +221,7 @@ func setSession(c *gin.Context, u *User) {
 	exp := time.Now().Add(30 * 24 * time.Hour).Unix()
 	v := u.ID + "." + strconv.FormatInt(exp, 10)
 	c.SetSameSite(http.SameSiteLaxMode)
-	c.SetCookie(sessionCookie, v+"."+sign(v), 30*24*3600, "/", "", c.Request.TLS != nil, true)
+	c.SetCookie(sessionCookie, v+"."+sign(v+"."+strconv.Itoa(u.Epoch)), 30*24*3600, "/", "", httpsReq(c), true)
 }
 
 // currentUser reads the signed session cookie.
@@ -223,7 +231,7 @@ func currentUser(c *gin.Context) *User {
 		return nil
 	}
 	parts := strings.Split(v, ".")
-	if len(parts) != 3 || !hmac.Equal([]byte(sign(parts[0]+"."+parts[1])), []byte(parts[2])) {
+	if len(parts) != 3 {
 		return nil
 	}
 	if exp, _ := strconv.ParseInt(parts[1], 10, 64); exp < time.Now().Unix() {
@@ -232,7 +240,7 @@ func currentUser(c *gin.Context) *User {
 	authMu.Lock()
 	defer authMu.Unlock()
 	for _, u := range accounts.Users {
-		if u.ID == parts[0] && !u.Disabled {
+		if u.ID == parts[0] && !u.Disabled && hmac.Equal([]byte(sign(parts[0]+"."+parts[1]+"."+strconv.Itoa(u.Epoch))), []byte(parts[2])) {
 			if now := nowMs(); now-u.Seen > 5*60*1000 {
 				u.Seen = now
 				saveAccounts()
@@ -285,6 +293,9 @@ func inviteGrant(iv *Invite, uid string) gin.H {
 	mu.Lock()
 	defer mu.Unlock()
 	if cv := findCanvas(iv.Canvas); cv != nil {
+		if r := roleOf(cv, iv.ByID); iv.ByID != "" && !canEditRole(r) {
+			return gin.H{} // the inviter lost their rights since: the invite is void
+		}
 		if !isGuest(uid) && cv.Owner != uid {
 			if cv.Members == nil {
 				cv.Members = map[string]string{}
@@ -320,8 +331,8 @@ func register(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Ad 2–32 karakter olmalı"})
 		return
 	}
-	if len(req.Password) < 6 || len(req.Password) > 200 {
-		c.JSON(400, gin.H{"error": "Şifre en az 6 karakter olmalı"})
+	if len(req.Password) < 6 || len(req.Password) > 72 { // bcrypt reads only 72 bytes
+		c.JSON(400, gin.H{"error": "Şifre 6–72 karakter olmalı"})
 		return
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
@@ -379,17 +390,22 @@ func login(c *gin.Context) {
 		hash = u.PassHash
 	}
 	authMu.Unlock()
-	if u != nil && u.Disabled {
-		c.JSON(403, gin.H{"error": "Bu hesap kapatılmış"})
-		return
-	}
 	if u != nil && hash == "" && u.Google != "" {
 		c.JSON(403, gin.H{"error": "Bu hesap Google ile açıldı: Google ile devam et"})
 		return
 	}
-	if u == nil || bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password)) != nil {
+	// Always pay for one bcrypt, so an unknown name answers as slowly as a wrong password.
+	check := hash
+	if u == nil || check == "" {
+		check = dummyHash
+	}
+	if bcrypt.CompareHashAndPassword([]byte(check), []byte(req.Password)) != nil || u == nil || hash == "" {
 		time.Sleep(400 * time.Millisecond)
 		c.JSON(403, gin.H{"error": "E-posta, ad ya da şifre yanlış"})
+		return
+	}
+	if u.Disabled { // told only to someone who knows the password
+		c.JSON(403, gin.H{"error": "Bu hesap kapatılmış"})
 		return
 	}
 	setSession(c, u)
@@ -399,7 +415,7 @@ func login(c *gin.Context) {
 
 func logout(c *gin.Context) {
 	c.SetSameSite(http.SameSiteLaxMode)
-	c.SetCookie(sessionCookie, "", -1, "/", "", c.Request.TLS != nil, true)
+	c.SetCookie(sessionCookie, "", -1, "/", "", httpsReq(c), true)
 	c.JSON(200, gin.H{"ok": true})
 }
 
@@ -416,7 +432,8 @@ func makeInvite(c *gin.Context) {
 	if req.Canvas != "" {
 		mu.Lock()
 		cv := findCanvas(req.Canvas)
-		ok := cv != nil && canEnter(cv, req.Token, u.ID)
+		// Viewers may not bring others in (a canvas closed to links stays closed).
+		ok := cv != nil && canEdit(cv, req.Token, u.ID)
 		// Only the owner may hand out edit rights.
 		if ok && role == roleEdit && roleOf(cv, u.ID) != roleOwner {
 			role = roleView
@@ -426,9 +443,12 @@ func makeInvite(c *gin.Context) {
 		}
 		mu.Unlock()
 		if !ok {
-			c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
+			c.JSON(403, gin.H{"error": "Bu canvasa davet için düzenleme yetkin olmalı"})
 			return
 		}
+	} else if !u.Admin {
+		c.JSON(403, gin.H{"error": "Siteye davet yalnızca adminler içindir"})
+		return
 	}
 	email, okMail := cleanEmail(req.Email)
 	if !okMail {
@@ -628,6 +648,7 @@ func adminUser(c *gin.Context) {
 			}
 			if req.Disabled != nil {
 				u.Disabled = *req.Disabled
+				u.Epoch++ // its open sessions end
 			}
 		}
 		saveAccounts()

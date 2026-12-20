@@ -294,3 +294,8 @@ EN_RX.push(
   [/^“(.+)” silinsin mi\? İçindeki (\d+) kart da silinir\.$/, 'Delete “$1”? Its $2 cards go with it.'], [/^“(.+)” canvasının şifresi kaldırılsın mı\?$/, 'Remove the password from “$1”?'],
   [/^“(.+)” listenden çıkarılsın mı\? Tekrar girmek için yeni bir davet gerekebilir\.$/, 'Remove “$1” from your list? You may need a new invite to get back in.'],
 );
+Object.assign(EN, {
+  'Şifre 6–72 karakter olmalı': 'Password must be 6–72 characters', 'Yeni şifre 6–72 karakter olmalı': 'The new password must be 6–72 characters',
+  'Bu canvasa davet için düzenleme yetkin olmalı': 'You need edit access to invite people to this canvas', 'Siteye davet yalnızca adminler içindir': 'Only admins can invite people to the site',
+  'Bu e-postayla şifreli bir hesap var: önce e-posta ve şifrenle giriş yap': 'An account with a password uses this email: sign in with your email and password first',
+});

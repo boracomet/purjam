@@ -50,7 +50,7 @@ func ensureGuest(c *gin.Context) string {
 	}
 	id := randomID()
 	c.SetSameSite(http.SameSiteLaxMode)
-	c.SetCookie(guestCookie, id+"."+signGuest(id), 30*24*3600, "/", "", c.Request.TLS != nil, true)
+	c.SetCookie(guestCookie, id+"."+signGuest(id), 30*24*3600, "/", "", httpsReq(c), true)
 	return "g:" + id
 }
 
@@ -111,7 +111,7 @@ func adoptGuest(c *gin.Context, uid string) {
 		broadcastList()
 	}
 	mu.Unlock()
-	c.SetCookie(guestCookie, "", -1, "/", "", c.Request.TLS != nil, true)
+	c.SetCookie(guestCookie, "", -1, "/", "", httpsReq(c), true)
 }
 
 // sweepTrials keeps a trial canvas while its guest has it open and deletes it

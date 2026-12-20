@@ -40,7 +40,7 @@ function render() {
   if (tab === 'canvases') { const i = $('#q'); if (i && filter) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
 }
 
-const field = (id, label, val, opts = {}) => `<label class="fld"><span>${label}</span><input id="${id}" type="${opts.type || 'text'}" value="${esc(val ?? '')}" placeholder="${esc(opts.ph || '')}" autocomplete="${opts.ac || 'off'}" spellcheck="false" ${opts.max ? `maxlength="${opts.max}"` : ''}></label>`;
+const field = (id, label, val, opts = {}) => `<label class="fld"><span>${esc(label)}</span><input id="${id}" type="${opts.type || 'text'}" value="${esc(val ?? '')}" placeholder="${esc(opts.ph || '')}" autocomplete="${opts.ac || 'off'}" spellcheck="false" ${opts.max ? `maxlength="${opts.max}"` : ''}></label>`;
 
 function profileHTML() {
   const u = data.user;

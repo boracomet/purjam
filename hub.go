@@ -6,7 +6,6 @@ import (
 	"sort"
 	"sync"
 	"time"
-	"unicode/utf8"
 
 	"github.com/coder/websocket"
 	"github.com/gin-gonic/gin"
@@ -129,7 +128,7 @@ var viewerOK = map[string]bool{
 	"join": true, "leave": true, "pointer": true, "page": true, "rtc": true,
 	"voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true,
 	"focusShare": true, "focusStop": true, "comment": true, "pin": true,
-	"vote": true, "unvote": true, "stamp": true, "canvasCreate": true,
+	"vote": true, "unvote": true, "stamp": true, "canvasCreate": true, "canvasLeave": true,
 }
 
 func publish(id, canvas string, m Command) {
@@ -220,7 +219,7 @@ func publish(id, canvas string, m Command) {
 		if !owner {
 			return
 		}
-		if utf8.RuneCountInString(m.Password) > 200 || setPassword(cv, m.Password) != nil {
+		if len(m.Password) > 72 || setPassword(cv, m.Password) != nil {
 			return
 		}
 		scheduleSave()
@@ -451,9 +450,13 @@ func unlockCanvas(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
+	uid := userID(c)
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
 	var hash string
+	if cv != nil && roleOf(cv, uid) == "" {
+		cv = nil // no password oracle for canvases this person may not enter anyway
+	}
 	if cv != nil {
 		hash = cv.PassHash
 	}

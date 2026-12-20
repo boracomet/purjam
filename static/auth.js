@@ -4,7 +4,9 @@
   const $ = s => document.querySelector(s);
   const q = new URLSearchParams(location.search);
   const signup = location.pathname === '/signup';
-  const next = (q.get('next') || '/').startsWith('/') && !(q.get('next') || '').startsWith('//') ? (q.get('next') || '/') : '/';
+  // only a path on this site: no "//host", "/\host" or control characters (browsers drop tabs and newlines)
+  const rawNext = q.get('next') || '/';
+  const next = /^\/(?![\/\\])[^\\\x00-\x1f\x7f]*$/.test(rawNext) ? rawNext : '/';
   const invite = q.get('invite') || (next.match(/invite=(\w+)/) || [])[1] || '';
   const show = (el, on = true) => { el.hidden = !on; };
   const err = m => { $('#err').textContent = m; show($('#err'), !!m); };

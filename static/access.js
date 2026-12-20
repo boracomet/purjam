@@ -43,7 +43,7 @@ function deniedToast(type) {
 }
 
 // No way in: a guest without a link that lets guests in.
-function noAccessScreen(known) {
+function noAccessScreen(known, home) {
   S.locked = 'noaccess'; S.board = null; clearCards();
   S.ws?.close();
   if (S.user && home) { // signed in, but this canvas is not open to them

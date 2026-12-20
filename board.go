@@ -178,6 +178,9 @@ var linkStyles = map[string]bool{"elbow": true, "curve": true, "arrow": true, "l
 // mu guards every canvas and its board.
 var mu sync.Mutex
 
+// maxCards caps one canvas, so a script cannot grow it without end.
+const maxCards = 5000
+
 func nowMs() int64 { return time.Now().UnixMilli() }
 
 func initialBoard() *BoardState {
@@ -331,6 +334,9 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 		peer.X, peer.Y = &x, &y
 		return false
 	case "create":
+		if len(b.Cards) >= maxCards {
+			return false
+		}
 		releaseAll()
 		title := "Yeni not"
 		if m.Tasks {
@@ -555,12 +561,15 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			return false
 		}
 		if m.Data.Title != nil {
-			c.Title = *m.Data.Title
+			c.Title = cut(*m.Data.Title, 300)
 		}
 		if m.Data.Body != nil {
-			c.Body = *m.Data.Body
+			c.Body = cut(*m.Data.Body, 20000) // the same limits as paste
 		}
 		if m.Data.Done != nil {
+			if len(m.Data.Done) > 1000 {
+				m.Data.Done = m.Data.Done[:1000]
+			}
 			c.Done = m.Data.Done
 		}
 		if m.Data.Color != nil {

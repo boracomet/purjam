@@ -42,9 +42,20 @@ func publicURL(c *gin.Context) string {
 }
 
 // safeNext keeps redirects on this site.
+// httpsReq reports a request that came over HTTPS, directly or through a
+// TLS-terminating proxy, so cookies get the Secure flag.
+func httpsReq(c *gin.Context) bool {
+	return c.Request.TLS != nil || c.GetHeader("X-Forwarded-Proto") == "https"
+}
+
 func safeNext(s string) string {
 	if s == "" || !strings.HasPrefix(s, "/") || strings.HasPrefix(s, "//") || strings.Contains(s, "\\") {
 		return "/"
+	}
+	for _, r := range s { // browsers drop tabs and newlines, so "/\t/evil.com" would become "//evil.com"
+		if r < 0x20 || r == 0x7f {
+			return "/"
+		}
 	}
 	return s
 }
@@ -61,7 +72,7 @@ func googleStart(c *gin.Context) {
 	invite := c.Query("invite")
 	v := state + "|" + url.QueryEscape(next) + "|" + url.QueryEscape(invite)
 	c.SetSameSite(http.SameSiteLaxMode)
-	c.SetCookie(googleStateCookie, v+"|"+sign("google:"+v), 600, "/auth/google", "", c.Request.TLS != nil, true)
+	c.SetCookie(googleStateCookie, v+"|"+sign("google:"+v), 600, "/auth/google", "", httpsReq(c), true)
 	q := url.Values{
 		"client_id":     {conf().GoogleID},
 		"redirect_uri":  {publicURL(c) + "/auth/google/callback"},
@@ -79,7 +90,7 @@ func googleFail(c *gin.Context, msg string) {
 
 func googleCallback(c *gin.Context) {
 	raw, err := c.Cookie(googleStateCookie)
-	c.SetCookie(googleStateCookie, "", -1, "/auth/google", "", c.Request.TLS != nil, true)
+	c.SetCookie(googleStateCookie, "", -1, "/auth/google", "", httpsReq(c), true)
 	parts := strings.Split(raw, "|")
 	if err != nil || len(parts) != 4 || !hmac.Equal([]byte(sign("google:"+strings.Join(parts[:3], "|"))), []byte(parts[3])) || parts[0] != c.Query("state") {
 		googleFail(c, "Google girişi zaman aşımına uğradı, tekrar dene")
@@ -114,6 +125,11 @@ func googleCallback(c *gin.Context) {
 	if u == nil {
 		for _, x := range accounts.Users {
 			if x.Email != "" && strings.EqualFold(x.Email, email) {
+				if x.PassHash != "" { // that address was never proven on this account: no silent takeover
+					authMu.Unlock()
+					googleFail(c, "Bu e-postayla şifreli bir hesap var: önce e-posta ve şifrenle giriş yap")
+					return
+				}
 				u = x
 				u.Google = info.Sub
 			}

@@ -148,18 +148,22 @@ func accountProfile(c *gin.Context) {
 		return
 	}
 	authMu.Lock()
-	defer authMu.Unlock()
-	if email != u.Email {
-		if email == "" && u.PassHash != "" && u.Google == "" {
+	oldEmail, hash, google := u.Email, u.PassHash, u.Google
+	authMu.Unlock()
+	if email != oldEmail {
+		if email == "" && hash != "" && google == "" {
 			c.JSON(400, gin.H{"error": "Şifreyle giren bir hesabın e-postası boş bırakılamaz"})
 			return
 		}
-		if u.PassHash != "" && bcrypt.CompareHashAndPassword([]byte(u.PassHash), []byte(req.Password)) != nil {
+		// bcrypt and the pause run outside authMu, so no one else waits on them
+		if hash != "" && bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password)) != nil {
 			time.Sleep(300 * time.Millisecond)
 			c.JSON(403, gin.H{"error": "E-postayı değiştirmek için mevcut şifren gerekli", "needPassword": true})
 			return
 		}
 	}
+	authMu.Lock()
+	defer authMu.Unlock()
 	for _, x := range accounts.Users {
 		if x.ID == u.ID {
 			continue
@@ -188,8 +192,8 @@ func accountPassword(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
-	if len(req.New) < 6 || len(req.New) > 200 {
-		c.JSON(400, gin.H{"error": "Yeni şifre en az 6 karakter olmalı"})
+	if len(req.New) < 6 || len(req.New) > 72 { // bcrypt reads only 72 bytes
+		c.JSON(400, gin.H{"error": "Yeni şifre 6–72 karakter olmalı"})
 		return
 	}
 	authMu.Lock()
@@ -207,8 +211,10 @@ func accountPassword(c *gin.Context) {
 	}
 	authMu.Lock()
 	u.PassHash = string(h)
+	u.Epoch++ // every other browser is signed out
 	saveAccounts()
 	authMu.Unlock()
+	setSession(c, u) // this one stays signed in
 	c.JSON(200, gin.H{"ok": true})
 }
 
@@ -426,10 +432,13 @@ func accountDelete(c *gin.Context) {
 	authMu.Lock()
 	for i, x := range accounts.Users {
 		if x.ID == u.ID {
+			// (the admin count was checked before; a concurrent last-admin delete
+			// is caught by ensureAdmin, which promotes the oldest account)
 			accounts.Users = append(accounts.Users[:i], accounts.Users[i+1:]...)
 			break
 		}
 	}
+	ensureAdmin()
 	saveAccounts()
 	authMu.Unlock()
 	logout(c)

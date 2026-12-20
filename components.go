@@ -95,7 +95,7 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 		return true, []*Canvas{cv}
 	case "compCreate":
 		c := cv.Board.card(m.ID)
-		if c == nil || uid == "" {
+		if c == nil || isGuest(uid) {
 			return true, nil
 		}
 		k := &Component{ID: randomID(), Owner: uid, Name: cleanName(m.Name, c.Title)}
@@ -114,9 +114,12 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 		}
 		k.Title, k.Body, k.Tasks, k.Color, k.Energy, k.Minutes = c.Title, c.Body, c.Tasks, c.Color, c.Energy, c.Minutes
 		for _, other := range canvases {
+			if other != cv && !canEditRole(roleOf(other, uid)) {
+				continue // only canvases this account may still change
+			}
 			touched := false
 			for _, x := range other.Board.Cards {
-				if x.Comp == k.ID && x != c && x.Owner == "" {
+				if x.Comp == k.ID && x != c && x.Owner == "" && !x.Locked {
 					k.fill(x)
 					touched = true
 				}
@@ -143,12 +146,15 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 		}
 		components = keep
 		for _, other := range canvases {
+			touched := false
 			for _, x := range other.Board.Cards {
 				if x.Comp == m.Comp {
-					x.Comp = ""
+					x.Comp, touched = "", true
 				}
 			}
-			changed = append(changed, other)
+			if touched {
+				changed = append(changed, other)
+			}
 		}
 		return true, changed
 	}

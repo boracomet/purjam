@@ -66,6 +66,9 @@ func dbGet(k string) ([]byte, bool) {
 }
 
 func dbPut(k string, v []byte) error {
+	if db == nil { // tests, or a save timer firing before the database opened
+		return nil
+	}
 	_, err := db.Exec(`INSERT INTO kv (k, v, t) VALUES ($1, $2, $3) ON CONFLICT (k) DO UPDATE SET v = excluded.v, t = excluded.t`, k, string(v), time.Now().UnixMilli())
 	if err != nil {
 		log.Printf("kaydedilemedi (%s): %v", k, err)
