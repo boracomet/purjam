@@ -37,6 +37,7 @@ function render() {
     <div class="stat"><small>Benimle paylaşılanlar</small><b>${data.shared.length}</b></div>`;
   document.querySelectorAll('.aTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#body').innerHTML = tab === 'canvases' ? canvasesHTML() : tab === 'shared' ? sharedHTML() : tab === 'data' ? dataHTML() : profileHTML();
+  if ($('#wNew')) passwordHint($('#wNew'), $('#wHint'), () => [data.user.name, data.user.email]);
   if (tab === 'canvases') { const i = $('#q'); if (i && filter) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
 }
 
@@ -62,7 +63,7 @@ function profileHTML() {
       ${u.password ? '' : '<p class="help">Hesabın Google ile açıldı. Şifre belirlersen e-postan ve şifrenle de girebilirsin.</p>'}
       <div class="fields two pair">
         ${u.password ? field('wOld', 'Mevcut şifre', '', { type: 'password', ac: 'current-password' }) : ''}
-        ${field('wNew', 'Yeni şifre', '', { type: 'password', ac: 'new-password', ph: 'En az 6 karakter' })}
+        ${field('wNew', 'Yeni şifre', '', { type: 'password', ac: 'new-password', ph: 'Güçlü bir şifre seç' })}<small id="wHint" class="pwHint"></small>
       </div>
       <div class="acts"><span class="grow"></span><button class="primary" id="wSave">${u.password ? 'Şifreyi değiştir' : 'Şifre belirle'}</button></div>
     </div>

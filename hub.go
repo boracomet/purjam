@@ -323,11 +323,20 @@ func disconnect(id, canvas string) {
 }
 
 func boardSocket(c *gin.Context) {
+	release, ok := socketOpen(clientIP(c))
+	if !ok {
+		tooMany(c, time.Minute)
+		return
+	}
+	defer release()
 	conn, err := websocket.Accept(c.Writer, c.Request, nil)
 	if err != nil {
 		return
 	}
 	defer conn.CloseNow()
+	// messages per connection: cursor moves are frequent, floods are not
+	msgs := &limiter{rate: 60, burst: 300, m: map[string]*bucket{}}
+	dropped := 0
 	conn.SetReadLimit(1 << 20)
 	id := randomID()
 	user := currentUser(c)
@@ -424,9 +433,21 @@ func boardSocket(c *gin.Context) {
 		if err != nil {
 			return
 		}
+		if ok, _ := msgs.allow(""); !ok {
+			if dropped++; dropped > 600 { // a client that keeps flooding is cut off
+				conn.Close(websocket.StatusPolicyViolation, "rate limit")
+				return
+			}
+			continue
+		}
 		var m Command
 		if json.Unmarshal(data, &m) != nil {
 			continue
+		}
+		if m.Type == "canvasCreate" {
+			if ok, _ := limitCanvas.allow(uid); !ok {
+				continue
+			}
 		}
 		switch m.Type {
 		case "ping":

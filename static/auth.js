@@ -32,7 +32,8 @@
     show($('#nameRow'));
     $('#whoLbl').textContent = 'E-posta';
     $('#who').type = 'email'; $('#who').autocomplete = 'email';
-    $('#pass').autocomplete = 'new-password'; $('#pass').placeholder = 'En az 6 karakter';
+    $('#pass').autocomplete = 'new-password'; $('#pass').placeholder = 'Güçlü bir şifre seç';
+    show($('#passHint')); passwordHint($('#pass'), $('#passHint'), () => [$('#name').value, $('#who').value]);
     $('#go').textContent = 'Hesap oluştur';
     if (me.requireLogin && me.hasUsers) { show($('#invRow')); $('#invite').value = invite; }
   }
@@ -56,6 +57,7 @@
       : { name: $('#who').value, password: $('#pass').value };
     if (setup && !body.setup.trim()) { err('Setup token\'ı yaz'); return; }
     if (signup && !body.email) { err('E-posta adresini yaz'); return; }
+    if (signup) { const why = passwordIssue(body.password, body.name, body.email); if (why) { err(why); return; } }
     $('#go').disabled = true;
     try {
       const r = await fetch(signup ? '/api/register' : '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

@@ -149,3 +149,6 @@ button.link { border: 0; background: none; padding: 0; font-size: inherit; color
 .ghost.danger.solid { background: #e03e1a; color: #fff; border-color: #e03e1a; }
 .ghost.danger.solid:hover { background: #c8340f; }
 .fields.two.pair .fld:last-child { grid-column: auto; }
+.pwHint { margin-top: -2px; font-size: 12px; line-height: 1.4; color: #7a7a7a; }
+.pwHint.bad { color: #c4383d; }
+.pwHint.ok { color: #14ae5c; }

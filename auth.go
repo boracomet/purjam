@@ -338,8 +338,8 @@ func register(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Ad 2–32 karakter olmalı"})
 		return
 	}
-	if len(req.Password) < 6 || len(req.Password) > 72 { // bcrypt reads only 72 bytes
-		c.JSON(400, gin.H{"error": "Şifre 6–72 karakter olmalı"})
+	if why := weakPassword(req.Password, name, email); why != "" {
+		c.JSON(400, gin.H{"error": why})
 		return
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
@@ -393,9 +393,14 @@ func login(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
+	who := strings.TrimSpace(req.Name)
+	whoKey := strings.ToLower(who)
+	if no, wait := limitLoginID.blocked(whoKey); no {
+		tooMany(c, wait)
+		return
+	}
 	authMu.Lock()
 	var u *User
-	who := strings.TrimSpace(req.Name)
 	for _, x := range accounts.Users {
 		if strings.EqualFold(x.Name, who) || (x.Email != "" && strings.EqualFold(x.Email, who)) {
 			u = x
@@ -416,6 +421,7 @@ func login(c *gin.Context) {
 		check = dummyHash
 	}
 	if bcrypt.CompareHashAndPassword([]byte(check), []byte(req.Password)) != nil || u == nil || hash == "" {
+		limitLoginID.allow(whoKey) // too many wrong passwords lock this name for a while
 		time.Sleep(400 * time.Millisecond)
 		c.JSON(403, gin.H{"error": "E-posta, ad ya da şifre yanlış"})
 		return

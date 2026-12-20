@@ -42,7 +42,7 @@
     <label class="fld" id="setupRow" hidden><span>Setup token</span><input id="setup" autocomplete="off" spellcheck="false" placeholder="Sunucu günlüğündeki token"></label>
     <label class="fld" id="nameRow" hidden><span>Adın</span><input id="name" maxlength="32" autocomplete="name" placeholder="Canvasta görünecek ad"></label>
     <label class="fld"><span id="whoLbl">E-posta ya da ad</span><input id="who" autocomplete="username" placeholder="ornek@posta.com" required></label>
-    <label class="fld"><span>Şifre</span><input id="pass" type="password" autocomplete="current-password" placeholder="Şifren" required></label>
+    <label class="fld"><span>Şifre</span><input id="pass" type="password" autocomplete="current-password" placeholder="Şifren" required><small id="passHint" class="pwHint" hidden></small></label>
     <label class="fld" id="invRow" hidden><span>Davet kodu</span><input id="invite" placeholder="Davet bağlantısındaki kod"></label>
     <button class="primary big" id="go" type="submit">Giriş yap</button>
   </form>
@@ -50,6 +50,7 @@
   <p class="switch" id="switch"></p>
   <p class="fine" id="fine">Bir canvas bağlantın varsa hesap açmadan da açabilirsin; canvasın sahibi misafirlere izin veriyorsa doğrudan girersin.</p>
 </main>
+<script src="/static/password.js"></script>
 <script src="/static/auth.js"></script>
 </body>
 </html>

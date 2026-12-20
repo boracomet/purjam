@@ -2,7 +2,7 @@
 // Admin panel: members, canvases, storage and sign-in settings.
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let data = null, tab = 'users', filter = '';
+let data = null, tab = ['users', 'canvases', 'settings'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'users', filter = '';
 
 const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1073741824).toFixed(2) + ' GB';
 const fmtDate = t => t ? new Date(t).toLocaleDateString(typeof LOCALE === 'string' ? LOCALE : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -124,7 +124,7 @@ function settingsHTML() {
   </div>`;
 }
 
-document.querySelector('.aTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; render(); } });
+document.querySelector('.aTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; history.replaceState(null, '', tab === 'users' ? location.pathname : '#' + tab); render(); } });
 $('#body').addEventListener('input', e => { if (e.target.id === 'q') { filter = e.target.value; render(); } });
 $('#body').addEventListener('change', async e => {
   const t = e.target;

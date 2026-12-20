@@ -192,8 +192,8 @@ func accountPassword(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
 	}
-	if len(req.New) < 6 || len(req.New) > 72 { // bcrypt reads only 72 bytes
-		c.JSON(400, gin.H{"error": "Yeni şifre 6–72 karakter olmalı"})
+	if why := weakPassword(req.New, u.Name, u.Email); why != "" {
+		c.JSON(400, gin.H{"error": why})
 		return
 	}
 	authMu.Lock()

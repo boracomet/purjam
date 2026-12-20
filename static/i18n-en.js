@@ -308,3 +308,14 @@ Object.assign(EN, {
 });
 Object.assign(EN, { 'Canvas silindi': 'Canvas deleted', 'Canvas bulunamadı': 'Canvas not found' });
 Object.assign(EN, { 'Canvası sil': 'Delete canvas' });
+Object.assign(EN, {
+  'Şifre en fazla 72 karakter olabilir': 'Password can be at most 72 characters',
+  'Şifre en az 10 karakter olmalı': 'Password must be at least 10 characters',
+  'Şifrede büyük harf, küçük harf, rakam ve sembolden en az üçü olmalı (ya da 16+ karakterlik bir cümle kullan)': 'Use at least three of: upper case, lower case, digits, symbols (or a sentence of 16+ characters)',
+  'Şifre çok tekrarlı: daha çeşitli karakterler kullan': 'Password is too repetitive: use more varied characters',
+  'Bu şifre çok yaygın, tahmin edilmesi kolay': 'This password is too common and easy to guess',
+  'Şifre adını ya da e-posta adresini içermemeli': 'Password must not contain your name or e-mail',
+  'En az 10 karakter; büyük-küçük harf, rakam ve sembolden en az üçü. Uzun bir cümle de olur.': 'At least 10 characters with three of: upper case, lower case, digits, symbols. A long sentence works too.',
+  'Güçlü şifre ✓': 'Strong password ✓', 'Güçlü bir şifre seç': 'Choose a strong password',
+  'Çok fazla istek: biraz bekleyip yeniden dene': 'Too many requests: wait a moment and try again',
+});
