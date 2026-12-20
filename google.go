@@ -137,6 +137,11 @@ func googleCallback(c *gin.Context) {
 	}
 	iv := findInvite(invite)
 	if u == nil {
+		if len(accounts.Users) == 0 { // the admin is made at /setup, with the setup token
+			authMu.Unlock()
+			googleFail(c, "Önce /setup sayfasında admin hesabını oluştur")
+			return
+		}
 		if accounts.RequireLogin && len(accounts.Users) > 0 && iv == nil {
 			authMu.Unlock()
 			googleFail(c, "Kayıt için geçerli bir davet bağlantısı gerekiyor")

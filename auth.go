@@ -316,7 +316,7 @@ func inviteGrant(iv *Invite, uid string) gin.H {
 }
 
 func register(c *gin.Context) {
-	var req struct{ Name, Email, Password, Invite string }
+	var req struct{ Name, Email, Password, Invite, Setup string }
 	if c.ShouldBindJSON(&req) != nil {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
 		return
@@ -341,6 +341,12 @@ func register(c *gin.Context) {
 		return
 	}
 	authMu.Lock()
+	first := len(accounts.Users) == 0
+	if first && !setupOK(req.Setup) { // the first account is the admin: only with the setup token
+		authMu.Unlock()
+		c.JSON(403, gin.H{"error": "İlk kurulum için geçerli setup token gerekiyor", "setup": true})
+		return
+	}
 	iv := findInvite(req.Invite)
 	if accounts.RequireLogin && len(accounts.Users) > 0 && iv == nil {
 		authMu.Unlock()
@@ -363,6 +369,9 @@ func register(c *gin.Context) {
 	addUser(u)
 	saveAccounts()
 	authMu.Unlock()
+	if first {
+		setupDone()
+	}
 	adoptGuest(c, u.ID) // a trial canvas becomes theirs, so no empty one is made
 	afterSignup(u)
 	setSession(c, u)

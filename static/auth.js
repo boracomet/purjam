@@ -3,7 +3,8 @@
 (async () => {
   const $ = s => document.querySelector(s);
   const q = new URLSearchParams(location.search);
-  const signup = location.pathname === '/signup';
+  const setup = location.pathname === '/setup';
+  const signup = setup || location.pathname === '/signup';
   // only a path on this site: no "//host", "/\host" or control characters (browsers drop tabs and newlines)
   const rawNext = q.get('next') || '/';
   const next = /^\/(?![\/\\])[^\\\x00-\x1f\x7f]*$/.test(rawNext) ? rawNext : '/';
@@ -14,12 +15,19 @@
   let me = {};
   try { me = await fetch('/api/me').then(r => r.json()); } catch {}
   if (me.user) { location.replace(next); return; }
+  if (!setup && me.hasUsers === false) { location.replace('/setup'); return; }
 
   document.title = (signup ? 'Kayıt ol' : 'Giriş') + ' · PurJam';
   $('#title').textContent = signup ? 'PurJam hesabını oluştur' : "PurJam'e giriş yap";
   $('#lead').textContent = signup
     ? (me.hasUsers ? 'Ücretsiz. Adın her canvasta aynı görünür, davet gönderebilirsin.' : 'İlk hesap bu sunucunun admini olur.')
     : 'Canvaslarına ve ekibine kaldığın yerden devam et.';
+  if (setup) {
+    document.title = 'Kurulum · PurJam';
+    $('#title').textContent = "PurJam'i kur";
+    $('#lead').textContent = 'Bu sunucuda henüz hesap yok. Açacağın hesap admin olur. Setup token sunucu günlüğünde yazar; ya da SETUP_TOKEN ile verdiğin değerdir.';
+    show($('#setupRow'));
+  }
   if (signup) {
     show($('#nameRow'));
     $('#whoLbl').textContent = 'E-posta';
@@ -29,23 +37,24 @@
     if (me.requireLogin && me.hasUsers) { show($('#invRow')); $('#invite').value = invite; }
   }
   const keep = new URLSearchParams({ next }); if (invite) keep.set('invite', invite);
-  $('#switch').innerHTML = signup
+  $('#switch').innerHTML = setup ? 'Token\'ı görmek için sunucuda: <code>purjam setup-token</code>' : signup
     ? `Hesabın var mı? <a href="/login?${keep}">Giriş yap</a>`
     : `Hesabın yok mu? <a href="/signup?${keep}">Kayıt ol</a>`;
-  if (me.requireLogin) show($('#fine'), false);
-  if (me.google) {
+  if (me.requireLogin || setup) show($('#fine'), false);
+  if (me.google && !setup) {
     show($('#google')); show($('#or'));
     $('#google').href = '/auth/google?' + keep;
   }
   if (q.get('error')) err(q.get('error'));
-  (signup ? $('#name') : $('#who')).focus();
+  (setup ? $('#setup') : signup ? $('#name') : $('#who')).focus();
 
   $('#form').addEventListener('submit', async e => {
     e.preventDefault();
     err('');
     const body = signup
-      ? { name: $('#name').value, email: $('#who').value, password: $('#pass').value, invite: $('#invite').value || invite }
+      ? { name: $('#name').value, email: $('#who').value, password: $('#pass').value, invite: $('#invite').value || invite, setup: setup ? $('#setup').value : undefined }
       : { name: $('#who').value, password: $('#pass').value };
+    if (setup && !body.setup.trim()) { err('Setup token\'ı yaz'); return; }
     if (signup && !body.email) { err('E-posta adresini yaz'); return; }
     $('#go').disabled = true;
     try {
@@ -54,7 +63,7 @@
       if (!r.ok) throw new Error(j.error || 'Olmadı, tekrar dene');
       if (j.user?.name) localStorage.name = j.user.name;
       if (j.canvas) { if (j.token) localStorage['tok:' + j.canvas] = j.token; location.replace('/#c=' + j.canvas); return; }
-      location.replace(next);
+      location.replace(setup ? '/admin' : next);
     } catch (x) { err(x.message); $('#go').disabled = false; }
   });
 })();

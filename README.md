@@ -76,8 +76,9 @@ Download the archive for your system from
 ./purjam                 # macOS / Linux  (Windows: purjam.exe)
 ```
 
-Open http://localhost:8080 and create the first account (it becomes the
-admin). Everything (database, uploads, backups) is kept in a `data` folder
+Open http://localhost:8080: it goes to `/setup`, where you create the admin
+account with the setup token printed in the log (or `./purjam setup-token`,
+or the `SETUP_TOKEN` you set). Everything (database, uploads, backups) is kept in a `data` folder
 next to where you start it. Set `ADDR=:3000` for another port, or see
 `.env.example` for every setting. On macOS, if Gatekeeper blocks the
 unsigned binary: `xattr -d com.apple.quarantine purjam`.
@@ -142,8 +143,9 @@ docker compose --profile postgres up -d   # with Postgres: also set DATABASE_URL
 On a PaaS (Railway, Render, Fly.io, Koyeb, Heroku-style) build from the
 `Dockerfile`. The platform's `PORT` is picked up automatically. Set
 `PUBLIC_URL`, and for Postgres `DATABASE_URL=postgres://user:pass@host:5432/db?sslmode=require`.
-Every setting is listed in `.env.example`. Create the first account right
-after deploying: the first account on an empty server is the admin.
+Every setting is listed in `.env.example`. After deploying, open `/setup` and
+create the admin with the setup token from the log, `SETUP_TOKEN`, or
+`docker compose exec purjam /app/purjam setup-token`.
 
 ## Canvas and collaboration
 

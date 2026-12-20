@@ -25,6 +25,9 @@ func env(key, def string) string {
 }
 
 func main() {
+	if runCLI(os.Args[1:]) {
+		return
+	}
 	addr := env("ADDR", ":8080")
 	if os.Getenv("ADDR") == "" && os.Getenv("PORT") != "" { // PaaS (Railway, Render, Fly, Heroku…) hand out PORT
 		addr = ":" + os.Getenv("PORT")
@@ -42,6 +45,7 @@ func main() {
 		}
 		mu.Unlock()
 	}
+	announceSetup()
 	loadGifs()
 	loadPublishes()
 	startBackups()
@@ -53,6 +57,7 @@ func main() {
 	r := gin.New()
 	r.MaxMultipartMemory = 8 << 20
 	r.Use(gin.Recovery())
+	r.Use(setupGate)
 	// Baseline headers: no MIME sniffing, no full URLs (canvas IDs, invite codes)
 	// leaking in Referer, and no framing of the app by other sites (clickjacking).
 	// Published pages (/p/…) may be embedded.
@@ -114,6 +119,13 @@ func main() {
 			c.Data(http.StatusOK, "text/html; charset=utf-8", raw)
 		}
 	}
+	r.GET("/setup", func(c *gin.Context) {
+		if !needsSetup() {
+			c.Redirect(http.StatusFound, "/login")
+			return
+		}
+		page("auth.html")(c)
+	})
 	r.GET("/login", page("auth.html"))
 	r.GET("/signup", page("auth.html"))
 	r.GET("/admin", page("admin.html"))

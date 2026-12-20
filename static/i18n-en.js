@@ -299,3 +299,10 @@ Object.assign(EN, {
   'Bu canvasa davet için düzenleme yetkin olmalı': 'You need edit access to invite people to this canvas', 'Siteye davet yalnızca adminler içindir': 'Only admins can invite people to the site',
   'Bu e-postayla şifreli bir hesap var: önce e-posta ve şifrenle giriş yap': 'An account with a password uses this email: sign in with your email and password first',
 });
+Object.assign(EN, {
+  "PurJam'i kur": 'Set up PurJam', 'Kurulum · PurJam': 'Setup · PurJam', 'Setup token': 'Setup token',
+  'Sunucu günlüğündeki token': 'The token from the server log',
+  'Bu sunucuda henüz hesap yok. Açacağın hesap admin olur. Setup token sunucu günlüğünde yazar; ya da SETUP_TOKEN ile verdiğin değerdir.': 'There is no account on this server yet. The account you create becomes the admin. The setup token is in the server log, or is the value you set in SETUP_TOKEN.',
+  "Setup token'ı yaz": 'Enter the setup token', 'İlk kurulum için geçerli setup token gerekiyor': 'A valid setup token is needed for the first setup',
+  'Önce /setup sayfasında admin hesabını oluştur': 'First create the admin account on the /setup page',
+});
