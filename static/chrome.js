@@ -93,18 +93,19 @@ docHTML = function (c, lockedBy) {
   const first = blocks[0]?.t === 'h1' ? blocks[0] : null, rest = first ? blocks.slice(1) : blocks;
   const empty = !rest.some(b => (b.text || '').trim() || b.t === 'hr' || b.t === 'table' || b.t === 'gif');
   const who = lockedBy ? `${esc(S.board.people[lockedBy]?.name || '')} düzenliyor…` : '';
-  return `<div class="specHead" title="Çift tıkla: adını değiştir">${I.doc}<span class="specName">${esc(c.title || 'Belge')}</span>${who ? `<span class="specWho">${who}</span>` : ''}</div>
+  return `<div class="specHead">${I.doc}<span class="specName" title="Çift tıkla: adını değiştir">${esc(c.title || 'Belge')}</span>${who ? `<span class="specWho">${who}</span>` : ''}<span class="specBtns"><button data-spec="fit" title="İçeriğe sığdır" aria-label="İçeriğe sığdır"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M12 8v8M9.5 10.5L12 8l2.5 2.5M9.5 13.5L12 16l2.5-2.5"/></svg></button><button data-spec="full" title="Tam ekran aç" aria-label="Tam ekran aç">${I.expand}</button></span></div>
     <div class="specPage">
-      <h1 class="specTitle${first?.text ? '' : ' ph'}">${esc(first?.text || 'Başlıksız')}</h1>
+      <h1 class="specTitle${first?.text ? '' : ' ph'}">${esc(first?.text || tr('Başlıksız'))}</h1>
       ${empty ? '<p class="specPh">Yazmaya başla ya da <kbd>/</kbd> ile öğe ekle</p>' : `<div class="docBody">${blocksHTML(rest, 60)}</div>`}
     </div>`;
 };
 // Double-click the spec's name: rename it, without opening the editor.
 addEventListener('dblclick', e => {
-  const h = e.target.closest?.('#stage .card.doc .specHead'); if (!h || S.tool !== 'select') return;
+  const h = e.target.closest?.('#stage .card.doc .specName'); if (!h || S.tool !== 'select') return;
   e.stopImmediatePropagation(); e.preventDefault();
   const c = card(h.closest('.card').dataset.id);
-  askText('Belge adı', c.title, v => send({ type: 'rename', id: c.id, name: v }));
+  if (!canEditHere() || c.locked || (c.owner && c.owner !== S.me)) return;
+  nameBox(h, c.title, v => send({ type: 'rename', id: c.id, name: v }));
 }, true);
 
 const baseRenderMore2 = renderMore;
@@ -123,8 +124,9 @@ renderDocEditor = function (c) {
   const t = $('.eTitle', ov);
   t.insertAdjacentHTML('beforebegin', `<span class="specIco">${I.doc}</span>`);
   const first = $('.dIn.t-h1', ov);
-  if (first && !first.value) first.placeholder = 'Başlıksız';
+  if (first && !first.value) first.placeholder = tr('Başlıksız');
   placeInlineDoc();
+  fitName(t); t.addEventListener('input', () => fitName(t)); t.addEventListener('focus', () => t.select());
   $$('#editor .dIn').forEach(grow); // measure the lines at the spec's own width
   requestAnimationFrame(() => { $$('#editor .dIn').forEach(grow); if (first && !first.value) first.focus(); });
 };
@@ -141,7 +143,9 @@ function placeInlineDoc() {
 const _closeEditor = closeEditor;
 closeEditor = function () { $('#editor').classList.remove('inline'); _closeEditor(); };
 const _applyView = applyView;
-applyView = function () { _applyView(); document.documentElement.style.setProperty('--z', S.view.z); placeInlineDoc(); };
+applyView = function () { _applyView();
+  if (S.view.z !== applyView.z) document.documentElement.style.setProperty('--z', applyView.z = S.view.z); // restyles the whole page: only on a zoom
+  placeInlineDoc(); };
 // A click anywhere off the spec finishes editing, as in FigJam.
 document.addEventListener('pointerdown', e => {
   const ov = $('#editor');
@@ -215,7 +219,7 @@ setTool = function (t) {
 };
 function placeDoc(wx, wy) {
   S.docZoom = true;
-  send({ type: 'doc', x: Math.round(wx - SPEC_W / 2), y: Math.round(wy - 24) });
+  send({ type: 'doc', name: tr('Belge'), x: Math.round(wx - SPEC_W / 2), y: Math.round(wy - 24) });
   setTool('select');
 }
 // Opening a spec (new or double-clicked) brings it to the middle at 100 %.
@@ -232,7 +236,7 @@ const _renderDocEditor2 = renderDocEditor;
 renderDocEditor = function (c) {
   const fresh = edState?.id !== c.id;
   _renderDocEditor2(c);
-  if (fresh) { S.docZoom = false; zoomToSpec(c); }
+  if (fresh) { S.docZoom = false; if (S.docFull !== c.id) zoomToSpec(c); }
 };
 
 /* ---------- File cards: share any file on the canvas ---------- */

@@ -15,8 +15,22 @@ type Page struct {
 	Name string `json:"name"`
 }
 
+// Commands that put new cards on the board; a full board refuses them.
+var growing = map[string]bool{"create": true, "kanban": true, "shape": true, "section": true, "doc": true, "table": true, "mermaid": true, "code": true, "linkCard": true, "chatCard": true, "calendar": true,
+	"image": true, "draw": true, "pin": true, "file": true, "dump": true, "paste": true, "breakdown": true, "playerCard": true, "pageDup": true}
+
+func (b *BoardState) full() bool { return len(b.Cards) >= maxCards }
+
 // apply runs a command, then puts any new card on its maker's page.
 func (b *BoardState) apply(client string, m Command) bool {
+	if growing[m.Type] && b.full() {
+		return false
+	}
+	defer func() {
+		if len(b.Events) > 100 {
+			b.Events = b.Events[:100]
+		}
+	}()
 	if strings.HasPrefix(m.Type, "page") {
 		return b.pages(client, m)
 	}
@@ -63,7 +77,7 @@ func (b *BoardState) pages(client string, m Command) bool {
 		if peer == nil {
 			return false
 		}
-		peer.Page = m.ID
+		peer.Page = cut(m.ID, 64)
 		return true
 	case "pageAdd":
 		if len(b.Pages) >= 50 {
@@ -95,6 +109,15 @@ func (b *BoardState) pages(client string, m Command) bool {
 		}
 		src := b.page(id)
 		if src == nil || len(b.Pages) >= 50 {
+			return false
+		}
+		n := 0
+		for _, c := range b.Cards {
+			if c.Page == src.ID {
+				n++
+			}
+		}
+		if len(b.Cards)+n > maxCards {
 			return false
 		}
 		p := &Page{ID: randomID(), Name: cleanName(src.Name+" kopyası", "Sayfa")}

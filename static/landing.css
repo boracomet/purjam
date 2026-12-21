@@ -485,3 +485,43 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 [dir="rtl"] .demo .dn, [dir="rtl"] .demo .d-search, [dir="rtl"] .demo .d-pop, [dir="rtl"] .demo .d-toast { direction: rtl; }
 [dir="rtl"] .demo .d-input kbd { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .demo .d-search li small { margin-left: 0; margin-right: auto; }
+
+/* Long languages: every text may take the room it needs without pushing the page wide */
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: calc(clamp(44px, 7.4vw, 92px) * var(--h1, 1)); }
+h1 em.wraps { white-space: normal; background: linear-gradient(var(--sun), var(--sun)) 0 86% / 100% .36em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h1 em.wraps::after { content: none; }
+.hero::before { width: min(1100px, 100%); }
+.badge-pill { text-align: start; max-width: 100%; }
+.badge-pill span:nth-child(2) { text-wrap: balance; }
+.dot-live { flex: none; }
+.eyebrow { line-height: 1.35; }
+.eyebrow::before { flex: none; }
+.navLogin, .brand { white-space: nowrap; flex: none; }
+.top-in > .btn { flex: none; }
+/* links that do not fit drop to a second row, which is not shown */
+.top-nav { flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: flex-end; height: 36px; overflow: hidden; }
+.top-nav a { white-space: nowrap; }
+.btn-big { max-width: 100%; white-space: normal; text-align: center; }
+.bento > *, .people > *, .pickers > *, .plan > *, .faq-grid > * { min-width: 0; }
+.card .body, .person p, .person h3, .cmp th, .cmp td, .plan li, .pickers li, .faq summary, .faq p, .foot { overflow-wrap: anywhere; }
+.cmp th, .cmp td, .person h3, .t-note { hyphens: auto; }
+.mock-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.t-note { overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; font-size: 13px; }
+.t-doc { min-width: 0; overflow-wrap: anywhere; }
+.pick { max-width: 100%; }
+.next-btn { text-align: center; }
+.lock { max-width: calc(100% - 36px); }
+.tile .task { max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shuffle { max-width: 100%; }
+/* the demo's own bars keep to their halves */
+.d-left b, .d-next { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage.narrow .d-left { max-width: 150px; }
+.stage.narrow .d-left b { min-width: 0; }
+.stage.narrow .d-left img { flex: none; }
+.stage.narrow .d-next { max-width: 120px; }
+.dn { overflow-wrap: break-word; hyphens: auto; }
+.d-lofi, .d-toast { max-width: calc(100% - 24px); }
+.stage.narrow .d-toast, .stage.narrow .d-lofi { width: max-content; white-space: normal; border-radius: 16px; }
+@media (max-width: 960px) { .mock-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .navLogin { font-size: 12.5px; } }

@@ -172,7 +172,7 @@ func makePublish(c *gin.Context) {
 // inSection says whether a card's top-left corner lies in the section, as
 // the canvas does when a section moves its cards.
 func inSection(k, s *Card) bool {
-	return k != s && k.Kind != "section" && !k.Hidden && k.Page == s.Page && k.X >= s.X && k.X < s.X+s.W && k.Y >= s.Y && k.Y < s.Y+s.H
+	return k != s && k.Kind != "section" && k.Kind != "chat" && !k.Hidden && k.Page == s.Page && k.X >= s.X && k.X < s.X+s.W && k.Y >= s.Y && k.Y < s.Y+s.H
 }
 
 // viewPublish returns the section as it is now, once the password matches.
@@ -195,7 +195,13 @@ func viewPublish(c *gin.Context) {
 			c.JSON(401, gin.H{"needPassword": true})
 			return
 		}
+		key := cp.Slug + "|" + clientIP(c)
+		if no, wait := limitPubPass.blocked(key); no {
+			tooMany(c, wait)
+			return
+		}
 		if bcrypt.CompareHashAndPassword([]byte(cp.Hash), []byte(req.Password)) != nil {
+			limitPubPass.allow(key) // only wrong ones count
 			time.Sleep(400 * time.Millisecond)
 			c.JSON(401, gin.H{"needPassword": true, "error": "Şifre yanlış"})
 			return
@@ -372,6 +378,10 @@ func uploadFile(c *gin.Context) {
 	data, err := io.ReadAll(io.LimitReader(f, max+1))
 	if err != nil || len(data) > max {
 		c.JSON(400, gin.H{"error": "Dosya okunamadı (en çok 25 MB)"})
+		return
+	}
+	if ok, wait := limitBytes.allowN(clientIP(c), float64(len(data))); !ok {
+		tooMany(c, wait)
 		return
 	}
 	name := hexToken(12) + ext

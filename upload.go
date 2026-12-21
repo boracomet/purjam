@@ -50,6 +50,10 @@ func uploadImage(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Dosya okunamadı"})
 		return
 	}
+	if ok, wait := limitBytes.allowN(clientIP(c), float64(n+len(rest))); !ok {
+		tooMany(c, wait)
+		return
+	}
 	name := randomID() + ext
 	if err := blobs.Put("uploads/"+name, append(head[:n:n], rest...), http.DetectContentType(head[:n])); err != nil {
 		log.Printf("resim kaydedilemedi: %v", err)

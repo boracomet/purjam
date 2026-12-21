@@ -27,6 +27,8 @@ const I = {
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   unlock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  expand: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',
+  openLink: '<svg viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M10 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>',
   eyeOff: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
   trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -98,14 +100,16 @@ applyTheme();
 
 /* ---------- connection & canvases ---------- */
 
+let lastMsg = 0, pingAt = 0; // when the server was last heard, and last asked
 function connect() {
+  pingAt = 0;
   const old = S.ws; S.ws = null;
   if (old) { old.onclose = null; old.close(); }
-  const q = `canvas=${encodeURIComponent(S.canvas)}&token=${encodeURIComponent(token(S.canvas))}`;
+  const q = `canvas=${encodeURIComponent(S.canvas)}&token=${encodeURIComponent(token(S.canvas))}&patch=1`;
   const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws?' + q);
   S.ws = ws;
   ws.onopen = () => { S.live = true; status(); };
-  ws.onmessage = e => onMessage(JSON.parse(e.data));
+  ws.onmessage = e => { lastMsg = Date.now(); onMessage(JSON.parse(e.data)); };
   ws.onclose = () => {
     if (S.ws !== ws) return;
     S.live = false; S.editing = null; status();
@@ -123,27 +127,30 @@ function onMessage(m) {
   }
   if (m.token && m.canvas) { if (m.locked) localStorage['tok:' + m.canvas] = m.token; else delete localStorage['tok:' + m.canvas]; }
   if (m.id) {
+    if (S.locked === 'noaccess') closeModal(); // another canvas was opened behind that window
     S.me = m.id; S.canvas = m.canvas; S.locked = null; $('#lockScreen').hidden = true;
     if (S.user) localStorage['canvas:' + S.user.id] = S.canvas;
     if (location.hash !== '#c=' + S.canvas) history.replaceState(null, '', '#c=' + S.canvas);
     send({ type: 'join', name: S.user?.name || S.name || 'Misafir', color: S.color });
     S.page = localStorage['page:' + S.canvas] || '';
     if (S.page) send({ type: 'page', id: S.page });
+    keepEditing(m.board); flushOutbox();
     setTimeout(focusShareSync, 300);
   }
   if (m.nothing) toast(m.nothing === 'undo' ? 'Geri alınacak bir şey yok' : 'Yinelenecek bir şey yok');
   if (m.board) {
     const first = !S.board || m.id, prev = S.board, prevFull = S.full;
-    S.full = m.board;
+    S.full = m.board; S.v = m.v || 0;
     pageArrived(prevFull);
     S.board = pageView(m.board);
     // Empty lists are left out of the JSON: give them back so drawing never trips.
-    for (const c of S.board.cards) { if (c.kind === 'calendar') c.cal ||= []; if (c.kind === 'doc') c.blocks ||= []; }
+    for (const c of S.board.cards) { settle(c); if (c.kind === 'calendar') c.cal ||= []; if (c.kind === 'doc') c.blocks ||= []; }
     afterBoard(prev, first);
     if (S.pageSwitched) { S.pageSwitched = false; S.sel = null; clearCards(); render(); }
     else if (first) { render(); restoreView(); } else scheduleRender();
     if (typeof paintPages === 'function') paintPages();
   }
+  if (m.patch) applyPatch(m);
   if (m.pointer && S.board) {
     S.board.people[m.pointer] = m.peer;
     if (peerPage(m.peer) === curPage()) aimCursor(m.pointer, m.peer);
@@ -151,6 +158,33 @@ function onMessage(m) {
   }
   if (m.created) switchCanvas(m.created);
   if (m.gone) { toast('Bu canvas silindi'); switchCanvas(m.to); }
+}
+// Only some cards changed (a drag, typing). When they just moved there is
+// nothing to draw again: they glide to their new place.
+function applyPatch(m) {
+  if (!S.board || m.v <= S.v) return; // the board here is newer already
+  S.v = m.v;
+  let moved = true;
+  const put = (list, c) => { const i = list.findIndex(x => x.id === c.id); if (i >= 0) list[i] = c; return i >= 0; };
+  for (const c of m.patch) {
+    if (c.kind === 'calendar') c.cal ||= []; if (c.kind === 'doc') c.blocks ||= [];
+    const was = card(c.id);
+    settle(c);
+    put(S.full.cards, c);
+    const here = put(S.board.cards, c);
+    if (!here) continue;
+    if (moved && JSON.stringify({ ...was, x: 0, y: 0 }) !== JSON.stringify({ ...c, x: 0, y: 0 })) moved = false;
+  }
+  if (!moved) { scheduleRender(); return; }
+  const now = performance.now(), alone = m.patch.length === 1; // a section and what it carries move as one piece: nothing sways
+  for (const c of m.patch) {
+    const d = disp[c.id]; if (!d || held(c.id)) continue;
+    const lp = lastPos[c.id];
+    if (alone && lp && lp.x !== c.x) swing(c.id, (c.x - lp.x) / Math.max(16, now - lp.t) * 0.6);
+    lastPos[c.id] = { x: c.x, y: c.y, t: now };
+    d.tx = c.x; d.ty = c.y;
+  }
+  kick();
 }
 /* ---------- pages (FigJam): the canvas shows one page's cards at a time ---------- */
 const pagesOf = (b = S.full) => b?.pages?.length ? b.pages : [{ id: '', name: 'Sayfa 1' }];
@@ -168,8 +202,36 @@ function pageArrived(prev) {
   const had = new Set(pagesOf(prev).map(p => p.id)), fresh = [...pagesOf()].reverse().find(p => p.id && !had.has(p.id)); // the last new one: the first page may be new too
   if (fresh) { S.wantNewPage = false; S.page = fresh.id; localStorage['page:' + S.canvas] = fresh.id; S.pageSwitched = true; }
 }
-function send(m) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(m)); }
-setInterval(() => send({ type: 'ping' }), 30000);
+// Whole changes made while the connection is down wait here and go out when it
+// is back. (An open editor is taken care of by keepEditing.)
+const KEEP = new Set(['comment', 'uncomment', 'pin', 'dump', 'paste', 'breakdown', 'shape', 'section', 'draw', 'image', 'file', 'link', 'unlink', 'route', 'rename', 'move', 'resize', 'batch', 'tick', 'finish',
+  'kbTitle', 'kbAdd', 'kbText', 'kbDel', 'kbMove', 'kbCol', 'kbColDel', 'kbColMove', 'calAdd', 'calText', 'calDel', 'calMove', 'calDone']);
+let outbox = [];
+function send(m) {
+  if (S.ws && S.ws.readyState === 1) { S.ws.send(JSON.stringify(m)); return; }
+  if (!(m.keep || KEEP.has(m.type)) || !S.canvas || S.locked) return;
+  const last = outbox.at(-1);
+  if (last && (m.type === 'move' || m.type === 'resize') && last.m.type === m.type && last.m.id === m.id) outbox.pop(); // a drag: only where it ended
+  if (outbox.length < 300) outbox.push({ canvas: S.canvas, m });
+}
+function flushOutbox() {
+  const all = outbox; outbox = [];
+  for (const o of all) if (o.canvas === S.canvas) send(o.m);
+}
+// After a reconnect this tab is someone new to the server and holds no lease.
+// Take it again for the card being edited and send what was typed meanwhile.
+function keepEditing(b) {
+  S.restore = null;
+  const c = edState && b?.cards.find(x => x.id === edState.id);
+  if (!c || c.locked || c.owner) return;
+  send({ type: 'edit', id: c.id }); send({ type: 'write', id: c.id, data: editorData() });
+  S.restore = { id: c.id, until: Date.now() + 8000 };
+}
+setInterval(() => {
+  // a connection that died quietly (a Wi-Fi switch, a laptop asleep) still looks open: no answer means reconnect
+  if (S.live && pingAt && lastMsg < pingAt) { connect(); return; }
+  if (S.ws?.readyState === 1) { pingAt = Date.now(); send({ type: 'ping' }); }
+}, 20000);
 function status() {
   const el = $('#status');
   const n = S.board ? Object.keys(S.board.people).length : 0;
@@ -200,8 +262,10 @@ function renderTitle() {
 
 /* ---------- view ---------- */
 
+let viewRaf = 0;
 function applyView() {
   const { x, y, z } = S.view;
+  if (!viewRaf) viewRaf = requestAnimationFrame(() => { viewRaf = 0; placeCursors(); renderCtx(); });
   world.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
   // FigJam-style grid: dots keep one screen size and colour; the spacing
   // doubles or halves as you zoom so the density stays calm.
@@ -211,7 +275,6 @@ function applyView() {
   stage.style.backgroundSize = `${s}px ${s}px`;
   stage.style.backgroundPosition = `${Math.round(x - s / 2)}px ${Math.round(y - s / 2)}px`;
   $('#zoomPct').textContent = Math.round(z * 100) + '%';
-  placeCursors(); renderCtx();
   clearTimeout(applyView.t);
   applyView.t = setTimeout(() => { if (S.canvas) localStorage['view:' + S.canvas] = JSON.stringify(S.view); }, 300);
 }
@@ -251,7 +314,8 @@ function sizeOf(c) {
   if (c.kind === 'pin') return { w: 32, h: 32 };
   if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
-  if (c.image || c.kind === 'section' || c.kind === 'shape') return { w: c.w || 300, h: c.h || 200 };
+  if (c.kind === 'link') return { w: 300, h: 76 };
+  if (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') return { w: c.w || 300, h: c.h || 200 };
   if (c.cols || c.kind) { const el = cardEls.get(c.id); return el && el.offsetWidth ? { w: el.offsetWidth, h: el.offsetHeight } : (c.cols ? { w: c.cols.length * 242 + 184, h: 320 } : c.kind === 'doc' ? { w: 380, h: 300 } : { w: 880, h: 640 }); }
   // notes grow with what is in them (a GIF, a long body): measure the drawn height
   const el = cardEls.get(c.id);
@@ -287,12 +351,23 @@ const viewCenter = () => toWorld(innerWidth / 2, innerHeight / 2);
 /* ---------- smooth motion: remote cards and cursors ease to their targets ---------- */
 
 let motionRaf = 0;
+// Cards under my own pointer follow it, not the echo of where they were a moment ago.
+const held = id => S.drag?.id === id || S.resize?.id === id || !!S.drag?.kids?.some(k => k.id === id) || !!(S.group?.moved && S.group.items.some(i => i.id === id));
+// Just dropped: echoes of the way there are still arriving. Stay at the drop
+// until the last one comes back.
+const dropped = {};
+const drop = (id, x, y) => { dropped[id] = { x, y, until: Date.now() + 1500 }; };
+function settle(c) {
+  const p = dropped[c.id]; if (!p) return;
+  if ((c.x === p.x && c.y === p.y) || Date.now() > p.until) { delete dropped[c.id]; return; }
+  c.x = p.x; c.y = p.y;
+}
 function kick() { if (!motionRaf) motionRaf = requestAnimationFrame(motion); }
 function motion() {
   motionRaf = 0;
   let busy = false, moved = false;
   for (const [id, d] of Object.entries(disp)) {
-    if (S.drag?.id === id || S.resize?.id === id) continue;
+    if (held(id)) continue;
     const dx = d.tx - d.x, dy = d.ty - d.y;
     if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) { if (dx || dy) { d.x = d.tx; d.y = d.ty; place(id); moved = true; } continue; }
     d.x += dx * 0.28; d.y += dy * 0.28; place(id); moved = busy = true;
@@ -313,13 +388,14 @@ function aimCursor(id, p) {
   let c = curs[id];
   if (!c) {
     const el = document.createElement('div'); el.className = 'cursor';
-    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8L21 10z"/></svg><span><i></i></span>';
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8L21 10z"/></svg><span><i></i><b></b></span>';
     $('#cursors').append(el);
     c = curs[id] = { el, x: p.x, y: p.y, tx: p.x, ty: p.y, name: '' };
   }
   c.tx = p.x; c.ty = p.y;
   const col = PEER_COLORS[(p.color || 0) % 8];
   if (c.name !== p.name || c.col !== col) { c.name = p.name; c.col = col; c.el.style.color = col; c.el.style.setProperty('--pc', col); $('i', c.el).textContent = p.name; }
+  if (c.say !== (p.say || '')) { c.say = p.say || ''; $('b', c.el).textContent = c.say; c.el.classList.toggle('says', !!c.say); }
   kick();
 }
 function placeCursors() {
@@ -364,6 +440,10 @@ function render() {
   cancelAnimationFrame(renderRaf); renderRaf = 0;
   const b = S.board; if (!b) return;
   document.body.classList.toggle('calm', S.calm);
+  if (S.restore) { // reconnected while editing: the lease is asked for, the boards on the way do not show it yet
+    const c = card(S.restore.id);
+    if (c && !c.owner && Date.now() < S.restore.until) c.owner = S.me; else S.restore = null;
+  }
   // The server grants the edit lease; follow it.
   if (S.editing && card(S.editing)?.owner !== S.me) S.editing = null;
   const mine = b.cards.find(c => c.owner === S.me && !c.cols && (!c.kind || c.kind === 'doc') && !c.image);
@@ -372,18 +452,19 @@ function render() {
   if (S.sel && (!card(S.sel) || card(S.sel).hidden)) S.sel = null;
 
   const now = performance.now(), seen = new Set();
+  let went = 0; for (const c of b.cards) { const lp = lastPos[c.id]; if (lp && (lp.x !== c.x || lp.y !== c.y)) went++; }
   b.cards.forEach((c, i) => {
     seen.add(c.id);
     // Swing from remote moves too, as the pursae board does.
     const lp = lastPos[c.id];
-    if (lp && lp.x !== c.x && S.drag?.id !== c.id) swing(c.id, (c.x - lp.x) / Math.max(16, now - lp.t) * 0.6);
-    lastPos[c.id] = { x: c.x, t: now };
+    if (went === 1 && lp && lp.x !== c.x && !held(c.id)) swing(c.id, (c.x - lp.x) / Math.max(16, now - lp.t) * 0.6);
+    lastPos[c.id] = { x: c.x, y: c.y, t: now };
     let el = cardEls.get(c.id);
     if (!el) { el = document.createElement('div'); el.dataset.id = c.id; cardEls.set(c.id, el); }
     if (world.children[i + 1] !== el) world.insertBefore(el, world.children[i + 1] || null); // keep layer order (svg first)
     const d = disp[c.id];
     if (!d) disp[c.id] = { x: c.x, y: c.y, tx: c.x, ty: c.y };
-    else { d.tx = c.x; d.ty = c.y; if (S.drag?.id === c.id || S.resize?.id === c.id) { d.x = c.x; d.y = c.y; } }
+    else if (!held(c.id)) { d.tx = c.x; d.ty = c.y; }
     updateCard(el, c, i);
   });
   for (const [id, el] of cardEls) if (!seen.has(id)) { el.remove(); cardEls.delete(id); delete disp[id]; }
@@ -395,6 +476,7 @@ function render() {
 }
 
 function swing(id, v) {
+  if (card(id)?.kind === 'section') return;
   const target = Math.max(-14, Math.min(14, v * 10));
   tilt[id] = (tilt[id] || 0) * 0.45 + target * 0.55;
   applyTilt(id);
@@ -411,18 +493,18 @@ function applyTilt(id) {
 function updateCard(el, c, i) {
   const r = rectOf(c);
   el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
-  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
+  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
   el.style.zIndex = i + 1;
   el.hidden = !!c.hidden;
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
 
-  const handles = S.sel === c.id && (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'doc') && !c.locked && S.editing !== c.id ? 'sel' : '';
+  const handles = S.sel === c.id && (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'doc' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') && !c.locked && S.editing !== c.id ? 'sel' : '';
   if ((c.cols && S.kb.drag?.card === c.id) || (c.kind && S.cal.drag?.card === c.id)) return; // keep the DOM still while an item is dragged
   const kbState = c.cols ? [S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
   const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.input?.card === c.id && S.cal.input.date, S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
@@ -596,7 +678,7 @@ function renderCtx() {
   if (!cardEls.get(c.id)) { bar.hidden = true; return; }
   const r = rectOf(c);
   const sx = S.view.x + (r.x + r.w / 2) * S.view.z, sy = S.view.y + r.y * S.view.z - 16;
-  const key = JSON.stringify([c.comments?.length, c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
+  const key = JSON.stringify([c.layout, c.comments?.length, c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
   if (bar.dataset.key !== key) {
     bar.dataset.key = key;
     const inRoute = S.board.route.includes(c.id);
@@ -606,8 +688,8 @@ function renderCtx() {
       <button data-c="hide" title="Gizle (Katmanlar'dan geri açılır)">${I.eyeOff}</button>
       <span class="sep"></span>`;
     bar.innerHTML = c.image || c.cols || (c.kind && c.kind !== 'doc')
-      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
-      : `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${c.kind === 'doc' ? docSwatch(c.color) : `var(--c${c.color})`}"></i></button>
+      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button data-c="flow" class="${c.layout ? 'on' : ''}" title="Otomatik düzen (⇧A)">${FLOW_I[c.layout || 'grid']}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}${c.kind === 'link' ? `<button data-c="openLink" title="Bağlantıyı aç">${I.openLink}</button><button data-c="rename" title="Adını değiştir">${I.pen}</button><span class="sep"></span>` : ''}${c.kind === 'mermaid' || c.kind === 'code' ? `<button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button><span class="sep"></span>` : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
+      : `${c.kind === 'doc' ? `<button data-c="docFull" title="Tam ekran aç">${I.expand}</button><span class="sep"></span>` : ''}<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${c.kind === 'doc' ? docSwatch(c.color) : `var(--c${c.color})`}"></i></button>
         <button data-c="energy" title="Enerji: ${ENERGY[c.energy] || 'yok'} (tıkla: değiştir)"><span class="enIco">${I.bolt}${c.energy ? `<b>${c.energy}</b>` : ''}</span></button>
         <button data-c="finish" class="${c.finished ? 'on' : ''}" title="${c.finished ? 'Yeniden aç' : 'Bitti olarak işaretle'}">${I.check}</button>
         <span class="sep"></span>${common}
@@ -626,6 +708,7 @@ function renderCtx() {
   else if (S.ctxPop === 'shapeKind' && c.kind === 'shape') bar.insertAdjacentHTML('beforeend', shapeKindPop(c));
   else if (S.ctxPop === 'colors' && c.kind === 'doc') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared">${['Renksiz', ...COLORS].map((n, i) => `<button data-color="${i}" class="${(c.color || 0) === i ? 'on' : ''}" style="background:${docSwatch(i)}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`);
   else if (S.ctxPop === 'colors') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared">${COLORS.map((n, i) => `<button data-color="${i}" class="${c.color === i ? 'on' : ''}" style="background:var(--c${i})" title="${n}" aria-label="${n}"></button>`).join('')}</div>`);
+  if (S.ctxPop === 'flow') bar.insertAdjacentHTML('beforeend', flowPop(c));
   if (S.ctxPop === 'stamp') bar.insertAdjacentHTML('beforeend', `<div class="ctxPop shared stamps">${STAMPS.map(e => `<button data-stampc="${e}" title="${e} bas / kaldır">${e}</button>`).join('')}</div>`);
   bar.hidden = false;
   const w = bar.offsetWidth;
@@ -640,12 +723,15 @@ $('#ctx').addEventListener('click', e => {
   if (b.dataset.stampc) { send({ type: 'stamp', id: c.id, name: b.dataset.stampc }); S.ctxPop = ''; bar0().dataset.key = ''; renderCtx(); return; }
   const a = b.dataset.c;
   if (a === 'publish') { publishModal(c); return; }
-  if (a === 'rename') { c.kind === 'shape' ? editShapeText(c) : renameSection(c); return; }
+  if (a === 'docFull') { openDocFull(c.id); return; }
+  if (a === 'openLink') { openLink(c); return; }
+  if (a === 'rename') { c.kind === 'shape' ? editShapeText(c) : c.kind === 'link' ? askText('Bağlantı adı', c.title, v => send({ type: 'rename', id: c.id, name: v })) : renameSection(c); return; }
   if (b.dataset.skind) { send({ type: 'shapeKind', id: c.id, item: b.dataset.skind }); S.ctxPop = ''; bar0().dataset.key = ''; renderCtx(); return; }
   if (a === 'shapeKind') { S.ctxPop = S.ctxPop === a ? '' : a; renderCtx(); return; }
   if (a === 'comment') { openComments(c); return; }
   if (a === 'split') { breakDown(c); return; }
-  if (a === 'colors' || a === 'stamp' || (a === 'comp' && c.comp)) { S.ctxPop = S.ctxPop === a ? '' : a; renderCtx(); return; }
+  if (b.dataset.flow) { S.ctxPop = ''; setFlow(c, b.dataset.flow); bar0().dataset.key = ''; renderCtx(); return; }
+  if (a === 'colors' || a === 'stamp' || a === 'flow' || (a === 'comp' && c.comp)) { S.ctxPop = S.ctxPop === a ? '' : a; renderCtx(); return; }
   S.ctxPop = '';
   if (a === 'energy') quickWrite(c, { energy: ((c.energy || 0) + 1) % 4 });
   if (a === 'finish') { send({ type: 'finish', id: c.id }); if (!c.finished) { const r = b.getBoundingClientRect(); burst(r.x + r.width / 2, r.y); } }
@@ -707,9 +793,10 @@ function renderLinks() {
     const d = linkPath(l.style, ra, rb);
     html += `<path class="linkHit" data-link="${l.id}" d="${d}"/><path class="link${l.style === 'line' ? ' noHead' : ''}${S.selLink === l.id ? ' sel' : ''}" d="${d}"/>`;
   }
-  $('#linkLayer').innerHTML = html;
+  if (renderLinks.last !== html || !$('#linkLayer').firstChild) $('#linkLayer').innerHTML = renderLinks.last = html;
   const pts = b.route.map(card).filter(c => c && !c.hidden).map(c => { const r = rectOf(c); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; });
-  $('#routeLayer').innerHTML = pts.length > 1 ? `<path class="routeLine" d="M${pts.map(p => `${p.x} ${p.y}`).join(' L')}"/>` : '';
+  const route = pts.length > 1 ? `<path class="routeLine" d="M${pts.map(p => `${p.x} ${p.y}`).join(' L')}"/>` : '';
+  if (renderLinks.route !== route || !$('#routeLayer').firstChild) $('#routeLayer').innerHTML = renderLinks.route = route;
 }
 // FigJam-style: up to three overlapping avatars, "+N" for the rest, and a
 // chevron that opens the full list with names.
@@ -1001,7 +1088,7 @@ function sendPointer() {
 stage.addEventListener('pointermove', e => {
   if (!S.live) return;
   const w = toWorld(e.clientX, e.clientY);
-  pointerPending = { type: 'pointer', x: Math.round(w.x), y: Math.round(w.y) };
+  pointerPending = { type: 'pointer', x: Math.round(w.x), y: Math.round(w.y), ...(S.say ? { name: S.say } : {}) };
   const wait = SEND_MS - (performance.now() - pointerT);
   if (wait <= 0) sendPointer(); else { clearTimeout(sendPointer.t); sendPointer.t = setTimeout(sendPointer, wait); } // trailing send: the last spot always arrives
 });
@@ -1064,6 +1151,7 @@ stage.addEventListener('pointerdown', e => {
     const r = rectOf(c);
     S.drag = { id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.x, oy: r.y, x: r.x, y: r.y, moved: false, t: 0, lt: performance.now(), lx: r.x };
     if (c.kind === 'section') S.drag.kids = sectionKids(c).map(k => ({ id: k.id, ox: k.x, oy: k.y }));
+    snapStart([id, ...(S.drag.kids || []).map(k => k.id)]);
     render();
     return;
   }
@@ -1096,6 +1184,7 @@ stage.addEventListener('pointermove', e => {
     if (!d.moved && Math.hypot(dx, dy) * S.view.z < 4) return;
     if (!d.moved) { try { stage.setPointerCapture(d.pid); } catch {} }
     d.moved = true; d.x = Math.round(d.ox + dx); d.y = Math.round(d.oy + dy);
+    { const z = sizeOf(card(d.id) || {}), s = snapTo({ x: d.x, y: d.y, w: z.w, h: z.h }, e); d.x += s.x; d.y += s.y; }
     const el = cardEls.get(d.id);
     el.style.left = d.x + 'px'; el.style.top = d.y + 'px';
     if (disp[d.id]) Object.assign(disp[d.id], { x: d.x, y: d.y, tx: d.x, ty: d.y });
@@ -1121,9 +1210,9 @@ stage.addEventListener('pointermove', e => {
       const el = cardEls.get(R.id); el.style.top = R.y + 'px'; el.style.left = R.x + 'px'; el.style.setProperty('--w', R.w); el.style.setProperty('--h', R.h);
       renderLinks(); return;
     }
-    if (card(R.id)?.kind === 'section') { // sections resize freely
+    if (['section', 'chat'].includes(card(R.id)?.kind)) { // sections resize freely
       const dy = (e.clientY - R.sy) / S.view.z;
-      R.w = Math.round(Math.max(160, R.ow + (west ? -dx : dx))); R.h = Math.round(Math.max(120, R.oh + (north ? -dy : dy)));
+      R.w = Math.round(Math.max(card(R.id).kind === 'chat' ? 220 : 160, R.ow + (west ? -dx : dx))); R.h = Math.round(Math.max(card(R.id).kind === 'chat' ? 200 : 120, R.oh + (north ? -dy : dy)));
     } else { R.w = Math.round(Math.max(40, R.ow + (west ? -dx : dx))); R.h = Math.round(R.w / ratio); } // images keep their aspect ratio
     R.x = Math.round(west ? R.ox + R.ow - R.w : R.ox); R.y = Math.round(north ? R.oy + R.oh - R.h : R.oy);
     Object.assign(cardEls.get(R.id).style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
@@ -1143,13 +1232,14 @@ function endPointer(e) {
   if (S.cal.drag) calDragEnd(e);
   if (S.pan) { S.pan = null; stage.classList.remove('panning'); }
   if (S.drag) {
-    const d = S.drag; S.drag = null; clearTimeout(sendMove.t);
+    const d = S.drag; S.drag = null; clearTimeout(sendMove.t); snapEnd();
     if (d.moved) {
       send({ type: 'move', id: d.id, x: d.x, y: d.y, ids: d.kids ? d.kids.map(k => k.id) : undefined });
-      const c = card(d.id); if (c) { c.x = d.x; c.y = d.y; lastPos[c.id] = { x: d.x, t: performance.now() }; }
-      for (const k of d.kids || []) { const kc = card(k.id); if (kc) { kc.x = k.ox + d.x - d.ox; kc.y = k.oy + d.y - d.oy; lastPos[k.id] = { x: kc.x, t: performance.now() }; } }
+      const c = card(d.id); if (c) { c.x = d.x; c.y = d.y; drop(c.id, c.x, c.y); lastPos[c.id] = { x: d.x, y: d.y, t: performance.now() }; }
+      for (const k of d.kids || []) { const kc = card(k.id); if (kc) { kc.x = k.ox + d.x - d.ox; kc.y = k.oy + d.y - d.oy; drop(k.id, kc.x, kc.y); lastPos[k.id] = { x: kc.x, y: kc.y, t: performance.now() }; } }
     }
     render(); applyTilt(d.id);
+    if (d.moved) flowAll([d.id]);
   }
   if (S.resize) {
     const R = S.resize; S.resize = null;
@@ -1157,6 +1247,7 @@ function endPointer(e) {
     const c = card(R.id); if (c) Object.assign(c, { x: R.x, y: R.y, w: R.w, h: R.h });
     if (disp[R.id]) Object.assign(disp[R.id], { x: R.x, y: R.y, tx: R.x, ty: R.y });
     render();
+    if (c?.layout) flow(c, { sized: true }); else flowAll();
   }
   if (S.link) {
     const from = S.link.from; S.link = null; $('#ghost').setAttribute('d', '');
@@ -1170,6 +1261,7 @@ stage.addEventListener('pointercancel', endPointer);
 world.addEventListener('change', e => {
   const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
   const el = cb.closest('.card'), c = card(el.dataset.id), i = +cb.dataset.i;
+  if (!canEditHere()) { cb.checked = !cb.checked; deniedToast('tick'); return; }
   if (c.owner) { cb.checked = !cb.checked; toast('Bu kart şu an düzenleniyor'); return; }
   const wasDone = c.done[i];
   send({ type: 'tick', id: c.id, index: i });
@@ -1471,15 +1563,17 @@ $('#calBtn').onclick = newCalendar;
 
 /* ---------- sections ---------- */
 
-// What a section carries: everything whose top-left corner lies on it, as the server decides.
-function sectionKids(s) {
-  // what belongs to a section: cards whose center lies inside it (other sections too), as in FigJam
-  return S.board.cards.filter(c => {
-    if (c === s || c.locked || (c.owner && c.owner !== S.me)) return false;
-    const z = sizeOf(c), cx = c.x + z.w / 2, cy = c.y + z.h / 2;
-    return cx >= s.x && cx < s.x + s.w && cy >= s.y && cy < s.y + s.h;
-  });
+// What a section carries: only what lies wholly inside it. Something that just
+// touches it or sticks out stays where it is. (A section with a layout holds
+// what has its middle in it: a note there may have grown over the edge.)
+const SLACK = 3;
+function inSection(s, c) {
+  if (c === s || c.id === s.id) return false;
+  const z = sizeOf(c);
+  if (s.layout) { const cx = c.x + z.w / 2, cy = c.y + z.h / 2; return cx >= s.x && cx < s.x + s.w && cy >= s.y && cy < s.y + s.h && !(c.kind === 'section' && z.w * z.h >= s.w * s.h); }
+  return c.x >= s.x - SLACK && c.y >= s.y - SLACK && c.x + z.w <= s.x + s.w + SLACK && c.y + z.h <= s.y + s.h + SLACK;
 }
+const sectionKids = s => S.board.cards.filter(c => !c.locked && !(c.owner && c.owner !== S.me) && inSection(s, c));
 function renameSection(c) { askText('Bölüm adı', c.title, v => send({ type: 'rename', id: c.id, name: v })); }
 function drawMove(e) {
   const d = S.draw, r = $('#drawRect');
@@ -1494,7 +1588,7 @@ function drawEnd(e) {
   if (S.tool === 'shape') { shapeDrawEnd(d, x, y, W, H, e.shiftKey); return; }
   if (W < 80 || H < 60) { W = 680; H = 440; x = d.wx - W / 2; y = d.wy - 40; } // a click: a ready-made size
   const n = S.board.cards.filter(c => c.kind === 'section').length + 1;
-  send({ type: 'section', x: Math.round(x), y: Math.round(y), w: Math.round(W), h: Math.round(H), name: `Bölüm ${n}`, color: (n - 1) % 6 });
+  send({ type: 'section', x: Math.round(x), y: Math.round(y), w: Math.round(W), h: Math.round(H), name: `${tr('Bölüm')} ${n}`, color: (n - 1) % 6 });
   setTool('select');
 }
 
@@ -1507,7 +1601,7 @@ const BLOCKS = [
   ['code', 'Kod', 'Eş aralıklı yazı', '</>'], ['hr', 'Ayırıcı', 'Yatay çizgi', '—'], ['gif', 'GIF', 'Kütüphaneden animasyon', 'GIF'],
 ];
 const TEXTY = new Set(['h1', 'h2', 'h3', 'p', 'ul', 'ol', 'todo', 'quote', 'code']);
-function newDoc() { const c = viewCenter(); send({ type: 'doc', x: Math.round(c.x - 190), y: Math.round(c.y - 150) }); }
+function newDoc() { const c = viewCenter(); send({ type: 'doc', name: tr('Belge'), x: Math.round(c.x - 190), y: Math.round(c.y - 150) }); }
 function blocksHTML(blocks, max = Infinity) {
   let out = '', n = 0, ol = 0;
   for (const b of (blocks || []).slice(0, max)) {
@@ -1539,6 +1633,7 @@ world.addEventListener('change', e => {
   const cb = e.target.closest('[data-dt]'); if (!cb) return;
   e.stopImmediatePropagation();
   const c = card(cb.closest('.card').dataset.id), i = +cb.dataset.dt;
+  if (!canEditHere()) { cb.checked = !cb.checked; deniedToast('write'); return; }
   if (!c || c.locked || (c.owner && c.owner !== S.me)) { cb.checked = !cb.checked; toast('Bu belge şu an düzenleniyor'); return; }
   const blocks = c.blocks.map(b => ({ ...b })); blocks[i].done = cb.checked;
   quickWrite(c, { blocks });
@@ -1573,7 +1668,7 @@ function buildDoc() {
         <div class="dTblBtns"><button data-tb="row" data-i="${i}">+ Satır</button><button data-tb="col" data-i="${i}">+ Sütun</button></div></div>`;
     else ctl = `<textarea class="dIn t-${b.t}${b.done ? ' done' : ''}" data-i="${i}" rows="1" placeholder="${i === edState.blocks.length - 1 && !b.text ? (b.t === 'p' ? '“/” ile blok seç ya da yaz…' : BLOCKS.find(x => x[0] === b.t)[1]) : ''}" aria-label="${BLOCKS.find(x => x[0] === b.t)[1]}">${esc(b.text || '')}</textarea>`;
     return `<div class="dRow r-${b.t}" data-i="${i}">${mark}${ctl}<button class="dDel" data-del="${i}" title="Bloğu sil" aria-label="Bloğu sil">${I.x}</button></div>`;
-  }).join('') + '<button class="addTask dAdd" data-a="addblock">' + I.plus + 'Blok ekle</button>';
+  }).join('') + '<button class="addTask dAdd" data-a="addblock">' + I.plus + esc(tr('Blok ekle')) + '</button>';
   $$('#editor .dIn').forEach(grow);
 }
 const grow = ta => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
@@ -1596,7 +1691,7 @@ function convert(i, t) {
 // "/" menu
 function slashOpen(ta) {
   const i = +ta.dataset.i, q = ta.value.slice(1).toLocaleLowerCase('tr');
-  const items = BLOCKS.filter(b => !q || b[1].toLocaleLowerCase('tr').includes(q) || b[0].startsWith(q));
+  const items = BLOCKS.filter(b => !q || b[1].toLocaleLowerCase('tr').includes(q) || tr(b[1]).toLocaleLowerCase('tr').includes(q) || b[0].startsWith(q));
   closeSlash();
   if (!items.length) return;
   edState.slash = { i, items, sel: 0 };
@@ -1875,6 +1970,7 @@ function timerTick() {
 }
 function timeUp() {
   chime();
+  if (!$('#modal').hidden) { toast('Süre doldu ⏰'); return; } // never over something being typed
   const inFocus = !!S.focus;
   modal(`<h2>Süre doldu ⏰</h2><p>${inFocus ? 'Bu adımı bitirdin mi? Bitmediyse sorun değil: 5 dakika daha ekleyebilir ya da mola verebilirsin.' : 'Kısa bir mola zamanı. Kalk, su iç, gözlerini dinlendir.'}</p>
     <div class="mFoot"><span class="grow"></span><button data-act="more">+5 dk</button><button data-act="break">5 dk mola</button>${inFocus ? '<button class="primary" data-act="done">✓ Bitti</button>' : '<button class="primary" data-close>Tamam</button>'}</div>`, act => {
@@ -1978,7 +2074,7 @@ function askName(first) {
 }
 
 function showHelp() {
-  const k = [['Çift tık', 'Boş alanda: yeni not · Kartta: düzenle'], ['N / T', 'Not / görev listesi'], ['G', 'Kanban panosu'], ['P', 'Takvim planlayıcı'], ['U', 'Bölüm çiz'], ['Y', 'Belge (“/” menüsü)'], ['E', 'Damga'], ['W', 'Şimdi ne yapayım?'], ['J', 'Bugün paneli'], ['X', 'Seçili kartı küçük adımlara böl'], ['⌘K', 'Ara ve atla (tüm canvaslar)'], ['⌘Z / ⌘⇧Z', 'Geri al / yinele'], ['Shift+tık · sürükle', 'Çoklu seçim'], ['⌘A', 'Hepsini seç'], ['I', 'Resim ekle (sürükle-bırak ve yapıştır da olur)'], ['V / H / Boşluk', 'Seç / kaydır'], ['L', 'Kartları bağla'], ['R / O', 'Odak rotası çiz / başlat'], ['B', 'Beyin boşaltma'], ['K', 'Bileşenler'], ['C', 'Canvaslar ve katmanlar'], ['D', 'Not defteri'], ['S / M', 'Sakin mod / tema'], ['F / 0 / + −', 'Sığdır / %100 / yakınlaştır'], ['Enter', 'Seçili kartı düzenle'], ['Delete', 'Seçili öğeyi sil'], ['Esc', 'Kapat / vazgeç']];
+  const k = [['Çift tık', 'Boş alanda: yeni not · Kartta: düzenle'], ['N / T', 'Not / görev listesi'], ['G', 'Kanban panosu'], ['P', 'Takvim planlayıcı'], ['U', 'Bölüm çiz'], ['Y', 'Belge (“/” menüsü)'], ['E', 'Damga'], ['W', 'Şimdi ne yapayım?'], ['J', 'Bugün paneli'], ['X', 'Seçili kartı küçük adımlara böl'], ['⌘K', 'Ara ve atla (tüm canvaslar)'], ['⌘Z / ⌘⇧Z', 'Geri al / yinele'], ['Shift+tık · sürükle', 'Çoklu seçim'], ['⌘A', 'Hepsini seç'], ['I', 'Resim ekle (sürükle-bırak ve yapıştır da olur)'], ['V / H / Boşluk', 'Seç / kaydır'], ['L', 'Kartları bağla'], ['R / O', 'Odak rotası çiz / başlat'], ['B', 'Beyin boşaltma'], ['K', 'Bileşenler'], ['C', 'Canvaslar ve katmanlar'], ['D', 'Not defteri'], ['S / M', 'Sakin mod / tema'], ['F / 0 / + −', 'Sığdır / %100 / yakınlaştır'], ['⇧A', 'Bölüme otomatik düzen ver, seçileni bölüme al'], ['⌥A / ⌥D / ⌥W / ⌥S', 'Seçilenleri sola, sağa, üste, alta hizala'], ['⇧D', 'Sohbet kanalları'], ['/', 'İmleçle sohbet'], ['⌘\\', 'Arayüzü gizle ya da göster'], ['⇧C', 'Yorumları gizle ya da göster'], ['Enter', 'Seçili kartı düzenle'], ['Delete', 'Seçili öğeyi sil'], ['Esc', 'Kapat / vazgeç']];
   modal(`<h2>Kısayollar</h2><div class="keys">${k.map(([a, b]) => `<span><kbd>${a}</kbd></span><span>${b}</span>`).join('')}</div><div class="mFoot"><span class="grow"></span><button class="primary" data-close>Tamam</button></div>`);
 }
 

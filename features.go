@@ -88,7 +88,11 @@ func (b *BoardState) moveSection(s *Card, x, y float64, client string, ids []str
 		if c == s || c.Locked || (c.Owner != "" && c.Owner != client) {
 			continue
 		}
-		inside := c.X >= s.X && c.X < s.X+s.W && c.Y >= s.Y && c.Y < s.Y+s.H
+		w, h := c.W, c.H
+		if w == 0 {
+			w, h = 240, 160 // a note: the page measures it, here its usual size will do
+		}
+		inside := c.X >= s.X && c.X+w <= s.X+s.W && c.Y >= s.Y && c.Y+h <= s.Y+s.H
 		if (ids != nil && kids[c.ID]) || (ids == nil && inside) {
 			c.X += dx
 			c.Y += dy

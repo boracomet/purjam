@@ -51,17 +51,22 @@ const SHAPE_ICONS = Object.fromEntries([...BASIC_SHAPES, ...MORE_SHAPES].map(([k
 }));
 
 function shapeHTML(c, handles) {
+  if (isTag(c.shape) || isSticker(c.shape)) {
+    const b = rectOf(c), grips = handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : '';
+    return `${stickerSVG(c.shape, b.w, b.h, c.color)}<div class="shapeText${isTag(c.shape) ? ' ' + c.shape : ''}" style="${isTag(c.shape) ? `color:${tagText(c.color)};font-size:${Math.max(8, Math.min(b.h * 0.42, 40))}px` : ''}">${esc(c.title || '')}</div>${grips}`;
+  }
   const r = rectOf(c), col = SHAPE_COLORS[c.color] || SHAPE_COLORS[0];
   const pad = c.shape === 'tri' ? `padding:${r.h * 0.38}px ${r.w * 0.2}px 8px` : c.shape === 'triDown' ? `padding:8px ${r.w * 0.2}px ${r.h * 0.38}px` : c.shape === 'diamond' ? `padding:${r.h * 0.18}px ${r.w * 0.18}px` : c.shape === 'bubble' ? 'padding-bottom:22%' : '';
   return `<svg class="shapeSvg" viewBox="0 0 ${r.w} ${r.h}" style="fill:${col[1]};stroke:${col[2]}">${shapeOutline(c.shape, r.w, r.h)}</svg>
     <div class="shapeText" style="${pad}">${esc(c.title || '')}</div>${handles ? ['nw', 'ne', 'sw', 'se'].map(h => `<i class="handle ${h}" data-h="${h}"></i>`).join('') : ''}`;
 }
 function shapeCtxHTML(c) {
-  const col = SHAPE_COLORS[c.color] || SHAPE_COLORS[0];
-  return `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${col[1]};border-color:${col[2]}"></i></button><button data-c="shapeKind" title="Şekli değiştir">${SHAPE_ICONS[c.shape] || SHAPE_ICONS.rect}</button><button data-c="rename" title="Yazı (Enter)">${I.pen}</button><span class="sep"></span>`;
+  const st = isTag(c.shape) || isSticker(c.shape), col = st ? ['', INK[c.color] || '#1e1e1e', 'rgba(255,255,255,.5)'] : SHAPE_COLORS[c.color] || SHAPE_COLORS[0];
+  return `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${col[1]};border-color:${col[2]}"></i></button>${st ? '' : `<button data-c="shapeKind" title="Şekli değiştir">${SHAPE_ICONS[c.shape] || SHAPE_ICONS.rect}</button>`}<button data-c="rename" title="Yazı (Enter)">${I.pen}</button><span class="sep"></span>`;
 }
 function shapeColorPop(c) {
-  return `<div class="ctxPop shared">${SHAPE_COLORS.map(([n, f, s], i) => `<button data-color="${i}" class="${c.color === i ? 'on' : ''}" style="background:${f};box-shadow:inset 0 0 0 1.5px ${s}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`;
+  const st = isTag(c.shape) || isSticker(c.shape);
+  return `<div class="ctxPop shared">${SHAPE_COLORS.map(([n, f, s], i) => `<button data-color="${i}" class="${c.color === i ? 'on' : ''}" style="background:${st ? INK[i] || '#1e1e1e' : f};box-shadow:inset 0 0 0 1.5px ${s}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`;
 }
 function shapeKindPop(c) {
   return `<div class="ctxPop shared shapeKinds">${[...BASIC_SHAPES, ...MORE_SHAPES].map(([k, n]) => `<button data-skind="${k}" class="${c.shape === k ? 'on' : ''}" title="${n}" aria-label="${n}">${SHAPE_ICONS[k]}</button>`).join('')}</div>`;
@@ -213,7 +218,7 @@ addEventListener('dblclick', e => {
   editShapeText(card(el.dataset.id));
 }, true);
 addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea') || S.editing || !$('#modal').hidden) return;
+  if (e.target.closest('input, textarea, [contenteditable]') || S.editing || !$('#modal').hidden) return;
   const k = e.key.toLowerCase();
   if (k === 'enter' && card(S.sel)?.kind === 'shape') { e.preventDefault(); e.stopImmediatePropagation(); editShapeText(card(S.sel)); return; }
   if (k === 's' && !e.metaKey && !e.ctrlKey && !e.altKey && !S.locked) { e.preventDefault(); e.stopImmediatePropagation(); setTool('shape'); }

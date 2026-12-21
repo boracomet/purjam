@@ -142,7 +142,7 @@ openSide = function (tab) { if (TL.open) tlSetOpen(false); _openSidePg(tab); };
 
 // a page switch keeps its place in history-free navigation: Page Up / Page Down move between pages
 addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea, [contenteditable="true"]') || !(e.key === 'PageUp' || e.key === 'PageDown')) return;
+  if (e.target.closest('input, textarea, [contenteditable]') || !(e.key === 'PageUp' || e.key === 'PageDown')) return;
   const ps = pagesOf(), i = ps.findIndex(p => p.id === curPage()), j = i + (e.key === 'PageDown' ? 1 : -1);
   if (ps[j]) { e.preventDefault(); setPage(ps[j].id); }
 });

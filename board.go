@@ -51,6 +51,8 @@ type Card struct {
 	Shape    string     `json:"shape,omitempty"`  // for Kind "shape": rect, circle, diamond, …
 	File     string     `json:"file,omitempty"`   // for Kind "file": where the file is kept
 	Size     int64      `json:"size,omitempty"`   // a file card's size in bytes
+	Layout   string     `json:"layout,omitempty"` // a section that lines up what is in it: row, col or grid
+	Gap      int        `json:"gap,omitempty"`    // and the space it leaves between two things
 	Style    string     `json:"style,omitempty"`  // a text's look: "font size [b] [s] [l] align", see textStyle
 }
 
@@ -103,6 +105,7 @@ type Peer struct {
 	Voice    bool     `json:"voice,omitempty"`    // in the voice call
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
+	Say      string   `json:"say,omitempty"`  // cursor chat: what they are typing beside their cursor
 }
 
 type Activity struct {
@@ -174,14 +177,27 @@ const colorCount = 6
 const shapeColors = 10
 
 var shapeKinds = map[string]bool{"text": true, "rect": true, "circle": true, "diamond": true, "tri": true, "triDown": true, "pill": true, "cyl": true,
-	"star": true, "hex": true, "para": true, "bubble": true, "plus": true, "arrowR": true}
+	"star": true, "hex": true, "para": true, "bubble": true, "plus": true, "arrowR": true,
+	// labels and hand-drawn stickers from the "+" panel (static/stickers.js)
+	"tagR": true, "tagL": true,
+	"stBulb": true, "stClock": true, "stMusic": true, "stHeart": true, "stCheck": true, "stCross": true, "stAsk": true, "stBang": true,
+	"stSpark": true, "stRocket": true, "stCoffee": true, "stFlag": true, "stFire": true, "stTrophy": true, "stEye": true, "stSun": true,
+	"stMoon": true, "stTarget": true, "stCat": true, "stArrow": true, "stRing": true, "stLine": true, "stGift": true, "stSmile": true}
+
+// linkURL is what a link card may point to.
+var linkURL = regexp.MustCompile(`^https?://[^\s"'<>]{1,900}$`)
+
 var linkStyles = map[string]bool{"elbow": true, "curve": true, "arrow": true, "line": true}
 
 // mu guards every canvas and its board.
 var mu sync.Mutex
 
 // maxCards caps one canvas, so a script cannot grow it without end.
-const maxCards = 5000
+// maxLinks does the same for its connectors.
+const (
+	maxCards = 5000
+	maxLinks = 10000
+)
 
 func nowMs() int64 { return time.Now().UnixMilli() }
 
@@ -259,10 +275,13 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 		if peer != nil {
 			who = peer.Name
 		}
-		b.Events = append([]Activity{{c.Time, who, c.Title, verb}}, b.Events...)
-		if len(b.Events) > 100 {
-			b.Events = b.Events[:100]
+		if len(b.Events) > 0 && verb == "düzenledi" { // someone filling in a table writes many times: one line
+			if l := &b.Events[0]; l.Who == who && l.Title == c.Title && l.Verb == verb && c.Time-l.Time < 5*60*1000 {
+				l.Time = c.Time
+				return
+			}
 		}
+		b.note(who, c.Title, verb)
 	}
 	release := func(c *Card) {
 		if c.Owner != client {
@@ -334,11 +353,9 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 	case "pointer":
 		x, y := m.X, m.Y
 		peer.X, peer.Y = &x, &y
+		peer.Say = cut(m.Name, 120)
 		return false
 	case "create":
-		if len(b.Cards) >= maxCards {
-			return false
-		}
 		releaseAll()
 		title := "Yeni not"
 		if m.Tasks {
@@ -388,7 +405,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 				n++
 			}
 		}
-		c := &Card{ID: randomID(), Author: peer.Name, Title: "Belge " + strconv.Itoa(n), Done: []bool{}, Kind: "doc", X: m.X, Y: m.Y, Owner: client, Time: nowMs(),
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Belge") + " " + strconv.Itoa(n), Done: []bool{}, Kind: "doc", X: m.X, Y: m.Y, Owner: client, Time: nowMs(),
 			Blocks: []*Block{{T: "h1"}, {T: "p"}}}
 		b.Cards = append(b.Cards, c)
 		return true
@@ -398,6 +415,41 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			Blocks: []*Block{{T: "table", Rows: rows}}}
 		b.Cards = append(b.Cards, c)
 		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "tablo ekledi"}}, b.Events...)
+		return true
+	case "mermaid": // a diagram: its code is the body, drawn in the browser
+		if m.Data.Body == nil || strings.TrimSpace(*m.Data.Body) == "" {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Diyagram"), Body: cut(*m.Data.Body, 20000), Done: []bool{}, Kind: "mermaid",
+			X: m.X, Y: m.Y, W: clampF(m.W, 60, 4000), H: clampF(m.H, 60, 4000), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "diyagram ekledi"}}, b.Events...)
+		return true
+	case "code": // a block of code
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Kod"), Done: []bool{}, Kind: "code",
+			X: m.X, Y: m.Y, W: clampF(m.W, 120, 4000), H: clampF(m.H, 40, 4000), Time: nowMs()}
+		if m.Data.Body != nil {
+			c.Body = cut(*m.Data.Body, 20000)
+		}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "kod ekledi"}}, b.Events...)
+		return true
+	case "chatCard": // a text channel on the canvas
+		if m.Item == "" || len(m.Item) > 40 {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Sohbet"), Body: m.Item, Done: []bool{}, Kind: "chat",
+			X: m.X, Y: m.Y, W: clampF(m.W, 220, 1200), H: clampF(m.H, 200, 1600), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "sohbet ekledi"}}, b.Events...)
+		return true
+	case "linkCard": // a web address on the canvas
+		if m.Data.Body == nil || !linkURL.MatchString(*m.Data.Body) {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Bağlantı"), Body: *m.Data.Body, Done: []bool{}, Kind: "link", X: m.X, Y: m.Y, Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "bağlantı ekledi"}}, b.Events...)
 		return true
 	case "calendar":
 		releaseAll()
@@ -467,7 +519,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 	case "paste":
 		return b.paste(peer.Name, m)
 	case "link":
-		if m.ID == m.To || b.card(m.ID) == nil || b.card(m.To) == nil {
+		if len(b.Links) >= maxLinks || m.ID == m.To || b.card(m.ID) == nil || b.card(m.To) == nil {
 			return false
 		}
 		for _, l := range b.Links {
@@ -543,14 +595,18 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			release(c)
 		}
 	case "resize":
-		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" {
+		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" && c.Kind != "mermaid" && c.Kind != "code" && c.Kind != "chat" {
 			return false
 		}
 		min := 40.0
 		if c.Kind == "shape" && c.Shape == "text" {
 			min = 12 // a text box hugs one line of small type
 		}
-		c.W, c.H = clampF(m.W, min, 4000), clampF(m.H, min, 4000)
+		max := 4000.0
+		if c.Kind == "section" {
+			max = sectionMax
+		}
+		c.W, c.H = clampF(m.W, min, max), clampF(m.H, min, max)
 		c.X, c.Y = m.X, m.Y
 	case "detach":
 		c.Comp = ""
@@ -565,7 +621,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 		if m.Data.Title != nil {
 			c.Title = cut(*m.Data.Title, 300)
 		}
-		if m.Data.Body != nil {
+		if m.Data.Body != nil && c.Kind != "chat" && (c.Kind != "link" || linkURL.MatchString(*m.Data.Body)) {
 			c.Body = cut(*m.Data.Body, 20000) // the same limits as paste
 		}
 		if m.Data.Done != nil {
@@ -627,7 +683,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			c.Title = cut(strings.TrimSpace(m.Name), 300)
 			break
 		}
-		if c.Kind != "section" && c.Kind != "doc" {
+		if c.Kind != "section" && c.Kind != "doc" && c.Kind != "link" {
 			return false
 		}
 		c.Title = cleanName(m.Name, c.Title)

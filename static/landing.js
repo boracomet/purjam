@@ -85,6 +85,23 @@ function applyLang() {
   document.querySelectorAll('#room .task').forEach((t, i) => { t.textContent = D.roomTasks[i % D.roomTasks.length]; });
 }
 
+// The headline is written for a few short words; other languages need more.
+// Make it smaller until it takes at most four lines and its marked part fits.
+function fitTitle() {
+  const h = document.querySelector('.hero h1'), em = h?.querySelector('em');
+  if (!h) return;
+  em?.classList.remove('wraps');
+  let k = 1;
+  const tooBig = () => h.scrollWidth > h.clientWidth + 1 || h.offsetHeight > parseFloat(getComputedStyle(h).fontSize) * .98 * (innerWidth < 700 ? 5.2 : 3.2);
+  h.style.setProperty('--h1', k);
+  while (tooBig() && k > .62) h.style.setProperty('--h1', k = +(k - .06).toFixed(2));
+  if (em && h.scrollWidth > h.clientWidth + 1) em.classList.add('wraps');
+}
+let fitW = 0;
+const refit = () => { if (fitW !== innerWidth) { fitW = innerWidth; fitTitle(); } };
+addEventListener('resize', refit);
+document.fonts?.ready.then(fitTitle);
+
 if (window.mountLangPicker) {
   const host = document.getElementById('langPickerMount');
   if (host) {
@@ -507,7 +524,7 @@ const strip = document.getElementById('marquee');
 const stripFaces = Array.from({ length: 14 }, (_, i) => `<img class="face" data-face="purjam-${i * 7 + 3}" data-bg="${FACE_BG[i % FACE_BG.length]}" alt="">`).join('');
 strip.innerHTML = stripFaces + stripFaces; // twice, so the loop is seamless
 
-applyLang();
+applyLang(); refit();
 fillRoom(false);
 paintFaces();
 requestAnimationFrame(tick);

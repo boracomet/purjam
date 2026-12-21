@@ -50,8 +50,8 @@ a focus timer, "What now?", comments and voice chat, together, live.
 |---|---|
 | 🧠 **Brain dump to steps** | Sticky notes, task cards with time estimates, "What now?" picks the next thing, big tasks split into small steps |
 | ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
-| 👥 **Live together** | Live cursors, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
-| 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, docs, images and files, components |
+| 👥 **Live together** | Live cursors, chat channels, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
+| 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, full-screen docs, auto layout, Mermaid diagrams with templates, images and files, components |
 | 🔗 **Sharing** | Link access (off / view / edit), guests, invites, password-locked canvases, published read-only sections |
 | 🔐 **Accounts** | Email + password or Google, admin panel, an account page with export and delete, first-run `/setup` with a token |
 | 📦 **Easy to host** | One static Go binary (UI and SQLite inside), or Docker; Postgres and S3/R2 by environment variables |
@@ -151,7 +151,8 @@ Open `http://localhost:8080` in the browser. Settings (environment variables, al
 | `DATABASE_URL` | Empty: SQLite in `data/purjam.db` (no setup). `postgres://user:pass@host/db`: Postgres instead |
 | `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Keep uploaded images and files in an S3-compatible bucket (Cloudflare R2, AWS S3, MinIO, B2). Without `S3_BUCKET` they go to the data folder on disk |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turn on "Continue with Google" |
-| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect; defaults to the request's host) |
+| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect, where it defaults to the request's host, and required for password reset mails) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Mail server for invites and password resets. Also in the admin panel, with a test mail button |
 | `ADMIN_EMAILS` | Comma-separated emails that are always admins |
 | `GIPHY_API_KEY` | GIF search through GIPHY |
 
@@ -178,6 +179,10 @@ For AWS leave `S3_ENDPOINT` empty and set `S3_REGION` (e.g. `eu-central-1`). Req
 
 A Google sign-in finds the account by its Google id, then by a verified email (so an existing password account with the same email is linked), and otherwise opens a new account, under the same invite rule as signing up with a password.
 
+### Password reset
+
+"Forgot your password?" on the sign-in page mails a link that works once, for an hour. It needs a mail server (`SMTP_*` or admin panel → settings) and `PUBLIC_URL`. Choosing a new password signs the account out everywhere else.
+
 Single binary: `go build -o bin/adhd-canvas .`. Static files are embedded with `embed`, so restart the server after changing a file in `static/`.
 
 What lives in the data folder (`data/`):
@@ -196,6 +201,10 @@ What lives in the data folder (`data/`):
 - **Live**: every tab sees the same canvas over WebSocket. Edit lock, smooth cursors.
 - **People menu**: FigJam-style overlapping avatars, "+N" and the list of names. Click a name to jump to that person's cursor.
 - **Undo / redo** (⌘Z / ⌘⇧Z): per person and per tab. A drag or a burst of typing undoes as one step; deleted cards come back.
+- **Chat channels** (round button at the bottom left, `⇧D`): text channels per canvas, like Discord. Keep them in one panel, open one in its own window, or put it on the canvas as a card. `@name` notifies; unread channels are marked. The last 500 messages of each channel are kept.
+- **Cursor chat** (`/`): type next to your cursor; others see it live and it is not saved.
+- **Alignment**: guides snap a dragged card to its neighbours (hold ⌘/Ctrl to turn them off). Select several to align, space evenly or tidy into a grid (`⌥A` `⌥D` `⌥W` `⌥S` `⌥H` `⌥V`).
+- **Right-click** on empty canvas: paste, unlock all, cursor chat, hide the interface (`⌘\`) or comments (`⇧C`), tools and templates.
 - **Multi-select**: drag a box on empty space, or Shift+click. Move, color, mark done or delete several cards at once. `⌘A` selects all.
 - **Comments**: the 💬 button on a card opens a thread. Mention people with `@`; the mentioned person gets a notification.
 - **Search and jump** (⌘K): searches every canvas you can open (including comments, kanban and calendar items) and flies to the result. Doubles as a command palette.
@@ -209,15 +218,17 @@ What lives in the data folder (`data/`):
 
 - **Notes and task lists**: color, energy (⚡), time estimate, due date (📅).
 - **Kanban** (`G`), **calendar planner** (`P`), **image** (`I`, drag-drop, paste).
-- **Section** (`U`): draw a frame. Cards inside it move with it. Rename it, color it.
-- **Document** (`Y`): type "/" for a menu of heading, list, to-do, table, quote, code and divider blocks. Markdown shortcuts work too: `# `, `- `, `[] `, `> `, ` ``` `, `---`.
+- **Section** (`U`): draw a frame. Only cards that are wholly inside move with it. Rename it, color it, or give it **auto layout**: side by side, stacked or grid. The frame then keeps the spacing even, makes room when a card is dropped in and closes up when one leaves; widen it and the space is shared out. `⇧A` puts the selection into such a section.
+- **Document** (`Y`): type "/" for a menu of heading, list, to-do, table, quote, code and divider blocks. Markdown shortcuts work too: `# `, `- `, `[] `, `> `, ` ``` `, `---`. Double-click the name above it to rename it, fit the card to its text, or open it full screen, where you can also download or import Markdown, print to PDF and copy a link to the document.
+- **Code block and link card** (**+** → More, or paste a link): code with colors, and a card that opens a web address.
+- **Diagram**: write [Mermaid](https://mermaid.js.org) code with a live preview, or start from one of 12 templates (flowchart, mind map, sequence, Gantt, state, timeline, priority matrix, pie, user journey, database, class, Git). They are under **+**; double-click a diagram to change its code. Mermaid code pasted on the canvas becomes a diagram.
 - **Stamps** (`E`) and **voting**: start a vote from the timer panel. Everyone votes on cards; the top results can go to the front of the focus route.
 - **Links** (`L`), **focus route** (`R`).
 - **Pen** (`M`, the pen on the toolbar): draw freehand. Pick one of eight colors and a thin, medium or highlighter stroke in the bar above the pen. Lines are smoothed and saved as one card each, so they move, copy and delete like any card.
 - **Text** (`T` on the toolbar): click anywhere and type. Plain text with no box around it.
 - **Comment pins** (the speech bubble on the toolbar): click anywhere, write a comment (`@` to mention someone) and press Enter. A pin with your initials stays on the canvas; click it to open the thread.
 - **Example canvases**: three canvases are added on first start to show real use: a student's term plan (week's tasks, exam calendar, group project kanban, lecture notes, study routine), a software team's sprint (sprint board, spec with acceptance criteria and API table, architecture diagram, retro, release calendar) and a creative agency's campaign (brief, idea voting with stamps, moodboard and colors, deliverables, content calendar, user journey). All people and companies in them are made up. Delete them freely; the admin panel can add them back.
-- **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers, templates (daily plan, retro, weekly plan, brainstorm, meeting notes), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
+- **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers (drawings, labels, emojis), templates (daily plan, stand-up, retro, SWOT, pros and cons, brainstorm, meeting notes, Mermaid diagrams), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
 - **Voice chat** (headset button, top right; up to 6 people, audio only): joining drops a voice bubble on the canvas showing everyone in it; the bubble pops when the last person leaves. Whoever is talking gets a green ring (in the bubble and on the avatars at the top right). Two modes: open mic (with a sensitivity slider so background noise isn't sent) and push-to-talk (default key `` ` ``, changeable; holding the mic button in the bottom-left dock also works). `⌘⇧M` mutes. The settings panel picks the microphone and speaker, mic level, a live test meter, echo cancellation and noise suppression. Audio goes directly between browsers (WebRTC); the server only relays the setup messages. Connections use Google's public STUN server (`stun.l.google.com`) to find a route. The mic only works on `localhost` or `https`; on very strict networks a TURN server may be needed.
 - **Shapes and connectors** (`S`, or the shape button on the toolbar): a FigJam-style bar with a color, four connector styles (elbow, curved, arrow, plain line) and shapes (square, circle, diamond, triangle, inverted triangle, pill, cylinder, plus star, hexagon, parallelogram, speech bubble, plus sign and arrow under "More shapes"). Click to place a shape or drag to draw it (Shift keeps the sides equal); double-click or press Enter to type inside it. Picking a connector while a link is selected changes that link.
 - **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "My library" tab, which holds GIFs you uploaded or used, still works.
@@ -457,6 +468,8 @@ Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait
 | `B` / `S` / `M` / `D` / `C` / `K` | Brain dump / calm / theme / notebook / canvases / components |
 | `⌘K` / `⌘Z` / `⌘⇧Z` / `⌘A` | Search / undo / redo / select all |
 | `F` / `0` / `+` `−` | Fit / 100% / zoom |
+| `⇧A` / `⇧D` / `/` | Auto layout / chat / cursor chat |
+| `⌘\` / `⇧C` | Hide interface / hide comments |
 | `Enter` / `Delete` / `Esc` | Edit / delete / close |
 
 ## Publishing and files

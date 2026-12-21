@@ -66,10 +66,8 @@ func accountOverview(c *gin.Context) {
 	if u == nil {
 		return
 	}
-	authMu.Lock()
 	profile := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "admin": u.Admin,
 		"password": u.PassHash != "", "google": u.Google != "", "time": u.Time}
-	authMu.Unlock()
 
 	type own struct {
 		ID       string `json:"id"`
@@ -147,9 +145,7 @@ func accountProfile(c *gin.Context) {
 		c.JSON(400, gin.H{"error": "E-posta adresi geçersiz"})
 		return
 	}
-	authMu.Lock()
 	oldEmail, hash, google := u.Email, u.PassHash, u.Google
-	authMu.Unlock()
 	if email != oldEmail {
 		if email == "" && hash != "" && google == "" {
 			c.JSON(400, gin.H{"error": "Şifreyle giren bir hesabın e-postası boş bırakılamaz"})
@@ -177,9 +173,14 @@ func accountProfile(c *gin.Context) {
 			return
 		}
 	}
-	u.Name, u.Email = name, email
+	live := findUser(u.ID)
+	if live == nil {
+		c.JSON(401, gin.H{"error": "Önce giriş yap"})
+		return
+	}
+	live.Name, live.Email = name, email
 	saveAccounts()
-	c.JSON(200, gin.H{"user": userJSON(u)})
+	c.JSON(200, gin.H{"user": userJSON(live)})
 }
 
 func accountPassword(c *gin.Context) {
@@ -196,9 +197,7 @@ func accountPassword(c *gin.Context) {
 		c.JSON(400, gin.H{"error": why})
 		return
 	}
-	authMu.Lock()
 	old := u.PassHash
-	authMu.Unlock()
 	if old != "" && bcrypt.CompareHashAndPassword([]byte(old), []byte(req.Current)) != nil {
 		time.Sleep(300 * time.Millisecond)
 		c.JSON(403, gin.H{"error": "Mevcut şifre yanlış"})
@@ -210,12 +209,29 @@ func accountPassword(c *gin.Context) {
 		return
 	}
 	authMu.Lock()
-	u.PassHash = string(h)
-	u.Epoch++ // every other browser is signed out
+	live := findUser(u.ID)
+	if live == nil {
+		authMu.Unlock()
+		c.JSON(401, gin.H{"error": "Önce giriş yap"})
+		return
+	}
+	live.PassHash = string(h)
+	live.Epoch++ // every other browser is signed out
 	saveAccounts()
+	cp := *live
 	authMu.Unlock()
-	setSession(c, u) // this one stays signed in
+	closeSockets(cp.ID)
+	setSession(c, &cp) // this one stays signed in
 	c.JSON(200, gin.H{"ok": true})
+}
+
+func setAvatar(uid, url string) {
+	authMu.Lock()
+	defer authMu.Unlock()
+	if u := findUser(uid); u != nil {
+		u.Avatar = url
+		saveAccounts()
+	}
 }
 
 // accountAvatar stores a new profile photo (PNG, JPEG, GIF or WebP, up to
@@ -226,10 +242,7 @@ func accountAvatar(c *gin.Context) {
 		return
 	}
 	if c.Query("remove") == "1" {
-		authMu.Lock()
-		u.Avatar = ""
-		saveAccounts()
-		authMu.Unlock()
+		setAvatar(u.ID, "")
 		c.JSON(200, gin.H{"avatar": ""})
 		return
 	}
@@ -264,10 +277,7 @@ func accountAvatar(c *gin.Context) {
 		return
 	}
 	rememberBlob("uploads/" + name)
-	authMu.Lock()
-	u.Avatar = "/uploads/" + name
-	saveAccounts()
-	authMu.Unlock()
+	setAvatar(u.ID, "/uploads/"+name)
 	c.JSON(200, gin.H{"avatar": "/uploads/" + name})
 }
 
@@ -441,5 +451,6 @@ func accountDelete(c *gin.Context) {
 	ensureAdmin()
 	saveAccounts()
 	authMu.Unlock()
+	closeSockets(u.ID)
 	logout(c)
 }

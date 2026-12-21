@@ -13,7 +13,7 @@ import (
 
 const pasteMax = 300
 
-var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true, "table": true}
+var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true, "table": true, "mermaid": true, "code": true, "link": true}
 
 func (b *BoardState) paste(who string, m Command) bool {
 	if len(m.Cards) == 0 || len(m.Cards) > pasteMax {
@@ -39,7 +39,7 @@ func (b *BoardState) paste(who string, m Command) bool {
 	}
 	b.Cards = append(append(back, b.Cards...), front...)
 	for _, l := range m.Links {
-		if l == nil {
+		if l == nil || len(b.Links) >= maxLinks {
 			continue
 		}
 		from, to := ids[l.From], ids[l.To]
@@ -122,7 +122,18 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 	case "section":
 		c.Title = cleanName(in.Title, "Bölüm")
 		c.Color = clampInt(in.Color, 0, colorCount-1)
-		c.W, c.H = clampF(in.W, 160, 6000), clampF(in.H, 120, 6000)
+		c.W, c.H = clampF(in.W, 80, sectionMax), clampF(in.H, 80, sectionMax)
+		if in.Layout == "row" || in.Layout == "col" || in.Layout == "grid" {
+			c.Layout, c.Gap = in.Layout, clampInt(in.Gap, 0, 400)
+		}
+	case "mermaid":
+		c.W, c.H = clampF(in.W, 60, 4000), clampF(in.H, 60, 4000)
+	case "code":
+		c.W, c.H = clampF(in.W, 120, 4000), clampF(in.H, 40, 4000)
+	case "link":
+		if !linkURL.MatchString(c.Body) {
+			return nil
+		}
 	case "doc":
 		c.Color = clampInt(in.Color, 0, colorCount)
 		c.Blocks = cleanBlocks(in.Blocks)

@@ -22,6 +22,7 @@ const avatar = (u, cls = '') => u.avatar ? `<img class="${cls}" src="${esc(u.ava
 async function load() {
   const r = await fetch('/api/account');
   if (r.status === 401) { location.replace('/login?next=/account'); return; }
+  if (!r.ok) { setTimeout(load, 2000); return; }
   data = await r.json();
   $('#who').textContent = data.user.name;
   $('#adminLink').hidden = !data.user.admin;
@@ -98,7 +99,7 @@ function canvasesHTML() {
 function sharedHTML() {
   return `<div class="tblWrap"><table class="tbl">
     <thead><tr><th>Canvas</th><th>Sahibi</th><th>Yetkin</th><th>Kart</th><th></th></tr></thead>
-    <tbody>${data.shared.map(c => `<tr data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b></td><td>${esc(c.owner)}</td><td>${c.role === 'edit' ? 'Düzenleyebilir' : 'Görüntüleyebilir'}</td><td>${c.cards}</td>
+    <tbody>${data.shared.map(c => `<tr data-id="${esc(c.id)}"><td data-user><b>${esc(c.name)}</b></td><td data-user>${esc(c.owner)}</td><td>${c.role === 'edit' ? 'Düzenleyebilir' : 'Görüntüleyebilir'}</td><td>${c.cards}</td>
       <td class="rowActs"><a class="link" href="/app#c=${esc(c.id)}">Aç</a><button class="link danger" data-leave>Listemden çıkar</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Seninle paylaşılan bir canvas yok.</td></tr>'}</tbody>
   </table></div>`;
 }

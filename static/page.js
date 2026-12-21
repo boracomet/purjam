@@ -47,7 +47,11 @@ function cardHTML(c) {
     const ext = (c.title.split('.').pop() || '').slice(0, 4).toUpperCase();
     return `<a class="k file" style="left:${c.x}px;top:${c.y}px" href="${esc(c.file)}" download><span class="fi">${esc(ext || 'DOSYA')}</span><span><b>${esc(c.title)}</b><small>${size(c.size || 0)} · indir</small></span></a>`;
   }
+  if (c.kind === 'mermaid') return `<div class="k img mmd" style="${pos}" data-mmd="${esc(c.body)}" role="img" aria-label="${esc(c.title)}"></div>`;
   if (c.kind === 'doc') return `<div class="k doc" style="left:${c.x}px;top:${c.y}px"><div class="dh">📄 ${esc(c.title)}</div><div class="dp">${blocks(c.blocks)}</div></div>`;
+  if (c.kind === 'code') return `<pre class="k codeCard" style="${pos}">${codeHTML(c.body || '')}</pre>`;
+  if (c.kind === 'link') { const u = webURL(c.body); return u ? `<a class="k file" style="left:${c.x}px;top:${c.y}px;width:300px" href="${esc(u.href)}" target="_blank" rel="noopener noreferrer"><span class="fi">↗</span><span><b>${esc(c.title)}</b><small>${esc(u.host)}</small></span></a>` : ''; }
+  if (c.kind === 'shape' && (isTag(c.shape) || isSticker(c.shape))) return `<div class="k sticker ${c.shape}" style="${pos}color:${isTag(c.shape) ? tagText(c.color) : '#1e1e1e'};font-size:${Math.max(8, Math.min(c.h * 0.42, 40))}px">${stickerSVG(c.shape, c.w, c.h, c.color)}<span>${esc(isTag(c.shape) ? c.title : '')}</span></div>`;
   if (c.kind === 'shape') {
     const round = c.shape === 'circle' ? '50%' : c.shape === 'pill' ? '999px' : c.shape === 'diamond' ? '4px' : '8px';
     return `<div class="k shape" style="${pos}background:${SHAPES[c.color] || '#fff'};border-color:${STROKE[c.color] || '#aaa'};border-radius:${round}">${esc(c.title)}</div>`;
@@ -65,11 +69,12 @@ function cardHTML(c) {
 function show(d) {
   document.title = d.title + ' · PurJam';
   const days = Math.max(0, Math.ceil((d.exp - Date.now()) / 864e5));
-  $('#meta').textContent = `${days} gün daha açık`;
+  $('#meta').textContent = tr(`${days} gün kaldı`);
   const cards = [...d.cards].sort((a, b) => a.y - b.y || a.x - b.x);
-  $('#main').innerHTML = `<div class="pgHead"><h1>${esc(d.title)}</h1><p>${esc(d.canvas)}${d.by ? ' · ' + esc(d.by) + ' paylaştı' : ''} · yalnızca görüntüleme</p></div>
+  $('#main').innerHTML = `<div class="pgHead"><h1>${esc(d.title)}</h1><p><span data-user>${esc(d.canvas)}</span>${d.by ? ` · ${esc(tr('Paylaşan:'))} <span data-user>${esc(d.by)}</span>` : ''} <span>· yalnızca görüntüleme</span></p></div>
     <div class="pgBoard"><div class="pgInner" style="width:${d.w}px;height:${d.h}px"><svg class="pgLinks" width="${d.w}" height="${d.h}"></svg>${cards.map(cardHTML).join('')}</div></div>
-    <p class="pgFoot"><a href="/welcome">PurJam</a> ile yapıldı</p>`;
+    <p class="pgFoot"><a href="/welcome">PurJam ile yapıldı</a></p>`;
+  for (const m of document.querySelectorAll('[data-mmd]')) drawMermaid(m.dataset.mmd, false).then(x => { m.innerHTML = `<img src="${x.url}" alt="">`; }, () => { m.textContent = m.dataset.mmd; });
   // connectors, from the middle of one card to the middle of the other
   const el = {}; cards.forEach((c, i) => el[c.id] = $('.pgInner').children[i + 1]);
   $('.pgLinks').innerHTML = d.links.map(l => {

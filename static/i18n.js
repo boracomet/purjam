@@ -44,18 +44,21 @@ function look(t) {
 
 if (LANG !== 'tr') {
   // Where people's own words (and language picker names) live: never translated.
-  const USER = '.noteContent, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, .lpList, textarea, input, [contenteditable], script, style, code, kbd';
+  const USER = '.noteContent, .dgBox img, #dgCode, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, .specName, .specTitle:not(.ph), #fTitle, .logItem b, .vRes b, .compArt, .pgInner, .pgHead h1, .person b, [data-user], .lpList, textarea, input, [contenteditable], script, style, code, kbd';
   const ATTRS = ['title', 'aria-label', 'placeholder', 'data-tip'];
+  // What was put on the page already: some translations are Turkish words of
+  // their own ("Dil" is "Leave" in Albanian), so output is never translated again.
+  const done = new WeakMap();
   const doText = n => {
     const p = n.parentElement;
-    if (!p || p.closest(USER)) return;
+    if (!p || done.get(n) === n.data || p.closest(USER)) return;
     const v = tr(n.data);
-    if (v !== n.data) n.data = v;
+    if (v !== n.data) { done.set(n, v); n.data = v; }
   };
   const doEl = el => {
     for (const a of ATTRS) {
-      const v = el.getAttribute(a);
-      if (v) { const t = tr(v); if (t !== v) el.setAttribute(a, t); }
+      const v = el.getAttribute(a), had = done.get(el);
+      if (v && had?.[a] !== v) { const t = tr(v); if (t !== v) { done.set(el, { ...had, [a]: t }); el.setAttribute(a, t); } }
     }
     if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) el.value = tr(el.value);
   };

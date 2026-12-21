@@ -29,7 +29,9 @@ type Canvas struct {
 	Guests   string              `json:"guests,omitempty"`
 	Expires  int64               `json:"expires,omitempty"` // a trial canvas: deleted after this (ms)
 	Board    *BoardState         `json:"board"`
+	Chat     []*Channel          `json:"chat,omitempty"` // text channels, see chat.go
 	undo     map[string]*history // per tab, not saved
+	rev      int64               // counts what was sent, so patches and boards keep their order
 }
 
 type CanvasInfo struct {

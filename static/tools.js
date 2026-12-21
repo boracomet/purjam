@@ -176,19 +176,8 @@ stage.addEventListener('pointerdown', e => {
 }, true);
 
 /* ---------- "+" panel ---------- */
-const PLUS_TABS = [['all', 'Tümü'], ['stickers', 'Çıkartmalar'], ['templates', 'Şablonlar'], ['components', 'Bileşenler'], ['widgets', 'Araçlar']];
-const PLUS_TEMPLATES = [
-  { name: 'Günlük plan', desc: 'Bugünün 3 işi, mola ve not', color: 2, notes: [
-    { title: 'Bugünün 3 işi', body: '1. iş\n2. iş\n3. iş', tasks: true, color: 2 }, { title: 'Mola', body: 'Su iç, esne, 5 dakika ekransız.', color: 3 }, { title: 'Aklımdakiler', body: '', color: 0 }] },
-  { name: 'Retrospektif', desc: 'İyi gitti, zorladı, deneyeceğiz', color: 1, notes: [
-    { title: 'İyi gitti 🙂', body: '', color: 2 }, { title: 'Zorladı 😮‍💨', body: '', color: 3 }, { title: 'Deneyeceğiz 🧪', body: '', color: 1 }] },
-  { name: 'Haftalık plan', desc: 'Beş gün, her biri bir not', color: 4, notes: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'].map((d, i) => ({ title: d, body: '', tasks: true, color: i % 5 })) },
-  { name: 'Beyin fırtınası', desc: 'Soru ve dört boş fikir', color: 0, notes: [
-    { title: 'Soru', body: 'Neyi çözmek istiyoruz?', color: 1 }, ...[1, 2, 3, 4].map(i => ({ title: `Fikir ${i}`, body: '', color: 0 }))] },
-  { name: 'Toplantı notu', desc: 'Kim, konu, kararlar, sonraki adım', color: 1, notes: [
-    { title: 'Toplantı', body: 'Kim:\nKonu:\nKararlar:\nSonraki adım:', color: 1 }] },
-];
 const W_ICON = {
+  chat: '<path d="M4 5.5h16A1.5 1.5 0 0 1 21.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-8L7 21v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M7.5 10h9M7.5 13.5h6"/>',
   kanban: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M14.5 4v16"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   tasks: '<path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"/>',
@@ -225,85 +214,11 @@ const WIDGETS = () => [
   ['Görev listesi', 'tasks', () => setTool('tasks')], ['Odak rotası', 'route', () => setTool('route')],
   ['Beyin boşaltma', 'brain', () => $('#dumpBtn').click()], ['Zamanlayıcı', 'timer', () => $('#timerChip').click()],
   ['Şimdi ne?', 'spark', () => $('#nowBtn').click()], ['Bugün', 'sun', () => $('#todayBtn').click()],
+  ['Sohbet', 'chat', () => chatCard(CH.list[0]?.id)],
   ['Sesli sohbet', 'headset', () => $('#voiceBtn').click()], ['GIF', 'gif', () => $('#gifBtn').click()],
-  ['Resim', 'image', () => $('#imageBtn').click()], ['Dosya', 'file', () => $('#fileIn').click()],
+  ['Resim', 'image', () => $('#imageBtn').click()], ['Diyagram', 'diagram', () => openDiagram()], ['Dosya', 'file', () => $('#fileIn').click()],
   ['Plak çalar', 'vinyl', () => { if (S.board?.cards.some(c => c.kind === 'player')) { toast('Plak çalar zaten canvasta'); return; } const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 125) }); }],
 ];
-let plusTab = 'all', plusQ = '';
-// Components live in the "+" panel (the side panel has no Components tab).
-function openComponents() { plusTab = 'components'; togglePlus(true); }
-function togglePlus(open = $('#plusPop').hidden) {
-  $('#plusPop').hidden = !open;
-  $('#plusBtn').classList.toggle('on', open);
-  if (open) { plusQ = ''; renderPlus(); requestAnimationFrame(() => $('#plusPop input').focus()); }
-}
-function tile(kind, key, art, name, sub = '') {
-  return `<button class="ptTile" data-pt="${kind}" data-key="${esc(key)}"><span class="ptArt">${art}</span><span class="ptName">${esc(name)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
-}
-function renderPlus() {
-  const pop = $('#plusPop'), q = plusQ.toLocaleLowerCase('tr'), hit = s => !q || s.toLocaleLowerCase('tr').includes(q);
-  const groups = [];
-  const want = t => plusTab === 'all' || plusTab === t;
-  if (want('templates')) {
-    const t = PLUS_TEMPLATES.filter(x => hit(x.name + x.desc));
-    if (t.length) groups.push(['Şablonlar', 'Hazır düzenlerle hemen başla', t.map((x, i) => tile('tpl', i, `<span class="tplArt">${x.notes.slice(0, 4).map(n => `<i style="background:var(--c${n.color})"></i>`).join('')}</span>`, x.name, x.desc)).join('')]);
-  }
-  if (want('components') && S.components?.length) {
-    const c = S.components.filter(k => hit(k.name + k.title));
-    if (c.length) groups.push(['Bileşenler', 'Kaydettiğin kartlar, her canvasta', c.map(k => tile('comp', k.id, `<span class="compArt" style="background:var(--c${k.color})"><b>${esc(k.title)}</b>${esc(k.body.split('\n').slice(0, 3).map(l => (k.tasks ? '☐ ' : '') + l).join('\n'))}</span><span class="ptActs"><span role="button" tabindex="0" data-pcr="${k.id}" title="Yeniden adlandır" aria-label="Yeniden adlandır">${I.pen}</span><span role="button" tabindex="0" data-pcd="${k.id}" title="Bileşeni sil" aria-label="Bileşeni sil">${I.trash}</span></span>`, k.name)).join('')]);
-  }
-  if (want('widgets')) {
-    const w = WIDGETS().filter(x => hit(x[0]) && (focusOn() || !['route', 'spark', 'sun'].includes(x[1])));
-    if (w.length) groups.push(['Araçlar', 'Canvasa ekle ya da aç', w.map(([n, k]) => tile('wd', n, wArt(k), n)).join('')]);
-  }
-  if (want('stickers')) {
-    const s = STAMPS.filter(x => !q || q.length < 2);
-    if (s.length) groups.push(['Çıkartmalar', 'Canvasa büyük bir emoji bırak', s.map(e => tile('stk', e, `<span class="emojiArt big">${e}</span>`, '')).join('')]);
-  }
-  pop.innerHTML = `<div class="ppTop"><label class="ppSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Düşündüğünden fazlası burada" value="${esc(plusQ)}" aria-label="Ara"></label>
-      <button class="icon" data-pt="close" aria-label="Kapat">${I.x}</button></div>
-    <div class="ppTabs">${PLUS_TABS.map(([k, n]) => `<button data-ptab="${k}" class="${k === plusTab ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="ppBody">${groups.map(([h, d, html]) => `<section class="ppGroup"><h3>${h}</h3><p>${d}</p><div class="ptGrid">${html}</div></section>`).join('') || '<p class="ppEmpty">Bir şey bulamadım. Başka bir kelime dene.</p>'}</div>`;
-}
-async function useTemplate(t) {
-  const c = viewCenter(), cols = Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / 3);
-  const W = cols * (CARD_W + 30) + 50, H = rows * (CARD_H + 30) + 80;
-  const x0 = Math.round(c.x - W / 2), y0 = Math.round(c.y - H / 2);
-  send({ type: 'section', x: x0, y: y0, w: W, h: H, name: t.name, color: t.color });
-  for (const [i, n] of t.notes.entries()) {
-    const before = new Set(S.board.cards.map(k => k.id));
-    send({ type: 'create', x: x0 + 25 + (i % 3) * (CARD_W + 30), y: y0 + 55 + Math.floor(i / 3) * (CARD_H + 30), tasks: !!n.tasks, color: n.color });
-    const k = await new Promise(res => { const t0 = Date.now(), iv = setInterval(() => { const f = S.board.cards.find(x => !before.has(x.id) && !x.kind); if (f || Date.now() - t0 > 1500) { clearInterval(iv); res(f); } }, 30); });
-    if (!k) break;
-    send({ type: 'write', id: k.id, data: { title: n.title, body: n.body } });
-    send({ type: 'release', id: k.id });
-  }
-  stopEditing?.();
-  toast(`“${t.name}” şablonu eklendi`);
-}
-$('#plusPop').addEventListener('pointerdown', e => e.stopPropagation());
-$('#plusPop').addEventListener('input', e => { if (e.target.matches('.ppSearch input')) { plusQ = e.target.value; const pos = e.target.selectionStart; renderPlus(); const i = $('#plusPop input'); i.focus(); i.setSelectionRange(pos, pos); } });
-$('#plusPop').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); togglePlus(false); } });
-$('#plusPop').addEventListener('click', e => {
-  const tab = e.target.closest('[data-ptab]');
-  if (tab) { plusTab = tab.dataset.ptab; renderPlus(); return; }
-  // rename / delete a saved component right on its tile
-  const cr = e.target.closest('[data-pcr]'), cd = e.target.closest('[data-pcd]');
-  if (cr) { const k = S.components.find(x => x.id === cr.dataset.pcr); askText('Bileşen adı', k.name, v => send({ type: 'compRename', comp: k.id, name: v })); return; }
-  if (cd) { const k = S.components.find(x => x.id === cd.dataset.pcd); confirmBox(`“${k.name}” bileşeni silinsin mi?`, 'Kopyalar canvasta kalır, yalnızca bileşen bağı kopar.', 'Sil', () => send({ type: 'compDelete', comp: k.id })); return; }
-  const b = e.target.closest('[data-pt]'); if (!b) return;
-  const k = b.dataset.key, kind = b.dataset.pt;
-  if (kind === 'close') { togglePlus(false); return; }
-  togglePlus(false);
-  const c = viewCenter();
-  if (kind === 'tpl') useTemplate(PLUS_TEMPLATES[+k]);
-  if (kind === 'comp') send({ type: 'instance', comp: k, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) });
-  if (kind === 'wd') WIDGETS().find(w => w[0] === k)?.[2]();
-  if (kind === 'stk') send({ type: 'shape', item: 'text', name: k, x: Math.round(c.x - 50), y: Math.round(c.y - 50), w: 100, h: 100, color: 0 });
-});
-document.addEventListener('pointerdown', e => { if (!$('#plusPop').hidden && !e.target.closest('#plusPop, #plusBtn')) togglePlus(false); });
-$('#plusBtn').onclick = () => togglePlus();
-
 /* ---------- wiring ---------- */
 const _setToolT = setTool;
 setTool = function (t) {
@@ -329,7 +244,7 @@ addEventListener('resize', renderPenPop);
 let lastPt = null;
 addEventListener('pointermove', e => { lastPt = { x: e.clientX, y: e.clientY }; }, { passive: true });
 
-const editingText = e => e.target.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"]') || String(getSelection?.() || '').length > 0;
+const editingText = e => e.target.closest?.('input, textarea, select, [contenteditable]') || String(getSelection?.() || '').length > 0;
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const unb64 = s => decodeURIComponent(escape(atob(s)));
 
@@ -338,7 +253,7 @@ function copiedCards() {
   const set = new Set(ids), cards = ids.map(id => card(id)).filter(Boolean);
   // a section brings what sits inside it
   for (const s of cards.filter(c => c.kind === 'section')) {
-    for (const c of S.board.cards) if (!set.has(c.id) && c.kind !== 'section' && c.x >= s.x && c.y >= s.y && c.x < s.x + s.w && c.y < s.y + s.h) { set.add(c.id); cards.push(c); }
+    for (const c of S.board.cards) if (!set.has(c.id) && inSection(s, c)) { set.add(c.id); cards.push(c); }
   }
   const links = (S.board.links || []).filter(l => set.has(l.from) && set.has(l.to));
   return { cards: cards.map(c => { const o = JSON.parse(JSON.stringify(c)); delete o.owner; delete o.locked; delete o.hidden; delete o.comp; delete o.stamps; return o; }), links };
@@ -547,7 +462,14 @@ function tableHTML(c) {
 const _paintCardT = paintCard;
 paintCard = function (el, c, lockedBy, handles, routeIdx) {
   if (c.kind !== 'table') return _paintCardT(el, c, lockedBy, handles, routeIdx);
-  if (el.contains(document.activeElement) && document.activeElement.matches('.tc')) return; // keep the caret while typing
+  if (el.contains(document.activeElement) && document.activeElement.matches('.tc')) { // keep the caret while typing; the other cells follow
+    const rows = tableRows(c);
+    el.querySelectorAll('.tc').forEach(d => {
+      const v = rows[+d.dataset.r]?.[+d.dataset.c] ?? '';
+      if (d !== document.activeElement && !el._typed?.has(d.dataset.r + ',' + d.dataset.c) && d.textContent !== v) d.textContent = v;
+    });
+    return;
+  }
   el.innerHTML = tableHTML(c);
 };
 const _updateCardTb = updateCard;
@@ -555,29 +477,35 @@ updateCard = function (el, c, i) {
   _updateCardTb(el, c, i);
   if (c.kind === 'table') el.classList.add('tableCard');
 };
-function readTable(el) {
-  const rows = [];
-  el.querySelectorAll('tr').forEach(tr => rows.push([...tr.querySelectorAll('.tc')].map(d => d.textContent.slice(0, 300))));
-  return rows;
-}
-function saveTable(c, rows) {
-  send({ type: 'edit', id: c.id }); // always take the lease first: a stale local owner would get the write refused
+// Only the cells typed here (el._typed: "row,col" → text) go on top of the
+// newest table, so two people filling in one table do not undo each other. The
+// lease is held just for the write.
+function saveTable(el, grow) {
+  const c = card(el.dataset.id); if (!c || (!el._typed?.size && !grow)) return;
+  if (c.owner && c.owner !== S.me) { setTimeout(() => saveTable(el, grow), 300); return; }
+  const now = tableRows(c), cols = Math.max(...now.map(r => r.length));
+  const rows = now.map(r => Array.from({ length: cols }, (_, j) => r[j] || ''));
+  for (const [k, v] of el._typed || []) { const [r, j] = k.split(',').map(Number); if (r < rows.length && j < cols) rows[r][j] = v; }
+  el._typed = null;
+  if (grow === 'row' && rows.length < 30) rows.push(rows[0].map(() => ''));
+  if (grow === 'col' && cols < 12) rows.forEach(r => r.push(''));
   c.blocks = [{ t: 'table', rows }];
-  send({ type: 'write', id: c.id, data: { blocks: c.blocks } });
+  send({ type: 'edit', id: c.id, keep: true });
+  send({ type: 'write', id: c.id, data: { blocks: c.blocks }, keep: true });
+  send({ type: 'release', id: c.id, keep: true });
 }
-let tableSave = null;
 document.addEventListener('input', e => {
   const cell = e.target.closest?.('.tableCard .tc'); if (!cell) return;
-  const el = cell.closest('.card'), c = card(el.dataset.id); if (!c) return;
-  clearTimeout(tableSave); tableSave = setTimeout(() => saveTable(c, readTable(el)), 250);
+  const el = cell.closest('.card');
+  (el._typed ||= new Map()).set(cell.dataset.r + ',' + cell.dataset.c, cell.textContent.slice(0, 300));
+  clearTimeout(el._save); el._save = setTimeout(() => saveTable(el), 400);
 });
 document.addEventListener('focusout', e => {
   const cell = e.target.closest?.('.tableCard .tc'); if (!cell) return;
   const el = cell.closest('.card');
   setTimeout(() => {
     if (el.contains(document.activeElement)) return; // moved to another cell
-    const c = card(el.dataset.id); if (!c) return;
-    clearTimeout(tableSave); saveTable(c, readTable(el)); send({ type: 'release', id: c.id });
+    clearTimeout(el._save); saveTable(el);
     el.dataset.key = ''; render();
   }, 0);
 });
@@ -597,10 +525,7 @@ stage.addEventListener('pointerdown', e => {
   const add = e.target.closest('[data-tadd]');
   if (add) {
     e.stopPropagation(); e.preventDefault();
-    const c = card(el.dataset.id), rows = readTable(el);
-    if (add.dataset.tadd === 'row' && rows.length < 30) rows.push(rows[0].map(() => ''));
-    if (add.dataset.tadd === 'col' && rows[0].length < 12) rows.forEach(r => r.push(''));
-    saveTable(c, rows); send({ type: 'release', id: c.id }); el.dataset.key = ''; render();
+    clearTimeout(el._save); saveTable(el, add.dataset.tadd); el.dataset.key = ''; render();
     return;
   }
   if (e.target.closest('.tc') && (S.sel === el.dataset.id)) e.stopPropagation();

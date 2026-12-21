@@ -154,10 +154,7 @@ func sweepOnce(at time.Time) {
 				hub.Lock()
 				for _, cl := range hub.clients {
 					if cl.canvas == cv.ID {
-						select {
-						case cl.send <- marshal(map[string]string{"gone": cv.ID, "to": "", "why": "expired"}):
-						default:
-						}
+						cl.cutOff(marshal(map[string]string{"gone": cv.ID, "to": "", "why": "expired"}))
 					}
 				}
 				hub.Unlock()

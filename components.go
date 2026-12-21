@@ -17,6 +17,8 @@ type Component struct {
 	Minutes int    `json:"minutes"`
 }
 
+const maxComponents = 300 // per account
+
 var components []*Component
 
 func seedComponents() []*Component {
@@ -85,17 +87,17 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 	switch m.Type {
 	case "instance":
 		k := findComponent(m.Comp)
-		if !mine(k) || peer == nil {
+		if !mine(k) || peer == nil || cv.Board.full() {
 			return true, nil
 		}
 		c := &Card{ID: randomID(), Comp: k.ID, X: m.X, Y: m.Y, Author: peer.Name, Time: nowMs()}
 		k.fill(c)
 		cv.Board.Cards = append(cv.Board.Cards, c)
-		cv.Board.Events = append([]Activity{{c.Time, peer.Name, c.Title, "bileşenden ekledi"}}, cv.Board.Events...)
+		cv.Board.note(peer.Name, c.Title, "bileşenden ekledi")
 		return true, []*Canvas{cv}
 	case "compCreate":
 		c := cv.Board.card(m.ID)
-		if c == nil || isGuest(uid) {
+		if c == nil || isGuest(uid) || len(componentsOf(uid)) >= maxComponents {
 			return true, nil
 		}
 		k := &Component{ID: randomID(), Owner: uid, Name: cleanName(m.Name, c.Title)}

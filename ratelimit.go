@@ -50,15 +50,18 @@ func (l *limiter) fill(key string, now time.Time) *bucket {
 }
 
 // allow takes one token; when there is none it says how long until there is.
-func (l *limiter) allow(key string) (bool, time.Duration) {
+func (l *limiter) allow(key string) (bool, time.Duration) { return l.allowN(key, 1) }
+
+// allowN takes n tokens at once (bytes, for limitBytes).
+func (l *limiter) allowN(key string, n float64) (bool, time.Duration) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	b := l.fill(key, time.Now())
-	if b.tokens >= 1 {
-		b.tokens--
+	if b.tokens >= n {
+		b.tokens -= n
 		return true, 0
 	}
-	return false, time.Duration((1 - b.tokens) / l.rate * float64(time.Second))
+	return false, time.Duration((n - b.tokens) / l.rate * float64(time.Second))
 }
 
 // blocked says whether the bucket is empty, without taking a token.
@@ -70,6 +73,13 @@ func (l *limiter) blocked(key string) (bool, time.Duration) {
 		return false, 0
 	}
 	return true, time.Duration((1 - b.tokens) / l.rate * float64(time.Second))
+}
+
+// forget refills a key's bucket.
+func (l *limiter) forget(key string) {
+	l.mu.Lock()
+	delete(l.m, key)
+	l.mu.Unlock()
 }
 
 // sweep drops buckets that have refilled: they hold nothing worth keeping.
@@ -95,14 +105,18 @@ func init() {
 }
 
 var (
-	limitAPI     = newLimiter("api", 600, time.Minute, 300)     // every page and API call
-	limitAuth    = newLimiter("auth", 10, time.Minute, 10)      // sign in, sign up, passwords, invites accepted
-	limitLoginID = newLimiter("login", 8, 15*time.Minute, 8)    // failed logins per account name
-	limitMail    = newLimiter("mail", 20, time.Hour, 10)        // anything that sends e-mail
-	limitCreate  = newLimiter("create", 20, time.Hour, 10)      // trial canvases, published pages
-	limitUpload  = newLimiter("upload", 60, 10*time.Minute, 30) // images and files
-	limitSocket  = newLimiter("socket", 30, time.Minute, 30)    // websocket connects
-	limitCanvas  = newLimiter("canvas", 30, time.Hour, 15)      // new canvases per account
+	limitAPI     = newLimiter("api", 600, time.Minute, 300)        // every page and API call
+	limitAuth    = newLimiter("auth", 10, time.Minute, 10)         // sign in, sign up, passwords, invites accepted
+	limitLoginID = newLimiter("login", 8, 15*time.Minute, 8)       // failed logins per account name
+	limitMail    = newLimiter("mail", 20, time.Hour, 10)           // anything that sends e-mail
+	limitCreate  = newLimiter("create", 20, time.Hour, 10)         // trial canvases, published pages
+	limitUpload  = newLimiter("upload", 60, 10*time.Minute, 30)    // images and files
+	limitSocket  = newLimiter("socket", 30, time.Minute, 30)       // websocket connects
+	limitReset   = newLimiter("reset", 3, time.Hour, 3)            // password reset mails per address
+	limitPubPass = newLimiter("pubpass", 10, 15*time.Minute, 10)   // wrong passwords per published page and IP
+	limitHistory = newLimiter("history", 20, time.Minute, 10)      // reading the backups
+	limitBytes   = newLimiter("bytes", 2<<30, 24*time.Hour, 1<<30) // uploaded bytes per IP
+	limitCanvas  = newLimiter("canvas", 30, time.Hour, 15)         // new canvases per account
 )
 
 const maxSocketsPerIP = 40

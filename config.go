@@ -7,6 +7,7 @@ import (
 	"log"
 	"mime"
 	"net"
+	"net/mail"
 	"net/smtp"
 	"os"
 	"strconv"
@@ -117,21 +118,23 @@ func adminConfig(c *gin.Context) {
 		}
 	}
 	cfgMu.Lock()
-	set(&cfg.GoogleID, req.GoogleID)
-	set(&cfg.GoogleSecret, req.GoogleSecret)
-	set(&cfg.PublicURL, req.PublicURL)
-	set(&cfg.SMTPHost, req.SMTPHost)
-	set(&cfg.SMTPUser, req.SMTPUser)
-	set(&cfg.SMTPPass, req.SMTPPass)
-	set(&cfg.SMTPFrom, req.SMTPFrom)
+	next := cfg // checked first, so a refused change is not half applied
+	set(&next.GoogleID, req.GoogleID)
+	set(&next.GoogleSecret, req.GoogleSecret)
+	set(&next.PublicURL, req.PublicURL)
+	set(&next.SMTPHost, req.SMTPHost)
+	set(&next.SMTPUser, req.SMTPUser)
+	set(&next.SMTPPass, req.SMTPPass)
+	set(&next.SMTPFrom, req.SMTPFrom)
 	if req.SMTPPort != nil && *req.SMTPPort >= 0 && *req.SMTPPort < 65536 {
-		cfg.SMTPPort = *req.SMTPPort
+		next.SMTPPort = *req.SMTPPort
 	}
-	if cfg.PublicURL != "" && !strings.HasPrefix(cfg.PublicURL, "http://") && !strings.HasPrefix(cfg.PublicURL, "https://") {
+	if next.PublicURL != "" && !strings.HasPrefix(next.PublicURL, "http://") && !strings.HasPrefix(next.PublicURL, "https://") {
 		cfgMu.Unlock()
 		c.JSON(400, gin.H{"error": "Site adresi http:// ya da https:// ile başlamalı"})
 		return
 	}
+	cfg = next
 	raw, _ := json.Marshal(cfg)
 	cfgMu.Unlock()
 	if err := dbPut("config", raw); err != nil {
@@ -175,38 +178,49 @@ func sendInviteMail(to, from, canvas, role, link string) error {
 }
 
 // sendMail sends a plain-text e-mail. Port 465 speaks TLS from the start;
-// any other port upgrades with STARTTLS when the server offers it.
+// any other port upgrades with STARTTLS when the server offers it. The whole
+// exchange has half a minute, so a silent server cannot hold a request.
 func sendMail(to, subject, body string) error {
 	c := conf()
 	if strings.ContainsAny(to+subject, "\r\n") {
 		return fmt.Errorf("geçersiz adres")
 	}
-	addr := net.JoinHostPort(c.SMTPHost, strconv.Itoa(c.SMTPPort))
-	msg := "From: PurJam <" + c.SMTPFrom + ">\r\nTo: " + to + "\r\nSubject: " + mime.QEncoding.Encode("utf-8", subject) +
-		"\r\nDate: " + time.Now().Format(time.RFC1123Z) + "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" +
+	from := c.SMTPFrom
+	if a, err := mail.ParseAddress(from); err == nil { // "PurJam <x@y>" is fine too
+		from = a.Address
+	}
+	domain := from[strings.LastIndex(from, "@")+1:]
+	msg := "From: PurJam <" + from + ">\r\nTo: " + to + "\r\nSubject: " + mime.QEncoding.Encode("utf-8", subject) +
+		"\r\nDate: " + time.Now().Format(time.RFC1123Z) + "\r\nMessage-ID: <" + hexToken(16) + "@" + domain + ">" +
+		"\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" +
 		strings.ReplaceAll(body, "\n", "\r\n")
-	var auth smtp.Auth
-	if c.SMTPUser != "" {
-		auth = smtp.PlainAuth("", c.SMTPUser, c.SMTPPass, c.SMTPHost)
-	}
-	if c.SMTPPort != 465 {
-		return smtp.SendMail(addr, auth, c.SMTPFrom, []string{to}, []byte(msg))
-	}
-	conn, err := tls.DialWithDialer(&net.Dialer{Timeout: 10 * time.Second}, "tcp", addr, &tls.Config{ServerName: c.SMTPHost})
+
+	conn, err := net.DialTimeout("tcp", net.JoinHostPort(c.SMTPHost, strconv.Itoa(c.SMTPPort)), 10*time.Second)
 	if err != nil {
 		return err
+	}
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(30 * time.Second))
+	tlsConf := &tls.Config{ServerName: c.SMTPHost}
+	if c.SMTPPort == 465 {
+		conn = tls.Client(conn, tlsConf)
 	}
 	cl, err := smtp.NewClient(conn, c.SMTPHost)
 	if err != nil {
 		return err
 	}
 	defer cl.Close()
-	if auth != nil {
-		if err := cl.Auth(auth); err != nil {
+	if ok, _ := cl.Extension("STARTTLS"); ok && c.SMTPPort != 465 {
+		if err := cl.StartTLS(tlsConf); err != nil {
 			return err
 		}
 	}
-	if err := cl.Mail(c.SMTPFrom); err != nil {
+	if c.SMTPUser != "" { // PlainAuth itself refuses to send the password without TLS
+		if err := cl.Auth(smtp.PlainAuth("", c.SMTPUser, c.SMTPPass, c.SMTPHost)); err != nil {
+			return err
+		}
+	}
+	if err := cl.Mail(from); err != nil {
 		return err
 	}
 	if err := cl.Rcpt(to); err != nil {

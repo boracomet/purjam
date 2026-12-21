@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"sort"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -20,9 +22,14 @@ import (
 
 type client struct {
 	send   chan []byte
+	board  chan []byte   // the newest board not sent yet; an older one waiting is replaced
+	quit   chan struct{} // closed by cutOff: send what is queued, then close the socket
+	dead   bool          // cut off: it hears nothing more. Guarded by hub
 	canvas string
 	uid    string // "" for a guest
 	role   string // on this canvas: owner, edit or view
+	// The page understands patches. A tab opened before they existed gets whole boards.
+	patches bool
 }
 
 var hub = struct {
@@ -37,9 +44,51 @@ func sendTo(id string, msg []byte) {
 	hub.Lock()
 	defer hub.Unlock()
 	if c := hub.clients[id]; c != nil {
-		select {
-		case c.send <- msg:
-		default:
+		c.push(msg)
+	}
+}
+
+func newClient(canvas, uid, role string) *client {
+	return &client{send: make(chan []byte, 64), board: make(chan []byte, 1), quit: make(chan struct{}), canvas: canvas, uid: uid, role: role}
+}
+
+// push queues a message; a client too slow to keep up misses it. Called with
+// hub locked.
+func (c *client) push(msg []byte) {
+	if c.dead {
+		return
+	}
+	select {
+	case c.send <- msg:
+	default:
+	}
+}
+
+// cutOff ends a client's connection from this side, after msg (if any) tells
+// it why: whoever lost access must stop hearing the canvas even if their
+// browser ignores the message. Called with hub locked.
+func (c *client) cutOff(msg []byte) {
+	if c.dead {
+		return
+	}
+	if msg != nil {
+		c.push(msg)
+	}
+	c.dead = true
+	close(c.quit)
+}
+
+// closeSockets ends every open tab of an account: signed out everywhere,
+// disabled or deleted. The tabs reconnect as whoever their cookie says.
+func closeSockets(uid string) {
+	if isGuest(uid) {
+		return
+	}
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.uid == uid {
+			c.cutOff(nil)
 		}
 	}
 }
@@ -48,39 +97,129 @@ func broadcast(msg []byte, canvas string) {
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
-		if canvas != "" && c.canvas != canvas {
-			continue
-		}
-		select {
-		case c.send <- msg:
-		default: // a slow client misses a frame
+		if canvas == "" || c.canvas == canvas {
+			c.push(msg)
 		}
 	}
 }
 
+// broadcastBoard sends the whole board. A slow client skips the versions in
+// between but always gets the last one. Called with mu held, so there is one
+// sender at a time.
 func broadcastBoard(cv *Canvas) {
-	broadcast([]byte(`{"board":`+string(cv.Board.json())+`}`), cv.ID)
+	cv.rev++
+	msg := boardMsg(cv)
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.canvas != cv.ID || c.dead {
+			continue
+		}
+		select {
+		case <-c.board:
+		default:
+		}
+		c.board <- msg
+	}
+}
+
+func boardMsg(cv *Canvas) []byte {
+	return []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"board":` + string(cv.Board.json()) + `}`)
+}
+
+// broadcastCards sends only the cards a drag or typing touched, not the whole
+// board. Boards and patches carry a growing number (v), so a browser drops a
+// patch older than the board it has; one too slow for the patches gets the
+// whole board instead. Called with mu held.
+func broadcastCards(cv *Canvas, cards []*Card) {
+	cv.rev++
+	if len(cards) == 0 {
+		return
+	}
+	raw, _ := json.Marshal(cards)
+	msg := []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"patch":` + string(raw) + `}`)
+	var whole []byte
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.canvas != cv.ID || c.dead {
+			continue
+		}
+		if c.patches && len(c.board) == 0 && len(c.send) < cap(c.send)-8 { // no older board waiting, and room left for messages that come only once
+			c.push(msg)
+			continue
+		}
+		if whole == nil {
+			whole = boardMsg(cv)
+		}
+		select {
+		case <-c.board:
+		default:
+		}
+		c.board <- whole
+	}
+}
+
+// touched lists the cards a frequent command can change, or false when it may
+// change more than that.
+func touched(b *BoardState, m Command) (map[string]bool, bool) {
+	ids := map[string]bool{m.ID: true}
+	switch {
+	case m.Type == "move":
+		if c := b.card(m.ID); c != nil && c.Kind == "section" {
+			if m.IDs == nil {
+				return nil, false
+			}
+			for _, id := range m.IDs {
+				ids[id] = true
+			}
+		}
+		return ids, true
+	case m.Type == "write" || m.Type == "resize":
+		return ids, true
+	case m.Type == "batch" && (m.Col == "move" || m.Col == "flow"):
+		for _, mv := range m.Moves {
+			ids[mv.ID] = true
+		}
+		return ids, true
+	}
+	return nil, false
 }
 
 // broadcastList sends each tab its own canvas list (and its role, which may
-// have changed). Called with mu held.
+// have changed). One that may no longer be on its canvas is cut off. Called
+// with mu held.
 func broadcastList() {
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
+		if c.dead {
+			continue
+		}
 		msg := map[string]any{"canvases": canvasList(c.uid, c.canvas)}
 		if cv := findCanvas(c.canvas); cv != nil {
 			c.role = roleOf(cv, c.uid)
+			if c.role == "" {
+				c.cutOff(noAccessMsg(c.uid, true))
+				continue
+			}
 			msg["role"] = c.role
 			if c.role == roleOwner {
 				msg["access"] = accessInfo(cv)
 			}
 		}
-		select {
-		case c.send <- marshal(msg):
-		default:
-		}
+		c.push(marshal(msg))
 	}
+}
+
+// noAccessMsg tells a tab it may not be on a canvas; an account is offered
+// its own canvas instead. Called with mu held.
+func noAccessMsg(uid string, known bool) []byte {
+	msg := map[string]any{"noAccess": true, "known": known}
+	if !isGuest(uid) {
+		msg["home"] = homeCanvas(uid).ID
+	}
+	return marshal(msg)
 }
 
 // broadcastComponents sends each tab the components of its own account.
@@ -88,10 +227,7 @@ func broadcastComponents() {
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
-		select {
-		case c.send <- marshal(map[string]any{"components": componentsOf(c.uid)}):
-		default:
-		}
+		c.push(marshal(map[string]any{"components": componentsOf(c.uid)}))
 	}
 }
 
@@ -100,6 +236,9 @@ func clientOf(id string) (uid, role string) {
 	hub.Lock()
 	defer hub.Unlock()
 	if c := hub.clients[id]; c != nil {
+		if c.dead { // on its way out: nothing it still sends counts
+			return c.uid, ""
+		}
 		return c.uid, c.role
 	}
 	return "", ""
@@ -128,7 +267,7 @@ var viewerOK = map[string]bool{
 	"join": true, "leave": true, "pointer": true, "page": true, "rtc": true,
 	"voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true,
 	"focusShare": true, "focusStop": true, "comment": true, "pin": true,
-	"vote": true, "unvote": true, "stamp": true, "canvasCreate": true, "canvasLeave": true,
+	"vote": true, "unvote": true, "stamp": true, "chatSend": true, "chatDel": true, "chatMore": true, "chatTyping": true, "canvasCreate": true, "canvasLeave": true,
 }
 
 func publish(id, canvas string, m Command) {
@@ -193,10 +332,7 @@ func publish(id, canvas string, m Command) {
 			hub.Lock()
 			for _, c := range hub.clients {
 				if c.canvas == cv.ID && c.uid == m.ID {
-					select {
-					case c.send <- marshal(map[string]string{"gone": cv.ID, "to": homeCanvas(m.ID).ID, "why": "removed"}):
-					default:
-					}
+					c.cutOff(marshal(map[string]string{"gone": cv.ID, "to": homeCanvas(m.ID).ID, "why": "removed"}))
 				}
 			}
 			hub.Unlock()
@@ -240,6 +376,9 @@ func publish(id, canvas string, m Command) {
 		return
 	}
 
+	if strings.HasPrefix(m.Type, "chat") && chatCommand(id, uid, role, cv, m) {
+		return
+	}
 	if handled, changed := componentCommand(id, uid, cv, m); handled {
 		if changed != nil {
 			scheduleSave()
@@ -272,6 +411,22 @@ func publish(id, canvas string, m Command) {
 	}
 
 	b := cv.Board
+	if ids, ok := touched(b, m); ok { // dragging and typing: many times a second, few cards
+		before := takeSnapshotOf(b, ids)
+		if !b.apply(id, m) {
+			return
+		}
+		cv.record(id, m, before, takeSnapshotOf(b, ids))
+		scheduleSave()
+		var cards []*Card
+		for _, c := range b.Cards {
+			if ids[c.ID] {
+				cards = append(cards, c)
+			}
+		}
+		broadcastCards(cv, cards)
+		return
+	}
 	var before *snapshot
 	if !noUndo[m.Type] {
 		before = takeSnapshot(b)
@@ -305,10 +460,7 @@ func publish(id, canvas string, m Command) {
 		if _, joined := b.People[key]; key == id || !joined || c.canvas != canvas {
 			continue
 		}
-		select {
-		case c.send <- pointer:
-		default:
-		}
+		c.push(pointer)
 	}
 }
 
@@ -329,7 +481,7 @@ func boardSocket(c *gin.Context) {
 		return
 	}
 	defer release()
-	conn, err := websocket.Accept(c.Writer, c.Request, nil)
+	conn, err := websocket.Accept(c.Writer, c.Request, &websocket.AcceptOptions{CompressionMode: websocket.CompressionNoContextTakeover, CompressionThreshold: 1024})
 	if err != nil {
 		return
 	}
@@ -349,7 +501,7 @@ func boardSocket(c *gin.Context) {
 	cv := findCanvas(c.Query("canvas"))
 	if cv == nil || roleOf(cv, uid) == "" {
 		if isGuest(uid) { // a guest needs a link to a canvas that lets guests in
-			msg := marshal(map[string]any{"noAccess": true, "known": cv != nil && !closedToLinks(cv)})
+			msg := noAccessMsg(uid, cv != nil && !closedToLinks(cv))
 			mu.Unlock()
 			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
 			conn.Write(wctx, websocket.MessageText, msg)
@@ -358,9 +510,8 @@ func boardSocket(c *gin.Context) {
 			return
 		}
 		if cv != nil { // an account opened a canvas that is not open to it: say so, offer its own
-			home := homeCanvas(uid)
+			msg := noAccessMsg(uid, !closedToLinks(cv))
 			scheduleSave()
-			msg := marshal(map[string]any{"noAccess": true, "known": !closedToLinks(cv), "home": home.ID})
 			mu.Unlock()
 			wctx, done := context.WithTimeout(c.Request.Context(), 5*time.Second)
 			conn.Write(wctx, websocket.MessageText, msg)
@@ -392,8 +543,10 @@ func boardSocket(c *gin.Context) {
 	if role == roleOwner {
 		extra += `,"access":` + string(marshal(accessInfo(cv)))
 	}
-	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","role":"` + role + `"` + extra + `,"board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
-	cl := &client{send: make(chan []byte, 64), canvas: canvas, uid: uid, role: role}
+	extra += `,"chat":` + string(marshal(cv.chatView(uid)))
+	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","role":"` + role + `","v":` + strconv.FormatInt(cv.rev, 10) + extra + `,"board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
+	cl := newClient(canvas, uid, role)
+	cl.patches = c.Query("patch") == "1"
 	hub.Lock()
 	hub.clients[id] = cl
 	hub.Unlock()
@@ -408,19 +561,46 @@ func boardSocket(c *gin.Context) {
 
 	go func() {
 		defer cancel()
-		if conn.Write(ctx, websocket.MessageText, hello) != nil {
+		write := func(msg []byte) bool {
+			wctx, done := context.WithTimeout(ctx, 10*time.Second)
+			defer done()
+			return conn.Write(wctx, websocket.MessageText, msg) == nil
+		}
+		// a board queued before a message goes out before it
+		board := func() bool {
+			select {
+			case msg := <-cl.board:
+				return write(msg)
+			default:
+				return true
+			}
+		}
+		if !write(hello) {
 			return
 		}
 		for {
 			select {
 			case <-ctx.Done():
 				return
-			case msg := <-cl.send:
-				wctx, done := context.WithTimeout(ctx, 10*time.Second)
-				err := conn.Write(wctx, websocket.MessageText, msg)
-				done()
-				if err != nil {
+			case msg := <-cl.board:
+				if !write(msg) {
 					return
+				}
+			case msg := <-cl.send:
+				if !board() || !write(msg) {
+					return
+				}
+			case <-cl.quit: // the reason is queued already
+				for {
+					select {
+					case msg := <-cl.send:
+						if !write(msg) {
+							return
+						}
+					default:
+						conn.Close(websocket.StatusNormalClosure, "bye")
+						return
+					}
 				}
 			}
 		}
@@ -449,13 +629,22 @@ func boardSocket(c *gin.Context) {
 				continue
 			}
 		}
+		if m.Type == "canvasLock" { // hashing a password is slow on purpose, and holds every canvas up
+			if ok, _ := limitAuth.allow(clientIP(c)); !ok {
+				continue
+			}
+		}
 		switch m.Type {
-		case "ping":
+		case "ping": // answered, so the browser can tell a dead connection from a quiet one
+			hub.Lock()
+			cl.push([]byte(`{"pong":true}`))
+			hub.Unlock()
 		case "disconnect":
 			return
 		default:
 			if m.Type == "join" && user != nil { // an account's name cannot be changed here
-				m.Name, m.Verified, m.Avatar = user.Name, true, userCard(user.ID).Avatar
+				me := userCard(user.ID)
+				m.Name, m.Verified, m.Avatar = me.Name, true, me.Avatar
 			}
 			publish(id, canvas, m)
 		}
@@ -512,14 +701,7 @@ func kickGuests(cv *Canvas) {
 			continue
 		}
 		if !isGuest(c.uid) || cv.Guests == "off" {
-			msg := map[string]any{"noAccess": true, "known": true}
-			if !isGuest(c.uid) {
-				msg["home"] = homeCanvas(c.uid).ID
-			}
-			select {
-			case c.send <- marshal(msg):
-			default:
-			}
+			c.cutOff(noAccessMsg(c.uid, true))
 		}
 	}
 }
@@ -548,9 +730,8 @@ func removeCanvas(cv *Canvas, gone string) {
 		if !isGuest(c.uid) && c.uid != gone {
 			to = homeCanvas(c.uid).ID
 		}
-		select {
-		case c.send <- marshal(map[string]string{"gone": cv.ID, "to": to}):
-		default:
-		}
+		hub.Lock()
+		c.cutOff(marshal(map[string]string{"gone": cv.ID, "to": to}))
+		hub.Unlock()
 	}
 }

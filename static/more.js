@@ -37,7 +37,8 @@ function notify(title, body) {
 let seenComments = new Set(), seenFor = '';
 function afterBoard(prev, first) {
   const b = S.board;
-  const all = b.cards.flatMap(c => (c.comments || []).map(cm => [c, cm]));
+  const all = (S.full || b).cards.flatMap( // every page, not only the open one
+    c => (c.comments || []).map(cm => [c, cm]));
   if (first || seenFor !== S.canvas) {
     seenComments = new Set(all.map(([, cm]) => cm.id)); seenFor = S.canvas;
   } else {
@@ -260,12 +261,12 @@ function breakDown(c) {
     toast(`${ls.length} küçük adım hazır, kartın yanında ✨`);
   });
   const box = $('#modalBox');
-  box.addEventListener('click', e => {
+  box.onclick = e => { // the box outlives this window: one handler, replaced each time
     const t = e.target.closest('[data-tpl]');
-    if (t) { const ins = $$('.bdIn', box); TEMPLATES[t.dataset.tpl].forEach((v, i) => { if (ins[i]) ins[i].value = v; }); $$('[data-tpl]', box).forEach(b => b.classList.toggle('on', b === t)); }
+    if (t) { const ins = $$('.bdIn', box); TEMPLATES[t.dataset.tpl].forEach((v, i) => { if (ins[i]) ins[i].value = tr(v); }); $$('[data-tpl]', box).forEach(b => b.classList.toggle('on', b === t)); }
     if (e.target.closest('#bdMore')) { const n = $$('.bdIn', box).length; if (n < 12) { $('.bdRows', box).insertAdjacentHTML('beforeend', rows(n + 1).split('<div class="bdRow">').slice(-1).map(x => '<div class="bdRow">' + x).join('')); $$('.bdIn', box).at(-1).focus(); } }
-  });
-  box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('bdIn')) { e.preventDefault(); const ins = $$('.bdIn', box), i = ins.indexOf(e.target); (ins[i + 1] || $('[data-act="ok"]', box)).focus(); } });
+  };
+  box.onkeydown = e => { if (e.key === 'Enter' && e.target.classList.contains('bdIn')) { e.preventDefault(); const ins = $$('.bdIn', box), i = ins.indexOf(e.target); (ins[i + 1] || $('[data-act="ok"]', box)).focus(); } };
   $('.bdIn', box).focus();
 }
 
@@ -402,14 +403,16 @@ function startGroupDrag(e) {
   const ids = new Set(S.multi);
   for (const id of S.multi) { const c = card(id); if (c?.kind === 'section') sectionKids(c).forEach(k => ids.add(k.id)); }
   const items = [...ids].map(card).filter(c => c && !c.locked && !(c.owner && c.owner !== S.me)).map(c => { const r = rectOf(c); return { id: c.id, ox: r.x, oy: r.y, x: r.x, y: r.y }; });
-  S.group = { sx: e.clientX, sy: e.clientY, pid: e.pointerId, items, moved: false, t: 0 };
+  S.group = { sx: e.clientX, sy: e.clientY, pid: e.pointerId, items, moved: false, t: 0, box: boundsOf(items.map(i => ({ ...i, ...sizeOf(card(i.id)) }))) };
+  snapStart(items.map(i => i.id));
 }
 function sendGroup() { const G = S.group; if (!G) return; G.t = performance.now(); send({ type: 'batch', col: 'move', id: 'group', moves: G.items.map(i => ({ id: i.id, x: i.x, y: i.y })) }); }
 function groupMove(e) {
-  const G = S.group, dx = (e.clientX - G.sx) / S.view.z, dy = (e.clientY - G.sy) / S.view.z;
+  const G = S.group; let dx = (e.clientX - G.sx) / S.view.z, dy = (e.clientY - G.sy) / S.view.z;
   if (!G.moved && Math.hypot(dx, dy) * S.view.z < 4) return;
   if (!G.moved) { try { stage.setPointerCapture(G.pid); } catch {} $('#multiBar').hidden = true; }
   G.moved = true;
+  const s = snapTo({ ...G.box, x: G.box.x + dx, y: G.box.y + dy }, e); dx += s.x; dy += s.y;
   for (const it of G.items) {
     it.x = Math.round(it.ox + dx); it.y = Math.round(it.oy + dy);
     const el = cardEls.get(it.id); if (el) { el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; }
@@ -420,7 +423,7 @@ function groupMove(e) {
   if (wait <= 0) sendGroup(); else { clearTimeout(sendGroup.t); sendGroup.t = setTimeout(sendGroup, wait); }
 }
 function groupEnd() {
-  const G = S.group; S.group = null; clearTimeout(sendGroup.t);
+  const G = S.group; S.group = null; clearTimeout(sendGroup.t); snapEnd();
   if (!G.moved) { // a click on one of the selection: select just that one
     const id = G.items.length ? document.elementFromPoint(G.sx, G.sy)?.closest('.card')?.dataset.id : null;
     if (id) { S.multi.clear(); S.sel = id; }
@@ -428,8 +431,9 @@ function groupEnd() {
   }
   sendGroup.t = 0; G.t = 0;
   send({ type: 'batch', col: 'move', id: 'group', moves: G.items.map(i => ({ id: i.id, x: i.x, y: i.y })) });
-  for (const it of G.items) { const c = card(it.id); if (c) { c.x = it.x; c.y = it.y; lastPos[c.id] = { x: c.x, t: performance.now() }; } }
+  for (const it of G.items) { const c = card(it.id); if (c) { c.x = it.x; c.y = it.y; drop(c.id, c.x, c.y); lastPos[c.id] = { x: c.x, y: c.y, t: performance.now() }; } }
   render();
+  flowAll(G.items.map(i => i.id));
 }
 function deleteMany() {
   const ids = [...S.multi].filter(id => { const c = card(id); return c && !c.locked && !(c.owner && c.owner !== S.me); });
@@ -447,11 +451,13 @@ function renderMulti() {
     bar.dataset.key = key;
     bar.innerHTML = `<span class="mbCount">${S.multi.size} öğe</span><span class="sep"></span>
       <button class="dotBtn" data-mb="colors" title="Renk"><i style="background:conic-gradient(var(--c0) 0 17%,var(--c1) 0 33%,var(--c2) 0 50%,var(--c3) 0 67%,var(--c4) 0 83%,var(--c5) 0)"></i></button>
+      <button data-mb="align" title="Hizala ve dağıt">${ALIGN_I.left}</button>
+      <button data-mb="wrap" title="Otomatik düzenli bölüme al (⇧A)">${FLOW_I.grid}</button><span class="sep"></span>
       <button data-mb="finish" title="Hepsini bitti olarak işaretle">${I.check}</button>
       <button data-mb="md" title="Markdown olarak kopyala">MD</button>
       <button data-mb="del" title="Sil (Delete)">${I.trash}</button><span class="sep"></span>
       <button data-mb="clear" title="Seçimi bırak (Esc)">${I.x}</button>
-      ${S.multiPop ? `<div class="ctxPop">${COLORS.map((n, i) => `<button data-mcolor="${i}" style="background:var(--c${i})" title="${n}" aria-label="${n}"></button>`).join('')}</div>` : ''}`;
+      ${S.multiPop === 'align' ? alignPop() : S.multiPop ? `<div class="ctxPop">${COLORS.map((n, i) => `<button data-mcolor="${i}" style="background:var(--c${i})" title="${n}" aria-label="${n}"></button>`).join('')}</div>` : ''}`;
   }
   bar.hidden = false;
   const sx = S.view.x + (x1 + x2) / 2 * S.view.z, sy = S.view.y + y1 * S.view.z - 16;
@@ -464,7 +470,9 @@ $('#multiBar').addEventListener('click', e => {
   const ids = [...S.multi];
   if (b.dataset.mcolor) { send({ type: 'batch', col: 'color', ids, color: +b.dataset.mcolor }); S.multiPop = false; renderMulti(); return; }
   const a = b.dataset.mb;
-  if (a === 'colors') { S.multiPop = !S.multiPop; renderMulti(); return; }
+  if (b.dataset.align) { alignCards(ids, b.dataset.align); return; }
+  if (a === 'colors' || a === 'align') { S.multiPop = S.multiPop === a ? false : a; renderMulti(); return; }
+  if (a === 'wrap') { S.multiPop = false; wrapFlow(); return; }
   S.multiPop = false;
   if (a === 'finish') { send({ type: 'batch', col: 'finish', ids }); const r = b.getBoundingClientRect(); burst(r.x + 12, r.y); }
   if (a === 'del') deleteMany();
@@ -476,6 +484,7 @@ $('#multiBar').addEventListener('click', e => {
 /* ---------- ⌘K: search everywhere and jump ---------- */
 
 const ACTIONS = [
+  ['Sohbet kanalları', '⇧D', () => openChat()], ['İmleçle sohbet', '/', () => startSay()],
   ['Şimdi ne yapayım?', 'W', () => whatNow()], ['Bugün paneli', 'J', () => toggleToday(true)], ['Yeni not', 'N', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, false); }],
   ['Yeni görev listesi', 'T', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, true); }], ['Belge', 'Y', () => newDoc()], ['Kanban', 'G', () => newKanban()], ['Takvim planlayıcı', 'P', () => newCalendar()],
   ['Bölüm çiz', 'U', () => setTool('section')], ['Beyin boşaltma', 'B', () => brainDump()], ['Odak rotasını başlat', 'O', () => startFocus()],
@@ -492,7 +501,7 @@ function openSearch() {
   };
   const local = q => {
     const ql = q.toLocaleLowerCase('tr');
-    const acts = ACTIONS.filter(([t]) => !q || t.toLocaleLowerCase('tr').includes(ql)).map(([t, k, fn]) => ({ icon: '⌘', title: t, key: k, fn }));
+    const acts = ACTIONS.filter(([t]) => !q || (t + ' ' + tr(t)).toLocaleLowerCase('tr').includes(ql)).map(([t, k, fn]) => ({ icon: '⌘', title: t, key: k, fn }));
     const cards = !q ? [] : (S.board?.cards || []).filter(c => [c.title, c.body].join(' ').toLocaleLowerCase('tr').includes(ql)).slice(0, 8).map(c => ({ icon: c.kind === 'doc' ? '📄' : c.cols ? '▥' : c.kind === 'calendar' ? '📅' : c.kind === 'section' ? '⬚' : c.image ? '🖼' : c.tasks ? '☑' : '▪', title: c.title, sub: 'Bu canvas', fn: () => goCard(c.id), id: c.id }));
     return [...cards, ...acts.slice(0, q ? 5 : ACTIONS.length)];
   };
@@ -576,6 +585,9 @@ function copyMarkdown(list) {
   const out = [`# ${current()?.name || 'Canvas'}`, ''];
   for (const c of cs) {
     if (c.cols) { out.push(`## ${c.title}`); for (const col of c.cols) { out.push(`### ${col.name}`); col.items.forEach(it => out.push(`- ${it.text}`)); } }
+    else if (c.kind === 'code') out.push('```', c.body, '```', '');
+    else if (c.kind === 'link') out.push(`- [${c.title}](${c.body})`, '');
+    else if (c.kind === 'mermaid') out.push(`## ${c.title}`, '```mermaid', c.body, '```', '');
     else if (c.kind === 'calendar') { out.push(`## ${c.title}`); [...c.cal].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(it => out.push(`- [${it.done ? 'x' : ' '}] ${it.date}${it.time ? ' ' + it.time : ''} ${it.text}`)); }
     else if (c.kind === 'doc') { out.push(`## ${c.title}`, blocksMD(c.blocks)); }
     else if (c.tasks) { out.push(`## ${c.finished ? '~~' + c.title + '~~' : c.title}${c.due ? ` (📅 ${c.due})` : ''}`); lines(c).forEach((l, i) => out.push(`- [${c.done[i] ? 'x' : ' '}] ${l}`)); }
@@ -728,16 +740,24 @@ setInterval(remindTick, 60000);
 
 const touches = new Map();
 let pinch = null, lastTap = null, synthAt = 0;
-stage.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'touch') return;
+// touchDown counts a finger; the second one starts a pinch and drops whatever
+// the first one had begun. Reports whether it did.
+function touchDown(e) {
+  if (e.pointerType !== 'touch') return false;
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (touches.size === 2) {
-    e.stopImmediatePropagation();
-    S.pan = null; S.drag = null; S.box = null; S.group = null; stage.classList.remove('panning');
+    S.pan = null; S.drag = null; S.box = null; S.group = null; S.resize = null; stage.classList.remove('panning');
+    if (S.draw) { S.draw = null; $('#drawRect').hidden = true; }
+    if (S.link) { S.link = null; $('#ghost').setAttribute('d', ''); }
+    for (const k of [S.kb, S.cal]) if (k.drag) { k.drag.float?.remove(); k.drag.el.classList.remove('ghostSrc'); k.drag = null; }
+    $$('.kbDrop').forEach(x => x.remove()); $$('.kbCol.over, .calCell.over').forEach(x => x.classList.remove('over'));
     const [a, b] = [...touches.values()];
     pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: S.view.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, vx: S.view.x, vy: S.view.y };
+    return true;
   }
-}, true);
+  return false;
+}
+stage.addEventListener('pointerdown', e => { if (touchDown(e)) e.stopImmediatePropagation(); }, true);
 stage.addEventListener('pointermove', e => {
   if (e.pointerType !== 'touch' || !touches.has(e.pointerId)) return;
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -808,7 +828,13 @@ setInterval(() => { if (!$('#todayPop').hidden) renderToday(); }, 30000);
 /* ---------- start ---------- */
 
 async function boot() {
-  try { S.auth = await fetch('/api/me').then(r => r.json()); } catch { S.auth = {}; }
+  // the later scripts add to what a message does: hear nothing before they are in
+  if (document.readyState === 'loading') await new Promise(res => document.addEventListener('DOMContentLoaded', res, { once: true }));
+  // an error here is not "signed out": ask again until the server answers
+  for (let i = 0; !S.auth; i++) {
+    try { const r = await fetch('/api/me'); if (r.ok) S.auth = await r.json(); } catch {}
+    if (!S.auth) await new Promise(res => setTimeout(res, Math.min(10000, 1000 * 2 ** i)));
+  }
   S.user = S.auth.user || null;
   if (S.user) { S.name = S.user.name; localStorage.name = S.name; }
   else if (!localStorage.nameMine) { S.name = ''; localStorage.removeItem('name'); } // signed out: keep only a name the guest typed, not an old account's

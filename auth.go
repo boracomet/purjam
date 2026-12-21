@@ -30,7 +30,8 @@ type User struct {
 	Name     string `json:"name"`
 	Email    string `json:"email,omitempty"`
 	PassHash string `json:"passHash,omitempty"`
-	Google   string `json:"google,omitempty"` // Google account id ("sub")
+	Verified string `json:"verified,omitempty"` // the e-mail address proven to be theirs (by Google or a reset link)
+	Google   string `json:"google,omitempty"`   // Google account id ("sub")
 	Avatar   string `json:"avatar,omitempty"`
 	Admin    bool   `json:"admin,omitempty"`
 	Disabled bool   `json:"disabled,omitempty"`
@@ -91,8 +92,8 @@ func ensureAdmin() bool {
 	for _, e := range strings.Split(os.Getenv("ADMIN_EMAILS"), ",") {
 		e = strings.TrimSpace(e)
 		for _, u := range accounts.Users {
-			// only an address Google vouched for: password sign-up never proves an e-mail
-			if e != "" && u.Google != "" && strings.EqualFold(u.Email, e) && !u.Admin {
+			// only a proven address: anyone can type one in at sign-up or on the account page
+			if e != "" && strings.EqualFold(u.Email, e) && strings.EqualFold(u.Verified, e) && !u.Admin {
 				u.Admin, changed = true, true
 			}
 		}
@@ -231,7 +232,18 @@ func setSession(c *gin.Context, u *User) {
 	c.SetCookie(sessionCookie, v+"."+sign(v+"."+strconv.Itoa(u.Epoch)), 30*24*3600, "/", "", httpsReq(c), true)
 }
 
-// currentUser reads the signed session cookie.
+// findUser is the account with this ID. Called with authMu held.
+func findUser(id string) *User {
+	for _, u := range accounts.Users {
+		if u.ID == id {
+			return u
+		}
+	}
+	return nil
+}
+
+// currentUser reads the signed session cookie. It returns a copy, safe to
+// read without authMu; to change the account, look it up with findUser.
 func currentUser(c *gin.Context) *User {
 	v, err := c.Cookie(sessionCookie)
 	if err != nil {
@@ -252,7 +264,8 @@ func currentUser(c *gin.Context) *User {
 				u.Seen = now
 				saveAccounts()
 			}
-			return u
+			cp := *u
+			return &cp
 		}
 	}
 	return nil
@@ -279,7 +292,7 @@ func me(c *gin.Context) {
 	u := currentUser(c)
 	authMu.Lock()
 	defer authMu.Unlock()
-	c.JSON(200, gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0, "google": googleEnabled()})
+	c.JSON(200, gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0, "google": googleEnabled(), "reset": resetReady(c)})
 }
 
 func findInvite(code string) *Invite {
@@ -394,21 +407,26 @@ func login(c *gin.Context) {
 		return
 	}
 	who := strings.TrimSpace(req.Name)
-	whoKey := strings.ToLower(who)
+	whoKey := strings.ToLower(cut(who, 120))
 	if no, wait := limitLoginID.blocked(whoKey); no {
 		tooMany(c, wait)
 		return
 	}
 	authMu.Lock()
 	var u *User
-	for _, x := range accounts.Users {
-		if strings.EqualFold(x.Name, who) || (x.Email != "" && strings.EqualFold(x.Email, who)) {
+	for _, x := range accounts.Users { // an e-mail first: a name may look like someone's address
+		if x.Email != "" && strings.EqualFold(x.Email, who) {
+			u = x
+			break
+		}
+		if u == nil && strings.EqualFold(x.Name, who) {
 			u = x
 		}
 	}
 	hash := ""
 	if u != nil {
-		hash = u.PassHash
+		cp := *u
+		u, hash = &cp, cp.PassHash
 	}
 	authMu.Unlock()
 	if u != nil && hash == "" && u.Google != "" {
@@ -633,8 +651,11 @@ func adminUser(c *gin.Context) {
 	}
 	// A deleted account's canvases pass to the admin who deleted it (after
 	// authMu is released: the lock order is mu, then authMu).
-	gone := ""
+	gone, kick := "", ""
 	defer func() {
+		if kick != "" {
+			closeSockets(kick)
+		}
 		if gone == "" {
 			return
 		}
@@ -662,7 +683,7 @@ func adminUser(c *gin.Context) {
 		}
 		switch {
 		case req.Delete:
-			gone = u.ID
+			gone, kick = u.ID, u.ID
 			accounts.Users = append(accounts.Users[:i], accounts.Users[i+1:]...)
 		default:
 			if req.Admin != nil {
@@ -671,6 +692,7 @@ func adminUser(c *gin.Context) {
 			if req.Disabled != nil {
 				u.Disabled = *req.Disabled
 				u.Epoch++ // its open sessions end
+				kick = u.ID
 			}
 		}
 		saveAccounts()

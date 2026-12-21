@@ -54,3 +54,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
   .k { position: static; width: auto !important; height: auto !important; }
   .k.img img { height: auto; }
 }
+
+.k.mmd img { width: 100%; height: 100%; object-fit: contain; }
+
+/* code, stickers and labels from the canvas */
+.k.codeCard { margin: 0; padding: 14px 16px; overflow: auto; background: #1e1e1e; color: #e8e8e8; font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; tab-size: 2; border-radius: 10px; min-height: 0; }
+.codeCard i { font-style: normal; } .codeCard .cm { color: #8a9199; } .codeCard .st { color: #a5d6a7; } .codeCard .nu { color: #f5b971; } .codeCard .kw { color: #7cc4ff; } .codeCard .fn { color: #ffd76b; }
+.k.sticker { background: none; box-shadow: none; padding: 0; min-height: 0; display: grid; place-items: center; font-weight: 600; }
+.k.sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.k.sticker span { position: relative; padding: 0 12% 0 5%; } .k.sticker.tagL span { padding: 0 5% 0 12%; }

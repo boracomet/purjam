@@ -30,7 +30,7 @@ onMessage = function (m) {
   if (m.gone) {
     if (m.why === 'removed') toast('Canvas sahibi seni bu canvastan çıkardı');
     if (m.why === 'left') toast('Canvas listenden çıkarıldı');
-    if (!m.to) { noAccessScreen(true); return; }
+    if (!m.to) { noAccessScreen(false); return; } // deleted
     if (m.why) { switchCanvas(m.to); return; }
   }
   _onMessageAcc(m);
@@ -44,6 +44,7 @@ function deniedToast(type) {
 
 // No way in: a guest without a link that lets guests in.
 function noAccessScreen(known, home) {
+  leaveVoice(false); // never keep the microphone of someone who is out
   S.locked = 'noaccess'; S.board = null; clearCards();
   S.ws?.close();
   if (S.user && home) { // signed in, but this canvas is not open to them
@@ -90,13 +91,14 @@ const viewerKeys = new Set(['Escape', ' ', '+', '-', '=', '0', '?', 'Shift', 'Me
 document.addEventListener('keydown', e => {
   if (canEditHere() || e.target.closest('input, textarea, [contenteditable]')) return;
   const k = e.key.toLowerCase();
-  if (viewerKeys.has(e.key) || ((e.metaKey || e.ctrlKey) && ['c', 'k', 'f', '=', '-', '0'].includes(k)) || k === 'c' || k === 'v' || k === 'h') return;
+  if (viewerKeys.has(e.key) || ((e.metaKey || e.ctrlKey) && ['c', 'k', 'f', '=', '-', '0'].includes(k)) || k === 'c' || k === 'v' || k === 'h' || k === '/' || (e.shiftKey && k === 'd') || ((e.metaKey || e.ctrlKey) && k === '\\')) return;
   e.stopImmediatePropagation(); e.preventDefault();
 }, true);
 document.addEventListener('pointerdown', e => {
   if (canEditHere() || e.button !== 0) return;
   const t = e.target;
-  if (t.closest('.card') && !t.closest('.pinCard, .fileGet, a') && S.tool !== 'hand') { e.stopPropagation(); e.preventDefault(); startViewerPan(e); }
+  if (t.closest('input[type=checkbox]')) { e.stopPropagation(); return; }
+  if (t.closest('.card') && !t.closest('.pinCard, .fileGet, .chatBox, .specBtns, a') && S.tool !== 'hand') { e.stopPropagation(); e.preventDefault(); if (!touchDown(e)) startViewerPan(e); }
 }, true);
 ['dblclick', 'paste', 'drop', 'dragover'].forEach(ev => document.addEventListener(ev, e => {
   if (canEditHere() || e.target.closest('input, textarea, [contenteditable], .modal, .panel, #side')) return;
@@ -107,13 +109,14 @@ document.addEventListener('pointerdown', e => {
 // Dragging on a card pans the view, as on empty canvas.
 function startViewerPan(e) {
   const x0 = e.clientX, y0 = e.clientY, v0 = { ...S.view };
-  const move = ev => { S.view.x = v0.x + ev.clientX - x0; S.view.y = v0.y + ev.clientY - y0; applyView(); };
-  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
-  addEventListener('pointermove', move); addEventListener('pointerup', up);
+  const move = ev => { if (ev.pointerId !== e.pointerId) return; if (touches.size > 1) { up(ev); return; } S.view.x = v0.x + ev.clientX - x0; S.view.y = v0.y + ev.clientY - y0; applyView(); };
+  const up = ev => { if (ev.pointerId === e.pointerId) for (const [t, f] of on) removeEventListener(t, f, true); };
+  const on = [['pointermove', move], ['pointerup', up], ['pointercancel', up]]; // captured: a pinch stops these on the canvas
+  for (const [t, f] of on) addEventListener(t, f, true);
 }
 
 const _renameCanvasAcc = renameCanvas;
-renameCanvas = function () { if (canEditHere()) _renameCanvasAcc(); };
+renameCanvas = function () { if (canEditHere() && S.user) _renameCanvasAcc(); }; // a guest may not rename
 const _newCanvasAcc = newCanvas;
 newCanvas = function () { if (!S.user) { deniedToast('canvasCreate'); accountModal(); return; } _newCanvasAcc(); };
 

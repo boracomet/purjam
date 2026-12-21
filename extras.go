@@ -67,6 +67,20 @@ func takeSnapshot(b *BoardState) *snapshot {
 	return s
 }
 
+// takeSnapshotOf holds only these cards, for commands that touch no others,
+// nor the order, the links or the route.
+func takeSnapshotOf(b *BoardState, ids map[string]bool) *snapshot {
+	s := &snapshot{cards: make(map[string][]byte, len(ids))}
+	for _, c := range b.Cards {
+		if ids[c.ID] {
+			cp := *c
+			cp.Owner = ""
+			s.cards[c.ID], _ = json.Marshal(&cp)
+		}
+	}
+	return s
+}
+
 func sameOrder(a, b []string) bool {
 	if len(a) != len(b) {
 		return false
@@ -120,6 +134,9 @@ func (cv *Canvas) record(client string, m Command, pre, post *snapshot) {
 		last := h.undo[n-1]
 		mergeable := (e.kind == "move" || e.kind == "write" || e.kind == "resize" || e.kind == "batch" && m.Col == "move") &&
 			last.kind == e.kind && last.card == e.card && e.at.Sub(last.at) < 2*time.Second && e.order[0] == nil
+		if m.Type == "batch" && m.Col == "flow" && e.at.Sub(last.at) < 3*time.Second && e.order[0] == nil {
+			mergeable = true // tidying up after a step is part of that step
+		}
 		if mergeable {
 			for _, ch := range e.changes {
 				found := false
@@ -334,6 +351,33 @@ func (b *BoardState) extra(peer *Peer, client string, m Command) (handled, chang
 			for _, c := range b.Cards {
 				if ids[c.ID] && free(c) {
 					c.Color = clampInt(m.Color, 0, colorCount-1)
+					changed = true
+				}
+			}
+		case "flow": // a section with a layout: its size and where its things go, worked out by the page
+			s := b.card(m.ID)
+			if !free(s) || s.Kind != "section" {
+				return true, false
+			}
+			switch m.Item {
+			case "row", "col", "grid":
+				s.Layout, s.Gap = m.Item, clampInt(m.Index, 0, 400)
+				s.W, s.H = clampF(m.W, 80, sectionMax), clampF(m.H, 80, sectionMax)
+			case "off":
+				s.Layout, s.Gap = "", 0
+			default:
+				return true, false
+			}
+			for _, mv := range m.Moves {
+				if c := b.card(mv.ID); free(c) {
+					c.X, c.Y = mv.X, mv.Y
+				}
+			}
+			changed = true
+		case "unlock":
+			for _, c := range b.Cards {
+				if ids[c.ID] && c.Locked {
+					c.Locked = false
 					changed = true
 				}
 			}

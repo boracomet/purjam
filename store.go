@@ -11,7 +11,7 @@ import (
 )
 
 // All canvases are kept as one JSON document in the database (db.go). Saves are
-// debounced so a drag does not write the file on every frame. People and
+// gathered, at most one a second, so a drag does not write on every frame. People and
 // leases are not saved. A board.json from the single-board version becomes
 // the first canvas.
 
@@ -21,6 +21,8 @@ var (
 	saveTimer *time.Timer
 	lastSaved string
 )
+
+const saveEvery = time.Second
 
 type saved struct {
 	Canvases   []*Canvas    `json:"canvases"`
@@ -104,10 +106,13 @@ func loadData(dir string) {
 func scheduleSave() {
 	saveMu.Lock()
 	defer saveMu.Unlock()
-	if saveTimer != nil {
-		saveTimer.Stop()
+	if saveTimer != nil { // one is on its way; pushing it back would never save while people keep working
+		return
 	}
-	saveTimer = time.AfterFunc(400*time.Millisecond, func() {
+	saveTimer = time.AfterFunc(saveEvery, func() {
+		saveMu.Lock()
+		saveTimer = nil
+		saveMu.Unlock()
 		mu.Lock()
 		defer mu.Unlock()
 		saveNow()
@@ -132,7 +137,7 @@ func saveNow() {
 		c.Board = &snap
 		out.Canvases = append(out.Canvases, &c)
 	}
-	raw, err := json.MarshalIndent(&out, "", "  ")
+	raw, err := json.Marshal(&out)
 	if err != nil {
 		log.Printf("kaydedilemedi: %v", err)
 		return

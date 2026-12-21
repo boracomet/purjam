@@ -2,15 +2,19 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"embed"
+	"errors"
 	"html"
 	"io/fs"
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
 	"regexp"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -94,7 +98,9 @@ func main() {
 		// a CDN in front (Cloudflare) must check back, or a deploy shows up hours
 		// late. Images, fonts and sounds may be kept for a day.
 		if p := c.Request.URL.Path; strings.HasPrefix(p, "/static/") {
-			if strings.HasSuffix(p, ".js") || strings.HasSuffix(p, ".css") || strings.HasSuffix(p, ".html") {
+			if c.Query("v") == build || strings.HasPrefix(p, "/static/vendor/") { // the page asks for this very build: a new one has a new address
+				h.Set("Cache-Control", "public, max-age=31536000, immutable")
+			} else if strings.HasSuffix(p, ".js") || strings.HasSuffix(p, ".css") || strings.HasSuffix(p, ".html") {
 				h.Set("Cache-Control", "no-cache")
 			} else {
 				h.Set("Cache-Control", "public, max-age=86400")
@@ -160,11 +166,13 @@ func main() {
 	})
 	r.GET("/login", page("auth.html"))
 	r.GET("/signup", page("auth.html"))
+	r.GET("/forgot", page("auth.html"))
+	r.GET("/reset", page("auth.html"))
 	r.GET("/admin", page("admin.html"))
 	r.GET("/account", page("account.html"))
 	acc := r.Group("/api/account")
 	acc.GET("", accountOverview)
-	acc.POST("/profile", accountProfile)
+	acc.POST("/profile", limit(limitAuth), accountProfile)
 	acc.POST("/password", limit(limitAuth), accountPassword)
 	acc.POST("/avatar", limit(limitUpload), accountAvatar)
 	acc.POST("/canvas", accountCanvas)
@@ -190,6 +198,8 @@ func main() {
 	r.GET("/api/github-stars", githubStars)
 	r.POST("/api/register", limit(limitAuth), register)
 	r.POST("/api/login", limit(limitAuth), login)
+	r.POST("/api/forgot", limit(limitAuth), limit(limitMail), forgotPassword)
+	r.POST("/api/reset", limit(limitAuth), resetPassword)
 	r.POST("/api/logout", logout)
 	r.POST("/api/invite/accept", limit(limitAuth), acceptInvite)
 
@@ -198,8 +208,8 @@ func main() {
 	in.GET("/ws", limit(limitSocket), boardSocket)
 	in.POST("/api/canvas/:id/unlock", limit(limitAuth), unlockCanvas)
 	in.POST("/api/canvas/:id/upload", limit(limitUpload), uploadImage)
-	in.GET("/api/canvas/:id/history", canvasHistory)
-	in.POST("/api/canvas/:id/restore", restoreCanvas)
+	in.GET("/api/canvas/:id/history", limit(limitHistory), canvasHistory)
+	in.POST("/api/canvas/:id/restore", limit(limitHistory), restoreCanvas)
 	in.POST("/api/search", searchAll)
 	in.POST("/api/invite", limit(limitMail), makeInvite)
 	in.POST("/api/publish", limit(limitCreate), makePublish)
@@ -212,7 +222,20 @@ func main() {
 	in.POST("/api/gifs/use", useGif)
 
 	log.Printf("PurJam %s: http://localhost%s", version, addr)
-	if err := r.Run(addr); err != nil {
-		log.Fatal(err)
-	}
+	srv := &http.Server{Addr: addr, Handler: r, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute}
+	go func() {
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err)
+		}
+	}()
+	// A deploy stops the old server with SIGTERM: write what is not saved yet.
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	<-stop
+	ctx, done := context.WithTimeout(context.Background(), 3*time.Second)
+	defer done()
+	srv.Shutdown(ctx)
+	mu.Lock() // kept: nothing changes after the last save
+	saveNow()
+	log.Print("kaydedildi, kapanıyor")
 }

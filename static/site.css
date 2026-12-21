@@ -49,6 +49,8 @@ code { font-size: 12px; background: var(--soft); padding: 1px 5px; border-radius
 .fld input { height: 40px; border: 1px solid #d6d6d6; border-radius: 8px; padding: 0 12px; outline: none; background: #fff; }
 .fld input:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .switch { margin: 22px 0 8px; text-align: center; color: var(--dim); }
+.forgot { margin: -6px 0 14px; text-align: end; font-size: 12.5px; }
+.okBox { background: #e7f6ec; color: #14613a; border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
 .fine { text-align: center; color: var(--dim); font-size: 12.5px; }
 
 /* ---------- admin ---------- */

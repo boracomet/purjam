@@ -72,7 +72,7 @@ function usersHTML() {
 function canvasesHTML() {
   return `<div class="tblWrap"><table class="tbl">
     <thead><tr><th>Canvas</th><th>Sahibi</th><th>Kart</th><th>Şu an içeride</th><th>Şifre</th><th>Oluşturuldu</th><th></th></tr></thead>
-    <tbody>${data.canvases.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td class="acts2"><a class="link" href="/#c=${esc(c.id)}">Aç</a> <button class="link danger" data-cvdel="${esc(c.id)}" data-name="${esc(c.name)}">Sil</button></td></tr>`).join('')}</tbody>
+    <tbody>${data.canvases.map(c => `<tr><td data-user><b>${esc(c.name)}</b></td><td data-user>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td class="acts2"><a class="link" href="/#c=${esc(c.id)}">Aç</a> <button class="link danger" data-cvdel="${esc(c.id)}" data-name="${esc(c.name)}">Sil</button></td></tr>`).join('')}</tbody>
   </table></div>`;
 }
 

@@ -133,7 +133,6 @@ function plMute(on) { P.muted = on; localStorage.plMute = on ? '1' : '0'; P.play
 function plSwap(changing) {
   if (!changing || Date.now() - (P.swapAt || 0) < 1500) return;
   P.swapAt = Date.now();
-  setTimeout(plPaint, 950); // repaint once the effect is over, so no one keeps the swap look
   $$('.tt').forEach(t => { t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap'); setTimeout(() => t.classList.remove('swap'), 900); });
   setTimeout(plCrackle, 450);
 }
@@ -154,8 +153,7 @@ async function plUpload(file) {
 // The deck: wooden plinth, platter, the record with its label, the tonearm.
 function ttHTML(small) {
   const p = plState(), r = plRec(p.cur), spin = p.playing && r ? ' spin' : '', hue = r ? plHue(r.id) : 210, th = plCover(r);
-  const swap = Date.now() - (P.swapAt || 0) < 900 ? ' swap' : '', pop = Date.now() - (P.popAt || 0) < 600 ? ' pop' : '';
-  return `<div class="tt${spin}${swap}${pop}${small ? ' small' : ''}${r ? '' : ' empty'}" data-v="${esc(p.vinyl || 'black')}" data-d="${esc(p.deck || 'wood')}">
+  return `<div class="tt${spin}${small ? ' small' : ''}${r ? '' : ' empty'}" data-v="${esc(p.vinyl || 'black')}" data-d="${esc(p.deck || 'wood')}">
     <div class="ttPlatter"><div class="ttDisc" style="--lh:${hue}"><i class="ttLabel"${th ? ` style="background-image:url('${esc(th)}')"` : ''}><b>${esc((r?.title || '♪').slice(0, 1))}</b></i></div></div>
     <div class="ttArm"><i></i></div>
     <div class="ttLed"></div>
@@ -236,15 +234,28 @@ function plCardHTML(c) {
   const p = plState(), r = plRec(p.cur);
   return `${ttHTML(true)}${plShelfHTML()}<div class="plcFoot"><div class="plcTxt"><b>${esc(r?.title || 'Plak çalar')}</b><small>${plNowLine()}</small></div>${plControls()}</div>`;
 }
+// Boards arrive many times a second while anyone drags: the deck is only
+// redrawn when something on it changed, or the record would jump back to its
+// first groove (and buttons vanish under the pointer) each time.
+function plDraw(el, html) {
+  if (el._pl === html && el.querySelector('.tt')) return false;
+  el._pl = html; el.innerHTML = html;
+  const t = el.querySelector('.tt'), disc = t?.querySelector('.ttDisc'), swapping = Date.now() - (P.swapAt || 0);
+  if (disc && swapping > 900) disc.style.animationDelay = `-${(performance.now() / 1000 % 1.8).toFixed(3)}s`; // go on turning from where it was
+  if (t && swapping < 900) { t.classList.add('swap'); setTimeout(() => t.classList.remove('swap'), 900 - swapping); }
+  if (t && Date.now() - (P.popAt || 0) < 600) { t.classList.add('pop'); setTimeout(() => t.classList.remove('pop'), 600); }
+  return true;
+}
 function plPaint() {
   const box = $('#mPlayer');
   if (box && !$('#timerPop').hidden) {
     const f = document.activeElement?.id === 'plYtUrl', val = $('#plYtUrl')?.value || '';
-    box.innerHTML = plPanelHTML();
-    if (val) $('#plYtUrl').value = val;
-    if (f) $('#plYtUrl').focus();
+    if (plDraw(box, plPanelHTML())) {
+      if (val) $('#plYtUrl').value = val;
+      if (f) $('#plYtUrl').focus();
+    }
   }
-  for (const c of S.board?.cards || []) if (c.kind === 'player') { const el = cardEls.get(c.id); if (el) el.innerHTML = plCardHTML(c); }
+  for (const c of S.board?.cards || []) if (c.kind === 'player') { const el = cardEls.get(c.id); if (el && plDraw(el, plCardHTML(c))) el.insertAdjacentHTML('beforeend', socialHTML(c)); }
   $('#timerChip')?.classList.toggle('vinyl', !!(plState().playing && !P.muted));
 }
 
@@ -288,7 +299,7 @@ document.addEventListener('change', e => { if (e.target.id === 'plFile' && e.tar
 const _paintCardPl = paintCard;
 paintCard = function (el, c, lockedBy, handles, routeIdx) {
   if (c.kind !== 'player') return _paintCardPl(el, c, lockedBy, handles, routeIdx);
-  el.innerHTML = plCardHTML(c);
+  el._pl = null; plDraw(el, plCardHTML(c));
 };
 const _afterBoardPl = afterBoard;
 afterBoard = function (prev, first) {

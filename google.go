@@ -41,13 +41,13 @@ func publicURL(c *gin.Context) string {
 	return scheme + "://" + c.Request.Host
 }
 
-// safeNext keeps redirects on this site.
 // httpsReq reports a request that came over HTTPS, directly or through a
 // TLS-terminating proxy, so cookies get the Secure flag.
 func httpsReq(c *gin.Context) bool {
 	return c.Request.TLS != nil || c.GetHeader("X-Forwarded-Proto") == "https"
 }
 
+// safeNext keeps redirects on this site.
 func safeNext(s string) string {
 	if s == "" || !strings.HasPrefix(s, "/") || strings.HasPrefix(s, "//") || strings.Contains(s, "\\") {
 		return "/"
@@ -120,18 +120,29 @@ func googleCallback(c *gin.Context) {
 	for _, x := range accounts.Users {
 		if x.Google == info.Sub {
 			u = x
+			if strings.EqualFold(x.Email, email) {
+				x.Verified = x.Email
+			}
 		}
 	}
 	if u == nil {
 		for _, x := range accounts.Users {
 			if x.Email != "" && strings.EqualFold(x.Email, email) {
-				if x.PassHash != "" { // that address was never proven on this account: no silent takeover
+				if x.Google != "" {
+					// Another Google account typed this address in. It belongs to the
+					// person signing in now, so that account loses it (it still opens
+					// with its own Google account) and this one starts fresh. Linking
+					// would have handed them an account someone else is signed in to.
+					x.Email, x.Verified = "", ""
+					continue
+				}
+				if x.PassHash != "" && x.Verified != x.Email { // that address was never proven on this account: no silent takeover
 					authMu.Unlock()
 					googleFail(c, "Bu e-postayla şifreli bir hesap var: önce e-posta ve şifrenle giriş yap")
 					return
 				}
 				u = x
-				u.Google = info.Sub
+				u.Google, u.Verified = info.Sub, x.Email
 			}
 		}
 	}
@@ -147,7 +158,7 @@ func googleCallback(c *gin.Context) {
 			googleFail(c, "Kayıt için geçerli bir davet bağlantısı gerekiyor")
 			return
 		}
-		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Google: info.Sub, Time: nowMs()}
+		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Verified: email, Google: info.Sub, Time: nowMs()}
 		addUser(u)
 		fresh = true
 	}
@@ -161,6 +172,8 @@ func googleCallback(c *gin.Context) {
 	}
 	u.Seen = nowMs()
 	saveAccounts()
+	cp := *u
+	u = &cp
 	authMu.Unlock()
 	adoptGuest(c, u.ID)
 	if fresh {

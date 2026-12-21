@@ -154,7 +154,7 @@ addEventListener('pointerdown', e => {
 }, true);
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#gifPop').hidden) { e.stopImmediatePropagation(); closeGifs(); return; }
-  if (e.key.toLowerCase() !== 'q' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea') || !$('#modal').hidden || S.editing || S.locked) return;
+  if (e.key.toLowerCase() !== 'q' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]') || !$('#modal').hidden || S.editing || S.locked) return;
   e.preventDefault(); $('#gifBtn').click();
 }, true);
 ACTIONS.splice(3, 0, ['GIF kütüphanesi', 'Q', () => openGifs({ mode: 'canvas' })]);

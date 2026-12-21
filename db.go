@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"errors"
 	"log"
 	"os"
 	"path/filepath"
@@ -57,12 +58,21 @@ func openDB() {
 	log.Printf("veritabanı: %s", dbKind)
 }
 
-func dbGet(k string) ([]byte, bool) {
+func dbRead(k string) ([]byte, bool, error) {
 	var v string
-	if err := db.QueryRow(`SELECT v FROM kv WHERE k = $1`, k).Scan(&v); err != nil {
-		return nil, false
+	err := db.QueryRow(`SELECT v FROM kv WHERE k = $1`, k).Scan(&v)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, false, nil
 	}
-	return []byte(v), true
+	return []byte(v), err == nil, err
+}
+
+func dbGet(k string) ([]byte, bool) {
+	v, ok, err := dbRead(k)
+	if err != nil {
+		log.Printf("okunamadı (%s): %v", k, err)
+	}
+	return v, ok
 }
 
 func dbPut(k string, v []byte) error {
@@ -79,7 +89,11 @@ func dbPut(k string, v []byte) error {
 // readStore reads a document from the database, or the first time from the
 // JSON file an older version wrote, copying it into the database.
 func readStore(key, legacyFile string) ([]byte, bool) {
-	if v, ok := dbGet(key); ok {
+	v, ok, err := dbRead(key)
+	if err != nil { // not "empty": starting without the data would save over it
+		log.Fatalf("veritabanından okunamadı (%s): %v", key, err)
+	}
+	if ok {
 		return v, true
 	}
 	raw, err := os.ReadFile(filepath.Join(dataDir, legacyFile))
