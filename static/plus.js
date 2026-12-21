@@ -38,6 +38,8 @@ const LI = {
 const PLUS_MORE = () => [
   ['mind', LI.mind, 'Zihin haritası', 'Bir fikri dallara ayır.', addMindMap],
   ['doc', LI.doc, 'Belge', 'Canvasa bir belge ekle.', () => newDoc()],
+  ['section', '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h5.5a1 1 0 0 0 1-1V4"/>', 'Bölüm', 'Kartları bir çerçevede topla.', () => setTool('section')],
+  ['table', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M9.5 5v14M14.5 5v14"/>', 'Tablo', 'Satır ve sütunlarla düzenle.', () => addTable()],
   ['code', LI.code, 'Kod bloğu', 'Renklendirilmiş kod yaz.', () => addCode()],
   ['timer', W_ICON.timer, 'Zamanlayıcı', 'Zamanlayıcıyı, müziği ve oylamayı aç.', () => $('#timerChip').click()],
   ['media', W_ICON.image, 'Medya', 'Bu canvastaki resimlere bak, yenisini yükle.', null],
@@ -158,10 +160,11 @@ function putCards(cards, links = []) {
 // a template is written on the board in the reader's language
 const trLines = s => (tr(s) !== s && tr(s)) || s.split('\n').map(l => tr(l)).join('\n');
 function useTemplate(t) {
-  const cols = t.cols || Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / cols), G = 30;
+  const cols = innerWidth < 700 ? (t.notes.length > 3 ? 2 : 1) : t.cols || Math.min(t.notes.length, 3), rows = Math.ceil(t.notes.length / cols), G = 30;
   putCards([{ id: 's', kind: 'section', title: tr(t.name), color: t.color, x: 0, y: 0, w: cols * (CARD_W + G) + 20, h: rows * (CARD_H + G) + 50 },
     ...t.notes.map((n, i) => ({ id: 'n' + i, title: tr(n.title), body: trLines(n.body), tasks: !!n.tasks, done: [], color: n.color, x: 25 + (i % cols) * (CARD_W + G), y: 55 + Math.floor(i / cols) * (CARD_H + G) }))]);
   toast(tr('Şablon eklendi'));
+  if (innerWidth < 700) S.fitNew = Date.now(); // too large for a phone at this zoom: show all of it (touch.js)
 }
 function addMindMap() {
   const s = (id, shape, title, color, x, y, w = 150, h = 56) => ({ id, kind: 'shape', shape, title: tr(title), color, x, y, w, h });

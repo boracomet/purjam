@@ -254,9 +254,14 @@ Optional. Without any account, everyone types a name, as before.
 - **Invite link**: creates a 7-day link to the canvas you are on. The link opens the canvas even when it has a password.
 - **Login required**: when on, no one without an account can see the canvases, images or search. New accounts can then only be opened with an invite. The session cookie is signed, lasts 30 days and is HttpOnly.
 
-## Phone
+## Phone and tablet
 
-On narrow screens the toolbar scrolls sideways and the panels take the full width. Pinch to zoom; double-tap creates or edits a note. You can add notes, view Today and check off tasks.
+On a phone the toolbar keeps the tools you need most; sections, tables, stickers and everything else are under **+**. Panels take the full width and move up with the keyboard.
+
+- One finger moves the canvas, two fingers zoom.
+- Double-tap empty space for a note, double-tap a card to edit it.
+- Press and hold empty space for the menu (paste, cursor chat, tools, templates).
+- Tablets get the full toolbar, with larger targets for fingers.
 
 ## Files
 

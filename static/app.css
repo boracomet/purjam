@@ -2225,3 +2225,63 @@ body.noComments :is(.card.pinCard, #commentPop, .cmN) { display: none !important
 @media (max-width: 600px) { /* no room beside the menu: the second one lies over it */
   .cmSub > .darkMenu, #ctxMenu.flip .cmSub > .darkMenu { left: 0; right: auto; z-index: 1; }
 }
+
+/* ---------- fingers: phones and tablets ---------- */
+#stage, .toolbar, .pill { -webkit-touch-callout: none; }
+html { -webkit-text-size-adjust: 100%; }
+@media (hover: none) { /* nothing to hover with: what a mouse reveals is simply there */
+  .row .act, .kbColHead button, .calCell .calDay button, .cmItem .kx, .nItem .nr, .ptActs, .plRec .icon, .tlPage .tlAct, .chMore, .chMsg .chDel { opacity: 1; }
+  .kbItem .kx, .calItem .kx, .dRow:focus-within .dDel { display: grid; }
+}
+@media (pointer: coarse) {
+  /* below 16px an iPhone zooms the whole page in when a field gets the focus */
+  :is(input:not([type=range], [type=checkbox], [type=radio], [type=color]), textarea:not(.dIn, .dCell), select):not(#world *) { font-size: 16px !important; }
+  #editor.full .dIn:not(.t-h1, .t-h2, .t-h3) { font-size: 16px !important; }
+  .handle::after { content: ''; position: absolute; inset: -12px; } /* easier to catch */
+  .ctxMenu kbd, .darkMenu kbd, .appMenu kbd { display: none; }
+  .darkMenu button { min-height: 38px; }
+  .presets button { min-height: 36px; font-size: 14px; }
+  .editNote :is(.eTop, .eHead) button { min-width: 40px; min-height: 40px; }
+  .editNote input[type=checkbox] { width: 22px; height: 22px; }
+  .icon { min-width: 36px; min-height: 36px; }
+}
+@media (max-width: 700px) {
+  .toolbar { justify-content: space-between; overflow: visible; }
+  .toolbar :is([data-tool=hand], [data-tool=section], #tableBtn, #stampBtn, .sep) { display: none; }
+  #helpBtn { display: none; } /* it is in the main menu */
+  .bottom-right.zoom { bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .top-left, .top-right { top: max(8px, env(safe-area-inset-top)); }
+  .timerChip:not(.running) #timerTime { display: none; }
+  .timerChip:not(.running) { padding: 0 9px; }
+  .top-right .peers { display: flex; }
+  .ctxBar { gap: 0; } .ctxBar > .sep { display: none; }
+  .todayPop, .timerPop { max-height: calc(100dvh - 140px); }
+  #editor:not(.full, .inline) { padding-bottom: calc(8px + var(--kb, 0px)); }
+  .editNote { max-height: calc(92dvh - var(--kb, 0px)); }
+  #modal { padding-bottom: var(--kb, 0px); }
+  body.kbOpen :is(.toolbar, #chatBtn, .bottom-right) { visibility: hidden; }
+  /* an open panel covers the bottom: the round buttons would lie on top of it */
+  body:has(:is(#side, #timerPop, #todayPop, #plusPop, #peoplePop, #commentPop):not([hidden])) :is(#chatBtn, .bottom-right) { visibility: hidden; }
+}
+@media (max-width: 600px) { /* the main menu's groups open in place on a tap, and the two top bars keep apart */
+  .appMenu { width: min(280px, calc(100vw - 24px)); max-height: calc(100dvh - 150px); overflow-y: auto; }
+  .appMenu .amPanel { position: static; display: none; width: auto; padding: 2px 0 6px 12px; box-shadow: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .appMenu .amSub.open > .amPanel { display: block; }
+  .appMenu .amSub:not(.open):is(:hover, :focus-within) > .amHead { background: none; }
+  .appMenu .amSub.open > .amHead { background: rgba(255,255,255,.12); }
+  .amSub.open > .amHead svg { transform: rotate(90deg); }
+  .sx .sxInv { flex-wrap: wrap; } .sx .sxInv .sxField { flex: 1 1 100%; } .sx .sxInv .sxBtn { flex: 1; height: 40px; }
+  .top-left:not(.open) { max-width: calc(100vw - 246px); overflow: hidden; }
+  .top-left:not(.open) .fileName { min-width: 0; padding: 0 6px; }
+  #peers .chev { display: none; }
+}
+@media (max-width: 700px) { /* chat: the channels in a row on top, the messages get the full width */
+  #chatPanel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); bottom: max(calc(120px + env(safe-area-inset-bottom)), calc(var(--kb, 0px) + 8px)); height: min(520px, calc(100dvh - max(120px, var(--kb, 0px) + 8px) - 72px)); }
+  #chatPanel .chSide { display: flex; flex-direction: row; align-items: center; min-width: 0; border-inline-end: 0; border-bottom: 1px solid var(--border); }
+  #chatPanel .chNames { flex: 1; min-width: 0; display: flex; gap: 2px; overflow: auto hidden; padding: 4px 6px; scrollbar-width: none; }
+  #chatPanel .chName { flex: none; }
+  .chatWin { bottom: max(120px, calc(var(--kb, 0px) + 8px)) !important; top: auto !important; left: 8px !important; right: 8px; width: auto; }
+}
+@media (max-height: 480px) and (min-width: 701px) { /* a phone on its side */
+  .pop, .panel.timerPop, .panel.todayPop, #plusPop, #chatPanel { max-height: calc(100dvh - 72px); }
+}

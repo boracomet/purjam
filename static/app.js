@@ -472,7 +472,7 @@ function render() {
   renderLinks(); syncCursors(); renderPeers(); renderFocus(); renderEditor(); renderCtx(); renderVote(); renderMore(); status();
   schedulePanels();
   $('.hint')?.remove();
-  if (!visible().length) stage.insertAdjacentHTML('beforeend', '<div class="hint">Boş alana çift tıkla ya da <kbd>N</kbd> ile not ekle.<br>Resmi sürükleyip bırak, <kbd>B</kbd> ile kafanı boşalt.</div>');
+  if (!visible().length) stage.insertAdjacentHTML('beforeend', matchMedia('(pointer: coarse)').matches ? '<div class="hint">Boş alana iki kez dokun ya da alttan bir araç seç.</div>' : '<div class="hint">Boş alana çift tıkla ya da <kbd>N</kbd> ile not ekle.<br>Resmi sürükleyip bırak, <kbd>B</kbd> ile kafanı boşalt.</div>');
 }
 
 function swing(id, v) {
