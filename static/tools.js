@@ -213,6 +213,7 @@ const W_ART = {
 };
 const wArt = k => W_ART[k] ? W_ART[k]() : `<span class="wArt">${wIcon(k)}</span>`;
 const WIDGETS = () => [
+  ['Tasarım sayfası', 'design', () => addPage('design')],
   ['Kanban', 'kanban', () => $('#kanbanBtn').click()], ['Takvim', 'cal', () => $('#calBtn').click()],
   ['Görev listesi', 'tasks', () => setTool('tasks')], ['Odak rotası', 'route', () => setTool('route')],
   ['Beyin boşaltma', 'brain', () => $('#dumpBtn').click()], ['Zamanlayıcı', 'timer', () => $('#timerChip').click()],

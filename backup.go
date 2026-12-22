@@ -25,10 +25,12 @@ func startBackups() {
 	os.MkdirAll(backupDir(), 0o755)
 	go func() {
 		for {
+			backupDesigns(nil) // first: a design is never newer than the canvases it goes with
 			mu.Lock()
 			backupNow("")
 			mu.Unlock()
 			pruneBackups()
+			pruneDesigns()
 			time.Sleep(time.Hour)
 		}
 	}()
@@ -153,9 +155,9 @@ func restoreCanvas(c *gin.Context) {
 	}
 	uid := userID(c)
 	mu.Lock()
-	ok := canvasFor(c, req.Token, uid, true) != nil
+	was := canvasFor(c, req.Token, uid, true)
 	mu.Unlock()
-	if !ok { // decide access before touching the backups
+	if was == nil { // decide access before touching the backups
 		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
 		return
 	}
@@ -164,6 +166,11 @@ func restoreCanvas(c *gin.Context) {
 		c.JSON(404, gin.H{"error": "Yedek bulunamadı"})
 		return
 	}
+	backupDesigns(was)
+	var pages []string
+	defer func() { // after mu is let go
+		restoreDesigns(c.Param("id"), pages, backupTime(filepath.Join(backupDir(), req.At+".json")))
+	}()
 	mu.Lock()
 	defer mu.Unlock()
 	cv := canvasFor(c, req.Token, uid, true)
@@ -183,6 +190,7 @@ func restoreCanvas(c *gin.Context) {
 	}
 	backupNow("pre") // so the restore itself can be taken back
 	cv.bringBack(old)
+	pages = cv.Board.designPages()
 	scheduleSave()
 	broadcastBoard(cv)
 	broadcastList()

@@ -269,7 +269,9 @@ func main() {
 	ctx, done := context.WithTimeout(context.Background(), 3*time.Second)
 	defer done()
 	srv.Shutdown(ctx)
+	designIO.Lock()
 	mu.Lock() // kept: nothing changes after the last save
+	writeDesigns(true)
 	saveNow()
 	log.Print("kaydedildi, kapanıyor")
 }

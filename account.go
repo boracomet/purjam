@@ -403,17 +403,25 @@ func accountExport(c *gin.Context) {
 		Guests   string            `json:"guests"`
 		Members  map[string]string `json:"members,omitempty"`
 		Board    json.RawMessage   `json:"board"`
+		// what is on its design pages, by page
+		Designs map[string]json.RawMessage `json:"designs,omitempty"`
+		pages   []string
 	}
 	mu.Lock()
 	out := []cvOut{}
 	for _, cv := range canvases {
 		if cv.Owner == u.ID {
 			raw, _ := json.Marshal(cv.Board)
-			out = append(out, cvOut{cv.ID, cv.Name, cv.Time, cv.LinkRole, cv.Guests, cv.Members, raw})
+			out = append(out, cvOut{cv.ID, cv.Name, cv.Time, cv.LinkRole, cv.Guests, cv.Members, raw, nil, cv.Board.designPages()})
 		}
 	}
 	comps := componentsOf(u.ID)
 	mu.Unlock()
+	for i := range out {
+		if len(out[i].pages) > 0 {
+			out[i].Designs = designsOf(out[i].pages)
+		}
+	}
 	authMu.Lock()
 	prof := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "time": u.Time, "keys": u.Keys}
 	authMu.Unlock()

@@ -4,6 +4,11 @@
    nothing else has to know. Loaded before app.js for that reason. */
 'use strict';
 
+// A design page (designtools.js) has keys, a clipboard and drops of its own.
+// It is asked first, before any listener of the canvas.
+let dzEarly = null;
+for (const t of ['keydown', 'copy', 'cut', 'paste', 'drop', 'contextmenu']) addEventListener(t, e => dzEarly?.(e), true);
+
 // [id, default key, name]; keys are written "alt+shift+p", "mod" is ⌘ or Ctrl
 const KEYS = [
   ['Araçlar', [['select', 'v', 'Seç'], ['hand', 'h', 'Kaydır'], ['note', 'n', 'Not'], ['tasks', 't', 'Görev listesi'], ['doc', 'y', 'Belge'], ['shape', 's', 'Şekil ekle'], ['pen', 'm', 'Kalem'], ['section', 'u', 'Bölüm çiz'],

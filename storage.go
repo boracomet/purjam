@@ -132,6 +132,7 @@ func unusedFiles(before time.Time) (map[string]int64, error) {
 			}
 		}
 	}
+	flushDesigns()
 	mu.Lock()
 	saveNow()
 	for _, cv := range canvases { // as they are in memory, should that save have failed
@@ -151,6 +152,11 @@ func unusedFiles(before time.Time) (map[string]int64, error) {
 	if err != nil {
 		return nil, err
 	}
+	old, err := filepath.Glob(filepath.Join(designDir(), "*", "*.json"))
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, old...)
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
 		if errors.Is(err, fs.ErrNotExist) { // an old one, pruned just now

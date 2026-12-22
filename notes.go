@@ -66,10 +66,7 @@ func noteNew(c *gin.Context) {
 	title, body := noteParts(in.Text, in.Tasks)
 	n := cleanPasted(&Card{Title: title, Body: body, Tasks: in.Tasks && body != ""}, u.Name, nowMs())
 	n.ID, n.Ref = in.ID, inboxRef
-	page, near := "", (*box)(nil)
-	if len(b.Pages) > 0 {
-		page = b.Pages[0].ID
-	}
+	page, near := b.cardPage(), (*box)(nil)
 	for _, x := range b.Cards {
 		if x.Ref == inboxRef && x.Kind == "" && pageOf(b, x) == page {
 			w, h := aiSize(x)

@@ -301,19 +301,19 @@ func sectionOf(cards []*Card, c *Card) string {
 func (a *aiCall) personPage(cv *Canvas) string {
 	key := chatKey(cv, a.k.User)
 	for _, p := range cv.Board.People {
-		if p.Key == key && cv.Board.page(p.Page) != nil {
+		if p.Key == key && cv.Board.page(p.Page) != nil && !cv.Board.isDesign(p.Page) {
 			return p.Page
 		}
 	}
-	if len(cv.Board.Pages) > 0 {
-		return cv.Board.Pages[0].ID
-	}
-	return ""
+	return cv.Board.cardPage()
 }
 
 func findPage(b *BoardState, ref string) (string, error) {
 	for _, p := range b.Pages {
 		if p.ID == ref || strings.EqualFold(p.Name, ref) {
+			if p.Kind == pageDesign {
+				return "", errors.New("“" + p.Name + "” is a design page: it holds frames and shapes, not cards, and cannot be read or changed from here.")
+			}
 			return p.ID, nil
 		}
 	}

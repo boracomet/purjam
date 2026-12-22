@@ -14,6 +14,8 @@ type Page struct {
 	ID    string   `json:"id"`
 	Name  string   `json:"name"`
 	NoSee []string `json:"noSee,omitempty"` // roles that do not see this page
+	Kind  string   `json:"kind,omitempty"`  // "" for cards, or "design" (see design.go)
+	Files []string `json:"files,omitempty"` // the pictures a design uses, so that they count
 }
 
 // Commands that put new cards on the board; a full board refuses them.
@@ -47,15 +49,13 @@ func (b *BoardState) apply(client string, m Command) bool {
 	return changed
 }
 
-// pageFor is the page this person is on, or the first ("" while there are none).
+// pageFor is where this person's new cards go: the page they are on, or the
+// first ("" while there are none). A design page holds no cards.
 func (b *BoardState) pageFor(client string) string {
-	if p := b.People[client]; p != nil && b.page(p.Page) != nil {
+	if p := b.People[client]; p != nil && b.page(p.Page) != nil && !b.isDesign(p.Page) {
 		return p.Page
 	}
-	if len(b.Pages) > 0 {
-		return b.Pages[0].ID
-	}
-	return ""
+	return b.cardPage()
 }
 
 func (b *BoardState) page(id string) *Page {
@@ -94,6 +94,9 @@ func (b *BoardState) pages(client string, m Command) bool {
 		}
 		b.startPages()
 		p := &Page{ID: randomID(), Name: cleanName(m.Name, "Sayfa")}
+		if m.Item == pageDesign {
+			p.Kind = pageDesign
+		}
 		b.Pages = append(b.Pages, p)
 		if peer != nil {
 			peer.Page = p.ID
@@ -129,7 +132,7 @@ func (b *BoardState) pages(client string, m Command) bool {
 		if len(b.Cards)+n > maxCards {
 			return false
 		}
-		p := &Page{ID: randomID(), Name: cleanName(src.Name+" kopyası", "Sayfa"), NoSee: append([]string{}, src.NoSee...)}
+		p := &Page{ID: randomID(), Name: cleanName(src.Name+" kopyası", "Sayfa"), NoSee: append([]string{}, src.NoSee...), Kind: src.Kind, Files: src.Files}
 		// the new page goes right after the one it copies
 		for i, x := range b.Pages {
 			if x == src {
@@ -169,6 +172,9 @@ func (b *BoardState) pages(client string, m Command) bool {
 			id = b.Pages[0].ID
 		}
 		if len(b.Pages) < 2 || b.page(id) == nil {
+			return false
+		}
+		if len(b.Pages)-len(b.designPages()) < 2 && !b.isDesign(id) { // cards need a page to be on
 			return false
 		}
 		gone := map[string]bool{}

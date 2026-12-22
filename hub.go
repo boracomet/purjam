@@ -31,7 +31,8 @@ type client struct {
 	role   string // on this canvas: owner, edit or view
 	// The page understands patches. A tab opened before they existed gets whole boards.
 	patches bool
-	used    int64 // when its person last did something there. Guarded by hub
+	used    int64  // when its person last did something there. Guarded by hub
+	design  string // the design page open there, see design.go. Guarded by hub
 }
 
 var hub = struct {
@@ -356,7 +357,7 @@ func publish(id, canvas string, m Command) {
 			v.settlePage(cv.Board, cv.Board.People[id])
 		}
 	}
-	if roleCommand(id, role, cv, m) {
+	if roleCommand(id, role, cv, m) || designCommand(id, role, cv, m) {
 		return
 	}
 	var was map[string][]string // what is hidden from whom before this command
@@ -770,6 +771,7 @@ func boardSocket(c *gin.Context) {
 				me := userCard(user.ID)
 				m.Name, m.Verified, m.Avatar = me.Name, true, me.Avatar
 			}
+			designReady(canvas, m)
 			publish(id, canvas, m)
 		}
 	}

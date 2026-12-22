@@ -15,7 +15,7 @@ const ROLE_START = [
 ];
 
 /* ---------- what is refused never leaves this browser ---------- */
-const FREE_CMD = new Set(['ping', 'join', 'leave', 'pointer', 'page', 'rtc', 'voiceLeave', 'focusShare', 'focusStop', 'vote', 'unvote', 'chatMore', 'canvasCreate', 'canvasLeave', 'disconnect', 'aiStop', 'aiUndo']);
+const FREE_CMD = new Set(['ping', 'join', 'leave', 'pointer', 'page', 'rtc', 'voiceLeave', 'focusShare', 'focusStop', 'vote', 'unvote', 'chatMore', 'canvasCreate', 'canvasLeave', 'disconnect', 'aiStop', 'aiUndo', 'dOpen', 'dClose', 'dSync']);
 const CMD_PERM = { delete: 'delete', tick: 'tick', finish: 'tick', calDone: 'tick', image: 'files', file: 'files', video: 'files', pdf: 'files', imageEdit: 'files', comment: 'comment', pin: 'comment', stamp: 'comment',
   chatSend: 'chat', chatDel: 'chat', chatTyping: 'chat', chatAdd: 'channels', chatRename: 'channels', chatDrop: 'channels', voiceJoin: 'voice', voiceMute: 'voice', callMove: 'voice',
   playerAdd: 'player', playerCard: 'player', playerDel: 'player', playerPlay: 'player', playerStop: 'player', playerStyle: 'player', pageAdd: 'pages', pageRename: 'pages', pageDup: 'pages', pageDel: 'pages', pageMove: 'pages', canvasRename: 'pages',

@@ -189,6 +189,9 @@ type Command struct {
 	Cards    []*Card         `json:"cards"` // "paste": cards copied from any canvas (or FigJam)
 	Links    []*Link         `json:"links"` // "paste": connectors between those cards
 	Files    []*ChatFile     `json:"files"` // "chatSend": what comes with the message
+	Ops      []DesignOp      `json:"ops"`   // "dOps": changes to a design, see design.go
+	N        int64           `json:"n"`     // likewise: which message this is, for the answer
+	V        int64           `json:"v"`     // "dSync": the version of the design this browser has
 	Verified bool            `json:"-"`     // set by the server for a signed-in account
 	Key      string          `json:"-"`     // set by the server: who this is, see Peer.Key
 	Avatar   string          `json:"-"`     // likewise: the account's photo
