@@ -13,17 +13,15 @@ const DZ_TOOLS = [
   ['select', 'Seç', 'V', '<path d="M5 3l14 8-6 1.5L10 19z"/>'], ['hand', 'Kaydır', 'H', '<path d="M8 11V5a1.5 1.5 0 0 1 3 0v5M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L8 13"/>'], 0,
   ['frame', 'Çerçeve', 'F', '<path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/>'], ['rect', 'Dikdörtgen', 'R', '<rect x="4" y="5" width="16" height="14" rx="2"/>'], ['ellipse', 'Elips', 'O', '<circle cx="12" cy="12" r="8"/>'],
   ['line', 'Çizgi', 'L', '<path d="M5 19L19 5"/>'], ['arrow', 'Ok', '⇧L', '<path d="M5 19L19 5M10 5h9v9"/>'], ['text', 'Metin', 'T', '<path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/>'], ['image', 'Resim ekle', 'I', '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-9 8.5"/>'], 0,
-  ['parts', 'Hazır parçalar', 'P', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/>'], 0,
-  ['show', 'Sunum', '', '<rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M10.3 7.8v5l4-2.5zM12 16v3.5M8.5 19.5h7"/>'],
+  ['parts', 'Hazır parçalar', 'P', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/>'],
 ];
 function dzTools() {
   const edit = can('cards');
-  $('#dzBar').innerHTML = DZ_TOOLS.filter(t => edit || !t || ['select', 'hand', 'show'].includes(t[0])).map((t, i, all) => !t ? (all[i + 1] ? '<span class="sep"></span>' : '') : `<button data-dt="${t[0]}" data-tip="${t[1]}" data-key="${t[2]}" aria-label="${t[1]}" class="${DZ.tool === t[0] || dzPop.open === t[0] ? 'on' : ''}">${dI(t[3])}</button>`).join('');
+  $('#dzBar').innerHTML = DZ_TOOLS.filter(t => edit || !t || ['select', 'hand'].includes(t[0])).map((t, i, all) => !t ? (all[i + 1] ? '<span class="sep"></span>' : '') : `<button data-dt="${t[0]}" data-tip="${t[1]}" data-key="${t[2]}" aria-label="${t[1]}" class="${DZ.tool === t[0] || dzPop.open === t[0] ? 'on' : ''}">${dI(t[3])}</button>`).join('');
 }
 $('#dzBar').addEventListener('click', e => {
   const t = e.target.closest('[data-dt]')?.dataset.dt; if (!t) return;
   if (t === 'image') { dzPop(''); dzPickFile(); return; }
-  if (t === 'show') { dzShowMenu(e.target.closest('[data-dt]')); return; }
   if (t === 'parts') { dzPop(dzPop.open === 'parts' ? '' : 'parts'); return; }
   dzPop(''); dzTool(DZ.tool === t ? 'select' : t);
 });
@@ -120,7 +118,8 @@ function dzPanels(force) { if (force) DZ.panel = ''; if (DZ.on) dzPRaf ||= reque
 function dzProps() {
   const box = $('#dzProps'), ns = dzSelNodes(), edit = dzCan(), has = f => ns.length && ns.every(f), any = f => ns.some(f);
   box.classList.toggle('dzNone', !ns.length && DZ.tool !== 'frame');
-  const sig = [edit, DZ.ready, DZ.gone, DZ.tool === 'frame', DZ.kind, DZ.scale, DZ.small, DZ.saving, DZ.kind === 'pdf' && dzPdfLots().length, dzSaves.avif, !DZ.nodes.size, ...ns.map(n => [n.id, n.f ? 1 : 0, n.f2 ? 1 : 0, n.s && n.sw ? 1 : 0, n.sh ? 1 : 0, n.lock ? 1 : 0, n.src ? 1 : 0, n.lay, dzInAuto(n) ? 1 : 0, n.p && dzNode(n.p)?.lay].join())].join('|');
+  const deck = dzDeck().length; if (!DZ.picked) DZ.kind = deck ? 'pdf' : 'png'; // slides are mostly wanted as one PDF
+  const sig = [edit, DZ.ready, DZ.gone, deck, DZ.tool === 'frame', DZ.kind, DZ.scale, DZ.small, DZ.saving, DZ.kind === 'pdf' && dzPdfLots().length, dzSaves.avif, !DZ.nodes.size, ...ns.map(n => [n.id, n.f ? 1 : 0, n.f2 ? 1 : 0, n.s && n.sw ? 1 : 0, n.sh ? 1 : 0, n.lock ? 1 : 0, n.src ? 1 : 0, n.lay, dzInAuto(n) ? 1 : 0, n.p && dzNode(n.p)?.lay].join())].join('|');
   if (sig !== DZ.panel) { DZ.panel = sig; const top = box.scrollTop; box.innerHTML = dzPropsHTML(ns, edit, has, any); box.scrollTop = top; if (!edit) $$('input, select, [data-seg], [data-act], [data-align]', box).forEach(x => { if (!x.closest('.dzOut')) x.disabled = true; }); }
   dzFill(box, ns);
 }
@@ -129,6 +128,7 @@ function dzPropsHTML(ns, edit, has, any) {
   if (!DZ.ready) return `<p class="dzNote">${S.live ? 'Tasarım açılıyor…' : 'Tasarım sayfası için internet gerekiyor.'}</p>`;
   if (DZ.tool === 'frame' && edit) return `<section class="dzList"><p class="dzNote">Bir boyut seç ya da sayfada sürükleyerek çiz.</p>${dzPresets()}</section>`;
   const frames = dzKids('').filter(id => dzNode(id).t === 'frame');
+  if (!ns.length && dzDeck().length) return `<header><b>Sunum</b></header><p class="dzNote dzDeck">Her çerçeve bir slayt, numara sırasıyla oynar. Sırayı değiştirmek için slaytı adından tutup taşı.</p>` + dzOut('Tüm çerçeveleri indir');
   if (!ns.length) return (edit ? '<p class="dzNote">Bir parça seç: rengi, boyutu ve yazısı burada değişir.</p>' : '<p class="dzNote">Bu tasarımı yalnızca görüntüleyebilirsin.</p>') + (frames.length ? dzOut('Tüm çerçeveleri indir') : '');
   const one = ns.length === 1 && ns[0], line = has(n => n.t === 'line'), text = has(n => n.t === 'text'), box = any(dzBoxy), group = any(n => n.t === 'group'), canAlign = ns.length > 1 || dzFrameOf(ns[0].id);
   const title = one ? tr(one.t === 'line' && one.a ? 'Ok' : DZ_NAMES[one.t]) : tr(`${ns.length} parça`);
@@ -251,7 +251,7 @@ dzPB.addEventListener('change', e => {
   if (d.n) { const v = dzMath(el.value); if (!isNaN(v) && el.value !== '') dzPut(d.n, dzR(v)); el.blur(); dzPanels(); return; }
   if (d.hex) { const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(el.value.trim()); if (m) { const h = '#' + (m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]).toLowerCase(); dzDo(dzSelNodes().map(n => ({ id: n.id, s: { [d.hex]: dzHex(h, dzAlpha(n[d.hex])) } }))); } el.blur(); dzPanels(); return; }
   if (d.al) { const v = dzMath(el.value); if (!isNaN(v)) dzDo(dzSelNodes().map(n => ({ id: n.id, s: { [d.al]: dzHex(n[d.al] || '#1e1e1e', v) } }))); el.blur(); dzPanels(); return; }
-  if (d.sel === 'scale') { DZ.scale = +el.value; return; } if (d.sel === 'kind') { DZ.kind = el.value; dzPanels(); return; }
+  if (d.sel === 'scale') { DZ.scale = +el.value; return; } if (d.sel === 'kind') { DZ.kind = el.value; DZ.picked = true; dzPanels(); return; }
   if (d.sel === 'szw' || d.sel === 'szh') { dzSzPut(d.sel, el.value); return; }
   if ('ln' in d) { let v = el.value.trim(); if (v && !/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(v)) v = /^[^\s@]+@[^\s@]+\.\w+$/.test(v) ? 'mailto:' + v : 'https://' + v; if (/[\s"'<>]/.test(v)) toast('Bu bağlantı geçerli değil'); else dzPut('ln', v || null); el.blur(); dzPanels(); return; }
   if (d.sel) dzPut(d.sel, d.sel === 'fw' ? +el.value : el.value || null);

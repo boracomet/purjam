@@ -73,12 +73,12 @@ function renamePage(id) {
   inp.addEventListener('blur', () => finish(true));
 }
 
-function addPage(kind) {
+function addPage(kind, name) { // name: what a design page is for
   S.wantNewPage = true;
-  const n = pagesOf().filter(p => (p.kind || '') === (kind || '')).length + 1;
-  send({ type: 'pageAdd', name: kind === 'design' ? tr('Tasarım') + (n > 1 ? ' ' + n : '') : `Sayfa ${n}`, item: kind || '' });
+  const n = pagesOf().filter(p => (p.kind || '') === (kind || '') && (!name || p.name.startsWith(name))).length + 1;
+  send({ type: 'pageAdd', name: kind === 'design' ? (name || tr('Tasarım')) + (n > 1 ? ' ' + n : '') : `Sayfa ${n}`, item: kind || '' });
 }
-const addPageMenu = b => tlMenu(b, [{ label: 'Canvas sayfası', run: () => addPage() }, { label: 'Tasarım sayfası', run: () => addPage('design') }]);
+const addPageMenu = b => tlMenu(b, [{ label: 'Canvas sayfası', run: () => addPage() }, { label: 'Tasarım sayfası', run: () => addPage('design') }, { label: 'Sunum', run: () => addDeck() }]);
 
 /* ---------- small dark menus, like FigJam's ---------- */
 function tlMenu(anchor, items) {

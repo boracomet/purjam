@@ -77,7 +77,7 @@ async function dzPdf(lots, title, small) {
 async function dzPdfSave(ids) {
   if (!DZ.ready || DZ.saving) return; if (DZ.edit) dzEndText();
   const lots = dzPdfLots(ids); if (!lots.length) { toast('Önce bir çerçeve ekle: her çerçeve bir sayfa olur'); return; }
-  const title = (lots.length > 1 ? pagesOf().find(p => p.id === DZ.page)?.name : dzName(dzNode(lots[0][0]))) || tr('Sunum'), name = title.replace(/[\\/:*?"<>|\n]+/g, ' ').trim().slice(0, 60) || 'sunum';
+  const title = (lots.length > 1 ? pagesOf().find(p => p.id === DZ.page)?.name : dzSlideName(dzNode(lots[0][0]))) || tr('Sunum'), name = title.replace(/[\\/:*?"<>|\n]+/g, ' ').trim().slice(0, 60) || 'sunum';
   DZ.saving = true; dzPanels(); if (lots.length > 5) toast('PDF hazırlanıyor…'); await new Promise(ok => setTimeout(ok, 30)); // the button says so first
   try {
     const blob = await dzPdf(lots, title, DZ.small); if (!blob) { toast('PDF hazırlanamadı'); return; }

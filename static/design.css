@@ -69,8 +69,22 @@ body:not(.designing) :is(.dzBar, .dzProps, .dzPop, .dzStart) { display: none !im
 .dzViewIn iframe { border: 0; width: 100%; max-width: 100%; height: 100%; background: #fff; }
 
 /* presenting: the slide alone on the screen */
-body.designing.presenting .dz { background: #fff; } body.designing.presenting #dzO { visibility: hidden; } body.designing.presenting #dzC { cursor: default; } body.designing #prMask { border-radius: 0 !important; }
-body.designing #prBar { transition: opacity .25s; } body.designing.presenting.prStill #prBar:not(:focus-within) { opacity: 0; pointer-events: none; } body.designing.presenting.prStill #dzC { cursor: none; }
+#dzShow { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: #111; touch-action: none; user-select: none; -webkit-user-select: none; } #dzShow[hidden] { display: none; }
+#dzShow canvas { position: absolute; will-change: transform; }
+body.designing #prMask { display: none; } body.designing #prBar { transition: opacity .25s; }
+body.designing.presenting .toasts { z-index: 80; }
+body.designing.presenting.prStill #prBar:not(:focus-within) { opacity: 0; pointer-events: none; } body.designing.presenting.prStill #dzShow { cursor: none; }
+
+/* making slides: where the next one goes, and the button that starts */
+.dzNext { position: absolute; left: 0; top: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--dim) 60%, transparent); border-radius: 10px; background: none; color: var(--dim); font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.dzNext[hidden] { display: none; } .dzNext:hover, .dzNext:focus-visible { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.dzNext svg { width: 24px; height: 24px; } .dzNext.small span { display: none; }
+.dzGo { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 9px; border-radius: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; } .dzGo[hidden], body:not(.designing) .dzGo { display: none; } .dzGo:hover { background: var(--hover); }
+.dzGo svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.dzProps .dzDeck { padding-top: 0; }
+.mSlides { background: var(--bg); } .mSlides i { position: absolute; width: 52px; height: 30px; left: 10px; top: 9px; border-radius: 4px; background: var(--accent-soft); box-shadow: 0 0 0 1px var(--border); } .mSlides i + i { left: 19px; top: 16px; } .mSlides i + i + i { left: 28px; top: 23px; background: var(--accent); display: grid; place-items: center; } .mSlides svg { width: 15px; height: 15px; fill: #fff; stroke: none; }
+@media (min-width: 761px) and (max-width: 1000px) { .dzGo { width: 36px; padding: 0; justify-content: center; } .dzGo span { display: none; } }
+@media (max-width: 760px) { .dzGo { position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translateX(-50%); height: 44px; padding: 0 18px 0 13px; border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); } .dzGo:hover { background: var(--panel); } }
 
 /* layers */
 .side .dzRow { padding-left: calc(4px + var(--d) * 14px); gap: 5px; }

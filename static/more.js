@@ -533,7 +533,7 @@ const ACTIONS = [
   ['Şimdi ne yapayım?', 'W', () => whatNow()], ['Bugün paneli', 'J', () => toggleToday(true)], ['Yeni not', 'N', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, false); }],
   ['Yeni görev listesi', 'T', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, true); }], ['Belge', 'Y', () => newDoc()], ['Kanban', 'G', () => newKanban()], ['Takvim planlayıcı', 'P', () => newCalendar()],
   ['Bölüm çiz', 'U', () => setTool('section')], ['Beyin boşaltma', 'B', () => brainDump()], ['Odak rotasını başlat', 'O', () => startFocus()],
-  ['Sunumu başlat', '⌥⇧P', () => startPresent()], ['Herkesi yanıma getir', '', () => gather()], ['YouTube videosu ekle', '', () => askEmbed('yt')], ['Spotify ekle', '', () => askEmbed('spotify')],
+  ['Sunumu başlat', '⌥⇧P', () => startPresent()], ['Yeni sunum', '', () => addDeck()], ['Herkesi yanıma getir', '', () => gather()], ['YouTube videosu ekle', '', () => askEmbed('yt')], ['Spotify ekle', '', () => askEmbed('spotify')],
   ['PNG olarak indir', '', () => exportPNG()], ['PDF olarak kaydet (yazdır)', '', () => exportPNG(true)], ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
   ['Geçmiş: önceki haline dön', '', () => historyModal()], ['Hesap ve davetler', '', () => accountModal()], ['Kısayollar', '?', () => showHelp()],
 ];

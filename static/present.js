@@ -22,7 +22,7 @@ const lookBar = document.createElement('div'); lookBar.id = 'lookBar'; lookBar.h
 document.body.append(prMask, prBar, lookBar);
 const viewOf = (r, pad, foot) => { const z = Math.max(.05, Math.min(4, (innerWidth - pad * 2) / r.w, (innerHeight - pad - foot) / r.h)); return { z, x: (innerWidth - r.w * z) / 2 - r.x * z, y: pad + (innerHeight - pad - foot - r.h * z) / 2 - r.y * z }; };
 
-function slideView(r) { const small = innerWidth < 700; return viewOf(r, small ? 16 : 40, small ? 84 : 76); }
+function slideMove(r) { const small = innerWidth < 700; animateView(viewOf(r, small ? 16 : 40, small ? 84 : 76), 380); }
 
 function startPresent() {
   if (!S.board || PR.on) return;
@@ -46,7 +46,7 @@ const slideRect = () => slideOf(PR.list[PR.i]);
 function showSlide(step = 0) {
   PR.list = PR.list.filter(id => slideOf(id)); if (!PR.list.length) { stopPresent(); return; }
   PR.i = Math.max(0, Math.min(PR.list.length - 1, PR.i + step));
-  const c = slideRect(); animateView(slideView(c), 380); tellSlide();
+  const c = slideRect(); slideMove(c); tellSlide();
   prBar.innerHTML = `<button data-pr="-1" ${PR.i ? '' : 'disabled'} title="Önceki" aria-label="Önceki">${emSVG('<path d="M14.5 6l-6 6 6 6"/>')}</button><span><b data-user>${esc(c.name)}</b><small>${PR.i + 1} / ${PR.list.length}</small></span><button data-pr="1" ${PR.i < PR.list.length - 1 ? '' : 'disabled'} title="Sonraki" aria-label="Sonraki">${emSVG('<path d="M9.5 6l6 6-6 6"/>')}</button><button data-pr="x" title="Sunumu bitir (Esc)" aria-label="Sunumu bitir (Esc)">${I.x}</button>`;
 }
 function tellSlide() { const r = slideRect(); if (PR.on && r && can('present')) send({ type: 'look', item: 'present', x: r.x, y: r.y, w: r.w, h: r.h }); }

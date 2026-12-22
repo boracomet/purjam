@@ -95,11 +95,12 @@ function dzOverlay(c) {
   // names of the frames
   c.font = '500 11.5px Inter, ui-sans-serif, sans-serif'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   const dim = getComputedStyle(document.documentElement).getPropertyValue('--dim');
+  const deck = new Map(dzDeck().map((id, i) => [id, i + 1])); // slides have their number in front
   for (const id of dzKids('')) {
     const n = dzNode(id); if (n.t !== 'frame' || n.hid) continue;
     const p = at(n), w = n.w * z; if (p.x > innerWidth || p.x + w < 0 || p.y < 0 || p.y > innerHeight + 20 || w < 24) continue;
     c.fillStyle = DZ.sel.has(id) || DZ.hover === id ? DZ_BLUE : dim;
-    let s = dzName(n); while (s.length > 1 && c.measureText(s).width > w) s = s.slice(0, -2).trimEnd() + '…';
+    let s = deck.has(id) ? `${deck.get(id)}  ${dzSlideName(n)}` : dzName(n); while (s.length > 1 && c.measureText(s).width > w) s = s.slice(0, -2).trimEnd() + '…';
     c.fillText(s, p.x, p.y - 7);
   }
   const box = (b, width) => { const p = at({ x: b.x + b.w / 2, y: b.y + b.h / 2 }); c.save(); c.translate(p.x, p.y); c.rotate((b.r || 0) * Math.PI / 180); c.lineWidth = width; c.strokeRect(-b.w * z / 2, -b.h * z / 2, b.w * z, b.h * z); c.restore(); };
