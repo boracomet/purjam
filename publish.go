@@ -96,12 +96,16 @@ func sectionAccess(c *gin.Context, canvas, token, section string) bool {
 	mu.Lock()
 	defer mu.Unlock()
 	cv := findCanvas(canvas)
-	if cv == nil || !canEdit(cv, token, uid) {
+	if cv == nil || !allowed(cv, token, uid, "share") || cv.veilFor(roleOf(cv, uid)).hides(section) {
 		c.JSON(403, gin.H{"error": "Bu canvasa erişimin yok"})
 		return false
 	}
 	for _, k := range cv.Board.Cards {
 		if k.ID == section && k.Kind == "section" {
+			if cv.veilFor(anyRole).hides(section) {
+				c.JSON(400, gin.H{"error": "Bu bölüm bazı rollerden gizli; yayınlamak için önce gizlemeyi kaldır"})
+				return false
+			}
 			return true
 		}
 	}
@@ -218,14 +222,18 @@ func viewPublish(c *gin.Context) {
 			}
 		}
 	}
-	if sec == nil {
+	var v *veil // what is hidden from any role is never on a public page
+	if cv != nil {
+		v = cv.veilFor(anyRole)
+	}
+	if sec == nil || v.hides(sec.ID) {
 		c.JSON(404, gin.H{"error": "Bu bölüm artık yok"})
 		return
 	}
 	cards := []gin.H{}
 	ids := map[string]bool{}
 	for _, k := range cv.Board.Cards {
-		if !inSection(k, sec) {
+		if !inSection(k, sec) || v.hides(k.ID) {
 			continue
 		}
 		ids[k.ID] = true
@@ -274,10 +282,11 @@ func publishMedia(c *gin.Context) {
 		return
 	}
 	want := "/" + dir + "/" + name
-	used := false
+	used, ctype := false, ""
 	var title string
 	mu.Lock()
 	if cv := findCanvas(cp.Canvas); cv != nil {
+		v := cv.veilFor(anyRole)
 		var sec *Card
 		for _, k := range cv.Board.Cards {
 			if k.ID == cp.Section {
@@ -285,8 +294,8 @@ func publishMedia(c *gin.Context) {
 			}
 		}
 		for _, k := range cv.Board.Cards {
-			if sec != nil && inSection(k, sec) && (k.Image == want || k.File == want) {
-				used, title = true, k.Title
+			if sec != nil && !v.hides(sec.ID) && !v.hides(k.ID) && inSection(k, sec) && (k.Image == want || k.File == want) {
+				used, title, ctype = true, k.Title, mediaType(k.Kind, want)
 			}
 		}
 	}
@@ -295,11 +304,26 @@ func publishMedia(c *gin.Context) {
 		c.Status(404)
 		return
 	}
+	if dir == "files" && ctype != "" {
+		playFile(c, name, ctype)
+		return
+	}
 	if dir == "files" {
 		sendFile(c, "files/"+name, title)
 		return
 	}
 	serveImage(c, name)
+}
+
+// playFile serves a stored file to a player in the page.
+func playFile(c *gin.Context, name, ctype string) {
+	if ctype == "application/pdf" { // the browser's own PDF viewer does not start in a sandbox; it runs apart from the page anyway
+		c.Header("Content-Security-Policy", "frame-ancestors 'self'")
+		c.Header("X-Frame-Options", "SAMEORIGIN")
+	} else {
+		c.Header("Content-Security-Policy", "sandbox")
+	}
+	serveBlob(c, "files/"+name, ctype, "private, max-age=86400")
 }
 
 // sendFile serves a stored file as a download, whatever is inside it.
@@ -328,6 +352,9 @@ func serveImage(c *gin.Context, name string) {
 
 // serveBlob streams a stored file from disk or the bucket.
 func serveBlob(c *gin.Context, key, ctype, cache string) {
+	if s, ok := blobs.(*s3Blobs); ok && byteRange.MatchString(c.GetHeader("Range")) && s.serveRange(c, key, ctype, cache) {
+		return
+	}
 	r, size, mod, err := blobs.Get(key)
 	if err != nil {
 		c.Status(404)
@@ -347,22 +374,23 @@ func serveBlob(c *gin.Context, key, ctype, cache string) {
 	c.DataFromReader(200, size, ctype, r, nil)
 }
 
-// uploadFile stores any file for a file card (up to 25 MB).
+var bigUploads = make(chan struct{}, 3)
+
+// uploadFile stores any file for a file card (up to 25 MB, a video 50 MB).
 func uploadFile(c *gin.Context) {
 	uid := userID(c)
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
-	ok := cv != nil && canEdit(cv, c.Query("token"), uid)
+	ok := cv != nil && allowed(cv, c.Query("token"), uid, "files")
 	mu.Unlock()
 	if !ok {
 		c.JSON(403, gin.H{"error": "Bu canvasa yükleme izni yok"})
 		return
 	}
-	const max = 25 << 20
-	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, max+8192)
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxVideo+8192)
 	fh, err := c.FormFile("file")
 	if err != nil {
-		c.JSON(400, gin.H{"error": "Dosya çok büyük ya da okunamadı (en çok 25 MB)"})
+		c.JSON(400, gin.H{"error": "Dosya çok büyük ya da okunamadı (en çok 25 MB, video 50 MB)"})
 		return
 	}
 	f, err := fh.Open()
@@ -375,9 +403,17 @@ func uploadFile(c *gin.Context) {
 	if !regexp.MustCompile(`^\.[a-z0-9]{1,8}$`).MatchString(ext) {
 		ext = ""
 	}
-	data, err := io.ReadAll(io.LimitReader(f, max+1))
-	if err != nil || len(data) > max {
-		c.JSON(400, gin.H{"error": "Dosya okunamadı (en çok 25 MB)"})
+	limit := int64(maxFile)
+	if videoExt[ext] != "" {
+		limit = maxVideo
+	}
+	if fh.Size > maxFile { // held in memory while it is stored: a few at a time
+		bigUploads <- struct{}{}
+		defer func() { <-bigUploads }()
+	}
+	data, err := io.ReadAll(io.LimitReader(f, limit+1))
+	if err != nil || int64(len(data)) > limit {
+		c.JSON(400, gin.H{"error": "Dosya çok büyük ya da okunamadı (en çok 25 MB, video 50 MB)"})
 		return
 	}
 	if ok, wait := limitBytes.allowN(clientIP(c), float64(len(data))); !ok {
@@ -402,20 +438,11 @@ func serveCanvasFile(c *gin.Context) {
 		return
 	}
 	want := "/files/" + name
-	title := ""
 	mu.Lock()
-	for _, cv := range canvases {
-		for _, k := range cv.Board.Cards {
-			if k.File == want {
-				title = k.Title
-			}
-		}
-	}
-	record := isRecord(want)
+	title, ctype := playable(want)
 	mu.Unlock()
-	if record { // a turntable record plays in the page
-		c.Header("Content-Security-Policy", "sandbox")
-		serveBlob(c, "files/"+name, audioExt[strings.ToLower(path.Ext(name))], "private, max-age=86400")
+	if ctype != "" && c.Query("dl") == "" { // a video, a sound or a record plays in the page
+		playFile(c, name, ctype)
 		return
 	}
 	sendFile(c, "files/"+name, title)

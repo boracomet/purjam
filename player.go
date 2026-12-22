@@ -10,7 +10,7 @@ import (
 // The turntable: one per canvas. Everyone on the canvas hears the same
 // record from the same moment (the client seeks to Pos + time since At);
 // each person can still mute it on their own side. Records are YouTube
-// links (played by YouTube's own player) or audio files uploaded to the canvas.
+// or Spotify links (played by their own players) or audio files uploaded to the canvas.
 
 type Record struct {
 	ID    string `json:"id"`
@@ -40,7 +40,7 @@ var library = []*Record{
 }
 
 var ytID = regexp.MustCompile(`^[\w-]{6,64}$`)
-var audioExt = map[string]string{".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".oga": "audio/ogg", ".wav": "audio/wav", ".flac": "audio/flac", ".webm": "audio/webm", ".opus": "audio/ogg"}
+var audioExt = map[string]string{".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".oga": "audio/ogg", ".wav": "audio/wav", ".flac": "audio/flac", ".webm": "audio/webm", ".weba": "audio/webm", ".opus": "audio/ogg"}
 
 func validYouTube(raw string) bool {
 	u, err := url.Parse(strings.TrimSpace(raw))
@@ -104,6 +104,8 @@ func (b *BoardState) player(peer *Peer, m Command) (handled, changed bool) {
 		kind := ""
 		if validYouTube(m.Image) {
 			kind = "yt"
+		} else if spotifyURL.MatchString(strings.TrimSpace(m.Image)) {
+			kind = "spotify"
 		} else if validAudioFile(m.Image) {
 			kind = "audio"
 		}

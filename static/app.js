@@ -63,7 +63,7 @@ const S = {
   color: localStorage.color != null ? +localStorage.color : Math.floor(Math.random() * PEER_COLORS.length),
   space: false, ctxPop: '', lastColor: 0,
   kb: { input: null, edit: null, drag: null, rendering: false },
-  cal: { month: {}, input: null, edit: null, drag: null },
+  cal: { month: {}, week: {}, input: null, edit: null, drag: null },
   stamp: localStorage.stamp || '👍', draw: null,
   multi: new Set(), box: null, group: null, user: null, auth: null, // calendar: shown month per card, open text box, entry drag // kanban: open text box, item being edited, item drag
 };
@@ -116,6 +116,10 @@ function connect() {
     if (!S.locked) setTimeout(() => { if (S.ws === ws) connect(); }, 1500);
   };
 }
+// A page kept in memory after someone moves on must not hold its place here:
+// it leaves, and joins again if they come back to it.
+addEventListener('pagehide', () => { const ws = S.ws; if (ws) { ws.onclose = null; ws.close(); S.live = false; } });
+addEventListener('pageshow', e => { if (e.persisted) connect(); });
 function onMessage(m) {
   if (m.canvases) { S.canvases = m.canvases; renderSide(); renderTitle(); }
   if (m.components) { S.components = m.components; if (S.side === 'components') renderSide(); }
@@ -153,6 +157,7 @@ function onMessage(m) {
   if (m.patch) applyPatch(m);
   if (m.pointer && S.board) {
     S.board.people[m.pointer] = m.peer;
+    if (m.peer.key && lastPtr.get(m.peer.key) !== m.pointer) { lastPtr.set(m.peer.key, m.pointer); syncCursors(); }
     if (peerPage(m.peer) === curPage()) aimCursor(m.pointer, m.peer);
     else if (curs[m.pointer]) { curs[m.pointer].el.remove(); delete curs[m.pointer]; } // on another page
   }
@@ -204,7 +209,7 @@ function pageArrived(prev) {
 }
 // Whole changes made while the connection is down wait here and go out when it
 // is back. (An open editor is taken care of by keepEditing.)
-const KEEP = new Set(['comment', 'uncomment', 'pin', 'dump', 'paste', 'breakdown', 'shape', 'section', 'draw', 'image', 'file', 'link', 'unlink', 'route', 'rename', 'move', 'resize', 'batch', 'tick', 'finish',
+const KEEP = new Set(['comment', 'uncomment', 'pin', 'dump', 'paste', 'breakdown', 'shape', 'section', 'draw', 'image', 'imageEdit', 'embed', 'video', 'pdf', 'file', 'link', 'unlink', 'route', 'rename', 'move', 'resize', 'batch', 'tick', 'finish',
   'kbTitle', 'kbAdd', 'kbText', 'kbDel', 'kbMove', 'kbCol', 'kbColDel', 'kbColMove', 'calAdd', 'calText', 'calDel', 'calMove', 'calDone']);
 let outbox = [];
 function send(m) {
@@ -234,7 +239,7 @@ setInterval(() => {
 }, 20000);
 function status() {
   const el = $('#status');
-  const n = S.board ? Object.keys(S.board.people).length : 0;
+  const n = S.board ? persons().length : 0;
   el.className = 'status' + (S.live ? ' live' : '');
   el.title = S.live ? (n > 1 ? `Canlı · ${n} kişi` : 'Canlı') : 'Bağlanıyor…';
 }
@@ -297,7 +302,7 @@ function restoreView() {
 function animateView(to, ms = 450) {
   const from = { ...S.view }, t0 = performance.now();
   cancelAnimationFrame(animateView.raf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { S.view = to; applyView(); return; }
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { S.view = to; applyView(); return; }
   const step = now => {
     const t = Math.min(1, (now - t0) / ms), k = 1 - Math.pow(1 - t, 3);
     S.view = { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, z: from.z + (to.z - from.z) * k };
@@ -308,6 +313,7 @@ function animateView(to, ms = 450) {
 }
 const SPEC_DEF = { w: 340, h: 457 };
 const docSwatch = i => i ? `var(--c${i - 1})` : '#e4e4e4'; // spec colors: 0 plain, 1–6 the note colors // a FigJam spec's default size
+const BOXED = new Set(['section', 'shape', 'mermaid', 'code', 'chat', 'embed', 'video', 'pdf']); // kinds drawn exactly w × h
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
   if (c.kind === 'player') return { w: 300, h: 250 };
@@ -315,7 +321,7 @@ function sizeOf(c) {
   if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
   if (c.kind === 'link') return { w: 300, h: 76 };
-  if (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') return { w: c.w || 300, h: c.h || 200 };
+  if (c.image || BOXED.has(c.kind)) return { w: c.w || 300, h: c.h || 200 };
   if (c.cols || c.kind) { const el = cardEls.get(c.id); return el && el.offsetWidth ? { w: el.offsetWidth, h: el.offsetHeight } : (c.cols ? { w: c.cols.length * 242 + 184, h: 320 } : c.kind === 'doc' ? { w: 380, h: 300 } : { w: 880, h: 640 }); }
   // notes grow with what is in them (a GIF, a long body): measure the drawn height
   const el = cardEls.get(c.id);
@@ -384,7 +390,7 @@ function motion() {
 function place(id) { const el = cardEls.get(id), d = disp[id]; if (el && d) { el.style.left = d.x + 'px'; el.style.top = d.y + 'px'; } }
 
 function aimCursor(id, p) {
-  if (id === S.me || p.x == null) return;
+  if (id === S.me || p.x == null || spareCursor(id, p)) return;
   let c = curs[id];
   if (!c) {
     const el = document.createElement('div'); el.className = 'cursor';
@@ -403,7 +409,7 @@ function placeCursors() {
 }
 function syncCursors() {
   const people = S.board?.people || {};
-  for (const id of Object.keys(curs)) if (!people[id] || people[id].x == null) { curs[id].el.remove(); delete curs[id]; }
+  for (const id of Object.keys(curs)) if (!people[id] || people[id].x == null || spareCursor(id, people[id])) { curs[id].el.remove(); delete curs[id]; }
   for (const [id, p] of Object.entries(people)) aimCursor(id, p);
 }
 
@@ -493,28 +499,28 @@ function applyTilt(id) {
 function updateCard(el, c, i) {
   const r = rectOf(c);
   el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
-  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
+  if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || BOXED.has(c.kind)) { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
   el.style.zIndex = i + 1;
   el.hidden = !!c.hidden;
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : ['embed', 'video', 'pdf'].includes(c.kind) ? 'mediaCard ' + c.kind : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
 
-  const handles = S.sel === c.id && (c.image || c.kind === 'section' || c.kind === 'shape' || c.kind === 'doc' || c.kind === 'mermaid' || c.kind === 'code' || c.kind === 'chat') && !c.locked && S.editing !== c.id ? 'sel' : '';
+  const handles = S.sel === c.id && (c.image || c.kind === 'doc' || BOXED.has(c.kind)) && !c.locked && S.editing !== c.id ? 'sel' : '';
   if ((c.cols && S.kb.drag?.card === c.id) || (c.kind && S.cal.drag?.card === c.id)) return; // keep the DOM still while an item is dragged
   const kbState = c.cols ? [S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
-  const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.input?.card === c.id && S.cal.input.date, S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
+  const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.week[c.id], c.view, c.hours, S.cal.input?.card === c.id && [S.cal.input.date, S.cal.input.time], S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
     S.board.cards.filter(x => x.due).map(x => [x.id, x.title, x.due, x.color, x.finished]), S.board.wins?.[S.name]] : 0;
   const vote = S.board.vote, social = [c.stamps, vote && [vote.open, vote.marks.filter(v => v.card === c.id).map(v => v.who), vote.marks.filter(v => v.who === S.name).length]];
-  const key = JSON.stringify([kbState, calState, social, c.comments?.length, c.gif, c.blocks, c.kind, c.due, c.title, c.body, c.tasks, c.done, c.color, c.energy, c.minutes, c.finished, c.author, hhmm(c.time), routeIdx, lockedBy && S.board.people[lockedBy]?.name, c.image, c.comp, c.locked, handles]);
+  const key = JSON.stringify([kbState, calState, social, c.comments?.length, c.gif, c.blocks, c.kind, c.due, c.title, c.body, c.tasks, c.done, c.color, c.energy, c.minutes, c.finished, c.author, hhmm(c.time), routeIdx, lockedBy && S.board.people[lockedBy]?.name, c.image, c.comp, c.locked, c.file, c.noSee, handles]);
   if (el.dataset.key === key) return;
   el.dataset.key = key;
   paintCard(el, c, lockedBy, handles, routeIdx);
-  const soc = socialHTML(c); if (soc) el.insertAdjacentHTML('beforeend', soc);
+  const soc = socialHTML(c) + noSeeBadge(c); if (soc) el.insertAdjacentHTML('beforeend', soc);
 }
 function paintCard(el, c, lockedBy, handles, routeIdx) {
   if (c.kind === 'file') { el.innerHTML = fileCardHTML(c); return; }
@@ -798,13 +804,26 @@ function renderLinks() {
   const route = pts.length > 1 ? `<path class="routeLine" d="M${pts.map(p => `${p.x} ${p.y}`).join(' L')}"/>` : '';
   if (renderLinks.route !== route || !$('#routeLayer').firstChild) $('#routeLayer').innerHTML = renderLinks.route = route;
 }
+// Everyone here once: tabs and devices of one person share a key from the
+// server. The row stands for the tab in the voice chat, else the one moved last.
+const lastPtr = new Map(); // key → the tab whose cursor moved last
+function persons() {
+  const by = new Map(), all = S.board?.people || {}, score = ([id, p]) => id === S.me ? 9 : p.voice ? 4 : lastPtr.get(p.key) === id ? 2 : p.x != null ? 1 : 0;
+  for (const e of Object.entries(all)) { const k = e[1].key || e[0]; by.has(k) ? by.get(k).push(e) : by.set(k, [e]); }
+  return [...by.values()].map(tabs => {
+    const [id, p] = tabs.reduce((a, b) => score(b) > score(a) ? b : a), v = tabs.find(([, q]) => q.voice)?.[1], f = p.focus ? p : tabs.find(([, q]) => q.focus)?.[1];
+    return [id, tabs.length < 2 ? p : { ...p, voice: !!v, muted: !!v?.muted, focus: f?.focus, until: f?.until }];
+  }).sort(([a], [b]) => (b === S.me) - (a === S.me));
+}
+// your own other tab has no cursor here, and nobody has two
+const spareCursor = (id, p) => !!p.key && id !== S.me && (p.key === S.board.people[S.me]?.key || (lastPtr.get(p.key) ?? id) !== id && !!S.board.people[lastPtr.get(p.key)]);
 // FigJam-style: up to three overlapping avatars, "+N" for the rest, and a
 // chevron that opens the full list with names.
 const MAX_FACES = 3;
 // an account's photo when it has one (Google photos need no-referrer), else initials
 const peerFace = p => p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(${esc(JSON.stringify(initials(p.name)))}))">` : esc(initials(p.name));
 function renderPeers() {
-  const ppl = Object.entries(S.board.people).sort(([a], [b]) => (b === S.me) - (a === S.me));
+  const ppl = persons();
   const extra = ppl.length - MAX_FACES;
   const face = ([id, p]) => `<span data-pid="${id}" class="peer${id === S.me ? ' me' : ''}${p.focus ? ' focusing' : ''}${p.voice ? ' inVoice' : ''}${p.muted ? ' muted' : ''}${V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}" title="${esc(p.name)}${id === S.me ? ' (sen)' : ''}">${peerFace(p)}</span>`;
   const html = `<button class="faces" id="peopleBtn" aria-haspopup="true" aria-expanded="${!$('#peoplePop').hidden}" title="Bu canvastaki kişiler (${ppl.length})">
@@ -815,7 +834,7 @@ function renderPeers() {
 }
 function renderPeople() {
   const pop = $('#peoplePop'), c = current();
-  const ppl = Object.entries(S.board?.people || {}).sort(([a], [b]) => (b === S.me) - (a === S.me));
+  const ppl = persons();
   const editing = id => S.board.cards.find(x => x.owner === id);
   pop.innerHTML = `<div class="ppHead">${ppl.length === 1 ? 'Burada yalnızca sen varsın' : `Bu canvasta ${ppl.length} kişi`}</div>
     <div class="ppList">${ppl.map(([id, p]) => {
@@ -1120,7 +1139,7 @@ stage.addEventListener('pointerdown', e => {
       if (it) {
         if (c.locked || (c.owner && c.owner !== S.me)) return;
         const r = it.getBoundingClientRect();
-        S.cal.drag = { card: id, item: it.dataset.ci, el: it, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false, target: null };
+        S.cal.drag = { card: id, item: it.dataset.ci, el: it, end: !!e.target.closest('.calRz'), pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false, target: null };
         return;
       }
     }
@@ -1210,9 +1229,12 @@ stage.addEventListener('pointermove', e => {
       const el = cardEls.get(R.id); el.style.top = R.y + 'px'; el.style.left = R.x + 'px'; el.style.setProperty('--w', R.w); el.style.setProperty('--h', R.h);
       renderLinks(); return;
     }
-    if (['section', 'chat'].includes(card(R.id)?.kind)) { // sections resize freely
+    const least = { section: [160, 120], chat: [220, 200], embed: [200, 100], pdf: [220, 200] }[card(R.id)?.kind];
+    if (least) { // these resize freely
       const dy = (e.clientY - R.sy) / S.view.z;
-      R.w = Math.round(Math.max(card(R.id).kind === 'chat' ? 220 : 160, R.ow + (west ? -dx : dx))); R.h = Math.round(Math.max(card(R.id).kind === 'chat' ? 200 : 120, R.oh + (north ? -dy : dy)));
+      R.w = Math.round(Math.max(least[0], R.ow + (west ? -dx : dx))); R.h = Math.round(Math.max(least[1], R.oh + (north ? -dy : dy)));
+    } else if (card(R.id)?.kind === 'video') { // the picture keeps its shape, the bar above it its height
+      R.w = Math.round(Math.max(200, R.ow + (west ? -dx : dx))); R.h = Math.round(R.w * (R.oh - 34) / R.ow) + 34;
     } else { R.w = Math.round(Math.max(40, R.ow + (west ? -dx : dx))); R.h = Math.round(R.w / ratio); } // images keep their aspect ratio
     R.x = Math.round(west ? R.ox + R.ow - R.w : R.ox); R.y = Math.round(north ? R.oy + R.oh - R.h : R.oy);
     Object.assign(cardEls.get(R.id).style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' });
@@ -1261,7 +1283,7 @@ stage.addEventListener('pointercancel', endPointer);
 world.addEventListener('change', e => {
   const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
   const el = cb.closest('.card'), c = card(el.dataset.id), i = +cb.dataset.i;
-  if (!canEditHere()) { cb.checked = !cb.checked; deniedToast('tick'); return; }
+  if (!can('tick')) { cb.checked = !cb.checked; deniedToast('tick'); return; }
   if (c.owner) { cb.checked = !cb.checked; toast('Bu kart şu an düzenleniyor'); return; }
   const wasDone = c.done[i];
   send({ type: 'tick', id: c.id, index: i });
@@ -1275,13 +1297,13 @@ stage.addEventListener('dblclick', e => {
   if (S.tool !== 'select' && S.tool !== 'hand') return;
   const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.card');
   if (el) {
-    const c = card(el.dataset.id), cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('.calCell');
+    const c = card(el.dataset.id), cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('.calCell, .calCol');
     if (c?.kind === 'section') {
       if (e.target.closest('.secTitle')) renameSection(c);
       else { const w = toWorld(e.clientX, e.clientY); createAt(w.x, w.y, false); }
       return;
     }
-    if (c?.kind && cell && !c.locked && !e.target.closest('.calItem, button, textarea')) { S.cal.input = { card: c.id, date: cell.dataset.date }; S.cal.edit = null; render(); return; }
+    if (c?.kind && cell && !c.locked && !e.target.closest('.calItem, button, textarea')) { const w = isWeek(c) && calSpot(e.clientX, e.clientY, c.id); S.cal.input = { card: c.id, date: cell.dataset.date, time: w && w.time ? toTime(Math.max(0, Math.floor(w.raw / 30) * 30)) : '' }; S.cal.edit = null; render(); return; }
     if (!e.target.closest('input')) startEditing(el.dataset.id);
     return;
   }
@@ -1457,24 +1479,27 @@ function renderCalendar(el, c, lockedBy) {
   const todayLeft = (byDay[now] || []).filter(i => !i.done).length + (dues[now] || []).filter(x => !x.finished).length;
   const live = el.querySelector('.calIn');
   const keep = live && document.activeElement === live ? { v: live.value, a: live.selectionStart, b: live.selectionEnd, add: live.dataset.add } : null;
+  const noteHTML = (x, key) => `<button class="calNote${x.finished ? ' done' : ''}${key < now && !x.finished ? ' late' : ''}" data-go="${x.id}" style="--nc:var(--c${x.color})" title="Not: ${esc(x.title)} (karta git)">${x.tasks ? '☑' : '▪'} ${esc(x.title)}</button>`;
+  const week = isWeek(c), itemHTML = it => S.cal.edit?.card === c.id && S.cal.edit.item === it.id
+    ? `<textarea class="calIn" data-edit="${it.id}" rows="2" aria-label="Planı düzenle">${esc((it.time ? calSpan(it) + ' ' : '') + it.text)}</textarea>`
+    : `<div class="calItem${it.done ? ' done' : ''}" data-ci="${it.id}"><button class="calChk" data-cal="done" title="${it.done ? 'Yeniden aç' : 'Tamamlandı'}" aria-label="Tamamlandı" ${busy ? 'disabled' : ''}>${it.done ? I.check : ''}</button><span>${it.time ? `<b>${calSpan(it).replace('-', '–')}</b> ` : ''}${esc(it.text)}</span>${busy ? '' : `<button class="kx" data-cal="del" title="Sil" aria-label="Sil">${I.x}</button>${week && it.time ? '<i class="calRz"></i>' : ''}`}</div>`;
   let cells = '';
-  for (let i = 0; i < rows * 7; i++) {
+  if (!week) for (let i = 0; i < rows * 7; i++) {
     const d = new Date(y, m - 1, 1 - startDow + i), key = ymd(d);
     const items = byDay[key] || [], notes = dues[key] || [];
     cells += `<div class="calCell${d.getMonth() !== m - 1 ? ' out' : ''}${key === now ? ' today' : ''}${key < now ? ' past' : ''}${i % 7 > 4 ? ' wkend' : ''}" data-date="${key}">
       <div class="calDay"><span>${d.getDate()}</span>${S.board.wins?.[S.name]?.[key] ? `<i class="winDot" title="Bu gün ${S.board.wins[S.name][key]} iş bitirdin">✓${S.board.wins[S.name][key] > 1 ? S.board.wins[S.name][key] : ''}</i>` : ''}${busy ? '' : `<button data-cal="add" title="${esc(longDate(key))}: plan ekle" aria-label="Plan ekle">${I.plus}</button>`}</div>
-      ${notes.map(x => `<button class="calNote${x.finished ? ' done' : ''}${key < now && !x.finished ? ' late' : ''}" data-go="${x.id}" style="--nc:var(--c${x.color})" title="Not: ${esc(x.title)} (karta git)">${x.tasks ? '☑' : '▪'} ${esc(x.title)}</button>`).join('')}
-      ${items.map(it => S.cal.edit?.card === c.id && S.cal.edit.item === it.id
-        ? `<textarea class="calIn" data-edit="${it.id}" rows="2" aria-label="Planı düzenle">${esc((it.time ? it.time + ' ' : '') + it.text)}</textarea>`
-        : `<div class="calItem${it.done ? ' done' : ''}" data-ci="${it.id}"><button class="calChk" data-cal="done" title="${it.done ? 'Yeniden aç' : 'Tamamlandı'}" aria-label="Tamamlandı" ${busy ? 'disabled' : ''}>${it.done ? I.check : ''}</button><span>${it.time ? `<b>${it.time}</b> ` : ''}${esc(it.text)}</span>${busy ? '' : `<button class="kx" data-cal="del" title="Sil" aria-label="Sil">${I.x}</button>`}</div>`).join('')}
+      ${notes.map(x => noteHTML(x, key)).join('')}
+      ${items.map(itemHTML).join('')}
       ${S.cal.input?.card === c.id && S.cal.input.date === key && !busy ? `<textarea class="calIn" data-add="${key}" rows="2" placeholder="Örn. 14:30 Dişçi" aria-label="Yeni plan"></textarea>` : ''}
     </div>`;
   }
   el.innerHTML = `<div class="kbHead"><span class="kbIco">${I.cal}</span><button class="kbTitle" data-cal="title" title="Adını değiştir" ${busy ? 'disabled' : ''}>${esc(c.title)}</button>
-      <span class="calToday">${todayLeft ? `Bugün ${todayLeft} plan` : 'Bugün boş'}</span><span class="grow"></span>
-      <button class="calNav" data-cal="prev" title="Önceki ay" aria-label="Önceki ay">‹</button><b class="calMonth">${MONTHS[m - 1]} ${y}</b><button class="calNav" data-cal="next" title="Sonraki ay" aria-label="Sonraki ay">›</button>
+      <span class="calToday">${todayLeft ? `Bugün ${todayLeft} plan` : 'Bugün boş'}</span><span class="grow"></span>${calSwitch(c, busy)}
+      <button class="calNav" data-cal="prev" title="${week ? 'Önceki hafta' : 'Önceki ay'}" aria-label="${week ? 'Önceki hafta' : 'Önceki ay'}">‹</button>${week ? `<b class="calMonth" data-user>${esc(weekName(weekOf(c)))}</b>` : `<b class="calMonth">${MONTHS[m - 1]} ${y}</b>`}<button class="calNav" data-cal="next" title="${week ? 'Sonraki hafta' : 'Sonraki ay'}" aria-label="${week ? 'Sonraki hafta' : 'Sonraki ay'}">›</button>
       <button class="calNow" data-cal="now">Bugün</button></div>
-    <div class="calGrid"><div class="calWd">Pzt</div><div class="calWd">Sal</div><div class="calWd">Çar</div><div class="calWd">Per</div><div class="calWd">Cum</div><div class="calWd">Cmt</div><div class="calWd">Paz</div>${cells}</div>`;
+    ${week ? weekHTML(c, busy, itemHTML, noteHTML, dues) : `<div class="calGrid"><div class="calWd">Pzt</div><div class="calWd">Sal</div><div class="calWd">Çar</div><div class="calWd">Per</div><div class="calWd">Cum</div><div class="calWd">Cmt</div><div class="calWd">Paz</div>${cells}</div>`}`;
+  if (week) nowLines();
   const inp = el.querySelector('.calIn');
   if (inp) {
     if (keep && (keep.add || '') === (inp.dataset.add || '')) { inp.value = keep.v; inp.setSelectionRange(keep.a, keep.b); }
@@ -1482,18 +1507,20 @@ function renderCalendar(el, c, lockedBy) {
     S.kb.rendering = true; inp.focus({ preventScroll: true }); S.kb.rendering = false;
   }
 }
-// "14:30 Dişçi" or "9.15 koşu" → time and text
+// "14:30 Dişçi", "9.15 koşu" or "14:30-16:00 toplantı" → time and text
 function splitTime(v) {
-  const m = v.match(/^([01]?\d|2[0-3])[:.]([0-5]\d)\s+(.+)$/s);
-  return m ? { time: pad2(+m[1]) + ':' + m[2], text: m[3].trim() } : { time: '', text: v };
+  const m = v.match(/^([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*[-–]\s*([01]?\d|2[0-3])[:.]([0-5]\d))?\s+(.+)$/s); if (!m) return { time: '', text: v };
+  const a = pad2(+m[1]) + ':' + m[2], b = m[3] ? pad2(+m[3]) + ':' + m[4] : '';
+  return { time: b > a ? a + '-' + b : a, text: m[5].trim() };
 }
 function calCommit(inp) {
   const c = kbCard(inp); if (!c) return;
-  const { time, text } = splitTime(inp.value.trim());
+  let { time, text } = splitTime(inp.value.trim()); if (!time) time = inp.dataset.time || '';
+  if (time && !c.view) S.cal.week[c.id] = inp.dataset.add || c.cal.find(i => i.id === inp.dataset.edit)?.date; // the server turns it into a week
   if (inp.dataset.add) { if (text) send({ type: 'calAdd', id: c.id, col: inp.dataset.add, to: time, name: text }); }
   else if (inp.dataset.edit) {
     const old = c.cal.find(i => i.id === inp.dataset.edit);
-    if (old && (text !== old.text || time !== (old.time || ''))) send({ type: 'calText', id: c.id, item: old.id, to: time, name: text });
+    if (old && (text !== old.text || time !== calSpan(old))) send({ type: 'calText', id: c.id, item: old.id, to: time, name: text });
   }
 }
 world.addEventListener('keydown', e => {
@@ -1501,15 +1528,15 @@ world.addEventListener('keydown', e => {
   e.stopPropagation();
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault(); calCommit(inp);
-    if (inp.dataset.add) inp.value = '';
-    else { S.cal.edit = null; render(); }
+    if (inp.dataset.add && !inp.dataset.time) inp.value = '';
+    else { S.cal.edit = S.cal.input = null; render(); }
   } else if (e.key === 'Escape') { if (inp.dataset.edit) calCommit(inp); S.cal.input = null; S.cal.edit = null; render(); }
 });
 world.addEventListener('focusout', e => {
   const inp = e.target.closest?.('.calIn'); if (!inp || S.kb.rendering || !inp.isConnected) return;
   setTimeout(() => {
     if (!inp.isConnected || document.activeElement === inp) return;
-    calCommit(inp); S.cal.input = null; S.cal.edit = null; render();
+    calCommit(inp); if (inp.isConnected) S.cal.input = S.cal.edit = null; render();
   });
 });
 world.addEventListener('click', e => {
@@ -1518,12 +1545,14 @@ world.addEventListener('click', e => {
   const b = e.target.closest('[data-cal]'); if (!b) return;
   const c = kbCard(b); if (!c) return;
   const a = b.dataset.cal, date = b.closest('[data-date]')?.dataset.date;
-  const shift = n => { const [y, m] = (S.cal.month[c.id] || today().slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + n, 1); S.cal.month[c.id] = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; render(); };
+  const shift = n => { if (isWeek(c)) { S.cal.week[c.id] = dayPlus(weekOf(c), n * 7); render(); return; } const [y, m] = (S.cal.month[c.id] || today().slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + n, 1); S.cal.month[c.id] = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; render(); };
   if (a === 'prev') return shift(-1);
   if (a === 'next') return shift(1);
-  if (a === 'now') { delete S.cal.month[c.id]; render(); return; }
+  if (a === 'now') { delete S.cal.month[c.id]; delete S.cal.week[c.id]; render(); return; }
   if (c.locked || (c.owner && c.owner !== S.me)) { toast(c.locked ? 'Katman kilitli' : 'Bu takvim şu an düzenleniyor'); return; }
   const item = b.closest('[data-ci]')?.dataset.ci;
+  if (a === 'week' || a === 'month') { calGoto(c, a); return; }
+  if (a === 'hours') { calHoursModal(c); return; }
   if (a === 'title') askText('Takvim adı', c.title, v => send({ type: 'calTitle', id: c.id, name: v }));
   if (a === 'add') { S.cal.input = { card: c.id, date }; S.cal.edit = null; render(); }
   if (a === 'del') send({ type: 'calDel', id: c.id, item });
@@ -1539,12 +1568,23 @@ function calDragMove(e) {
     if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4) return;
     d.moved = true;
     try { stage.setPointerCapture(d.pid); } catch {}
+    if (d.end) return;
     d.float = d.el.cloneNode(true); d.float.classList.add('kbFloat');
     Object.assign(d.float.style, { width: d.el.offsetWidth + 'px', transformOrigin: '0 0', transform: `scale(${S.view.z}) rotate(3deg)` });
     document.body.append(d.float);
     d.el.classList.add('ghostSrc');
   }
+  if (d.end) { // the lower edge: when the plan ends
+    const slot = d.el.closest('.calSlot'), w = d.el.closest('.calWeek'), r = d.el.closest('.calCol').getBoundingClientRect(), it = card(d.card)?.cal.find(i => i.id === d.item); if (!it) return;
+    const a = w.dataset.from * 60, b = w.dataset.to * 60, s = toMin(it.time), m = Math.round((a + (e.clientY - r.top) / r.height * (b - a)) / CAL_STEP) * CAL_STEP;
+    d.to = Math.min(1435, Math.max(s + CAL_STEP, m)); slot.style.height = Math.max(20, (d.to - s) / 60 * HOUR_PX - 2) + 'px'; $('b', d.el).textContent = it.time + '–' + toTime(d.to); return;
+  }
   d.float.style.left = e.clientX - d.ox + 'px'; d.float.style.top = e.clientY - d.oy + 'px';
+  if (isWeek(card(d.card) || {})) {
+    $$('.calCell.over, .calCol.over').forEach(x => x.classList.remove('over'));
+    d.spot = calSpot(e.clientX, e.clientY, d.card, d.el.closest('.calCol') ? d.oy : 0); d.spot?.el.classList.add('over');
+    const b = $('b', d.float); if (b) b.textContent = d.spot?.time || ''; return;
+  }
   $$('.calCell.over').forEach(x => x.classList.remove('over'));
   const cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('.calCell');
   d.target = cell && cell.closest('.card')?.dataset.id === d.card ? cell.dataset.date : null;
@@ -1552,11 +1592,13 @@ function calDragMove(e) {
 }
 function calDragEnd() {
   const d = S.cal.drag; S.cal.drag = null;
-  d.float?.remove(); $$('.calCell.over').forEach(x => x.classList.remove('over')); d.el.classList.remove('ghostSrc');
+  d.float?.remove(); $$('.calCell.over, .calCol.over').forEach(x => x.classList.remove('over')); d.el.classList.remove('ghostSrc');
   const c = card(d.card); if (!c) return;
   if (!d.moved) { S.cal.edit = { card: d.card, item: d.item }; S.cal.input = null; S.sel = d.card; render(); return; }
   const it = c.cal.find(i => i.id === d.item);
-  if (d.target && it && it.date !== d.target) send({ type: 'calMove', id: c.id, item: d.item, col: d.target });
+  if (d.end) { if (it && d.to && toTime(d.to) !== it.end) send({ type: 'calText', id: c.id, item: it.id, to: it.time + '-' + toTime(d.to), name: it.text }); }
+  else if (d.spot && it) { if (d.spot.date !== it.date || d.spot.time !== (it.time || '')) send({ type: 'calMove', id: c.id, item: it.id, col: d.spot.date, to: d.spot.time || '-' }); }
+  else if (d.target && it && it.date !== d.target) send({ type: 'calMove', id: c.id, item: d.item, col: d.target });
   render();
 }
 $('#calBtn').onclick = newCalendar;

@@ -61,7 +61,7 @@ func TestChatChannels(t *testing.T) {
 	if spam > 11 {
 		t.Fatalf("flood of %d got through", spam)
 	}
-	if v := cv.chatView("u1"); len(v["channels"].([]map[string]any)[0]["msgs"].([]*ChatMsg)) != chatRecent {
+	if v := cv.chatView("u1", roleEdit); len(v["channels"].([]map[string]any)[0]["msgs"].([]*ChatMsg)) != chatRecent {
 		t.Fatal("connect sends the recent ones only")
 	}
 }

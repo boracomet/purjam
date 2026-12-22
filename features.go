@@ -56,12 +56,12 @@ func cleanBlocks(in []*Block) []*Block {
 		}
 		if b.T == "table" {
 			for i, row := range b.Rows {
-				if i >= 30 {
+				if i >= 100 {
 					break
 				}
 				r := []string{}
 				for j, cell := range row {
-					if j >= 12 {
+					if j >= 20 {
 						break
 					}
 					r = append(r, cut(cell, 300))
@@ -94,8 +94,8 @@ func (b *BoardState) moveSection(s *Card, x, y float64, client string, ids []str
 		}
 		inside := c.X >= s.X && c.X+w <= s.X+s.W && c.Y >= s.Y && c.Y+h <= s.Y+s.H
 		if (ids != nil && kids[c.ID]) || (ids == nil && inside) {
-			c.X += dx
-			c.Y += dy
+			c.X = clampF(c.X+dx, -maxPlace, maxPlace)
+			c.Y = clampF(c.Y+dy, -maxPlace, maxPlace)
 		}
 	}
 	s.X, s.Y = x, y

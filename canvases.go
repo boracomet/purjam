@@ -23,15 +23,22 @@ type Canvas struct {
 	// Members are accounts that opened it (by link or invite) with their role.
 	// LinkRole is what a signed-in newcomer gets, Guests what someone without
 	// an account gets ("off" keeps them out).
-	Owner    string              `json:"owner,omitempty"`
-	Members  map[string]string   `json:"members,omitempty"`
-	LinkRole string              `json:"linkRole,omitempty"`
-	Guests   string              `json:"guests,omitempty"`
-	Expires  int64               `json:"expires,omitempty"` // a trial canvas: deleted after this (ms)
-	Board    *BoardState         `json:"board"`
-	Chat     []*Channel          `json:"chat,omitempty"` // text channels, see chat.go
-	undo     map[string]*history // per tab, not saved
-	rev      int64               // counts what was sent, so patches and boards keep their order
+	Owner    string            `json:"owner,omitempty"`
+	Members  map[string]string `json:"members,omitempty"`
+	LinkRole string            `json:"linkRole,omitempty"`
+	Roles    []*Role           `json:"roles,omitempty"` // the owner's own roles, see roles.go
+	Guests   string            `json:"guests,omitempty"`
+	Expires  int64             `json:"expires,omitempty"` // a trial canvas: deleted after this (ms)
+	Board    *BoardState       `json:"board"`
+	Chat     []*Channel        `json:"chat,omitempty"` // text channels, see chat.go
+	// What keeps hidden things hidden (see roles.go): until when a role gets no
+	// activity lines, from whom a deleted card or page was hidden, and the role
+	// of someone who left.
+	Hush map[string]int64    `json:"hush,omitempty"`
+	Lost map[string][]string `json:"lost,omitempty"`
+	Left map[string]string   `json:"left,omitempty"`
+	undo map[string]*history // per tab, not saved
+	rev  int64               // counts what was sent, so patches and boards keep their order
 }
 
 type CanvasInfo struct {
@@ -67,14 +74,6 @@ const (
 	roleView  = "view"
 )
 
-// linkRole is a link setting: "off" (only invited accounts) or a role.
-func linkRole(r string) string {
-	if r == "off" {
-		return "off"
-	}
-	return cleanRole(r)
-}
-
 func cleanRole(r string) string {
 	if r == roleEdit {
 		return roleEdit
@@ -100,12 +99,15 @@ func roleOf(c *Canvas, uid string) string {
 			return roleOwner
 		}
 		if r, ok := c.Members[uid]; ok {
-			return r
+			return c.asRole(r)
 		}
 		if c.LinkRole == "off" {
 			return "" // only invited accounts
 		}
-		return cleanRole(c.LinkRole)
+		if r, ok := c.Left[uid]; ok { // leaving and coming back by the link changes no role
+			return c.asRole(r)
+		}
+		return c.asRole(c.LinkRole)
 	}
 	switch c.Guests {
 	case "off":
@@ -124,8 +126,6 @@ func orphaned(c *Canvas) bool {
 // closedToLinks reports a canvas nobody else can open by its link: an
 // orphan, or a guest's trial canvas.
 func closedToLinks(c *Canvas) bool { return orphaned(c) || strings.HasPrefix(c.Owner, "g:") }
-
-func canEditRole(r string) bool { return r == roleOwner || r == roleEdit }
 
 // visible reports whether the canvas is in this account's own list: the ones
 // it made and the ones it has opened. Called with mu held.
@@ -152,8 +152,21 @@ func remember(c *Canvas, uid string) bool {
 	if c.Members == nil {
 		c.Members = map[string]string{}
 	}
-	c.Members[uid] = cleanRole(c.LinkRole)
+	c.Members[uid] = roleOf(c, uid)
+	delete(c.Left, uid)
 	return true
+}
+
+// leave takes a member off the canvas and remembers their role, so opening the
+// link again does not give them another. Called with mu held.
+func (c *Canvas) leave(uid string) {
+	if r, ok := c.Members[uid]; ok && r != c.LinkRole {
+		if c.Left == nil {
+			c.Left = map[string]string{}
+		}
+		c.Left[uid] = r
+	}
+	delete(c.Members, uid)
 }
 
 // homeCanvas is the canvas to open for an account with no canvas named: its
@@ -178,7 +191,7 @@ func canvasList(uid, current string) []CanvasInfo {
 	out := []CanvasInfo{}
 	for _, c := range canvases {
 		if visible(c, uid) || (isGuest(uid) && c.ID == current) {
-			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), len(c.Board.People), c.PassHash != "", roleOf(c, uid), c.Owner == uid, userCard(c.Owner).Name})
+			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), c.Board.heads(), c.PassHash != "", roleOf(c, uid), c.Owner == uid, userCard(c.Owner).Name})
 		}
 	}
 	return out
@@ -232,15 +245,10 @@ func unlocked(c *Canvas, token string) bool {
 }
 
 // canEnter reports whether this account (or guest) with this token may open
-// the canvas, and canEdit whether it may also change it. Called with mu held.
+// the canvas; see allowed for what it may do there. Called with mu held.
 func canEnter(c *Canvas, token, uid string) bool {
 	r := roleOf(c, uid)
 	return r == roleOwner || (r != "" && unlocked(c, token))
-}
-
-func canEdit(c *Canvas, token, uid string) bool {
-	r := roleOf(c, uid)
-	return r == roleOwner || (r == roleEdit && unlocked(c, token))
 }
 
 func checkPassword(c *Canvas, password string) bool {

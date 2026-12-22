@@ -5,7 +5,7 @@
 const MOD = /Mac|iP(hone|ad)/.test(navigator.platform) ? '⌘' : 'Ctrl+';
 const ctxMenu = document.createElement('div'); ctxMenu.id = 'ctxMenu'; ctxMenu.className = 'darkMenu'; ctxMenu.hidden = true; ctxMenu.setAttribute('role', 'menu'); document.body.append(ctxMenu);
 const ctxSubs = () => ({
-  tools: widgetsNow().slice(0, 14).map(w => [w[0], '', () => usePlus('wd', w[0])]),
+  tools: widgetsNow().slice(0, 17).map(w => [w[0], '', () => usePlus('wd', w[0])]),
   tpl: PLUS_TEMPLATES.map(t => [t.name, '', () => usePlus('tpl', t.name)]),
 });
 function ctxItems() {
@@ -15,6 +15,8 @@ function ctxItems() {
     ...(edit ? [['Tüm kilitleri aç', '⌥⇧' + MOD + 'L', unlockAll, !locked]] : []),
     ['İmleçle sohbet', '/', startSay],
     ['Sohbeti aç', '⇧D', () => openChat()],
+    ['Sunumu başlat', '⌥⇧P', startPresent],
+    ...(can('present') ? [['Herkesi yanıma getir', '', gather]] : []),
     '-',
     [document.body.classList.contains('noUI') ? 'Arayüzü göster' : 'Arayüzü gizle', MOD + '\\', toggleUI],
     [document.body.classList.contains('noComments') ? 'Yorumları göster' : 'Yorumları gizle', '⇧C', toggleComments],

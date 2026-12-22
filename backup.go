@@ -93,11 +93,12 @@ func readBackup(name string) (*saved, error) {
 	return &s, json.Unmarshal(raw, &s)
 }
 
-// canvasFor finds the canvas of the request if the caller may enter it.
-// edit asks for the right to change it. Called with mu held; uid is read first.
-func canvasFor(c *gin.Context, token, uid string, edit bool) *Canvas {
+// canvasFor finds the canvas of the request if the caller may see its history.
+// restore asks for the right to bring an old version back, which takes seeing
+// everything on it. Called with mu held; uid is read first.
+func canvasFor(c *gin.Context, token, uid string, restore bool) *Canvas {
 	cv := findCanvas(c.Param("id"))
-	if cv == nil || !canEnter(cv, token, uid) || (edit && !canEdit(cv, token, uid)) {
+	if cv == nil || !allowed(cv, token, uid, "history") || (restore && cv.veilFor(roleOf(cv, uid)) != nil) {
 		return nil
 	}
 	return cv
@@ -181,11 +182,7 @@ func restoreCanvas(c *gin.Context) {
 		return
 	}
 	backupNow("pre") // so the restore itself can be taken back
-	people, call := cv.Board.People, cv.Board.Call
-	cv.Board = tidyBoard(old)
-	cv.Board.People = people
-	cv.Board.Call = call
-	cv.undo = nil
+	cv.bringBack(old)
 	scheduleSave()
 	broadcastBoard(cv)
 	broadcastList()
@@ -223,7 +220,11 @@ func searchAll(c *gin.Context) {
 		if !visible(cv, uid) || !canEnter(cv, req.Tokens[cv.ID], uid) {
 			continue
 		}
+		v := cv.veilFor(roleOf(cv, uid))
 		for _, k := range cv.Board.Cards {
+			if v.hides(k.ID) {
+				continue
+			}
 			parts := []string{k.Title, k.Body}
 			for _, bl := range k.Blocks {
 				parts = append(parts, bl.Text)

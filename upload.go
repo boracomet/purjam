@@ -20,7 +20,7 @@ func uploadImage(c *gin.Context) {
 	uid := userID(c)
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
-	ok := cv != nil && canEdit(cv, c.Query("token"), uid)
+	ok := cv != nil && allowed(cv, c.Query("token"), uid, "files")
 	mu.Unlock()
 	if !ok {
 		c.JSON(http.StatusForbidden, gin.H{"error": "Bu canvasa yükleme izni yok"})

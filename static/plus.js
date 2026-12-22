@@ -20,6 +20,10 @@ const PLUS_TEMPLATES = [
   { name: 'Artılar ve eksiler', desc: 'Karar vermeden önce iki sütun', color: 1, cols: 2, notes: [{ title: 'Artılar', body: '', color: 2 }, { title: 'Eksiler', body: '', color: 3 }] },
   { name: 'SWOT analizi', desc: 'Güçlü, zayıf, fırsat, tehdit', color: 4, cols: 2, notes: [{ title: 'Güçlü yönler', body: '', color: 2 }, { title: 'Zayıf yönler', body: '', color: 3 }, { title: 'Fırsatlar', body: '', color: 1 }, { title: 'Tehditler', body: '', color: 0 }] },
   { name: 'Başla, bırak, sürdür', desc: 'Alışkanlıkları gözden geçir', color: 3, notes: [{ title: 'Başla', body: '', color: 2 }, { title: 'Bırak', body: '', color: 3 }, { title: 'Sürdür', body: '', color: 1 }] },
+  { name: 'Cornell ders notu', desc: 'Anahtar kelimeler, notlar, özet', color: 1, notes: [{ title: 'Anahtar kelimeler', body: '', color: 0 }, { title: 'Ders notları', body: '', color: 1 }, { title: 'Kendi cümlelerimle özet', body: '', color: 2 }] },
+  { name: 'Sınav çalışma planı', desc: 'Konular, tekrar, deneme, sınav günü', color: 4, cols: 2, notes: [{ title: 'Konular', body: '1. konu\n2. konu\n3. konu', tasks: true, color: 1 }, { title: 'Tekrar günleri', body: 'Bir gün sonra\nÜç gün sonra\nBir hafta sonra', tasks: true, color: 2 }, { title: 'Deneme soruları', body: '', color: 0 }, { title: 'Sınav günü', body: 'Kimlik ve kalem hazır\nErken çık', tasks: true, color: 3 }] },
+  { name: 'OKR', desc: 'Bir hedef, üç ölçülebilir sonuç', color: 2, cols: 2, notes: [{ title: 'Hedef', body: '', color: 2 }, { title: '1. ana sonuç', body: '', color: 1 }, { title: '2. ana sonuç', body: '', color: 1 }, { title: '3. ana sonuç', body: '', color: 1 }] },
+  { name: 'Birebir görüşme', desc: 'Nasılsın, konular, geri bildirim, sonraki adım', color: 3, cols: 2, notes: [{ title: 'Nasıl gidiyor?', body: '', color: 0 }, { title: 'Konuşulacaklar', body: '', color: 1 }, { title: 'Geri bildirim', body: '', color: 3 }, { title: 'Sonraki adımlar', body: '', tasks: true, color: 2 }] },
 ];
 // "All" opens on ideas, not on lists: a tool, a template and a sticker each
 const PLUS_THEMES = [
@@ -43,6 +47,7 @@ const PLUS_MORE = () => [
   ['code', LI.code, 'Kod bloğu', 'Renklendirilmiş kod yaz.', () => addCode()],
   ['timer', W_ICON.timer, 'Zamanlayıcı', 'Zamanlayıcıyı, müziği ve oylamayı aç.', () => $('#timerChip').click()],
   ['media', W_ICON.image, 'Medya', 'Bu canvastaki resimlere bak, yenisini yükle.', null],
+  ['photo', '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.500 3.500 3 3-2.500L20 17"/>', 'Fotoğraf', 'Unsplash fotoğraflarında ara, canvasa ekle.', () => openPhotos()],
   ['link', LI.link, 'Bağlantı', 'Webden bir bağlantı ekle.', () => addLink()],
 ];
 // a small drawing for each diagram, so they can be told apart at a glance

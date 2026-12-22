@@ -173,9 +173,9 @@ function parseMD(src) {
     if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { flush(); out.push({ t: 'ol', text: plain(m[1]) }); continue; }
     if ((m = l.match(/^\s*>\s?(.*)/))) { flush(); const q = [m[1]]; while (/^\s*>/.test(ls[i + 1] || '')) q.push(ls[++i].replace(/^\s*>\s?/, '')); out.push({ t: 'quote', text: plain(q.join('\n')) }); continue; }
     if (/^\s*\|.*\|/.test(l) && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(ls[i + 1] || '')) {
-      flush(); const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(plain).slice(0, 12), rows = [row(l)]; i++;
+      flush(); const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(plain).slice(0, 20), rows = [row(l)]; i++;
       while (/^\s*\|/.test(ls[i + 1] || '')) rows.push(row(ls[++i]));
-      out.push({ t: 'table', rows: rows.slice(0, 30).map(r => rows[0].map((_, k) => r[k] || '')) }); continue;
+      out.push({ t: 'table', rows: rows.slice(0, 100).map(r => rows[0].map((_, k) => r[k] || '')) }); continue;
     }
     para.push(l.trim());
   }

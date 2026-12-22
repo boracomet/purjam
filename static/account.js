@@ -85,7 +85,7 @@ function canvasesHTML() {
     <thead><tr><th>Canvas</th><th title="Giriş yapıp bağlantıyı açanlar">Bağlantıyla gelen hesaplar</th><th title="Hesabı olmadan bağlantıyı açanlar">Misafirler</th><th>Kişiler</th><th>Depolama</th><th>Oluşturuldu</th><th></th></tr></thead>
     <tbody>${rows.map(c => `<tr data-id="${esc(c.id)}">
       <td><span class="cvName"><input class="cvRename" value="${esc(c.name)}" maxlength="48" aria-label="Canvas adı" title="Adını değiştirmek için yaz, Enter’a bas">${c.locked ? '<button class="pillTag lockTag" data-unlock title="Şifreyi kaldır">🔒 şifreli</button>' : ''}</span><small class="dim">${c.cards} kart${c.people ? ` · <span class="live">${c.people} kişi içeride</span>` : ''}</small></td>
-      <td><select class="role" data-link aria-label="Bağlantıyla gelen hesaplar">${opts(ACCESS, c.linkRole)}</select></td>
+      <td><select class="role" data-link aria-label="Bağlantıyla gelen hesaplar">${opts([...ACCESS, ...(c.roles || []).map(r => [r.id, esc(r.name)])], c.linkRole)}</select></td>
       <td><select class="role" data-guests aria-label="Misafirler">${opts(ACCESS, c.guests).replace('Kapalı · yalnızca davetliler', 'Giremez')}</select></td>
       <td>${c.members ? `${c.members} kişi` : '<span class="dim">yalnızca sen</span>'}</td>
       <td>${c.size ? `${fmtSize(c.size)} <small class="dim">· ${c.files} dosya</small>` : '<span class="dim">—</span>'}</td>
@@ -99,7 +99,7 @@ function canvasesHTML() {
 function sharedHTML() {
   return `<div class="tblWrap"><table class="tbl">
     <thead><tr><th>Canvas</th><th>Sahibi</th><th>Yetkin</th><th>Kart</th><th></th></tr></thead>
-    <tbody>${data.shared.map(c => `<tr data-id="${esc(c.id)}"><td data-user><b>${esc(c.name)}</b></td><td data-user>${esc(c.owner)}</td><td>${c.role === 'edit' ? 'Düzenleyebilir' : 'Görüntüleyebilir'}</td><td>${c.cards}</td>
+    <tbody>${data.shared.map(c => `<tr data-id="${esc(c.id)}"><td data-user><b>${esc(c.name)}</b></td><td data-user>${esc(c.owner)}</td><td>${c.roleName ? `<span data-user>${esc(c.roleName)}</span>` : c.role === 'edit' ? 'Düzenleyebilir' : 'Görüntüleyebilir'}</td><td>${c.cards}</td>
       <td class="rowActs"><a class="link" href="/app#c=${esc(c.id)}">Aç</a><button class="link danger" data-leave>Listemden çıkar</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Seninle paylaşılan bir canvas yok.</td></tr>'}</tbody>
   </table></div>`;
 }
@@ -146,7 +146,7 @@ $('#body').addEventListener('change', async e => {
       if (!r.ok) throw new Error(j.error || 'Yüklenemedi');
       data.user.avatar = j.avatar; render(); toast('Profil fotoğrafın güncellendi');
     }
-    if (t.dataset.link !== undefined) { await post('/api/account/canvas', { id: tr.dataset.id, linkRole: t.value }); toast({ off: 'Yalnızca davet ettiklerin girebilir', view: 'Bağlantıyla gelen hesaplar görüntüleyebilir', edit: 'Bağlantıyla gelen hesaplar düzenleyebilir' }[t.value]); load(); }
+    if (t.dataset.link !== undefined) { await post('/api/account/canvas', { id: tr.dataset.id, linkRole: t.value }); toast({ off: 'Yalnızca davet ettiklerin girebilir', view: 'Bağlantıyla gelen hesaplar görüntüleyebilir', edit: 'Bağlantıyla gelen hesaplar düzenleyebilir' }[t.value] || 'Kaydedildi'); load(); }
     if (t.dataset.guests !== undefined) { await post('/api/account/canvas', { id: tr.dataset.id, guests: t.value }); toast({ off: 'Misafirler artık giremez', view: 'Misafirler görüntüleyebilir', edit: 'Misafirler düzenleyebilir' }[t.value]); load(); }
   } catch (x) { toast(x.message); load(); }
 });

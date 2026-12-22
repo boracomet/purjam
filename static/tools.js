@@ -215,6 +215,7 @@ const WIDGETS = () => [
   ['Beyin boşaltma', 'brain', () => $('#dumpBtn').click()], ['Zamanlayıcı', 'timer', () => $('#timerChip').click()],
   ['Şimdi ne?', 'spark', () => $('#nowBtn').click()], ['Bugün', 'sun', () => $('#todayBtn').click()],
   ['Sohbet', 'chat', () => chatCard(CH.list[0]?.id)],
+  ['YouTube', 'yt', () => askEmbed('yt')], ['Spotify', 'spotify', () => askEmbed('spotify')], ['Video', 'video', () => vidIn.click()],
   ['Sesli sohbet', 'headset', () => $('#voiceBtn').click()], ['GIF', 'gif', () => $('#gifBtn').click()],
   ['Resim', 'image', () => $('#imageBtn').click()], ['Diyagram', 'diagram', () => openDiagram()], ['Dosya', 'file', () => $('#fileIn').click()],
   ['Plak çalar', 'vinyl', () => { if (S.board?.cards.some(c => c.kind === 'player')) { toast('Plak çalar zaten canvasta'); return; } const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 125) }); }],
@@ -487,8 +488,8 @@ function saveTable(el, grow) {
   const rows = now.map(r => Array.from({ length: cols }, (_, j) => r[j] || ''));
   for (const [k, v] of el._typed || []) { const [r, j] = k.split(',').map(Number); if (r < rows.length && j < cols) rows[r][j] = v; }
   el._typed = null;
-  if (grow === 'row' && rows.length < 30) rows.push(rows[0].map(() => ''));
-  if (grow === 'col' && cols < 12) rows.forEach(r => r.push(''));
+  if (grow === 'row' && rows.length < 100) rows.push(rows[0].map(() => ''));
+  if (grow === 'col' && cols < 20) rows.forEach(r => r.push(''));
   c.blocks = [{ t: 'table', rows }];
   send({ type: 'edit', id: c.id, keep: true });
   send({ type: 'write', id: c.id, data: { blocks: c.blocks }, keep: true });

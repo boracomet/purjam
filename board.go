@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"regexp"
 	"sort"
 	"strconv"
@@ -32,6 +33,7 @@ type Card struct {
 	Finished bool       `json:"finished"`
 	Hidden   bool       `json:"hidden"`          // layer hidden on the canvas
 	Locked   bool       `json:"locked"`          // layer locked: no move, edit or delete
+	NoSee    []string   `json:"noSee,omitempty"` // roles this card is hidden from, see roles.go
 	Comp     string     `json:"comp,omitempty"`  // component this card is an instance of
 	Image    string     `json:"image,omitempty"` // an image card: its URL, sized W×H
 	W        float64    `json:"w,omitempty"`
@@ -41,6 +43,8 @@ type Card struct {
 	Owner    string     `json:"owner,omitempty"` // the tab that holds the edit lease
 	Cols     []*KCol    `json:"cols,omitempty"`  // a kanban board: its columns, left to right
 	Kind     string     `json:"kind,omitempty"`  // "calendar" for a calendar planner
+	View     string     `json:"view,omitempty"`  // a calendar's: "week", "month", or "" for a month until a plan gets a time
+	Hours    string     `json:"hours,omitempty"` // the hours its week shows, "8-20"
 	Cal      []*CalItem `json:"cal,omitempty"`   // a calendar's entries
 	Due      string     `json:"due,omitempty"`
 	Blocks   []*Block   `json:"blocks,omitempty"` // a document card's paragraphs
@@ -61,6 +65,7 @@ type CalItem struct {
 	ID   string `json:"id"`
 	Date string `json:"date"`
 	Time string `json:"time,omitempty"`
+	End  string `json:"end,omitempty"`
 	Text string `json:"text"`
 	Done bool   `json:"done,omitempty"`
 }
@@ -70,6 +75,7 @@ var (
 	// a text's look: font, size, then optional bold, strikethrough, list, and the alignment
 	textStyle = regexp.MustCompile(`^$|^(sans|serif|mono|hand) (s|m|l|xl|xxl)( b)?( s)?( l)? (left|center|right)$`)
 	dateRe    = regexp.MustCompile(`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`)
+	hoursRe   = regexp.MustCompile(`^(\d|1\d|2[0-3])-(\d|1\d|2[0-4])$`)
 	timeRe    = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
 )
 
@@ -102,10 +108,23 @@ type Peer struct {
 	Until    int64    `json:"until,omitempty"`    // and when their timer ends
 	Verified bool     `json:"verified,omitempty"` // the name comes from an account
 	Avatar   string   `json:"avatar,omitempty"`   // the account's photo, set by the server
+	Key      string   `json:"key,omitempty"`      // the same person in another tab or on another device has the same key
 	Voice    bool     `json:"voice,omitempty"`    // in the voice call
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
 	Say      string   `json:"say,omitempty"`  // cursor chat: what they are typing beside their cursor
+}
+
+// heads counts who is here; one person in two tabs is one.
+func (b *BoardState) heads() int {
+	seen := map[string]bool{}
+	for id, p := range b.People {
+		if p.Key != "" {
+			id = "key:" + p.Key
+		}
+		seen[id] = true
+	}
+	return len(seen)
 }
 
 type Activity struct {
@@ -155,7 +174,9 @@ type Command struct {
 	Moves    []Move          `json:"moves"`
 	Cards    []*Card         `json:"cards"` // "paste": cards copied from any canvas (or FigJam)
 	Links    []*Link         `json:"links"` // "paste": connectors between those cards
+	Files    []*ChatFile     `json:"files"` // "chatSend": what comes with the message
 	Verified bool            `json:"-"`     // set by the server for a signed-in account
+	Key      string          `json:"-"`     // set by the server: who this is, see Peer.Key
 	Avatar   string          `json:"-"`     // likewise: the account's photo
 	Data     struct {
 		Title   *string  `json:"title"`
@@ -331,7 +352,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			if name == "" {
 				name = "Misafir"
 			}
-			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified, Avatar: m.Avatar}
+			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified, Avatar: m.Avatar, Key: m.Key}
 		}
 		return true
 	}
@@ -442,6 +463,24 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			X: m.X, Y: m.Y, W: clampF(m.W, 220, 1200), H: clampF(m.H, 200, 1600), Time: nowMs()}
 		b.Cards = append(b.Cards, c)
 		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "sohbet ekledi"}}, b.Events...)
+		return true
+	case "embed": // a player of another site: YouTube, Spotify…
+		if m.Data.Body == nil || !validEmbed(*m.Data.Body) {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Video"), Body: *m.Data.Body, Done: []bool{}, Kind: "embed",
+			X: m.X, Y: m.Y, W: clampF(m.W, 200, 4000), H: clampF(m.H, 100, 4000), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "bağlantı ekledi"}}, b.Events...)
+		return true
+	case "video", "pdf": // an uploaded video or PDF, shown in place
+		if !validMedia(m.Type, m.Image) {
+			return false
+		}
+		c := &Card{ID: randomID(), Author: peer.Name, Title: cleanName(m.Name, "Dosya"), Done: []bool{}, Kind: m.Type, File: m.Image, Size: m.Size,
+			X: m.X, Y: m.Y, W: clampF(m.W, 120, 4000), H: clampF(m.H, 80, 4000), Time: nowMs()}
+		b.Cards = append(b.Cards, c)
+		b.Events = append([]Activity{{c.Time, peer.Name, c.Title, "dosya paylaştı"}}, b.Events...)
 		return true
 	case "linkCard": // a web address on the canvas
 		if m.Data.Body == nil || !linkURL.MatchString(*m.Data.Body) {
@@ -595,7 +634,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			release(c)
 		}
 	case "resize":
-		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" && c.Kind != "mermaid" && c.Kind != "code" && c.Kind != "chat" {
+		if c.Image == "" && c.Kind != "section" && c.Kind != "shape" && c.Kind != "doc" && c.Kind != "mermaid" && c.Kind != "code" && c.Kind != "chat" && !mediaKind[c.Kind] {
 			return false
 		}
 		min := 40.0
@@ -607,6 +646,13 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			max = sectionMax
 		}
 		c.W, c.H = clampF(m.W, min, max), clampF(m.H, min, max)
+		c.X, c.Y = m.X, m.Y
+	case "imageEdit": // cropped, turned or recoloured in the browser: the new picture takes the card over
+		if c.Image == "" || c.Locked || !storedFile(m.Image, "uploads") {
+			return false
+		}
+		c.Image = m.Image // its licence line stays
+		c.W, c.H = clampF(m.W, 40, 4000), clampF(m.H, 40, 4000)
 		c.X, c.Y = m.X, m.Y
 	case "detach":
 		c.Comp = ""
@@ -621,7 +667,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 		if m.Data.Title != nil {
 			c.Title = cut(*m.Data.Title, 300)
 		}
-		if m.Data.Body != nil && c.Kind != "chat" && (c.Kind != "link" || linkURL.MatchString(*m.Data.Body)) {
+		if m.Data.Body != nil && c.Kind != "chat" && c.Kind != "embed" && (c.Kind != "link" || linkURL.MatchString(*m.Data.Body)) {
 			c.Body = cut(*m.Data.Body, 20000) // the same limits as paste
 		}
 		if m.Data.Done != nil {
@@ -683,7 +729,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			c.Title = cut(strings.TrimSpace(m.Name), 300)
 			break
 		}
-		if c.Kind != "section" && c.Kind != "doc" && c.Kind != "link" {
+		if c.Kind != "section" && c.Kind != "doc" && c.Kind != "link" && !mediaKind[c.Kind] {
 			return false
 		}
 		c.Title = cleanName(m.Name, c.Title)
@@ -853,9 +899,33 @@ func (b *BoardState) kanban(c *Card, m Command, who string) bool {
 	return true
 }
 
+// timeSpan reads "14:30", "14:30-16:00" or nothing.
+func timeSpan(s string) (start, end string, ok bool) {
+	start, end, two := strings.Cut(s, "-")
+	if s != "" && !timeRe.MatchString(start) || two && (!timeRe.MatchString(end) || end <= start) {
+		return "", "", false
+	}
+	return start, end, true
+}
+
+// minutes of a checked "14:30" since midnight.
+func minutes(t string) int {
+	if len(t) != 5 {
+		return 0
+	}
+	return int(t[0]-'0')*600 + int(t[1]-'0')*60 + int(t[3]-'0')*10 + int(t[4]-'0')
+}
+
+func okHours(s string) bool {
+	a, b, _ := strings.Cut(s, "-")
+	from, _ := strconv.Atoi(a)
+	to, _ := strconv.Atoi(b)
+	return hoursRe.MatchString(s) && from < to
+}
+
 // calendar runs one command on a calendar planner's entries. The date comes in
 // Col, the time in To, the text in Name, the entry in Item.
-func (b *BoardState) calendar(c *Card, m Command, who string) bool {
+func (b *BoardState) calendar(c *Card, m Command, who string) (ok bool) {
 	text := strings.TrimSpace(m.Name)
 	if r := []rune(text); len(r) > 200 {
 		text = string(r[:200])
@@ -868,7 +938,14 @@ func (b *BoardState) calendar(c *Card, m Command, who string) bool {
 		}
 		return -1
 	}
-	okTime := m.To == "" || timeRe.MatchString(m.To)
+	start, end, okTime := timeSpan(m.To)
+	if (m.Type == "calAdd" || m.Type == "calText") && start != "" && okTime && c.View == "" {
+		defer func() {
+			if ok {
+				c.View = "week" // hours are of use now
+			}
+		}()
+	}
 	switch m.Type {
 	case "calTitle":
 		if text == "" {
@@ -882,7 +959,7 @@ func (b *BoardState) calendar(c *Card, m Command, who string) bool {
 		if !dateRe.MatchString(m.Col) || !okTime || text == "" || len(c.Cal) >= 2000 {
 			return false
 		}
-		c.Cal = append(c.Cal, &CalItem{ID: randomID(), Date: m.Col, Time: m.To, Text: text})
+		c.Cal = append(c.Cal, &CalItem{ID: randomID(), Date: m.Col, Time: start, End: end, Text: text})
 		c.Time = nowMs()
 	case "calText":
 		i := find()
@@ -892,14 +969,38 @@ func (b *BoardState) calendar(c *Card, m Command, who string) bool {
 		if text == "" {
 			c.Cal = append(c.Cal[:i], c.Cal[i+1:]...)
 		} else {
-			c.Cal[i].Text, c.Cal[i].Time = text, m.To
+			c.Cal[i].Text, c.Cal[i].Time, c.Cal[i].End = text, start, end
 		}
 	case "calMove":
 		i := find()
-		if i < 0 || !dateRe.MatchString(m.Col) {
+		if i < 0 || !dateRe.MatchString(m.Col) || (m.To != "-" && !okTime) {
 			return false
 		}
-		c.Cal[i].Date = m.Col
+		it := c.Cal[i]
+		it.Date = m.Col
+		switch {
+		case m.To == "-": // to the whole day
+			it.Time, it.End = "", ""
+		case start != "": // as long as it was
+			if it.End != "" {
+				if to := minutes(start) + minutes(it.End) - minutes(it.Time); to < 24*60 {
+					it.End = fmt.Sprintf("%02d:%02d", to/60, to%60)
+				} else {
+					it.End = "23:59"
+				}
+			}
+			it.Time = start
+		}
+	case "calView":
+		if m.Name != "week" && m.Name != "month" {
+			return false
+		}
+		c.View = m.Name
+	case "calHours":
+		if !okHours(m.To) {
+			return false
+		}
+		c.Hours = m.To
 	case "calDone":
 		i := find()
 		if i < 0 {

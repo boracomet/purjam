@@ -32,6 +32,7 @@ type serverConfig struct {
 	SMTPUser     string `json:"smtpUser,omitempty"`
 	SMTPPass     string `json:"smtpPass,omitempty"`
 	SMTPFrom     string `json:"smtpFrom,omitempty"`
+	UnsplashKey  string `json:"unsplashKey,omitempty"`
 }
 
 var (
@@ -63,6 +64,7 @@ func conf() serverConfig {
 	c.GoogleSecret = setting(c.GoogleSecret, "GOOGLE_CLIENT_SECRET")
 	c.PublicURL = strings.TrimRight(setting(c.PublicURL, "PUBLIC_URL"), "/")
 	c.SMTPHost = setting(c.SMTPHost, "SMTP_HOST")
+	c.UnsplashKey = setting(c.UnsplashKey, "UNSPLASH_ACCESS_KEY")
 	if c.SMTPPort == 0 {
 		c.SMTPPort, _ = strconv.Atoi(os.Getenv("SMTP_PORT"))
 	}
@@ -88,7 +90,8 @@ func configView(c *gin.Context) gin.H {
 		"callback":  publicURL(c) + "/auth/google/callback",
 		"publicUrl": v.PublicURL,
 		"smtpHost":  v.SMTPHost, "smtpPort": v.SMTPPort, "smtpUser": v.SMTPUser, "smtpPassSet": v.SMTPPass != "", "smtpFrom": v.SMTPFrom,
-		"mailOn": mailReady(),
+		"mailOn":     mailReady(),
+		"unsplashOn": unsplashKey() != "",
 	}
 }
 
@@ -107,6 +110,7 @@ func adminConfig(c *gin.Context) {
 		SMTPUser     *string `json:"smtpUser"`
 		SMTPPass     *string `json:"smtpPass"`
 		SMTPFrom     *string `json:"smtpFrom"`
+		UnsplashKey  *string `json:"unsplashKey"`
 	}
 	if c.ShouldBindJSON(&req) != nil {
 		c.JSON(400, gin.H{"error": "Geçersiz istek"})
@@ -126,6 +130,12 @@ func adminConfig(c *gin.Context) {
 	set(&next.SMTPUser, req.SMTPUser)
 	set(&next.SMTPPass, req.SMTPPass)
 	set(&next.SMTPFrom, req.SMTPFrom)
+	set(&next.UnsplashKey, req.UnsplashKey)
+	if req.UnsplashKey != nil { // a new key starts afresh
+		photoMu.Lock()
+		unsplashRest = time.Time{}
+		photoMu.Unlock()
+	}
 	if req.SMTPPort != nil && *req.SMTPPort >= 0 && *req.SMTPPort < 65536 {
 		next.SMTPPort = *req.SMTPPort
 	}
@@ -162,10 +172,13 @@ func adminMailTest(c *gin.Context) {
 	c.JSON(200, gin.H{"sent": u.Email})
 }
 
-func sendInviteMail(to, from, canvas, role, link string) error {
+func sendInviteMail(to, from, canvas, role, roleName, link string) error {
 	what := "görüntüleyebilirsin"
 	if role == roleEdit {
 		what = "düzenleyebilirsin"
+	}
+	if roleName != "" {
+		what = "“" + roleName + "” rolüyle kullanabilirsin"
 	}
 	subj := from + " seni PurJam'e davet etti"
 	body := fmt.Sprintf("Merhaba,\n\n%s seni PurJam'de bir canvasa davet etti", from)

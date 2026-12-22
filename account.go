@@ -45,7 +45,7 @@ func blobSizes() map[string]int64 {
 
 // canvasFiles is the set of stored files a canvas uses. Called with mu held.
 func canvasFiles(cv *Canvas) map[string]bool {
-	raw, _ := json.Marshal(cv.Board)
+	raw, _ := json.Marshal([]any{cv.Board, cv.Chat})
 	out := map[string]bool{}
 	for _, m := range blobRef.FindAllSubmatch(raw, -1) {
 		out[string(m[1])+"/"+string(m[2])] = true
@@ -70,24 +70,26 @@ func accountOverview(c *gin.Context) {
 		"password": u.PassHash != "", "google": u.Google != "", "time": u.Time}
 
 	type own struct {
-		ID       string `json:"id"`
-		Name     string `json:"name"`
-		Cards    int    `json:"cards"`
-		Members  int    `json:"members"`
-		People   int    `json:"people"`
-		LinkRole string `json:"linkRole"`
-		Guests   string `json:"guests"`
-		Locked   bool   `json:"locked"`
-		Time     int64  `json:"time"`
-		Size     int64  `json:"size"`
-		Files    int    `json:"files"`
+		ID       string  `json:"id"`
+		Name     string  `json:"name"`
+		Cards    int     `json:"cards"`
+		Members  int     `json:"members"`
+		People   int     `json:"people"`
+		LinkRole string  `json:"linkRole"`
+		Guests   string  `json:"guests"`
+		Locked   bool    `json:"locked"`
+		Time     int64   `json:"time"`
+		Size     int64   `json:"size"`
+		Files    int     `json:"files"`
+		Roles    []*Role `json:"roles"`
 	}
 	type shared struct {
-		ID    string `json:"id"`
-		Name  string `json:"name"`
-		Owner string `json:"owner"`
-		Role  string `json:"role"`
-		Cards int    `json:"cards"`
+		ID       string `json:"id"`
+		Name     string `json:"name"`
+		Owner    string `json:"owner"`
+		Role     string `json:"role"`
+		Cards    int    `json:"cards"`
+		RoleName string `json:"roleName"`
 	}
 	sizes := blobSizes() // outside mu: a bucket listing is a network call
 	mu.Lock()
@@ -97,7 +99,11 @@ func accountOverview(c *gin.Context) {
 	counted := map[string]bool{}
 	for _, cv := range canvases {
 		if cv.Owner == u.ID {
-			o := own{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Members), len(cv.Board.People), linkRole(cv.LinkRole), cv.Guests, cv.PassHash != "", cv.Time, 0, 0}
+			o := own{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Members), cv.Board.heads(), cv.asLinkRole(cv.LinkRole), cv.Guests, cv.PassHash != "", cv.Time, 0, 0, nil}
+			for _, r := range cv.Roles { // copies: the answer is written after mu is let go
+				cp := *r
+				o.Roles = append(o.Roles, &cp)
+			}
 			if o.Guests == "" {
 				o.Guests = roleView
 			}
@@ -114,7 +120,11 @@ func accountOverview(c *gin.Context) {
 			}
 			mine = append(mine, o)
 		} else if r, ok := cv.Members[u.ID]; ok && !closedToLinks(cv) {
-			others = append(others, shared{cv.ID, cv.Name, userCard(cv.Owner).Name, r, len(cv.Board.Cards)})
+			name := ""
+			if own := cv.role(r); own != nil {
+				name = own.Name
+			}
+			others = append(others, shared{cv.ID, cv.Name, userCard(cv.Owner).Name, cv.asRole(r), len(cv.Board.Cards), name})
 		}
 	}
 	mu.Unlock()
@@ -314,7 +324,7 @@ func accountCanvas(c *gin.Context) {
 			c.JSON(400, gin.H{"error": "Bu canvas listende değil"})
 			return
 		}
-		delete(cv.Members, u.ID)
+		cv.leave(u.ID)
 		scheduleSave()
 		broadcastList()
 		c.JSON(200, gin.H{"ok": true})
@@ -336,7 +346,7 @@ func accountCanvas(c *gin.Context) {
 			cv.Name = cleanName(req.Name, cv.Name)
 		}
 		if req.LinkRole != "" {
-			cv.LinkRole = linkRole(req.LinkRole)
+			cv.LinkRole = cv.asLinkRole(req.LinkRole)
 			kickGuests(cv)
 		}
 		if req.Guests == "off" || req.Guests == roleView || req.Guests == roleEdit {

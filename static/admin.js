@@ -105,6 +105,15 @@ function smtpHTML() {
   </div>`;
 }
 
+function photoHTML() {
+  const on = (data.config || {}).unsplashOn;
+  return `<div class="card"><h3>Fotoğraf arama (Unsplash) <span class="pillTag ${on ? 'ok' : ''}">${on ? 'Açık' : 'Kapalı'}</span></h3>
+    <p class="help">Anahtarsız da çalışır: o zaman fotoğraflar Openverse'ten gelir. Unsplash için unsplash.com/developers adresinde bir uygulama oluştur ve Access Key'i buraya yaz.</p>
+    <div class="fields">${field('uKey', 'Access Key', '', { type: 'password', ph: on ? 'Kayıtlı · değiştirmek için yeni değeri yaz' : '' })}</div>
+    <div class="acts"><span class="grow"></span><button class="primary" id="uSave">Kaydet</button></div>
+  </div>`;
+}
+
 function settingsHTML() {
   const s = data.stats;
   return `<div class="cards">
@@ -112,7 +121,7 @@ function settingsHTML() {
       <label class="row"><span><b>Giriş zorunlu</b><small>Hesabı olmayan kimse canvasları göremez; yeni hesaplar davet bağlantısıyla açılır.</small></span><label class="sw"><input type="checkbox" id="reqLogin" ${s.requireLogin ? 'checked' : ''}><i></i></label></label>
     </div>
     ${googleHTML()}
-    ${smtpHTML()}
+    ${smtpHTML()}${photoHTML()}
     <div class="card"><h3>Veri</h3>
       <div class="row"><span><b>Veritabanı: ${s.db === 'postgres' ? 'Postgres' : 'SQLite'}</b><small>${s.db === 'postgres' ? 'DATABASE_URL ile bağlı.' : 'data/purjam.db dosyasında. Postgres için sunucuyu DATABASE_URL=postgres://… ile başlat.'}</small></span></div>
       <div class="row"><span><b>Dosyalar: ${({ disk: 'disk', r2: 'Cloudflare R2', s3: 'S3' })[s.storage]}</b><small>${s.storage === 'disk' ? 'data/uploads ve data/files klasörlerinde. R2 ya da S3 için S3_BUCKET, S3_ENDPOINT, S3_ACCESS_KEY_ID ve S3_SECRET_ACCESS_KEY ayarla.' : 'Dosyalar bucket’ta; PurJam üzerinden, erişim kontrolüyle sunuluyor.'} ${fmtSize(s.used)} kullanılıyor.</small></span></div>
@@ -163,6 +172,7 @@ $('#body').addEventListener('click', async e => {
       if (v('mPass')) body.smtpPass = v('mPass');
       data.config = await post('/api/admin/config', body); render(); toast('E-posta ayarları kaydedildi');
     }
+    if (id === 'uSave' && v('uKey')) { data.config = await post('/api/admin/config', { unsplashKey: v('uKey') }); render(); toast('Kaydedildi'); }
     if (id === 'mTest') { e.target.disabled = true; const j = await post('/api/admin/mailtest', {}); toast(`${j.sent} adresine gönderildi`); e.target.disabled = false; }
   } catch (x) { toast(x.message); if (id === 'mTest') e.target.disabled = false; }
   const cp = e.target.closest('[data-copy]');

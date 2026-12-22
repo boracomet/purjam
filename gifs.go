@@ -38,7 +38,7 @@ var (
 )
 
 // Media hosts a card may show a GIF from, besides this server's uploads.
-var gifHosts = []string{"giphy.com", "klipy.com", "klipy.co", "tenor.com", "upload.wikimedia.org", "staticflickr.com"}
+var gifHosts = []string{"giphy.com", "klipy.com", "klipy.co", "tenor.com", "upload.wikimedia.org", "staticflickr.com", "images.unsplash.com"}
 
 func allowedMedia(u string) bool {
 	if strings.HasPrefix(u, "/uploads/") {
@@ -187,9 +187,12 @@ func gifLibrary(c *gin.Context) {
 	mine := map[string]bool{}
 	mu.Lock()
 	for _, cv := range canvases {
-		if visible(cv, uid) {
+		if role := roleOf(cv, uid); visible(cv, uid) && (role == roleOwner || (role != "" && cv.PassHash == "")) {
+			v := cv.veilFor(role)
 			for _, k := range cv.Board.Cards {
-				mine[k.Image] = true
+				if !v.hides(k.ID) {
+					mine[k.Image] = true
+				}
 			}
 		}
 	}

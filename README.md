@@ -50,9 +50,11 @@ a focus timer, "What now?", comments and voice chat, together, live.
 |---|---|
 | 🧠 **Brain dump to steps** | Sticky notes, task cards with time estimates, "What now?" picks the next thing, big tasks split into small steps |
 | ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
-| 👥 **Live together** | Live cursors, chat channels, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
+| 👥 **Live together** | Live cursors, chat channels with files and voice messages, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
 | 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, full-screen docs, auto layout, Mermaid diagrams with templates, images and files, components |
-| 🔗 **Sharing** | Link access (off / view / edit), guests, invites, password-locked canvases, published read-only sections |
+| 🎬 **Media and documents** | YouTube, Spotify, Vimeo, Loom, Google Docs and Figma players, uploaded videos and PDFs, Word and Excel files opened as documents and tables, a small image editor |
+| 🎤 **Presenting** | Every section is a slide; the others follow along, or call everyone over to where you are |
+| 🔗 **Sharing** | Link access (off / view / edit), your own roles, hiding cards, pages and channels from some of them, guests, invites, password-locked canvases, published read-only sections |
 | 🔐 **Accounts** | Email + password or Google, admin panel, an account page with export and delete, first-run `/setup` with a token |
 | 📦 **Easy to host** | One static Go binary (UI and SQLite inside), or Docker; Postgres and S3/R2 by environment variables |
 
@@ -155,6 +157,7 @@ Open `http://localhost:8080` in the browser. Settings (environment variables, al
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Mail server for invites and password resets. Also in the admin panel, with a test mail button |
 | `ADMIN_EMAILS` | Comma-separated emails that are always admins |
 | `GIPHY_API_KEY` | GIF search through GIPHY |
+| `UNSPLASH_ACCESS_KEY` | Photo search through Unsplash; without it photos come from Openverse. Also in the admin panel |
 
 ### Database
 
@@ -200,8 +203,11 @@ What lives in the data folder (`data/`):
 - **Canvases** (left panel, `C`): multiple canvases, each can have its own password (bcrypt). Layers and components.
 - **Live**: every tab sees the same canvas over WebSocket. Edit lock, smooth cursors.
 - **People menu**: FigJam-style overlapping avatars, "+N" and the list of names. Click a name to jump to that person's cursor.
+- **Roles**: besides "can view" and "can edit", the owner can create roles (Share → Manage roles) and choose what each may do: edit cards, delete, tick tasks, upload, comment, chat, manage channels, voice, record player, votes, present, manage pages, invite and publish, restore history, hide things. Give a role to a person, to an invite or to the canvas link. The server checks every action.
+- **Who can see this?** Hide a card, a section with everything in it, a page or a chat channel from the roles you choose. Hidden things are never sent to those people, and never appear on a published page. The address of a picture or file someone saw before it was hidden keeps working for them.
+- **Presenting** (`⌥⇧P`): every section is a slide, in reading order. Arrow keys, Space or a tap move on. Everyone else on the canvas is taken along and can step out at any time. **Bring everyone to me** moves the others to what you are looking at, once.
 - **Undo / redo** (⌘Z / ⌘⇧Z): per person and per tab. A drag or a burst of typing undoes as one step; deleted cards come back.
-- **Chat channels** (round button at the bottom left, `⇧D`): text channels per canvas, like Discord. Keep them in one panel, open one in its own window, or put it on the canvas as a card. `@name` notifies; unread channels are marked. The last 500 messages of each channel are kept.
+- **Chat channels** (round button at the bottom left, `⇧D`): text channels per canvas, like Discord. Keep them in one panel, open one in its own window, or put it on the canvas as a card. `@name` notifies; unread channels are marked. Send pictures, videos and documents with the paper clip, by dropping them on the channel or by pasting; put any of them, or the channel itself, on the canvas by dragging it there. A channel can also fill the screen. The last 500 messages of each channel are kept.
 - **Cursor chat** (`/`): type next to your cursor; others see it live and it is not saved.
 - **Alignment**: guides snap a dragged card to its neighbours (hold ⌘/Ctrl to turn them off). Select several to align, space evenly or tidy into a grid (`⌥A` `⌥D` `⌥W` `⌥S` `⌥H` `⌥V`).
 - **Right-click** on empty canvas: paste, unlock all, cursor chat, hide the interface (`⌘\`) or comments (`⇧C`), tools and templates.
@@ -217,21 +223,25 @@ What lives in the data folder (`data/`):
 ## Card types
 
 - **Notes and task lists**: color, energy (⚡), time estimate, due date (📅).
-- **Kanban** (`G`), **calendar planner** (`P`), **image** (`I`, drag-drop, paste).
+- **Kanban** (`G`), **calendar planner** (`P`), **image** (`I`, drag-drop, paste). Give a plan a time ("14:30 Dentist" or "14:30-16:00 Meeting") and the calendar becomes a week with the hours down the left: drag plans to another time, pull the lower edge to make them longer.
 - **Section** (`U`): draw a frame. Only cards that are wholly inside move with it. Rename it, color it, or give it **auto layout**: side by side, stacked or grid. The frame then keeps the spacing even, makes room when a card is dropped in and closes up when one leaves; widen it and the space is shared out. `⇧A` puts the selection into such a section.
 - **Document** (`Y`): type "/" for a menu of heading, list, to-do, table, quote, code and divider blocks. Markdown shortcuts work too: `# `, `- `, `[] `, `> `, ` ``` `, `---`. Double-click the name above it to rename it, fit the card to its text, or open it full screen, where you can also download or import Markdown, print to PDF and copy a link to the document.
 - **Code block and link card** (**+** → More, or paste a link): code with colors, and a card that opens a web address.
 - **Diagram**: write [Mermaid](https://mermaid.js.org) code with a live preview, or start from one of 12 templates (flowchart, mind map, sequence, Gantt, state, timeline, priority matrix, pie, user journey, database, class, Git). They are under **+**; double-click a diagram to change its code. Mermaid code pasted on the canvas becomes a diagram.
+- **Players**: paste a YouTube, Spotify, Vimeo, Loom, Google Docs or Figma link, or use **+** → Widgets. The player is loaded from that site. Spotify plays whole songs only to someone signed in to Spotify in the same browser, and previews to everyone else.
+- **Video and PDF**: drop a video (mp4, webm, mov; up to 50 MB) or a PDF (up to 25 MB) on the canvas to play or read it there.
+- **Word, Excel, CSV and Markdown**: a dropped `.docx` or `.md` becomes a document, an `.xlsx` or `.csv` becomes a table for each sheet. They are read in the browser. Pictures inside Word files are left out, and then the original file is added too. Cells copied in Excel or Google Sheets paste as a table; a table can be downloaded as CSV. Tables hold up to 100 rows and 20 columns.
+- **Image editor**: select a picture and press the crop button: crop (free or fixed ratios), rotate, flip, brightness, contrast, saturation, black and white. Undo brings the old picture back.
 - **Stamps** (`E`) and **voting**: start a vote from the timer panel. Everyone votes on cards; the top results can go to the front of the focus route.
 - **Links** (`L`), **focus route** (`R`).
 - **Pen** (`M`, the pen on the toolbar): draw freehand. Pick one of eight colors and a thin, medium or highlighter stroke in the bar above the pen. Lines are smoothed and saved as one card each, so they move, copy and delete like any card.
 - **Text** (`T` on the toolbar): click anywhere and type. Plain text with no box around it.
 - **Comment pins** (the speech bubble on the toolbar): click anywhere, write a comment (`@` to mention someone) and press Enter. A pin with your initials stays on the canvas; click it to open the thread.
 - **Example canvases**: three canvases are added on first start to show real use: a student's term plan (week's tasks, exam calendar, group project kanban, lecture notes, study routine), a software team's sprint (sprint board, spec with acceptance criteria and API table, architecture diagram, retro, release calendar) and a creative agency's campaign (brief, idea voting with stamps, moodboard and colors, deliverables, content calendar, user journey). All people and companies in them are made up. Delete them freely; the admin panel can add them back.
-- **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers (drawings, labels, emojis), templates (daily plan, stand-up, retro, SWOT, pros and cons, brainstorm, meeting notes, Mermaid diagrams), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
+- **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers (drawings, labels, emojis), templates (daily plan, stand-up, retro, SWOT, pros and cons, brainstorm, meeting notes, Cornell notes, exam plan, OKR, one-on-one, Mermaid diagrams), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, YouTube, Spotify, video, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
 - **Voice chat** (headset button, top right; up to 6 people, audio only): joining drops a voice bubble on the canvas showing everyone in it; the bubble pops when the last person leaves. Whoever is talking gets a green ring (in the bubble and on the avatars at the top right). Two modes: open mic (with a sensitivity slider so background noise isn't sent) and push-to-talk (default key `` ` ``, changeable; holding the mic button in the bottom-left dock also works). `⌘⇧M` mutes. The settings panel picks the microphone and speaker, mic level, a live test meter, echo cancellation and noise suppression. Audio goes directly between browsers (WebRTC); the server only relays the setup messages. Connections use Google's public STUN server (`stun.l.google.com`) to find a route. The mic only works on `localhost` or `https`; on very strict networks a TURN server may be needed.
 - **Shapes and connectors** (`S`, or the shape button on the toolbar): a FigJam-style bar with a color, four connector styles (elbow, curved, arrow, plain line) and shapes (square, circle, diamond, triangle, inverted triangle, pill, cylinder, plus star, hexagon, parallelogram, speech bubble, plus sign and arrow under "More shapes"). Click to place a shape or drag to draw it (Shift keeps the sides equal); double-click or press Enter to type inside it. Picking a connector while a link is selected changes that link.
-- **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "My library" tab, which holds GIFs you uploaded or used, still works.
+- **GIF library** (`Q`, the GIF button on the toolbar): search, then click to add a GIF or drag it onto the canvas. Dropping a GIF on a note puts it inside the note; the note editor has a "GIF" button, and documents have a "/" → GIF block. Tenor's public API was shut down on June 30, 2026, so search runs through **GIPHY** or **KLIPY**: without a key, search uses **Openverse** (Creative Commons GIFs, no key; each card shows its licence line). For classic reaction GIFs, get a free API key at developers.giphy.com, paste it into `data/giphy.key` and restart the server (or start it with `GIPHY_API_KEY=…`; `KLIPY_API_KEY=…` also works as a fallback). The key stays on the server. Without a key, the "My library" tab, which holds GIFs you uploaded or used, still works. The **Photo** tab searches Unsplash (or Openverse without a key).
 
 ## ADHD tools (focus mode)
 
@@ -270,14 +280,17 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `main.go` | Gin server, routes, embedded static files |
 | `board.go` | Board model and commands (create, write, move, tick, link, route, kanban, calendar…) |
 | `features.go` | Section, document, stamp and vote commands |
+| `roles.go` | Roles, permissions, hiding things from roles |
+| `media.go` | Players, videos, PDFs, chat files, presenting |
 | `extras.go` | Undo/redo, batch changes, comments, breakdown, focus room, finished-today counts |
 | `hub.go` | WebSocket hub (`/ws`) |
 | `canvases.go`, `components.go` | Canvases, passwords, components |
 | `gifs.go` | GIF search proxy (GIPHY / KLIPY), library |
+| `photos.go` | Photo search (Unsplash / Openverse) |
 | `backup.go` | Hourly backups, restore, search across canvases |
 | `auth.go` | Accounts, sessions, invites, "login required" |
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `more.js` (ADHD tools, search, export, accounts), `gif.js` (GIF library), `shapes.js` (shapes, connectors), `voice.js` (voice chat) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
 
 ## Languages
 
@@ -474,13 +487,14 @@ Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait
 | `⌘K` / `⌘Z` / `⌘⇧Z` / `⌘A` | Search / undo / redo / select all |
 | `F` / `0` / `+` `−` | Fit / 100% / zoom |
 | `⇧A` / `⇧D` / `/` | Auto layout / chat / cursor chat |
+| `⌥⇧P` | Present |
 | `⌘\` / `⇧C` | Hide interface / hide comments |
 | `Enter` / `Delete` / `Esc` | Edit / delete / close |
 
 ## Publishing and files
 
 - **Publish a section:** select a section and press **Publish** in its bar. It becomes a read-only web page at `/p/<slug>`, open for 1, 7 or 30 days, with an optional password (stored as a bcrypt hash; **Random** makes one). The page always shows the section as it is now. Publishing again replaces the old link; **Unpublish** closes it. Links live in `data/publish.json`.
-- **File cards:** drop any file (up to 25 MB) on the canvas, or pick it with the image button. Images become image cards; other files become file cards with a download button. Files are kept in `data/files/` and are always served as downloads, never opened in the browser.
+- **File cards:** drop any file (up to 25 MB, videos 50 MB) on the canvas, or pick it with the image button. Images, videos, PDFs, Word and Excel files open on the canvas; other files become file cards with a download button. Files are kept in `data/files/`. Only videos, sounds and PDFs are shown in the browser; everything else is always served as a download.
 - **Spec tool:** pick the document tool, click where the spec should go; the view glides in and you type right on the canvas.
 
 ## Brand

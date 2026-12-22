@@ -11,13 +11,14 @@ import (
 // it. From then on a new card lands on the page its maker is looking at.
 
 type Page struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID    string   `json:"id"`
+	Name  string   `json:"name"`
+	NoSee []string `json:"noSee,omitempty"` // roles that do not see this page
 }
 
 // Commands that put new cards on the board; a full board refuses them.
 var growing = map[string]bool{"create": true, "kanban": true, "shape": true, "section": true, "doc": true, "table": true, "mermaid": true, "code": true, "linkCard": true, "chatCard": true, "calendar": true,
-	"image": true, "draw": true, "pin": true, "file": true, "dump": true, "paste": true, "breakdown": true, "playerCard": true, "pageDup": true}
+	"image": true, "draw": true, "pin": true, "file": true, "dump": true, "paste": true, "breakdown": true, "playerCard": true, "pageDup": true, "embed": true, "video": true, "pdf": true}
 
 func (b *BoardState) full() bool { return len(b.Cards) >= maxCards }
 
@@ -36,10 +37,7 @@ func (b *BoardState) apply(client string, m Command) bool {
 	}
 	changed := b.applyCmd(client, m)
 	if changed && len(b.Pages) > 0 {
-		page := b.Pages[0].ID
-		if p := b.People[client]; p != nil && b.page(p.Page) != nil {
-			page = p.Page
-		}
+		page := b.pageFor(client)
 		for _, c := range b.Cards {
 			if c.Page == "" {
 				c.Page = page
@@ -47,6 +45,17 @@ func (b *BoardState) apply(client string, m Command) bool {
 		}
 	}
 	return changed
+}
+
+// pageFor is the page this person is on, or the first ("" while there are none).
+func (b *BoardState) pageFor(client string) string {
+	if p := b.People[client]; p != nil && b.page(p.Page) != nil {
+		return p.Page
+	}
+	if len(b.Pages) > 0 {
+		return b.Pages[0].ID
+	}
+	return ""
 }
 
 func (b *BoardState) page(id string) *Page {
@@ -120,7 +129,7 @@ func (b *BoardState) pages(client string, m Command) bool {
 		if len(b.Cards)+n > maxCards {
 			return false
 		}
-		p := &Page{ID: randomID(), Name: cleanName(src.Name+" kopyası", "Sayfa")}
+		p := &Page{ID: randomID(), Name: cleanName(src.Name+" kopyası", "Sayfa"), NoSee: append([]string{}, src.NoSee...)}
 		// the new page goes right after the one it copies
 		for i, x := range b.Pages {
 			if x == src {

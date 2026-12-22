@@ -4,6 +4,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	"sort"
 	"strings"
 	"time"
 )
@@ -14,9 +15,10 @@ import (
 // card shows one channel on the canvas; its Body is the channel's id.
 
 type Channel struct {
-	ID   string     `json:"id"`
-	Name string     `json:"name"`
-	Msgs []*ChatMsg `json:"msgs"`
+	NoSee []string   `json:"noSee,omitempty"` // roles that do not see this channel
+	ID    string     `json:"id"`
+	Name  string     `json:"name"`
+	Msgs  []*ChatMsg `json:"msgs"`
 }
 
 type ChatMsg struct {
@@ -28,6 +30,8 @@ type ChatMsg struct {
 	Verified bool   `json:"verified,omitempty"`
 	Text     string `json:"text"`
 	Time     int64  `json:"time"`
+
+	Files []*ChatFile `json:"files,omitempty"`
 }
 
 const (
@@ -75,25 +79,87 @@ func (ch *Channel) recent() map[string]any {
 	if msgs == nil {
 		msgs = []*ChatMsg{}
 	}
-	return map[string]any{"id": ch.ID, "name": ch.Name, "msgs": msgs, "more": len(ch.Msgs) > len(msgs)}
+	return map[string]any{"id": ch.ID, "name": ch.Name, "noSee": ch.NoSee, "msgs": msgs, "more": len(ch.Msgs) > len(msgs)}
 }
 
 // chatView is what someone gets on connect. Called with mu held.
-func (cv *Canvas) chatView(uid string) map[string]any {
+func (cv *Canvas) chatView(uid, role string) map[string]any {
 	list := []map[string]any{}
 	for _, ch := range cv.channels() {
-		list = append(list, ch.recent())
+		if role == roleOwner || !hiddenFrom(ch.NoSee, role) {
+			list = append(list, ch.recent())
+		}
 	}
-	return map[string]any{"me": chatKey(cv, uid), "channels": list}
+	return map[string]any{"me": chatKey(cv, uid), "channels": list, "people": cv.chatPeople(uid, role)}
+}
+
+// chatPeople are the accounts that can be named with @, here or not: the owner
+// and the members, with the channels (of those the asker sees) each does not.
+// A guest is told only who is online, which the board says.
+func (cv *Canvas) chatPeople(uid, role string) []map[string]any {
+	out := []map[string]any{}
+	if isGuest(uid) {
+		return out
+	}
+	add := func(id, r string) {
+		u := userCard(id)
+		if isGuest(id) || u.Name == "" || u.Name == "Silinmiş hesap" {
+			return
+		}
+		p := map[string]any{"name": u.Name}
+		if u.Avatar != "" {
+			p["avatar"] = u.Avatar
+		}
+		var skip []string
+		for _, ch := range cv.channels() {
+			if r != roleOwner && hiddenFrom(ch.NoSee, r) && (role == roleOwner || !hiddenFrom(ch.NoSee, role)) {
+				skip = append(skip, ch.ID)
+			}
+		}
+		if skip != nil {
+			p["skip"] = skip
+		}
+		out = append(out, p)
+	}
+	add(cv.Owner, roleOwner)
+	for id := range cv.Members {
+		if id != cv.Owner {
+			add(id, roleOf(cv, id))
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i]["name"].(string) < out[j]["name"].(string) })
+	return out
 }
 
 // chatNames tells everyone the list of channels, without their messages.
 func (cv *Canvas) chatNames() {
-	list := []map[string]string{}
-	for _, ch := range cv.channels() {
-		list = append(list, map[string]string{"id": ch.ID, "name": ch.Name})
+	chans := cv.channels()
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.canvas != cv.ID {
+			continue
+		}
+		list := []map[string]any{}
+		for _, ch := range chans {
+			if c.role == roleOwner || !hiddenFrom(ch.NoSee, c.role) {
+				list = append(list, map[string]any{"id": ch.ID, "name": ch.Name, "noSee": ch.NoSee})
+			}
+		}
+		c.push(marshal(map[string]any{"chatList": list, "canvas": cv.ID}))
 	}
-	broadcast(marshal(map[string]any{"chatList": list, "canvas": cv.ID}), cv.ID)
+}
+
+// chatRefresh gives everyone the channels they see, with the latest messages,
+// after that may have changed.
+func (cv *Canvas) chatRefresh() {
+	hub.Lock()
+	defer hub.Unlock()
+	for _, c := range hub.clients {
+		if c.canvas == cv.ID && !c.dead {
+			c.push(marshal(map[string]any{"chatFresh": cv.chatView(c.uid, c.role), "canvas": cv.ID}))
+		}
+	}
 }
 
 func channelName(s string) string {
@@ -112,19 +178,23 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 	switch m.Type {
 	case "chatSend":
 		text := cut(strings.TrimSpace(m.Name), 2000)
-		if ch == nil || text == "" {
+		var files []*ChatFile
+		if cv.can(role, "files") { // a viewer may write but not upload
+			files = cleanChatFiles(m.Files)
+		}
+		if ch == nil || (text == "" && len(files) == 0) {
 			return true
 		}
 		if ok, _ := chatLimit.allow(id); !ok {
-			sendTo(id, marshal(map[string]string{"chatSlow": ch.ID, "text": text}))
+			sendTo(id, marshal(map[string]any{"chatSlow": ch.ID, "text": text, "files": files}))
 			return true
 		}
-		msg := &ChatMsg{ID: randomID(), By: chatKey(cv, uid), Who: peer.Name, Color: peer.Color, Avatar: peer.Avatar, Verified: peer.Verified, Text: text, Time: nowMs()}
+		msg := &ChatMsg{ID: randomID(), By: chatKey(cv, uid), Who: peer.Name, Color: peer.Color, Avatar: peer.Avatar, Verified: peer.Verified, Text: text, Time: nowMs(), Files: files}
 		ch.Msgs = append(ch.Msgs, msg)
 		if over := len(ch.Msgs) - maxChatMsgs; over > 0 {
 			ch.Msgs = append([]*ChatMsg{}, ch.Msgs[over:]...)
 		}
-		broadcast(marshal(map[string]any{"chatMsg": msg, "ch": ch.ID, "canvas": cv.ID}), cv.ID)
+		cv.chatCast(ch, map[string]any{"chatMsg": msg, "ch": ch.ID, "canvas": cv.ID})
 	case "chatDel": // your own; the owner may delete any
 		if ch == nil {
 			return true
@@ -140,7 +210,7 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 		if !gone {
 			return true
 		}
-		broadcast(marshal(map[string]string{"chatGone": m.ID, "ch": ch.ID, "canvas": cv.ID}), cv.ID)
+		cv.chatCast(ch, map[string]string{"chatGone": m.ID, "ch": ch.ID, "canvas": cv.ID})
 	case "chatMore":
 		if ch != nil {
 			sendTo(id, marshal(map[string]any{"chatAll": ch.Msgs, "ch": ch.ID, "canvas": cv.ID}))
@@ -148,7 +218,7 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 		return true
 	case "chatTyping":
 		if ch != nil {
-			broadcast(marshal(map[string]string{"chatTyping": peer.Name, "from": id, "ch": ch.ID, "canvas": cv.ID}), cv.ID)
+			cv.chatCast(ch, map[string]string{"chatTyping": peer.Name, "from": id, "ch": ch.ID, "canvas": cv.ID})
 		}
 		return true
 	case "chatAdd":

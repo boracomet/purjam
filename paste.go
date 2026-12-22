@@ -13,7 +13,7 @@ import (
 
 const pasteMax = 300
 
-var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true, "table": true, "mermaid": true, "code": true, "link": true}
+var pasteKinds = map[string]bool{"": true, "shape": true, "section": true, "doc": true, "calendar": true, "draw": true, "pin": true, "file": true, "table": true, "mermaid": true, "code": true, "link": true, "embed": true, "video": true, "pdf": true}
 
 func (b *BoardState) paste(who string, m Command) bool {
 	if len(m.Cards) == 0 || len(m.Cards) > pasteMax {
@@ -72,7 +72,7 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 		Title: cut(in.Title, 300), Body: cut(in.Body, 20000), Tasks: in.Tasks,
 		X: clampF(in.X, -1e6, 1e6), Y: clampF(in.Y, -1e6, 1e6),
 		Energy: clampInt(in.Energy, 0, 3), Minutes: clampInt(in.Minutes, 0, 600), Finished: in.Finished,
-		Due: in.Due, Done: []bool{}}
+		Due: in.Due, Done: []bool{}, NoSee: in.NoSee}
 	if !dateRe.MatchString(c.Due) {
 		c.Due = ""
 	}
@@ -134,6 +134,17 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 		if !linkURL.MatchString(c.Body) {
 			return nil
 		}
+	case "embed":
+		if !validEmbed(c.Body) {
+			return nil
+		}
+		c.W, c.H = clampF(in.W, 200, 4000), clampF(in.H, 100, 4000)
+	case "video", "pdf":
+		if !validMedia(c.Kind, in.File) {
+			return nil
+		}
+		c.File, c.Size = in.File, in.Size
+		c.W, c.H = clampF(in.W, 120, 4000), clampF(in.H, 80, 4000)
 	case "doc":
 		c.Color = clampInt(in.Color, 0, colorCount)
 		c.Blocks = cleanBlocks(in.Blocks)
@@ -150,11 +161,21 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 		}
 	case "calendar":
 		c.Cal = []*CalItem{}
+		if in.View == "week" || in.View == "month" {
+			c.View = in.View
+		}
+		if okHours(in.Hours) {
+			c.Hours = in.Hours
+		}
 		for _, it := range in.Cal {
 			if it == nil || len(c.Cal) >= 500 || !dateRe.MatchString(it.Date) || (it.Time != "" && !timeRe.MatchString(it.Time)) {
 				continue
 			}
-			c.Cal = append(c.Cal, &CalItem{ID: randomID(), Date: it.Date, Time: it.Time, Text: cut(it.Text, 300), Done: it.Done})
+			end := it.End
+			if !timeRe.MatchString(end) || end <= it.Time || it.Time == "" {
+				end = ""
+			}
+			c.Cal = append(c.Cal, &CalItem{ID: randomID(), Date: it.Date, Time: it.Time, End: end, Text: cut(it.Text, 300), Done: it.Done})
 		}
 	case "draw":
 		if len(in.Body) > 60000 || !drawPath.MatchString(in.Body) {

@@ -21,6 +21,8 @@ const MENU = () => [
     ['Ara ve atla', '⌘K', () => $('#searchBtn').click()],
   ]],
   ['Görünüm', [
+    ['Sunumu başlat', '⌥⇧P', () => startPresent()],
+    ...(can('present') ? [['Herkesi yanıma getir', '', () => gather()]] : []),
     ['Not defteri ve paneller', 'D', () => $('#drawerBtn').click()],
     [document.body.classList.contains('calm') ? 'Sakin modu kapat' : 'Sakin mod', '', () => $('#calmBtn').click()],
     ['Açık tema', (localStorage.theme || 'auto') === 'light' ? '✓' : '', () => setTheme('light')],
@@ -159,7 +161,7 @@ const GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="
 renderPeople = function () {
   const pop = $('#peoplePop'), c = current();
   pop.classList.add('sharePop');
-  const ppl = Object.entries(S.board?.people || {}).sort(([a], [b]) => (b === S.me) - (a === S.me));
+  const ppl = persons();
   const LINK = '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
   const CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg>';
   pop.innerHTML = `<div class="shCard">
@@ -248,6 +250,7 @@ function fileCardHTML(c) {
 }
 // Images become image cards; anything else becomes a file card.
 async function addFiles(files, at) {
+  if (!can('files')) { deniedToast('file'); return; }
   const all = [...files], imgs = all.filter(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type)), rest = all.filter(f => !imgs.includes(f));
   if (imgs.length) uploadImages(imgs, at);
   if (!rest.length || S.locked || !S.board) return;

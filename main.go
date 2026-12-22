@@ -136,15 +136,6 @@ func main() {
 	})
 	r.GET("/app", app)
 	r.GET("/try", limit(limitCreate), startTrial)
-	r.GET("/welcome", func(c *gin.Context) {
-		page, err := fs.ReadFile(static, "landing.html")
-		if err != nil {
-			c.Status(http.StatusNotFound)
-			return
-		}
-		c.Header("Cache-Control", "no-cache")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, page))
-	})
 	page := func(name string) gin.HandlerFunc {
 		return func(c *gin.Context) {
 			raw, err := fs.ReadFile(static, name)
@@ -157,6 +148,8 @@ func main() {
 			c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, raw))
 		}
 	}
+	r.GET("/welcome", page("landing.html"))
+	r.GET("/welcome-v1", page("landing-v1.html")) // the landing before 0.3.0, kept as a backup
 	r.GET("/setup", func(c *gin.Context) {
 		if !needsSetup() {
 			c.Redirect(http.StatusFound, "/login")
@@ -220,6 +213,8 @@ func main() {
 	in.GET("/api/gifs", searchGifs)
 	in.GET("/api/gifs/library", gifLibrary)
 	in.POST("/api/gifs/use", useGif)
+	in.GET("/api/photos", searchPhotos)
+	in.POST("/api/photos/use", photoUsed)
 
 	log.Printf("PurJam %s: http://localhost%s", version, addr)
 	srv := &http.Server{Addr: addr, Handler: r, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute}

@@ -215,7 +215,7 @@ function markFlow(box) {
 
 // What this tab just changed may leave a gap or not fit any more: tidy up once
 // it is drawn. (Undo is left alone: it brings the old arrangement back.)
-const RESHAPES = new Set(['create', 'kanban', 'shape', 'doc', 'table', 'mermaid', 'code', 'linkCard', 'chatCard', 'calendar', 'image', 'file', 'paste', 'breakdown', 'instance', 'release', 'delete', 'hide', 'lock', 'tick', 'rename', 'kbAdd', 'kbDel', 'kbText', 'kbMove', 'kbCol', 'kbColDel', 'calAdd', 'calDel', 'calText']);
+const RESHAPES = new Set(['create', 'kanban', 'shape', 'doc', 'table', 'mermaid', 'code', 'linkCard', 'chatCard', 'calendar', 'image', 'imageEdit', 'embed', 'video', 'pdf', 'file', 'paste', 'breakdown', 'instance', 'release', 'delete', 'hide', 'lock', 'tick', 'rename', 'kbAdd', 'kbDel', 'kbText', 'kbMove', 'kbCol', 'kbColDel', 'calAdd', 'calDel', 'calText', 'calMove', 'calView', 'calHours']);
 let flowUntil = 0, flowT = 0;
 const _sendFlow = send;
 send = function (m) {

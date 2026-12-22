@@ -45,7 +45,7 @@ function afterBoard(prev, first) {
     for (const [c, cm] of all) {
       if (seenComments.has(cm.id)) continue;
       seenComments.add(cm.id);
-      if (cm.who !== S.name && S.name && cm.text.toLocaleLowerCase('tr').includes('@' + S.name.toLocaleLowerCase('tr'))) {
+      if (cm.who !== S.name && namesMe(cm.text)) {
         notify(`${cm.who} senden bahsetti`, `“${cm.text.slice(0, 90)}” · ${c.title}`);
       }
     }
@@ -53,7 +53,7 @@ function afterBoard(prev, first) {
   if (prev && !first) {
     for (const [id, p] of Object.entries(b.people)) {
       const was = prev.people?.[id];
-      if (id !== S.me && p.focus && !was?.focus) toast(`🎧 ${p.name} odaklanmaya başladı: ${p.focus}`);
+      if (id !== S.me && p.focus && !was?.focus && !(p.key && p.key === b.people[S.me]?.key)) toast(`🎧 ${p.name} odaklanmaya başladı: ${p.focus}`);
     }
   }
   if (S.placeFrom) placeSteps();
@@ -77,7 +77,7 @@ function focusShareSync() {
 }
 function focusers() {
   const now = Date.now();
-  return Object.entries(S.board?.people || {}).filter(([, p]) => p.focus && p.until > now).map(([id, p]) => ({ id, ...p, left: Math.ceil((p.until - now) / 60000) }));
+  return persons().filter(([, p]) => p.focus && p.until > now).map(([id, p]) => ({ id, ...p, left: Math.ceil((p.until - now) / 60000) }));
 }
 function joinFocus(p) {
   timerSet(Math.max(5, p.left), `Birlikte odak · ${p.name}`, true);
@@ -296,11 +296,39 @@ function openComments(c) {
   renderComments(true);
 }
 function closeComments() { cmCard = null; $('#commentPop').hidden = true; }
-function mentionHTML(t) { return esc(t).replace(/@([\p{L}\d_]+(?: [\p{L}\d_]+)?)/gu, (m, n) => { const hit = peopleNames().find(p => n.toLocaleLowerCase('tr').startsWith(p.toLocaleLowerCase('tr'))); return hit ? `<b class="mention${hit === S.name ? ' me' : ''}">@${esc(hit)}</b>${esc(n.slice(hit.length))}` : m; }); }
+// Names are compared without case and accents, so "@ozy" finds "Özyaman"
+const foldName = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
+// Who a text names with @: the whole name, or a first name only one person has.
+// Gives [where the @ is, how long what follows it is, the person's name].
+function mentionsIn(t) {
+  if (!t.includes('@')) return [];
+  const names = [...new Set([S.name, ...peopleNames()])].filter(Boolean).sort((a, b) => b.length - a.length), out = [];
+  for (let i = t.indexOf('@'); i >= 0; i = t.indexOf('@', i + 1)) {
+    if (i && /[\p{L}\d_.]/u.test(t[i - 1])) continue; // an e-mail address
+    const rest = t.slice(i + 1), whole = names.find(n => foldName(rest.slice(0, n.length)) === foldName(n) && !/^[\p{L}\d_]/u.test(rest.slice(n.length)));
+    if (whole) { out.push([i, whole.length, whole]); continue; }
+    const w = (rest.match(/^[\p{L}\d_]+/u) || [])[0], hit = w ? names.filter(n => foldName(n.split(' ')[0]) === foldName(w)) : [];
+    if (hit.length === 1) out.push([i, w.length, hit[0]]);
+  }
+  return out;
+}
+const namesMe = t => !!S.name && mentionsIn(t).some(m => m[2] === S.name);
+function mentionHTML(t) {
+  let out = '', at = 0;
+  for (const [i, n, who] of mentionsIn(t)) { out += esc(t.slice(at, i)) + `<b class="mention${who === S.name ? ' me' : ''}">@${esc(t.slice(i + 1, i + 1 + n))}</b>`; at = i + 1 + n; }
+  return out + esc(t.slice(at));
+}
 function peopleNames() {
   const s = new Set(Object.values(S.board?.people || {}).map(p => p.name));
   for (const c of S.board?.cards || []) { if (c.author) s.add(c.author); for (const cm of c.comments || []) s.add(cm.who); }
+  for (const p of CH.people) s.add(p.name);
   s.delete(''); return [...s];
+}
+// Who can be named here: everyone with access, online or not, and guests who are here now
+function mentionable(ch) {
+  const by = new Map(CH.people.filter(p => !ch || !p.skip?.includes(ch)).map(p => [p.name, p])), kept = new Set(CH.people.map(p => p.name));
+  for (const p of Object.values(S.board?.people || {})) if (!kept.has(p.name)) by.set(p.name, p);
+  return [...by.values()];
 }
 function renderComments(focus) {
   const pop = $('#commentPop'), c = card(cmCard);
@@ -333,24 +361,38 @@ function sendComment() {
   const inp = $('#cmIn'), v = inp.value.trim(); if (!v || !cmCard) return;
   send({ type: 'comment', id: cmCard, name: v }); inp.value = ''; $('#commentPop .cmSuggest').hidden = true;
 }
-function mentionQuery(inp) { const m = inp.value.slice(0, inp.selectionStart).match(/@([\p{L}\d_]*)$/u); return m ? m[1] : null; }
+/* the list that opens while a name is typed after @, in comments and in chat */
+function mentionQuery(inp) { const m = inp.value.slice(0, inp.selectionStart).match(/(?:^|[\s(])@([^@\n]{0,40})$/); return m ? m[1] : null; }
+function mentionMatch(q, people) {
+  const f = foldName(q), rank = n => { const x = foldName(n); return x.startsWith(f) ? 0 : f && x.includes(' ' + f) ? 1 : 2; };
+  return people.filter(p => p.name && p.name !== S.name && rank(p.name) < 2).sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name, LOCALE)).slice(0, 6);
+}
+function mentionList(inp, sug, people) {
+  const q = mentionQuery(inp), list = q == null ? [] : mentionMatch(q, people);
+  sug.hidden = !list.length;
+  sug.innerHTML = list.map((p, i) => `<button type="button" role="option" data-mention="${esc(p.name)}" class="${i ? '' : 'on'}" aria-selected="${!i}"><span class="peer" style="background:${nameColor(p.name)}">${peerFace(p)}</span><span data-user>${esc(p.name)}</span></button>`).join('');
+}
+function mentionPut(inp, sug, n) {
+  const at = inp.selectionStart, before = inp.value.slice(0, at).replace(/@[^@\n]*$/, () => '@' + n + ' ');
+  inp.value = before + inp.value.slice(at).replace(/^ /, ''); inp.setSelectionRange(before.length, before.length); inp.focus(); sug.hidden = true;
+}
+// Enter and Tab take the marked name, the arrows move the mark, Esc closes the list
+function mentionKey(e, inp, sug) {
+  if (sug.hidden || e.isComposing) return false;
+  const bs = $$('button', sug), i = Math.max(0, bs.findIndex(b => b.classList.contains('on')));
+  if (e.key === 'Enter' || e.key === 'Tab') mentionPut(inp, sug, bs[i].dataset.mention);
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const to = (i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, k) => { b.classList.toggle('on', k === to); b.setAttribute('aria-selected', k === to); }); }
+  else if (e.key === 'Escape') sug.hidden = true;
+  else return false;
+  e.preventDefault(); e.stopPropagation(); return true;
+}
 $('#commentPop').addEventListener('input', e => {
   if (e.target.id !== 'cmIn') return;
-  const q = mentionQuery(e.target), sug = $('#commentPop .cmSuggest');
-  const names = q == null ? [] : peopleNames().filter(n => n !== S.name && n.toLocaleLowerCase('tr').startsWith(q.toLocaleLowerCase('tr'))).slice(0, 6);
-  sug.hidden = !names.length;
-  sug.innerHTML = names.map((n, i) => `<button data-mention="${esc(n)}" class="${i ? '' : 'on'}"><span class="peer" style="background:${nameColor(n)}">${esc(initials(n))}</span>${esc(n)}</button>`).join('');
+  mentionList(e.target, $('#commentPop .cmSuggest'), mentionable());
 });
-function insertMention(n) {
-  const inp = $('#cmIn'), at = inp.selectionStart, before = inp.value.slice(0, at).replace(/@([\p{L}\d_]*)$/u, '@' + n + ' ');
-  inp.value = before + inp.value.slice(at); inp.setSelectionRange(before.length, before.length); inp.focus();
-  $('#commentPop .cmSuggest').hidden = true;
-}
 $('#commentPop').addEventListener('keydown', e => {
   if (e.target.id !== 'cmIn') return;
-  const sug = $('#commentPop .cmSuggest');
-  if (!sug.hidden && (e.key === 'Enter' || e.key === 'Tab')) { e.preventDefault(); const on = $('.on', sug) || $('button', sug); if (on) insertMention(on.dataset.mention); return; }
-  if (!sug.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const bs = $$('button', sug), i = bs.findIndex(b => b.classList.contains('on')); bs.forEach((b, k) => b.classList.toggle('on', k === (i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length)); return; }
+  if (mentionKey(e, e.target, $('#commentPop .cmSuggest'))) return;
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendComment(); }
   if (e.key === 'Escape') { e.stopPropagation(); closeComments(); }
 });
@@ -358,7 +400,7 @@ $('#commentPop').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.cm === 'close') closeComments();
   if (b.dataset.cm === 'send') sendComment();
-  if (b.dataset.mention) insertMention(b.dataset.mention);
+  if (b.dataset.mention) mentionPut($('#cmIn'), $('#commentPop .cmSuggest'), b.dataset.mention);
   if (b.dataset.cmdel) send({ type: 'uncomment', id: cmCard, item: b.dataset.cmdel });
 });
 $('#commentPop').addEventListener('pointerdown', e => e.stopPropagation());
@@ -488,6 +530,7 @@ const ACTIONS = [
   ['Şimdi ne yapayım?', 'W', () => whatNow()], ['Bugün paneli', 'J', () => toggleToday(true)], ['Yeni not', 'N', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, false); }],
   ['Yeni görev listesi', 'T', () => { const c = viewCenter(); createAt(c.x - 130, c.y - 120, true); }], ['Belge', 'Y', () => newDoc()], ['Kanban', 'G', () => newKanban()], ['Takvim planlayıcı', 'P', () => newCalendar()],
   ['Bölüm çiz', 'U', () => setTool('section')], ['Beyin boşaltma', 'B', () => brainDump()], ['Odak rotasını başlat', 'O', () => startFocus()],
+  ['Sunumu başlat', '⌥⇧P', () => startPresent()], ['Herkesi yanıma getir', '', () => gather()], ['YouTube videosu ekle', '', () => askEmbed('yt')], ['Spotify ekle', '', () => askEmbed('spotify')],
   ['PNG olarak indir', '', () => exportPNG()], ['PDF olarak kaydet (yazdır)', '', () => exportPNG(true)], ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
   ['Geçmiş: önceki haline dön', '', () => historyModal()], ['Hesap ve davetler', '', () => accountModal()], ['Kısayollar', '?', () => showHelp()],
 ];
@@ -546,6 +589,7 @@ async function exportPNG(print) {
   const w = $('#world').cloneNode(true);
   w.style.transform = `translate(${pad - x1}px, ${pad - y1}px)`;
   w.querySelectorAll('.card').forEach(el => { el.classList.remove('sel', 'lifted', 'pulse'); el.querySelectorAll('.handle').forEach(h => h.remove()); });
+  w.querySelectorAll('.emBody').forEach(b => { if (!b.querySelector('img')) b.innerHTML = `<p class="emStill">${esc(b.closest('.card').querySelector('.emBar b')?.textContent || '')}</p>`; }); // a player can not be drawn
   for (const img of w.querySelectorAll('img')) img.setAttribute('src', await toDataURL(img.src));
   wrap.append(w);
   const html = new XMLSerializer().serializeToString(wrap);
@@ -586,7 +630,8 @@ function copyMarkdown(list) {
   for (const c of cs) {
     if (c.cols) { out.push(`## ${c.title}`); for (const col of c.cols) { out.push(`### ${col.name}`); col.items.forEach(it => out.push(`- ${it.text}`)); } }
     else if (c.kind === 'code') out.push('```', c.body, '```', '');
-    else if (c.kind === 'link') out.push(`- [${c.title}](${c.body})`, '');
+    else if (c.kind === 'link' || c.kind === 'embed') out.push(`- [${c.title}](${c.body})`, '');
+    else if (c.file) out.push(`- [${c.title}](${location.origin}${c.file}?dl=1)`, '');
     else if (c.kind === 'mermaid') out.push(`## ${c.title}`, '```mermaid', c.body, '```', '');
     else if (c.kind === 'calendar') { out.push(`## ${c.title}`); [...c.cal].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(it => out.push(`- [${it.done ? 'x' : ' '}] ${it.date}${it.time ? ' ' + it.time : ''} ${it.text}`)); }
     else if (c.kind === 'doc') { out.push(`## ${c.title}`, blocksMD(c.blocks)); }
@@ -600,6 +645,7 @@ function copyMarkdown(list) {
 /* ---------- history: put the canvas back as it was ---------- */
 
 async function historyModal() {
+  if (!can('history')) return toast(S.role === 'view' ? 'Bu canvası yalnızca görüntüleyebilirsin' : 'Rolün buna izin vermiyor');
   const r = await fetch(`/api/canvas/${encodeURIComponent(S.canvas)}/history?token=${encodeURIComponent(token(S.canvas))}`).then(r => r.json()).catch(() => ({}));
   const items = r.items || [];
   const label = it => { const d = new Date(it.time), k = ymd(d), t = today(), y = dayKey(addDays(new Date(), -1)); return `${k === t ? 'Bugün' : k === y ? 'Dün' : shortDate(k)} ${hhmm(it.time)}`; };
@@ -750,7 +796,7 @@ function touchDown(e) {
     if (S.draw) { S.draw = null; $('#drawRect').hidden = true; }
     if (S.link) { S.link = null; $('#ghost').setAttribute('d', ''); }
     for (const k of [S.kb, S.cal]) if (k.drag) { k.drag.float?.remove(); k.drag.el.classList.remove('ghostSrc'); k.drag = null; }
-    $$('.kbDrop').forEach(x => x.remove()); $$('.kbCol.over, .calCell.over').forEach(x => x.classList.remove('over'));
+    $$('.kbDrop').forEach(x => x.remove()); $$('.kbCol.over, .calCell.over, .calCol.over').forEach(x => x.classList.remove('over'));
     const [a, b] = [...touches.values()];
     pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: S.view.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, vx: S.view.x, vy: S.view.y };
     return true;

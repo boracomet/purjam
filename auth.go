@@ -306,6 +306,20 @@ func findInvite(code string) *Invite {
 
 // inviteGrant gives the canvas token an invite carries, if any, and makes
 // the signed-in account (uid) a member with the invite's role.
+// mayInvite reports whether someone with this role may bring in viewers: not
+// when a viewer would see what is hidden from them. Called with mu held.
+func (cv *Canvas) mayInvite(role string) bool {
+	if v := cv.veilFor(role); v != nil {
+		look := cv.veilFor(roleView)
+		for id := range v.ids {
+			if !look.hides(id) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func inviteGrant(iv *Invite, uid string) gin.H {
 	if iv == nil || iv.Canvas == "" {
 		return gin.H{}
@@ -313,18 +327,19 @@ func inviteGrant(iv *Invite, uid string) gin.H {
 	mu.Lock()
 	defer mu.Unlock()
 	if cv := findCanvas(iv.Canvas); cv != nil {
-		if r := roleOf(cv, iv.ByID); iv.ByID != "" && !canEditRole(r) {
+		if r := roleOf(cv, iv.ByID); iv.ByID != "" && !(cv.can(r, "share") && cv.mayInvite(r)) {
 			return gin.H{} // the inviter lost their rights since: the invite is void
 		}
 		if !isGuest(uid) && cv.Owner != uid {
 			if cv.Members == nil {
 				cv.Members = map[string]string{}
 			}
-			if cv.Members[uid] != roleEdit { // an invite never lowers a role
-				cv.Members[uid] = cleanRole(iv.Role)
+			if had := cv.Members[uid]; had == "" || had == roleView { // an invite never lowers a role
+				cv.Members[uid] = cv.asRole(iv.Role)
 			}
 			scheduleSave()
 			broadcastList()
+			cv.reveal()
 		}
 		out := gin.H{"canvas": cv.ID}
 		if cv.Owner != "" && iv.ByID == cv.Owner { // only the owner's invite skips the password
@@ -467,23 +482,27 @@ func makeInvite(c *gin.Context) {
 	}
 	var req struct{ Canvas, Token, Role, Email string }
 	c.ShouldBindJSON(&req)
-	role := cleanRole(req.Role)
+	role, roleName := cleanRole(req.Role), ""
 	name := ""
 	if req.Canvas != "" {
 		mu.Lock()
 		cv := findCanvas(req.Canvas)
 		// Viewers may not bring others in (a canvas closed to links stays closed).
-		ok := cv != nil && canEdit(cv, req.Token, u.ID)
-		// Only the owner may hand out edit rights.
-		if ok && role == roleEdit && roleOf(cv, u.ID) != roleOwner {
+		ok := cv != nil && allowed(cv, req.Token, u.ID, "share") && cv.mayInvite(roleOf(cv, u.ID))
+		if ok && roleOf(cv, u.ID) != roleOwner { // only the owner may hand out more than looking
 			role = roleView
+		} else if ok {
+			role = cv.asRole(req.Role)
+			if r := cv.role(role); r != nil {
+				roleName = r.Name
+			}
 		}
 		if cv != nil {
 			name = cv.Name
 		}
 		mu.Unlock()
 		if !ok {
-			c.JSON(403, gin.H{"error": "Bu canvasa davet için düzenleme yetkin olmalı"})
+			c.JSON(403, gin.H{"error": "Bu canvasa davet etme iznin yok"})
 			return
 		}
 	} else if !u.Admin {
@@ -502,11 +521,11 @@ func makeInvite(c *gin.Context) {
 	accounts.Invites = append(accounts.Invites, iv)
 	saveAccounts()
 	authMu.Unlock()
-	out := gin.H{"code": iv.Code, "exp": iv.Exp, "role": role}
+	out := gin.H{"code": iv.Code, "exp": iv.Exp, "role": role, "roleName": roleName}
 	if email != "" {
 		if !mailReady() {
 			out["mailError"] = "E-posta ayarları yapılmamış; bağlantıyı kendin gönder"
-		} else if err := sendInviteMail(email, u.Name, name, role, publicURL(c)+"/#invite="+iv.Code); err != nil {
+		} else if err := sendInviteMail(email, u.Name, name, role, roleName, publicURL(c)+"/#invite="+iv.Code); err != nil {
 			log.Printf("davet e-postası: %v", err)
 			out["mailError"] = "E-posta gönderilemedi; bağlantıyı kendin gönder"
 		} else {
@@ -618,7 +637,7 @@ func adminOverview(c *gin.Context) {
 	cvs := make([]cvRow, 0, len(canvases))
 	cards := 0
 	for _, cv := range canvases {
-		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), len(cv.Board.People), cv.PassHash != "", cv.Time, userCard(cv.Owner).Name, len(cv.Members)})
+		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), cv.Board.heads(), cv.PassHash != "", cv.Time, userCard(cv.Owner).Name, len(cv.Members)})
 		cards += len(cv.Board.Cards)
 	}
 	mu.Unlock()

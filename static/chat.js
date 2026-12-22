@@ -3,7 +3,7 @@
    Messages arrive one by one, apart from the board (see chat.go). */
 'use strict';
 
-const CH = { list: [], me: '', view: '', typing: {}, wins: [], open: false };
+const CH = { list: [], people: [], me: '', view: '', typing: {}, wins: [], open: false };
 const chById = id => CH.list.find(c => c.id === id);
 const chSeenKey = () => 'chatSeen:' + S.canvas;
 const chSeen = () => { try { return JSON.parse(localStorage[chSeenKey()] || '{}'); } catch { return {}; } };
@@ -11,11 +11,16 @@ const chMine = m => m.by && m.by === CH.me;
 const chUnread = c => { const t = chSeen()[c.id] || 0; return c.msgs.filter(m => m.time > t && !chMine(m)).length; };
 // the first channel is called "genel" on the server until someone renames it
 const chNamed = c => c.id === 'genel' && c.name === 'genel' ? { ...c, name: tr('genel') } : c;
-const chMention = m => S.name && m.text.toLocaleLowerCase('tr').includes('@' + S.name.toLocaleLowerCase('tr'));
+const chMention = m => namesMe(m.text);
 const CH_I = {
   chat: li('<path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8L7 21v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M7.5 10h9M7.5 13.5h6"/>'),
+  full: li('<path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.500V15M15 19.5h4.5V15"/>'),
+  clip: li('<path d="M19 11.5l-7.3 7.2a4.6 4.6 0 0 1-6.5-6.500l7.7-7.700a3.1 3.1 0 0 1 4.4 4.400l-7.7 7.600a1.5 1.5 0 0 1-2.2-2.100l7-7"/>'),
   out: li('<path d="M13 5h6v6M19 5l-8 8M10 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V14"/>'),
   pin: li('<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  cam: li('<path d="M4.500 8h3l1.500-2.500h6L16.500 8h3A1.500 1.500 0 0 1 21 9.500v8a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-8A1.500 1.500 0 0 1 4.500 8z"/><circle cx="12" cy="13.200" r="3.200"/>'),
+  mic: li('<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/>'),
+  ppl: li('<circle cx="9" cy="8.500" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 5.600a3.200 3.200 0 0 1 0 5.800M17.500 13.600A6 6 0 0 1 21 19"/>'),
   send: li('<path d="M4 12l16-7-6 15-3-6.5z"/>'),
   dots: li('<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/>'),
 };
@@ -26,12 +31,13 @@ const chatPanel = document.createElement('section'); chatPanel.id = 'chatPanel';
 chatPanel.innerHTML = `<nav class="chSide"><header><b>Kanallar</b><button class="icon" data-ch="add" title="Kanal ekle" aria-label="Kanal ekle">${li('<path d="M12 5v14M5 12h14"/>')}</button></header><div class="chNames"></div></nav><div class="chMain"></div>`;
 document.body.append(chatBtn, chatPanel);
 chatBtn.onclick = () => openChat();
+const chFull = on => { document.body.classList.toggle('chatFull', on); $$('[data-ch="full"]').forEach(b => b.setAttribute('aria-pressed', on)); };
 function openChat(id) {
   if (!id && CH.open) { closeChat(); return; }
   CH.open = true; chatPanel.hidden = false; chatBtn.classList.add('on');
   showChannel(id || (chById(CH.view) ? CH.view : CH.list.find(chUnread)?.id || CH.list[0]?.id));
 }
-function closeChat() { CH.open = false; chatPanel.hidden = true; chatBtn.classList.remove('on'); }
+function closeChat() { chFull(false); CH.open = false; chatPanel.hidden = true; chatBtn.classList.remove('on'); }
 function showChannel(id) {
   if (!chById(id)) return;
   CH.view = id; const main = $('.chMain', chatPanel); main.innerHTML = '';
@@ -43,24 +49,29 @@ function paintNames() {
   b.hidden = !seenAny; b.textContent = seenAny > 9 ? '9+' : seenAny;
   chatPanel.classList.toggle('viewer', !canEditHere());
   $('.chNames', chatPanel).innerHTML = CH.list.map(c => { const n = chUnread(c), hot = n && c.msgs.some(m => m.time > (chSeen()[c.id] || 0) && !chMine(m) && chMention(m));
-    return `<div class="chName${c.id === CH.view ? ' on' : ''}${n ? ' new' : ''}"><button data-chan="${c.id}"><i>#</i><span data-user>${esc(c.name)}</span>${n ? `<em class="${hot ? 'hot' : ''}">${n > 9 ? '9+' : n}</em>` : ''}</button><button class="chMore" data-chmenu="${c.id}" title="Kanal menüsü" aria-label="Kanal menüsü">${CH_I.dots}</button></div>`; }).join('');
+    return `<div draggable="true" class="chName${c.id === CH.view ? ' on' : ''}${n ? ' new' : ''}"><button data-chan="${c.id}"><i>#</i><span data-user>${esc(c.name)}</span>${c.noSee?.length ? NOSEE_I : ''}${n ? `<em class="${hot ? 'hot' : ''}">${n > 9 ? '9+' : n}</em>` : ''}</button><button class="chMore" data-chmenu="${c.id}" title="Kanal menüsü" aria-label="Kanal menüsü">${CH_I.dots}</button></div>`; }).join('');
 }
 
 /* ---------- one channel: used in the window, a loose window and a card ---------- */
 function chatBox(id, where) {
   const c = chById(id), el = document.createElement('div'); el.className = 'chatBox'; el.dataset.ch = id; el.dataset.where = where;
   el.innerHTML = `<header class="chHead"><i>#</i><b data-user>${esc(c?.name || '')}</b><span class="grow"></span>
+      <button class="icon chPplB" data-ch="people" title="Kişiler" aria-label="Kişiler">${CH_I.ppl}</button><button class="icon chFullB" data-ch="full" title="Tam ekran" aria-label="Tam ekran">${CH_I.full}</button>
       ${where !== 'win' ? `<button class="icon" data-ch="out" title="Ayrı pencerede aç" aria-label="Ayrı pencerede aç">${CH_I.out}</button>` : `<button class="icon" data-ch="all" title="Tüm kanalları aç" aria-label="Tüm kanalları aç">${CH_I.chat}</button>`}
       ${where !== 'card' ? `<button class="icon chPin" data-ch="pin" title="Canvasa koy" aria-label="Canvasa koy">${CH_I.pin}</button><button class="icon" data-ch="close" title="Kapat" aria-label="Kapat">${I.x}</button>` : ''}</header>
     <div class="chList" data-user tabindex="0"></div><div class="chTyping"></div>
-    <div class="chInput"><textarea rows="1" maxlength="2000"></textarea><button data-ch="send" title="Gönder (Enter)" aria-label="Gönder">${CH_I.send}</button></div>`;
+    <div class="chAtt" data-user hidden></div><div class="chInput"><div class="cmSuggest chSug" role="listbox" hidden></div><button data-ch="clip" class="chClip" title="Resim, video ya da belge ekle" aria-label="Resim, video ya da belge ekle">${CH_I.clip}</button><button data-ch="cam" class="chCam" title="Fotoğraf ya da video" aria-label="Fotoğraf ya da video">${CH_I.cam}</button><textarea rows="1" maxlength="2000"></textarea><button data-ch="rec" class="chMic" title="Ses kaydet" aria-label="Ses kaydet">${CH_I.mic}</button><button data-ch="send" title="Gönder (Enter)" aria-label="Gönder">${CH_I.send}</button></div>`;
   const ta = $('textarea', el); ta.placeholder = c ? `#${c.name} ${tr('kanalına yaz…')}` : ''; ta.setAttribute('aria-label', tr('Mesaj'));
-  let typedAt = 0;
-  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; if (ta.value && Date.now() - typedAt > 2500) { typedAt = Date.now(); send({ type: 'chatTyping', col: el.dataset.ch }); } });
+  const sug = $('.chSug', el), suggest = () => mentionList(ta, sug, mentionable(el.dataset.ch)); let typedAt = 0;
+  sug.addEventListener('mousedown', e => e.preventDefault()); // the cursor stays in the message
+  sug.addEventListener('click', e => { const b = e.target.closest('[data-mention]'); if (b) mentionPut(ta, sug, b.dataset.mention); });
+  ta.addEventListener('click', suggest); ta.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ta) sug.hidden = true; }, 150));
+  ta.addEventListener('input', () => { suggest(); ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; if (ta.value && Date.now() - typedAt > 2500) { typedAt = Date.now(); send({ type: 'chatTyping', col: el.dataset.ch }); } });
   ta.addEventListener('keydown', e => {
     e.stopPropagation();
+    if (mentionKey(e, ta, sug)) return;
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); chatSend(el); }
-    if (e.key === 'Escape') { ta.blur(); if (where === 'panel') closeChat(); }
+    if (e.key === 'Escape') { ta.blur(); if (where === 'panel') document.body.classList.contains('chatFull') ? chFull(false) : closeChat(); }
   });
   ta.addEventListener('focus', () => chatShown(el));
   $('.chList', el).addEventListener('scroll', e => { const l = e.currentTarget, ch = chById(el.dataset.ch); if (l.scrollTop < 40 && ch?.more && !ch.asked) { ch.asked = true; send({ type: 'chatMore', col: ch.id }); } if (atEnd(l)) chatShown(el); }, { passive: true });
@@ -69,9 +80,10 @@ function chatBox(id, where) {
 }
 const atEnd = l => l.scrollHeight - l.scrollTop - l.clientHeight < 60;
 function chatSend(el) {
-  const ta = $('textarea', el), text = ta.value.trim(); if (!text) return;
+  const ta = $('textarea', el), text = ta.value.trim(), att = el._att || []; if (!text && !att.length) return;
+  if (att.some(a => !a.up)) { toast('Dosyalar hâlâ yükleniyor'); return; }
   if (!S.live) { toast('Bağlantı yok, mesaj gönderilmedi'); return; }
-  send({ type: 'chatSend', col: el.dataset.ch, name: text }); ta.value = ''; ta.style.height = 'auto'; el.dataset.end = '1';
+  send({ type: 'chatSend', col: el.dataset.ch, name: text, files: att.map(a => a.up) }); el._att = []; paintAtt(el); ta.value = ''; ta.style.height = 'auto'; $('.chSug', el).hidden = true; el.dataset.end = '1';
 }
 const chText = t => t.split(/(https?:\/\/[^\s<>"']+)/).map((p, i) => { const u = i % 2 && webURL(p); return u ? `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(p)}</a>` : mentionHTML(p); }).join('');
 function paintMsgs(el, end = false) {
@@ -82,10 +94,10 @@ function paintMsgs(el, end = false) {
     const day = new Date(m.time).toDateString();
     if (!last || new Date(last.time).toDateString() !== day) { html += `<div class="chDay">${esc(new Date(m.time).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' }))}</div>`; last = null; }
     const same = last && last.by === m.by && last.who === m.who && m.time - last.time < 3e5, may = chMine(m) || S.role === 'owner';
-    html += `<div class="chMsg${same ? ' same' : ''}${chMention(m) && !chMine(m) ? ' hot' : ''}">${same ? '' : `<span class="peer" style="background:${PEER_COLORS[(m.color || 0) % 8]}">${peerFace({ name: m.who, avatar: m.avatar })}</span><p class="chWho"><b>${esc(m.who)}</b>${m.verified ? '<span class="vf">✓</span>' : ''}<time>${esc(new Date(m.time).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }))}</time></p>`}<div class="chTxt">${chText(m.text)}</div>${may ? `<button class="chDel" data-chdel="${m.id}" title="${esc(tr('Mesajı sil'))}" aria-label="${esc(tr('Mesajı sil'))}">${I.trash}</button>` : ''}</div>`;
+    html += `<div class="chMsg${same ? ' same' : ''}${chMention(m) && !chMine(m) ? ' hot' : ''}">${same ? '' : `<span class="peer" style="background:${PEER_COLORS[(m.color || 0) % 8]}">${peerFace({ name: m.who, avatar: m.avatar })}</span><p class="chWho"><b>${esc(m.who)}</b>${m.verified ? '<span class="vf">✓</span>' : ''}<time>${esc(new Date(m.time).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }))}</time></p>`}${m.text ? `<div class="chTxt">${chText(m.text)}</div>` : ''}${m.files ? `<div class="chFiles">${m.files.map((f, i) => chFileHTML(f, m.id, i)).join('')}</div>` : ''}${may ? `<button class="chDel" data-chdel="${m.id}" title="${esc(tr('Mesajı sil'))}" aria-label="${esc(tr('Mesajı sil'))}">${I.trash}</button>` : ''}</div>`;
     last = m;
   }
-  l.innerHTML = html;
+  l.innerHTML = html; if (html.includes('chVoice')) voicePaint();
   if (stay) l.scrollTop = l.scrollHeight - was; else { l.scrollTop = l.scrollHeight; requestAnimationFrame(() => { l.scrollTop = l.scrollHeight; }); }
 }
 const boxesOf = id => $$('.chatBox').filter(el => !id || el.dataset.ch === id);
@@ -111,6 +123,15 @@ document.addEventListener('click', e => {
   if (!box) return;
   const id = box.dataset.ch, del = e.target.closest('[data-chdel]');
   if (del) { send({ type: 'chatDel', col: id, id: del.dataset.chdel }); return; }
+  const fi = e.target.closest('[data-chf]');
+  if (fi) {
+    const [mid, i, act] = fi.dataset.chf.split('|'), f = chById(id)?.msgs.find(m => m.id === mid)?.files?.[+i]; if (!f) return;
+    if (act === 'put') { putFile(f); toast('Canvasa eklendi'); } else openLight(f);
+    return;
+  }
+  const off = e.target.closest('[data-attx]'); if (off) { box._att.splice(+off.dataset.attx, 1); paintAtt(box); return; }
+  if (a === 'clip') { chPick = box; chatIn.click(); }
+  if (a === 'full') { if (document.body.classList.contains('chatFull')) chFull(false); else { if (box.dataset.where === 'win') closeWin(id); if (CH.view !== id || !CH.open) openChat(id); chFull(true); } }
   if (a === 'send') chatSend(box);
   if (a === 'out') popOut(id);
   if (a === 'pin') chatCard(id);
@@ -119,14 +140,15 @@ document.addEventListener('click', e => {
 });
 function chMenu(at, id) {
   $('#chMenu')?.remove();
-  const c = chById(id), edit = canEditHere(), m = document.createElement('div'); m.id = 'chMenu'; m.className = 'darkMenu'; m.setAttribute('role', 'menu');
-  m.innerHTML = `<button data-cm2="out">Ayrı pencerede aç</button>${edit ? `<button data-cm2="pin">Canvasa koy</button><hr><button data-cm2="name">Yeniden adlandır</button><button data-cm2="drop"${CH.list.length < 2 ? ' disabled' : ''}>Kanalı sil</button>` : ''}`;
+  const c = chById(id), edit = canEditHere(), boss = can('channels'), m = document.createElement('div'); m.id = 'chMenu'; m.className = 'darkMenu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<button data-cm2="out">Ayrı pencerede aç</button>${edit ? `<button data-cm2="pin">Canvasa koy</button>` : ''}${can('hide') ? '<button data-cm2="hide">Kimler görsün?</button>' : ''}${boss ? `<hr><button data-cm2="name">Yeniden adlandır</button><button data-cm2="drop"${CH.list.length < 2 ? ' disabled' : ''}>Kanalı sil</button>` : ''}`;
   document.body.append(m);
   const r = at.getBoundingClientRect(); m.style.left = Math.min(r.left, innerWidth - m.offsetWidth - 8) + 'px'; m.style.top = Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8) + 'px';
   m.onclick = e => {
     const a = e.target.closest('[data-cm2]')?.dataset.cm2; if (!a) return; m.remove();
     if (a === 'out') popOut(id);
     if (a === 'pin') chatCard(id);
+    if (a === 'hide') hideDialog({ channel: id });
     if (a === 'name') askText('Kanal adı', c.name, v => send({ type: 'chatRename', col: id, name: v }));
     if (a === 'drop') confirmBox('Kanal silinsin mi?', 'İçindeki tüm mesajlar herkes için silinir. Bu geri alınamaz.', 'Sil', () => send({ type: 'chatDrop', col: id }));
   };
@@ -157,9 +179,9 @@ function closeWin(id) { const w = CH.wins.find(w => w.ch === id); if (!w) return
 addEventListener('resize', () => CH.wins.forEach(putWin));
 
 /* ---------- a channel on the canvas ---------- */
-function chatCard(id = CH.view || CH.list[0]?.id) {
+function chatCard(id = CH.view || CH.list[0]?.id, at) {
   const c = chById(id); if (!c || !canEditHere()) return;
-  const v = viewCenter(), wait = whenAdded('chat', k => { S.multi.clear(); S.sel = k.id; render(); });
+  const v = at || viewCenter(), wait = whenAdded('chat', k => { S.multi.clear(); S.sel = k.id; render(); });
   send({ type: 'chatCard', item: id, name: c.name, x: Math.round(v.x - 170), y: Math.round(v.y - 210), w: 340, h: 420 }); wait(); closeChat();
 }
 const _paintCardCh = paintCard;
@@ -183,9 +205,18 @@ stage.addEventListener('wheel', e => { const l = e.target.closest('.chList'); if
 /* ---------- from the server ---------- */
 const _onMessageCh = onMessage;
 onMessage = function (m) {
+  if (m.chatFresh) { // someone's view of the channels changed: keep what is on screen, take the rest over
+    if (m.canvas !== S.canvas) return;
+    CH.me = m.chatFresh.me; CH.people = m.chatFresh.people || []; CH.list = m.chatFresh.channels.map(n => { const had = chById(n.id); return chNamed(had && had.msgs.length > n.msgs.length ? { ...had, name: n.name, noSee: n.noSee } : n); });
+    CH.wins.filter(w => !chById(w.ch)).forEach(w => closeWin(w.ch));
+    if (CH.open && !chById(CH.view)) CH.list[0] ? showChannel(CH.list[0].id) : closeChat();
+    boxesOf().forEach(el => { if (chById(el.dataset.ch)) paintMsgs(el); else if (el.dataset.where === 'card') { const k = el.closest('.card'); el.remove(); if (k) k.dataset.key = ''; } });
+    for (const c of S.board?.cards || []) if (c.kind === 'chat' && chById(c.body)) { const k = cardEls.get(c.id); if (k && !k.querySelector('.chatBox')) k.dataset.key = ''; }
+    paintNames(); scheduleRender(); return;
+  }
   if (m.chat) {
     const moved = CH.canvas !== m.canvas;
-    CH.canvas = m.canvas; CH.me = m.chat.me; CH.list = m.chat.channels.map(chNamed); CH.typing = {};
+    CH.canvas = m.canvas; CH.me = m.chat.me; CH.people = m.chat.people || []; CH.list = m.chat.channels.map(chNamed); CH.typing = {};
     if (moved) { CH.wins.forEach(w => w.el.remove()); CH.wins = []; if (!chById(CH.view)) CH.view = CH.list[0]?.id || ''; }
   }
   _onMessageCh(m);
@@ -193,7 +224,12 @@ onMessage = function (m) {
     if (!(chSeenKey() in localStorage)) localStorage[chSeenKey()] = JSON.stringify(Object.fromEntries(CH.list.map(c => [c.id, c.msgs.at(-1)?.time || 0]))); // the first visit is not a pile of unread
     if (CH.open) { if (chById(CH.view) && $('.chMain .chatBox', chatPanel)?.dataset.ch === CH.view) paintMsgs($('.chMain .chatBox', chatPanel)); else showChannel(chById(CH.view) ? CH.view : CH.list[0].id); }
     if (!CH.wins.length) { try { for (const w of JSON.parse(localStorage[winKey()] || '[]')) popOut(w.ch, w); } catch { /* nothing kept */ } }
-    boxesOf().forEach(el => paintMsgs(el)); paintNames(); return;
+    boxesOf().forEach(el => paintMsgs(el)); paintNames();
+    if (CH.told !== m.canvas) { // named while away: say so once, the unread mark leads there
+      CH.told = m.canvas; const seen = chSeen();
+      setTimeout(() => { for (const c of CH.list) { const x = c.msgs.findLast(x => x.time > (seen[c.id] || 0) && !chMine(x) && chMention(x)); if (x) { notify(`${x.who} · #${c.name}`, x.text.slice(0, 120)); break; } } }, 900);
+    }
+    return;
   }
   if (m.canvas && m.canvas !== S.canvas) return;
   const c = chById(m.ch);
@@ -202,12 +238,12 @@ onMessage = function (m) {
     for (const [k, t] of Object.entries(CH.typing)) if (t.name === m.chatMsg.who) delete CH.typing[k];
     paintTyping(c.id);
     for (const el of boxesOf(c.id)) { const end = atEnd($('.chList', el)); paintMsgs(el); if (end || chMine(m.chatMsg)) chatShown(el); }
-    if (chMention(m.chatMsg) && !chMine(m.chatMsg)) notify(`${m.chatMsg.who} · #${c.name}`, m.chatMsg.text.slice(0, 120));
+    if (chMention(m.chatMsg) && !chMine(m.chatMsg)) notify(`${m.chatMsg.who} · #${c.name}`, m.chatMsg.text.slice(0, 120) || m.chatMsg.files?.[0]?.name || '');
     paintNames();
   }
   if (m.chatGone && c) { c.msgs = c.msgs.filter(x => x.id !== m.chatGone); boxesOf(c.id).forEach(el => paintMsgs(el)); paintNames(); }
   if (m.chatAll && c) { c.msgs = m.chatAll; c.more = false; boxesOf(c.id).forEach(el => paintMsgs(el)); }
-  if (m.chatSlow) { toast('Çok hızlı yazıyorsun, biraz bekle'); const ta = boxesOf(m.chatSlow).map(el => $('textarea', el)).find(t => !t.value); if (ta) ta.value = m.text; }
+  if (m.chatSlow) { toast('Çok hızlı yazıyorsun, biraz bekle'); const ta = boxesOf(m.chatSlow).map(el => $('textarea', el)).find(t => !t.value); if (ta) { ta.value = m.text; const el = ta.closest('.chatBox'); if (m.files?.length) { el._att = m.files.map(f => ({ name: f.name, up: f })); paintAtt(el); } } }
   if (m.chatTyping && c && m.from !== S.me) { CH.typing[m.from] = { ch: c.id, name: m.chatTyping, until: Date.now() + 4000 }; paintTyping(c.id); setTimeout(() => paintTyping(c.id), 4100); }
   if (m.chatList) {
     CH.list = m.chatList.map(n => chNamed({ ...(chById(n.id) || { msgs: [], more: false }), ...n }));
@@ -218,3 +254,55 @@ onMessage = function (m) {
   }
   if (m.chatMade && CH.open) showChannel(m.chatMade);
 };
+
+/* ---------- pictures, videos and documents ---------- */
+const NOSEE_I = '<svg class="noSeeI" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5a6.5 6.5 0 0 1 8.6-6.1"/><rect x="13" y="15" width="8" height="6" rx="1.5"/><path d="M15 15v-1.6a2 2 0 0 1 4 0V15"/></svg>'; // someone, and a lock
+let chPick = null;
+const chatIn = document.createElement('input'); chatIn.type = 'file'; chatIn.multiple = true; chatIn.hidden = true; document.body.append(chatIn);
+chatIn.onchange = () => { if (chPick?.isConnected) attach(chPick, chatIn.files); chatIn.value = ''; };
+function attach(el, files) {
+  if (!can('files') || !can('chat')) { deniedToast('file'); return; }
+  el._att ||= [];
+  for (const f of files) {
+    if (el._att.length >= 10) { toast('Bir mesaja en çok 10 dosya'); break; }
+    const a = { name: f.name || 'dosya', p: 0, pic: isPicFile(f) ? URL.createObjectURL(f) : '' }; el._att.push(a);
+    upFile(f, p => { a.p = p; const i = $(`[data-att="${el._att.indexOf(a)}"] i`, el); if (i) i.style.width = p * 100 + '%'; }).then(up => { a.up = up; paintAtt(el); }, err => { el._att = el._att.filter(x => x !== a); paintAtt(el); toast(err.message); });
+  }
+  paintAtt(el); $('textarea', el).focus();
+}
+function paintAtt(el) {
+  const box = $('.chAtt', el), list = el._att || []; box.hidden = !list.length;
+  box.innerHTML = list.map((a, i) => `<span class="chA${a.up ? '' : ' up'}" data-att="${i}">${a.pic ? `<img src="${esc(a.pic)}" alt="">` : emSVG(EM_I[a.up?.kind] || EM_I.pdf)}<em>${esc(a.name)}</em><button data-attx="${i}" title="${esc(tr('Kaldır'))}" aria-label="${esc(tr('Kaldır'))}">${I.x}</button><i style="width:${(a.p || 0) * 100}%"></i></span>`).join('');
+}
+const chSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+function chFileHTML(f, mid, i) {
+  const key = a => `data-chf="${esc(mid)}|${i}|${a}"`, k = Math.min(1, 300 / (f.w || 300), 260 / (f.h || 200)), size = f.w ? `width="${Math.round(f.w * k)}" height="${Math.round(f.h * k)}"` : '';
+  const put = can('files') ? `<button class="chPut" ${key('put')} title="${esc(tr('Canvasa koy'))}" aria-label="${esc(tr('Canvasa koy'))}">${CH_I.pin}</button>` : '';
+  const drag = `draggable="true" data-chfile="${esc(JSON.stringify(f))}"`;
+  if (f.kind === 'image') return `<span class="chPic" ${drag}><button ${key('open')} aria-label="${esc(f.name)}"><img src="${esc(f.url)}" alt="${esc(f.name)}" loading="lazy" draggable="false" ${size}></button>${put}</span>`;
+  if (f.kind === 'video') return `<span class="chPic"><video src="${esc(f.url)}" controls preload="metadata" playsinline ${size}></video>${put}</span>`;
+  if (f.kind === 'audio' && f.secs) return voiceHTML(f);
+  if (f.kind === 'audio') return `<span class="chDoc aud" ${drag}><em>${esc(f.name)}</em><audio src="${esc(f.url)}" controls preload="none"></audio>${put}</span>`;
+  const ext = (f.name.match(/\.([a-z0-9]{1,5})$/i) || [])[1] || '';
+  return `<span class="chDoc" ${drag}><b>${esc(ext.toUpperCase() || '?')}</b><span>${f.kind === 'pdf' ? `<button ${key('open')}>${esc(f.name)}</button>` : `<a href="${esc(f.url)}?dl=1" download="${esc(f.name)}">${esc(f.name)}</a>`}<small>${chSize(f.size || 0)}</small></span><a class="chGet" href="${esc(f.url)}?dl=1" download="${esc(f.name)}" title="${esc(tr('İndir'))}" aria-label="${esc(tr('İndir'))}">${emSVG('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}</a>${put}</span>`;
+}
+// from a channel to the canvas by hand: a file, or the channel itself
+document.addEventListener('dragstart', e => {
+  const f = e.target.closest?.('[data-chfile]'), c = e.target.closest?.('.chName');
+  if (f) { e.dataTransfer.setData('text/x-chfile', f.dataset.chfile); e.dataTransfer.effectAllowed = 'copy'; }
+  else if (c) { e.dataTransfer.setData('text/x-chchan', c.querySelector('[data-chan]').dataset.chan); e.dataTransfer.effectAllowed = 'copy'; }
+});
+// files dropped or pasted into a channel go into the message, not on the canvas
+for (const ev of ['dragenter', 'dragover', 'dragleave', 'drop']) document.addEventListener(ev, e => {
+  const box = e.target.closest?.('.chatBox') || (e.target.closest?.('#chatPanel') && $('.chMain .chatBox', chatPanel));
+  if (!box || ![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); dragDepth = 0; $('#dropHint').hidden = true;
+  box.classList.toggle('dropIn', ev === 'dragenter' || ev === 'dragover');
+  if (ev === 'drop') attach(box, e.dataTransfer.files);
+}, true);
+document.addEventListener('paste', e => {
+  const box = e.target.closest?.('.chatBox'); if (!box) return;
+  const files = [...(e.clipboardData?.files || [])]; if (files.length && !e.clipboardData.getData('text/plain')) { e.preventDefault(); attach(box, files); }
+  e.stopPropagation(); // the canvas takes nothing pasted here
+}, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chatFull') && lightBox.hidden && $('#modal').hidden) { e.preventDefault(); e.stopImmediatePropagation(); chFull(false); } }, true);

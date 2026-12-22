@@ -40,9 +40,18 @@ function blocks(bs) {
   return out;
 }
 
+// a player, a video or a PDF, as on the canvas
+function pubMedia(c, pos) {
+  const e = c.kind === 'embed' && embedOf(c.body), open = e ? e.url : c.file, bar = `<div class="emBar"><b>${esc(c.title)}</b><a href="${esc(open)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.title)}">↗</a></div>`;
+  if (c.kind === 'embed' && !e) return '';
+  const body = c.kind === 'video' ? `<video src="${esc(c.file)}" controls preload="metadata" playsinline></video>`
+    : `<iframe src="${esc(e ? e.src.replace(/autoplay=1&?/, '') : c.file + '#view=FitH')}" title="${esc(c.title)}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  return `<div class="k media" style="${pos}">${bar}<div class="emBody">${body}</div></div>`;
+}
 function cardHTML(c) {
   const pos = `left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}${c.h ? `height:${c.h}px;` : ''}`;
   if (c.image) return `<div class="k img" style="${pos}"><img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">${c.credit ? `<small>${esc(c.credit)}</small>` : ''}</div>`;
+  if (['embed', 'video', 'pdf'].includes(c.kind)) return pubMedia(c, pos);
   if (c.kind === 'file') {
     const ext = (c.title.split('.').pop() || '').slice(0, 4).toUpperCase();
     return `<a class="k file" style="left:${c.x}px;top:${c.y}px" href="${esc(c.file)}" download><span class="fi">${esc(ext || 'DOSYA')}</span><span><b>${esc(c.title)}</b><small>${size(c.size || 0)} · indir</small></span></a>`;
@@ -59,7 +68,7 @@ function cardHTML(c) {
   if (c.cols) return `<div class="k kanban" style="${pos}width:${Math.max(560, c.cols.length * 190)}px"><h3>${esc(c.title)}</h3><div class="kb">${c.cols.map(col => `<div><b>${esc(col.name)}</b>${(col.items || []).map(i => `<div>${esc(i.text)}</div>`).join('')}</div>`).join('')}</div></div>`;
   if (c.kind === 'calendar') {
     const items = [...(c.cal || [])].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-    return `<div class="k calendar" style="left:${c.x}px;top:${c.y}px;width:320px"><h3>📅 ${esc(c.title)}</h3>${items.map(i => `<p class="todo${i.done ? ' done' : ''}">${esc(i.date)}${i.time ? ' ' + esc(i.time) : ''} · <span>${esc(i.text)}</span></p>`).join('') || '<p>Boş</p>'}</div>`;
+    return `<div class="k calendar" style="left:${c.x}px;top:${c.y}px;width:320px"><h3>📅 ${esc(c.title)}</h3>${items.map(i => `<p class="todo${i.done ? ' done' : ''}">${esc(i.date)}${i.time ? ' ' + esc(i.time) + (i.end ? '–' + esc(i.end) : '') : ''} · <span>${esc(i.text)}</span></p>`).join('') || '<p>Boş</p>'}</div>`;
   }
   const lines = (c.body || '').split('\n');
   const body = c.tasks ? lines.filter(Boolean).map((t, i) => `<p class="todo${c.done?.[i] ? ' done' : ''}">${c.done?.[i] ? '☑' : '☐'} <span>${esc(t)}</span></p>`).join('') : `<p>${esc(c.body)}</p>`;

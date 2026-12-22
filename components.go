@@ -90,7 +90,7 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 		if !mine(k) || peer == nil || cv.Board.full() {
 			return true, nil
 		}
-		c := &Card{ID: randomID(), Comp: k.ID, X: m.X, Y: m.Y, Author: peer.Name, Time: nowMs()}
+		c := &Card{ID: randomID(), Comp: k.ID, Page: cv.Board.pageFor(client), X: m.X, Y: m.Y, Author: peer.Name, Time: nowMs()}
 		k.fill(c)
 		cv.Board.Cards = append(cv.Board.Cards, c)
 		cv.Board.note(peer.Name, c.Title, "bileşenden ekledi")
@@ -116,12 +116,12 @@ func componentCommand(client, uid string, cv *Canvas, m Command) (handled bool, 
 		}
 		k.Title, k.Body, k.Tasks, k.Color, k.Energy, k.Minutes = c.Title, c.Body, c.Tasks, c.Color, c.Energy, c.Minutes
 		for _, other := range canvases {
-			if other != cv && !canEditRole(roleOf(other, uid)) {
+			if other != cv && !other.can(roleOf(other, uid), "cards") {
 				continue // only canvases this account may still change
 			}
-			touched := false
+			touched, v := false, other.veilFor(roleOf(other, uid))
 			for _, x := range other.Board.Cards {
-				if x.Comp == k.ID && x != c && x.Owner == "" && !x.Locked {
+				if x.Comp == k.ID && x != c && x.Owner == "" && !x.Locked && !v.hides(x.ID) {
 					k.fill(x)
 					touched = true
 				}

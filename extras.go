@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"slices"
 	"strings"
 	"time"
 )
@@ -51,7 +52,7 @@ type history struct{ undo, redo []*undoEntry }
 
 // Commands that change nothing worth undoing, or only for a moment.
 var noUndo = map[string]bool{"pointer": true, "voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true, "rtc": true, "join": true, "leave": true, "edit": true, "release": true, "ping": true,
-	"voteStart": true, "voteEnd": true, "voteClear": true, "vote": true, "unvote": true, "focusShare": true, "focusStop": true,
+	"hideFrom": true, "voteStart": true, "voteEnd": true, "voteClear": true, "vote": true, "unvote": true, "focusShare": true, "focusStop": true,
 	"page": true, "pageAdd": true, "pageRename": true, "pageDup": true, "pageDel": true, "pageMove": true}
 
 func takeSnapshot(b *BoardState) *snapshot {
@@ -187,6 +188,10 @@ func (cv *Canvas) undoRedo(client string, redo bool) bool {
 	*to = append(*to, e)
 
 	b := cv.Board
+	_, role := clientOf(client)
+	v, was := cv.veilFor(role), cv.hiddenNow()
+	oldLinks, oldRoute := b.Links, b.Route
+	back := []*Card{}
 	for _, ch := range e.changes {
 		want := ch.before
 		if redo {
@@ -201,6 +206,9 @@ func (cv *Canvas) undoRedo(client string, redo bool) bool {
 		if idx >= 0 && b.Cards[idx].Owner != "" && b.Cards[idx].Owner != client {
 			continue // someone else is editing it now
 		}
+		if v.hides(ch.id) || (idx < 0 && ch.before != nil && ch.after != nil) {
+			continue // hidden from this tab since, or deleted by someone
+		}
 		if want == nil {
 			if idx >= 0 {
 				b.Cards = append(b.Cards[:idx], b.Cards[idx+1:]...)
@@ -212,12 +220,24 @@ func (cv *Canvas) undoRedo(client string, redo bool) bool {
 			continue
 		}
 		if idx >= 0 {
-			c.Owner = b.Cards[idx].Owner
+			c.Owner, c.NoSee = b.Cards[idx].Owner, b.Cards[idx].NoSee // undo never shows what was hidden since
 			*b.Cards[idx] = c
 		} else {
+			if len(b.Pages) > 0 && b.page(c.Page) == nil { // its page is gone: it comes back where this person is
+				c.Page = b.pageFor(client)
+			}
 			b.Cards = append(b.Cards, &c)
+			back = append(back, &c)
 		}
 	}
+	for _, c := range back { // what was hidden when it went is hidden when it returns
+		if roles, ok := cv.Lost[c.ID]; ok {
+			c.NoSee = nil
+			cv.stayHidden(c, roles)
+			delete(cv.Lost, c.ID)
+		}
+	}
+	cv.noteLost(was)
 	if order := e.order[side]; order != nil {
 		pos := map[string]int{}
 		for i, id := range order {
@@ -259,6 +279,18 @@ func (cv *Canvas) undoRedo(client string, redo bool) bool {
 	}
 	if b.Route == nil {
 		b.Route = []string{}
+	}
+	if v != nil { // connectors and stops this person does not see are not theirs to take back
+		for _, l := range oldLinks {
+			if (v.ids[l.From] || v.ids[l.To]) && !slices.ContainsFunc(b.Links, func(x *Link) bool { return x.ID == l.ID }) {
+				b.Links = append(b.Links, l)
+			}
+		}
+		for _, id := range oldRoute {
+			if v.ids[id] && !slices.Contains(b.Route, id) {
+				b.Route = append(b.Route, id)
+			}
+		}
 	}
 	return true
 }

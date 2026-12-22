@@ -75,7 +75,7 @@ func announceSetup() {
 func setupGate(c *gin.Context) {
 	if c.Request.Method == http.MethodGet && needsSetup() {
 		p := c.Request.URL.Path
-		if p == "/" || p == "/app" || p == "/try" || p == "/welcome" || p == "/login" || p == "/signup" || p == "/forgot" || p == "/reset" || p == "/account" || p == "/admin" {
+		if p == "/" || p == "/app" || p == "/try" || p == "/welcome" || p == "/welcome-v1" || p == "/login" || p == "/signup" || p == "/forgot" || p == "/reset" || p == "/account" || p == "/admin" {
 			c.Redirect(http.StatusFound, "/setup")
 			c.Abort()
 			return

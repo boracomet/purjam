@@ -499,6 +499,28 @@ chipBtns.forEach((b, i) => b.addEventListener('click', () => {
   abortAll();
 }));
 
+// ---- lists that change a picture: what to do with it, templates --------------
+document.querySelectorAll('.pickable').forEach((box) => {
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  const wide = window.matchMedia('(min-width: 861px)'), list = box.querySelector('.pk-list');
+  const turn = () => list.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal');
+  wide.addEventListener('change', turn); turn();
+  const open = (i, focus) => {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+    if (focus) tabs[i].focus();
+    if (!wide.matches) list.scrollTo({ left: tabs[i].offsetLeft - list.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => open(i)));
+  list.addEventListener('keydown', (e) => {
+    const rtl = document.documentElement.dir === 'rtl' && !wide.matches, i = tabs.indexOf(document.activeElement), n = tabs.length;
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + (rtl ? -1 : 1), ArrowLeft: i + (rtl ? 1 : -1), Home: 0, End: n - 1 }[e.key];
+    if (to === undefined || i < 0) return;
+    e.preventDefault(); open((to + n) % n, true);
+  });
+});
+// "Start with this template": the app puts it on the canvas it opens (access.js)
+document.querySelectorAll('[data-tpl]').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.startTpl = a.dataset.tpl; } catch (_) {} }));
+
 // ---- body-doubling room: six random faces, one shuffle button --------------
 const room = document.getElementById('room');
 function fillRoom(animate) {

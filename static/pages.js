@@ -37,7 +37,7 @@ function paintPages() {
   if (box.querySelector('input')) return; // renaming one right now
   const cur = curPage();
   box.innerHTML = pagesOf().map(p => `<div class="tlPage${p.id === cur ? ' on' : ''}" role="listitem" data-pg="${esc(p.id)}" tabindex="0" title="Çift tıkla: yeniden adlandır">
-    <span>${esc(p.name)}</span><button class="icon tlAct" data-pgm="${esc(p.id)}" aria-label="${esc(p.name)} menüsü">${TL_I.dots}</button></div>`).join('');
+    <span>${esc(p.name)}</span>${p.noSee?.length ? NOSEE_I : ''}<button class="icon tlAct" data-pgm="${esc(p.id)}" aria-label="${esc(p.name)} menüsü">${TL_I.dots}</button></div>`).join('');
   const c = current();
   $('.tlWhere').textContent = S.canvases?.length > 1 ? `Canvaslar · ${S.canvases.length}` : 'Canvaslar';
   $('.tlWhere').title = c ? `${c.name}: tüm canvaslar` : 'Tüm canvaslar';
@@ -102,6 +102,7 @@ function pageMenu(id, anchor) {
     { label: 'Yeniden adlandır', run: () => renamePage(id) },
     { label: 'Kopyasını oluştur', run: () => { S.wantNewPage = true; send({ type: 'pageDup', id }); } },
     { label: 'Bağlantıyı kopyala', run: () => { navigator.clipboard?.writeText(location.href.split('#')[0] + '#c=' + S.canvas); toast('Bağlantı kopyalandı'); } },
+    ...(can('hide') ? [{ label: 'Kimler görsün?', run: () => hideDialog({ page: id }) }] : []),
     '-',
     { label: 'Yukarı taşı', off: i === 0, run: () => send({ type: 'pageMove', id: p.id || ps[0].id, index: i - 1 }) },
     { label: 'Aşağı taşı', off: i === ps.length - 1, run: () => send({ type: 'pageMove', id: p.id || ps[0].id, index: i + 1 }) },

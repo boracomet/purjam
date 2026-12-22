@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -108,13 +109,15 @@ func broadcast(msg []byte, canvas string) {
 // sender at a time.
 func broadcastBoard(cv *Canvas) {
 	cv.rev++
-	msg := boardMsg(cv)
+	cv.hiddenNow() // before anyone gets the activity list
+	msgs := cv.boards()
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
 		if c.canvas != cv.ID || c.dead {
 			continue
 		}
+		msg, _ := msgs(c.role)
 		select {
 		case <-c.board:
 		default:
@@ -123,14 +126,37 @@ func broadcastBoard(cv *Canvas) {
 	}
 }
 
-func boardMsg(cv *Canvas) []byte {
-	return []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"board":` + string(cv.Board.json()) + `}`)
+// boards makes the board message for a role once, however many tabs hold it,
+// and says whether something is hidden from that role. Called with mu held.
+func (cv *Canvas) boards() func(role string) (msg []byte, veiled bool) {
+	veils, made := map[string]bool{}, map[string][]byte{}
+	return func(role string) ([]byte, bool) {
+		key := role
+		if role == roleOwner || (cv.Hush[role] == 0 && cv.role(role) == nil && !strings.HasPrefix(role, "r-")) {
+			key = "" // the whole board, the same for all of these
+		}
+		if made[key] == nil {
+			v := cv.veilFor(role)
+			veils[key] = v != nil
+			made[key] = []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"board":` + string(cv.boardFor(role, v)) + `}`)
+		}
+		return made[key], veils[key]
+	}
+}
+
+// reveal sends everyone the board and channels again after what they may see
+// changed. Called with mu held.
+func (cv *Canvas) reveal() {
+	cv.quietCall()
+	broadcastBoard(cv)
+	cv.chatRefresh()
 }
 
 // broadcastCards sends only the cards a drag or typing touched, not the whole
 // board. Boards and patches carry a growing number (v), so a browser drops a
 // patch older than the board it has; one too slow for the patches gets the
-// whole board instead. Called with mu held.
+// whole board instead, and so does one that something is hidden from: a card
+// may have moved into or out of its sight. Called with mu held.
 func broadcastCards(cv *Canvas, cards []*Card) {
 	cv.rev++
 	if len(cards) == 0 {
@@ -138,20 +164,21 @@ func broadcastCards(cv *Canvas, cards []*Card) {
 	}
 	raw, _ := json.Marshal(cards)
 	msg := []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"patch":` + string(raw) + `}`)
-	var whole []byte
+	msgs, veils := cv.boards(), map[string]bool{}
+	for _, r := range cv.rolesHere() {
+		veils[r] = cv.veilFor(r) != nil
+	}
 	hub.Lock()
 	defer hub.Unlock()
 	for _, c := range hub.clients {
 		if c.canvas != cv.ID || c.dead {
 			continue
 		}
-		if c.patches && len(c.board) == 0 && len(c.send) < cap(c.send)-8 { // no older board waiting, and room left for messages that come only once
+		if c.patches && !veils[c.role] && len(c.board) == 0 && len(c.send) < cap(c.send)-8 { // no older board waiting, and room left for messages that come only once
 			c.push(msg)
 			continue
 		}
-		if whole == nil {
-			whole = boardMsg(cv)
-		}
+		whole, _ := msgs(c.role)
 		select {
 		case <-c.board:
 		default:
@@ -203,7 +230,7 @@ func broadcastList() {
 				c.cutOff(noAccessMsg(c.uid, true))
 				continue
 			}
-			msg["role"] = c.role
+			cv.roleInfo(msg, c.role)
 			if c.role == roleOwner {
 				msg["access"] = accessInfo(cv)
 			}
@@ -256,19 +283,37 @@ func accessInfo(cv *Canvas) map[string]any {
 	ms := []member{}
 	for uid, r := range cv.Members {
 		n := userCard(uid)
-		ms = append(ms, member{uid, n.Name, n.Email, n.Avatar, r})
+		ms = append(ms, member{uid, n.Name, n.Email, n.Avatar, cv.asRole(r)})
 	}
 	sort.Slice(ms, func(i, j int) bool { return ms[i].Name < ms[j].Name })
-	return map[string]any{"linkRole": linkRole(cv.LinkRole), "guests": cv.Guests, "members": ms}
+	return map[string]any{"linkRole": cv.asLinkRole(cv.LinkRole), "guests": cv.Guests, "members": ms, "roles": cv.Roles, "perms": perms}
 }
 
-// Viewers may look around, talk and comment, but not change the canvas.
-var viewerOK = map[string]bool{
-	"join": true, "leave": true, "pointer": true, "page": true, "rtc": true,
-	"voiceJoin": true, "voiceLeave": true, "voiceMute": true, "callMove": true,
-	"focusShare": true, "focusStop": true, "comment": true, "pin": true,
-	"vote": true, "unvote": true, "stamp": true, "chatSend": true, "chatDel": true, "chatMore": true, "chatTyping": true, "canvasCreate": true, "canvasLeave": true,
+// rolesHere lists the roles of the tabs open on a canvas. Called with mu held.
+func (cv *Canvas) rolesHere() []string {
+	hub.Lock()
+	defer hub.Unlock()
+	var out []string
+	for _, c := range hub.clients {
+		if c.canvas == cv.ID && !slices.Contains(out, c.role) {
+			out = append(out, c.role)
+		}
+	}
+	return out
 }
+
+// tame keeps places and sizes within the canvas: a number too large to add to
+// would leave a board that cannot be saved.
+func (m *Command) tame() {
+	for _, n := range []*float64{&m.X, &m.Y, &m.W, &m.H} {
+		*n = clampF(*n, -maxPlace, maxPlace)
+	}
+	for i := range m.Moves {
+		m.Moves[i].X, m.Moves[i].Y = clampF(m.Moves[i].X, -maxPlace, maxPlace), clampF(m.Moves[i].Y, -maxPlace, maxPlace)
+	}
+}
+
+const maxPlace = 1e7
 
 func publish(id, canvas string, m Command) {
 	mu.Lock()
@@ -277,12 +322,31 @@ func publish(id, canvas string, m Command) {
 	if cv == nil {
 		return
 	}
+	m.tame()
 	uid, role := clientOf(id)
-	if m.Type != "leave" && (role == "" || (!canEditRole(role) && !viewerOK[m.Type])) {
+	perm := permFor(m)
+	if m.Type != "leave" && (role == "" || (perm != "" && !cv.can(role, perm))) {
 		if m.Type != "pointer" {
 			sendTo(id, marshal(map[string]string{"denied": m.Type}))
 		}
 		return
+	}
+	if m.Type != "leave" && m.Type != "pointer" && m.Type != "rtc" {
+		if v := cv.veilFor(role); v != nil {
+			if v.refuses(cv.Board, m) {
+				sendTo(id, marshal(map[string]string{"denied": m.Type}))
+				return
+			}
+			v.settlePage(cv.Board, cv.Board.People[id])
+		}
+	}
+	if roleCommand(id, role, cv, m) {
+		return
+	}
+	var was map[string][]string // what is hidden from whom before this command
+	if m.Type != "pointer" && m.Type != "rtc" {
+		was = cv.hiddenNow()
+		cv.guard(role, cv.veilFor(role), was, &m)
 	}
 	owner := role == roleOwner
 	// Canvas commands act on the canvas this tab is on, which it was let into.
@@ -314,11 +378,12 @@ func publish(id, canvas string, m Command) {
 			cv.Guests = m.Item
 		}
 		if m.Name != "" {
-			cv.LinkRole = linkRole(m.Name)
+			cv.LinkRole = cv.asLinkRole(m.Name)
 		}
 		scheduleSave()
 		kickGuests(cv)
 		broadcastList()
+		cv.reveal()
 		return
 	case "memberRole": // owner: ID = account, Item = view, edit or remove
 		if !owner {
@@ -329,6 +394,7 @@ func publish(id, canvas string, m Command) {
 		}
 		if m.Item == "remove" {
 			delete(cv.Members, m.ID)
+			delete(cv.Left, m.ID)
 			hub.Lock()
 			for _, c := range hub.clients {
 				if c.canvas == cv.ID && c.uid == m.ID {
@@ -337,16 +403,18 @@ func publish(id, canvas string, m Command) {
 			}
 			hub.Unlock()
 		} else {
-			cv.Members[m.ID] = cleanRole(m.Item)
+			cv.Members[m.ID] = cv.asRole(m.Item)
 		}
 		scheduleSave()
 		broadcastList()
+		cv.dropLeases()
+		cv.reveal()
 		return
 	case "canvasLeave": // a member takes a shared canvas out of their list
 		if owner || isGuest(uid) {
 			return
 		}
-		delete(cv.Members, uid)
+		cv.leave(uid)
 		scheduleSave()
 		sendTo(id, marshal(map[string]string{"gone": cv.ID, "to": homeCanvas(uid).ID, "why": "left"}))
 		broadcastList()
@@ -376,11 +444,16 @@ func publish(id, canvas string, m Command) {
 		return
 	}
 
+	if m.Type == "look" {
+		cv.look(id, m)
+		return
+	}
 	if strings.HasPrefix(m.Type, "chat") && chatCommand(id, uid, role, cv, m) {
 		return
 	}
 	if handled, changed := componentCommand(id, uid, cv, m); handled {
 		if changed != nil {
+			cv.hushed(was)
 			scheduleSave()
 			broadcastComponents()
 			for _, c := range changed {
@@ -393,7 +466,7 @@ func publish(id, canvas string, m Command) {
 
 	if m.Type == "rtc" { // voice signalling: only between two people in the call
 		from, to := cv.Board.People[id], cv.Board.People[m.To]
-		if from != nil && to != nil && from.Voice && to.Voice && len(m.Signal) < 64<<10 {
+		if cv.can(role, "voice") && from != nil && to != nil && from.Voice && to.Voice && len(m.Signal) < 64<<10 {
 			sendTo(m.To, marshal(map[string]any{"rtc": id, "signal": m.Signal}))
 		}
 		return
@@ -416,6 +489,7 @@ func publish(id, canvas string, m Command) {
 		if !b.apply(id, m) {
 			return
 		}
+		cv.hushed(was)
 		cv.record(id, m, before, takeSnapshotOf(b, ids))
 		scheduleSave()
 		var cards []*Card
@@ -432,6 +506,18 @@ func publish(id, canvas string, m Command) {
 		before = takeSnapshot(b)
 	}
 	changed := b.apply(id, m)
+	if len(was) > 0 && changed {
+		cv.hushed(was)
+		cv.noteLost(was)
+		for i, c := range b.Cards {
+			switch {
+			case m.Type == "breakdown" && i == len(b.Cards)-1: // the steps of a hidden card
+				cv.stayHidden(c, was[m.ID])
+			case m.Type == "delete" || (m.Type == "batch" && m.Col == "delete"): // a hidden section is gone, not what lay in it
+				cv.stayHidden(c, was[c.ID])
+			}
+		}
+	}
 	if changed && before != nil {
 		cv.record(id, m, before, takeSnapshot(b))
 	}
@@ -453,14 +539,17 @@ func publish(id, canvas string, m Command) {
 	if p == nil {
 		return
 	}
-	pointer := marshal(map[string]any{"pointer": id, "peer": p})
+	pointers := map[string][]byte{}
+	for _, r := range cv.rolesHere() {
+		pointers[r] = marshal(map[string]any{"pointer": id, "peer": cv.veilFor(r).peer(p)})
+	}
 	hub.Lock()
 	defer hub.Unlock()
 	for key, c := range hub.clients {
 		if _, joined := b.People[key]; key == id || !joined || c.canvas != canvas {
 			continue
 		}
-		c.push(pointer)
+		c.push(pointers[c.role])
 	}
 }
 
@@ -543,8 +632,11 @@ func boardSocket(c *gin.Context) {
 	if role == roleOwner {
 		extra += `,"access":` + string(marshal(accessInfo(cv)))
 	}
-	extra += `,"chat":` + string(marshal(cv.chatView(uid)))
-	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","role":"` + role + `","v":` + strconv.FormatInt(cv.rev, 10) + extra + `,"board":` + string(cv.Board.json()) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
+	extra += `,"chat":` + string(marshal(cv.chatView(uid, role)))
+	info := map[string]any{}
+	cv.roleInfo(info, role)
+	extra += "," + strings.TrimSuffix(strings.TrimPrefix(string(marshal(info)), "{"), "}")
+	hello := []byte(`{"id":"` + id + `","canvas":"` + canvas + `","v":` + strconv.FormatInt(cv.rev, 10) + extra + `,"board":` + string(cv.boardFor(role, cv.veilFor(role))) + `,"canvases":` + string(marshal(canvasList(uid, canvas))) + `,"components":` + string(marshal(componentsOf(uid))) + `}`)
 	cl := newClient(canvas, uid, role)
 	cl.patches = c.Query("patch") == "1"
 	hub.Lock()
@@ -642,6 +734,9 @@ func boardSocket(c *gin.Context) {
 		case "disconnect":
 			return
 		default:
+			if m.Type == "join" {
+				m.Key = chatKey(cv, uid)
+			}
 			if m.Type == "join" && user != nil { // an account's name cannot be changed here
 				me := userCard(user.ID)
 				m.Name, m.Verified, m.Avatar = me.Name, true, me.Avatar

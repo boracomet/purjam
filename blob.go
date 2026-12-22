@@ -14,10 +14,13 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/gin-gonic/gin"
 )
 
 // File storage for uploaded images ("uploads/…") and file cards ("files/…").
@@ -195,6 +198,37 @@ func sha256Hex(b []byte) string {
 
 // do sends one request signed with AWS Signature Version 4 (path-style URL).
 func (s *s3Blobs) do(method, key string, q url.Values, body []byte, ctype string) (*http.Response, error) {
+	req, err := s.request(method, key, q, body, ctype)
+	if err != nil {
+		return nil, err
+	}
+	return s3Client.Do(req)
+}
+
+var byteRange = regexp.MustCompile(`^bytes=\d*-\d*$`)
+
+// serveRange passes one part of a file on, as a video player asks for it
+// (Safari plays nothing without). False means nothing was sent.
+func (s *s3Blobs) serveRange(c *gin.Context, key, ctype, cache string) bool {
+	req, err := s.request("GET", key, nil, nil, "")
+	if err != nil {
+		return false
+	}
+	req.Header.Set("Range", c.GetHeader("Range"))
+	res, err := s3Client.Do(req)
+	if err != nil {
+		return false
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusPartialContent {
+		return false
+	}
+	c.DataFromReader(res.StatusCode, res.ContentLength, ctype, res.Body, map[string]string{"Content-Range": res.Header.Get("Content-Range"),
+		"Accept-Ranges": "bytes", "Cache-Control": cache, "X-Content-Type-Options": "nosniff"})
+	return true
+}
+
+func (s *s3Blobs) request(method, key string, q url.Values, body []byte, ctype string) (*http.Request, error) {
 	u, err := url.Parse(s.endpoint + "/" + s.bucket + "/" + key)
 	if err != nil {
 		return nil, err
@@ -227,7 +261,7 @@ func (s *s3Blobs) do(method, key string, q url.Values, body []byte, ctype string
 	if ctype != "" {
 		req.Header.Set("Content-Type", ctype)
 	}
-	return s3Client.Do(req)
+	return req, nil
 }
 
 // s3Authorization is the Signature Version 4 header for a request that signs

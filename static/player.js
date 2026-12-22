@@ -16,16 +16,17 @@ const plHue = id => plRec(id)?.hue ?? [...String(id)].reduce((a, ch) => (a * 31 
 // seconds into the record right now, by the server's clock
 const plPos = () => { const p = plState(); return p.playing ? p.pos + Math.max(0, (Date.now() + P.skew - p.at) / 1000) : p.pos; };
 
-function ytParts(src) {
-  try {
-    const u = new URL(src);
-    let v = u.searchParams.get('v') || (u.hostname === 'youtu.be' ? u.pathname.slice(1) : '');
-    const m = u.pathname.match(/\/(embed|shorts|live)\/([\w-]{6,})/); if (m) v = m[2];
-    return { v: /^[\w-]{6,64}$/.test(v) ? v : '', list: /^[\w-]{6,64}$/.test(u.searchParams.get('list') || '') ? u.searchParams.get('list') : '' };
-  } catch { return { v: '', list: '' }; }
-}
 const ytThumb = r => { const { v } = ytParts(r.src); return v ? `https://i.ytimg.com/vi/${v}/mqdefault.jpg` : ''; };
-const plCover = x => x?.cover || (x?.kind === 'yt' ? ytThumb(x) : '');
+const plCover = x => x?.cover || (x?.kind === 'yt' ? ytThumb(x) : x?.kind === 'spotify' ? spCover(x.src) : '');
+// A Spotify cover comes from its oEmbed answer; asked once, then remembered
+const SP_COVERS = (() => { try { return JSON.parse(localStorage.spCovers || '{}'); } catch { return {}; } })();
+function spCover(src) {
+  if (src in SP_COVERS) return SP_COVERS[src];
+  SP_COVERS[src] = '';
+  embedInfo({ k: 'spotify', url: src }).then(({ thumb }) => { if (!thumb) return; SP_COVERS[src] = thumb; localStorage.spCovers = JSON.stringify(Object.fromEntries(Object.entries(SP_COVERS).filter(x => x[1]).slice(-40))); plPaint(); });
+  return '';
+}
+const plThumb = x => plCover({ kind: embedOf(x.src)?.k, src: x.src });
 // the last five YouTube links this person played, kept in their browser
 // Recent YouTube links belong to the account (or this browser's guest).
 const plRecentKey = () => 'plRecentYt:' + (S.user?.id || 'guest');
@@ -48,6 +49,16 @@ async function plAddYt(url, title) {
   return true;
 }
 
+// a YouTube or Spotify address, from anywhere: the panel, a card, a drop
+async function plAddUrl(url, title) {
+  const e = embedOf(url);
+  if (e?.k === 'yt') return plAddYt(e.url, title);
+  if (e?.k !== 'spotify') { toast('Geçerli bir YouTube ya da Spotify bağlantısı yapıştır'); return false; }
+  title ||= (await embedInfo(e)).title;
+  plSwap(true); send({ type: 'playerAdd', image: e.url, name: title, item: 'play' }); plRemember(e.url, title);
+  return true;
+}
+
 /* ---------- sound: one audio element or one hidden YouTube player ---------- */
 
 function plAudio() {
@@ -57,6 +68,7 @@ function plAudio() {
 function plSilence() {
   if (P.audio) P.audio.pause();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  if (P.sp) { P.sp = null; $('#spDock')?.remove(); }
   P.playingKey = '';
 }
 function plVolume() { return Math.max(0, Math.min(1, (M?.vol ?? 60) / 100)); }
@@ -79,7 +91,8 @@ function plSync() {
     if (!a.src.endsWith(r.src)) a.src = r.src;
     const go = () => { try { a.currentTime = a.duration ? at % a.duration : at; } catch {} a.volume = plVolume(); a.play().catch(() => plNeedTap()); };
     a.readyState >= 1 ? go() : a.addEventListener('loadedmetadata', go, { once: true });
-  } else {
+  } else if (r.kind === 'spotify') spDock(r, at);
+  else {
     const { v, list } = ytParts(r.src);
     const q = new URLSearchParams({ autoplay: '1', start: String(at), enablejsapi: '1', controls: '0', playsinline: '1' });
     if (list) q.set('list', list); else q.set('loop', '1'), q.set('playlist', v);
@@ -91,6 +104,25 @@ function plSync() {
   }
   plPaint();
 }
+// Spotify plays only in its own, visible player: whole songs for someone signed
+// in to Spotify in this browser, previews for the rest. A song joins where the
+// others are; a list starts at its beginning for everyone.
+function spDock(r, at) {
+  const e = embedOf(r.src); if (!e) return;
+  const d = document.createElement('section'); d.id = 'spDock'; d.className = 'panel'; d.setAttribute('aria-label', 'Spotify');
+  d.innerHTML = `<header><b data-user>${esc(r.title)}</b><button class="icon" data-pl="mute" title="Bende sustur (takım dinlemeye devam eder)" aria-label="Bende sustur">${I.x}</button></header><iframe title="Spotify" allow="autoplay; encrypted-media; fullscreen; clipboard-write" src="${esc(e.src)}"></iframe><small>Şarkıların tamamı için bu tarayıcıda Spotify’a giriş yapmış olman gerekir.</small>`;
+  document.body.append(d); P.sp = { win: $('iframe', d).contentWindow, id: r.id, at: ['track', 'episode'].includes(e.type) ? at : 0, one: e.type === 'track' || e.type === 'episode', on: false };
+}
+addEventListener('message', e => {
+  const sp = P.sp; if (!sp || e.source !== sp.win || e.origin !== 'https://open.spotify.com') return;
+  const m = e.data || {}, tell = c => sp.win.postMessage(c, 'https://open.spotify.com');
+  if (m.type === 'ready' && !sp.ready) { sp.ready = true; tell({ command: 'load_complete_ack' }); tell({ command: 'play' }); }
+  if (m.type === 'playback_update' && m.payload) {
+    const p = m.payload;
+    if (!p.isPaused && !sp.on) { sp.on = true; if (sp.at > 4 && p.duration > sp.at * 1000 + 5000) tell({ command: 'seek', timestamp: sp.at }); }
+    if (sp.on && sp.one && p.isPaused && p.duration && p.position >= p.duration - 800) { sp.on = false; plNext(true); }
+  }
+});
 function plYtVolume() {
   P.ytFrame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [Math.round(plVolume() * 100)] }), '*');
 }
@@ -113,7 +145,7 @@ function plCrackle() {
 
 /* ---------- commands ---------- */
 
-function plPlay(id, from = 0) { if (!id) return; const r = plRec(id); if (r?.kind === 'yt') plRemember(r.src, r.title); const changing = id !== plState().cur; plSwap(changing); send({ type: 'playerPlay', id, w: from }); }
+function plPlay(id, from = 0) { if (!id) return; const r = plRec(id); if (r?.kind === 'yt' || r?.kind === 'spotify') plRemember(r.src, r.title); const changing = id !== plState().cur; plSwap(changing); send({ type: 'playerPlay', id, w: from }); }
 function plToggle() {
   const p = plState();
   if (!plRec(p.cur)) return plPlay(PL_LIB[0].id);
@@ -186,7 +218,7 @@ function plRowHTML(x, mine) {
   const p = plState(), cur = x.id === p.cur, live = cur && p.playing;
   return `<div class="plRec${cur ? ' cur' : ''}${live ? ' live' : ''}">
     <button class="plPick" data-pl="pick" data-id="${esc(x.id)}" title="${live ? 'Çalıyor' : 'Bu plağı koy'}">${plCover(x) ? `<i class="plMini plCover${x.kind === 'yt' ? ' yt' : ''}" style="background-image:url('${esc(plCover(x))}')"></i>` : `<i class="plMini" style="--lh:${plHue(x.id)}"></i>`}
-      <span class="plT"><b>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : 'Yüklenen dosya'))}</small></span>
+      <span class="plT"><b>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : x.kind === 'spotify' ? 'Spotify' : 'Yüklenen dosya'))}</small></span>
       ${live ? '<i class="plEq"><b></b><b></b><b></b></i>' : ''}</button>
     ${mine ? `<button class="icon" data-pl="del" data-id="${esc(x.id)}" aria-label="${esc(x.title)} plağını kaldır" title="Kaldır">${I.x}</button>` : ''}</div>`;
 }
@@ -212,9 +244,9 @@ function plPanelHTML() {
     <div class="plHead">Hazır müzikler</div>
     <div class="plCrate">${PL_LIB.map(x => plRowHTML(x)).join('')}</div>
     ${p.records.length ? `<div class="plHead">Bu canvasın plakları</div><div class="plCrate">${p.records.map(x => plRowHTML(x, true)).join('')}</div>` : ''}
-    <div class="plHead">YouTube'dan çal</div>
-    <form class="plYtAdd" data-plform="yt"><svg class="plYtIco" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><input id="plYtUrl" type="url" placeholder="Video ya da playlist bağlantısı yapıştır" aria-label="YouTube bağlantısı" autocomplete="off"><button class="primary" type="submit">Çal</button></form>
-    ${plRecent().length ? `<div class="plRecent"><small>Son çalınanlar</small>${plRecent().map(x => `<button class="plChip" data-pl="recent" data-src="${esc(x.src)}" data-title="${esc(x.title)}" title="${esc(x.title)}"><i style="background-image:url('${esc(ytThumb(x))}')"></i><span>${esc(x.title)}</span></button>`).join('')}</div>` : ''}
+    <div class="plHead">YouTube ya da Spotify'dan çal</div>
+    <form class="plYtAdd" data-plform="yt"><svg class="plYtIco" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><input id="plYtUrl" type="url" placeholder="Şarkı, video ya da liste bağlantısı yapıştır" aria-label="YouTube bağlantısı" autocomplete="off"><button class="primary" type="submit">Çal</button></form>
+    ${plRecent().length ? `<div class="plRecent"><small>Son çalınanlar</small>${plRecent().map(x => `<button class="plChip" data-pl="recent" data-src="${esc(x.src)}" data-title="${esc(x.title)}" title="${esc(x.title)}"><i style="background-image:url('${esc(plThumb(x))}')"></i><span>${esc(x.title)}</span></button>`).join('')}</div>` : ''}
     <div class="plRow"><button class="plGhost" data-pl="upload">${I.plus || '+'}<span>Dosya yükle</span></button><span class="grow"></span><button class="plGhost" data-pl="card"${onCanvas ? ' disabled' : ''}>${onCanvas ? 'Canvasta' : 'Canvasa koy'}</button></div>
     <input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac" hidden>
     <div class="plCredit">Müzik: Lukrembo · freetouse.com</div>`;
@@ -276,7 +308,7 @@ document.addEventListener('click', e => {
   else if (a === 'pick') plPlay(b.dataset.id, 0);
   else if (a === 'del') send({ type: 'playerDel', id: b.dataset.id });
   else if (a === 'upload') $('#plFile').click();
-  else if (a === 'recent') plAddYt(b.dataset.src, b.dataset.title);
+  else if (a === 'recent') plAddUrl(b.dataset.src, b.dataset.title);
   else if (a === 'dress') { P.dress = !P.dress; plPaint(); }
   else if (a === 'vinyl' || a === 'deck') plStyle(a, b.dataset.k);
   else if (a === 'dice') {
@@ -291,7 +323,7 @@ document.addEventListener('submit', async e => {
   if (e.target.dataset?.plform !== 'yt') return;
   e.preventDefault();
   const inp = $('#plYtUrl');
-  if (await plAddYt(inp.value)) { inp.value = ''; inp.blur(); }
+  if (await plAddUrl(inp.value)) { inp.value = ''; inp.blur(); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'plFile' && e.target.files[0]) { plUpload(e.target.files[0]); e.target.value = ''; } });
 

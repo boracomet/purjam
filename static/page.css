@@ -63,3 +63,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
 .k.sticker { background: none; box-shadow: none; padding: 0; min-height: 0; display: grid; place-items: center; font-weight: 600; }
 .k.sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .k.sticker span { position: relative; padding: 0 12% 0 5%; } .k.sticker.tagL span { padding: 0 5% 0 12%; }
+
+/* players, videos and PDFs */
+.k.media { padding: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--panel, #fff); box-shadow: 0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,.06); }
+.k.media .emBar { height: 34px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; } .k.media .emBar b { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .k.media .emBar a { color: var(--dim); text-decoration: none; }
+.k.media .emBody { flex: 1; min-height: 0; background: #000; } .k.media :is(iframe, video) { width: 100%; height: 100%; border: 0; display: block; }
