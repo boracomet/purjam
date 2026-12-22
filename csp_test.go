@@ -38,6 +38,11 @@ func TestCSP(t *testing.T) {
 		if n := strings.Count(string(raw), "<script>"); strings.Count(p, "'sha256-") != n {
 			t.Errorf("%s: %d inline scripts, policy %s", name, n, p)
 		}
+		c.Request.Header.Set("CF-Ray", "1")
+		setCSP(c, raw, "'none'")
+		if strings.Contains(p, "cloudflare") || !strings.Contains(w.Header().Get("Content-Security-Policy"), " https://static.cloudflareinsights.com;") {
+			t.Errorf("%s: Cloudflare's script only behind Cloudflare: %s", name, p)
+		}
 		if strings.Contains(p, "x.example") || strings.Contains(strings.Split(p, "style-src")[0], "unsafe") {
 			t.Errorf("%s: %s", name, p)
 		}

@@ -29,6 +29,9 @@ func setCSP(c *gin.Context, page []byte, ancestors string) {
 		h := sha256.Sum256(m[1])
 		scripts += " 'sha256-" + base64.StdEncoding.EncodeToString(h[:]) + "'"
 	}
+	if c.GetHeader("CF-Ray") != "" { // behind Cloudflare, whose visitor counts (Web Analytics) are a script it adds
+		scripts += " https://static.cloudflareinsights.com"
+	}
 	sockets := "" // 'self' does not cover websockets in older Safari
 	if h := c.Request.Host; plainHost.MatchString(h) {
 		sockets = " ws://" + h + " wss://" + h
