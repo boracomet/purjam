@@ -30,7 +30,10 @@ type Canvas struct {
 	Guests   string            `json:"guests,omitempty"`
 	Expires  int64             `json:"expires,omitempty"` // a trial canvas: deleted after this (ms)
 	Board    *BoardState       `json:"board"`
-	Chat     []*Channel        `json:"chat,omitempty"` // text channels, see chat.go
+	// A canvas PurJam made itself: which one, and the language it is in now (see samples.go).
+	Sample string     `json:"sample,omitempty"`
+	Lang   string     `json:"lang,omitempty"`
+	Chat   []*Channel `json:"chat,omitempty"` // text channels, see chat.go
 	// What keeps hidden things hidden (see roles.go): until when a role gets no
 	// activity lines, from whom a deleted card or page was hidden, and the role
 	// of someone who left.
@@ -182,7 +185,7 @@ func homeCanvas(uid string) *Canvas {
 			return c
 		}
 	}
-	return newCanvas("İlk canvasım", uid)
+	return sampleCanvas(sampleFirst, uid, langFor(uid))
 }
 
 // canvasList is the sidebar list for one account: its own canvases and the
@@ -230,6 +233,13 @@ func newCanvas(name, owner string) *Canvas {
 	// New canvases are private: only the people the owner invites get in.
 	c := &Canvas{ID: randomID(), Name: cleanName(name, "Yeni canvas"), Time: nowMs(), Board: emptyBoard(), Owner: owner, LinkRole: "off", Guests: "off"}
 	canvases = append(canvases, c)
+	return c
+}
+
+// sampleCanvas is an empty canvas PurJam makes for someone, named in their language.
+func sampleCanvas(kind, owner, lang string) *Canvas {
+	c := newCanvas(sampleName(kind, lang), owner)
+	c.Sample, c.Lang = kind, lang
 	return c
 }
 

@@ -1,0 +1,168 @@
+Ez a hét
+Matek házi
+Deriválás: 12 feladat\nIntegrálás: 8 feladat\nKérdezz rá a hibákra az órán
+Kémia laborjegyzőkönyv
+Rajzold meg a grafikonokat\nÍrd meg az összegzést\nForrásjegyzék
+Angol szavak
+7. lecke, 30 szó\n2 kör a Quizleten
+Ami a fejemben jár
+Könyvtári tagság megújítása\nMikor nyit az edzőterem?\nSzülinapi ajándék anyának
+Üzenet magamnak
+Legyen kész, ne tökéletes.\nHa elakadsz, tarts 5 perc szünetet, aztán kezdd a legkisebb lépéssel.
+Vizsgák és határidők
+Kémia jegyzőkönyv leadása
+Matek zárthelyi
+Biológia-előadás
+Angol röpdolgozat
+Töri házi
+Tanulócsoport (könyvtár)
+Projekt: Biológia-előadás
+Az előadás feladatai
+Teendő
+Címlap és tartalom
+Források listája
+Folyamatban
+Mitózis rajzok (Mert)
+Meiózis összehasonlító táblázat (Ayşe)
+Kész
+Téma kiválasztva: sejtosztódás
+Tanári jóváhagyás
+Péntekig befejezem a rajzokat, felteszed őket a diákra?
+Persze, szombat délelőtt próbáljuk el együtt.
+Órai jegyzet: Sejtosztódás
+Sejtosztódás
+Két fajtája van: a mitózis a növekedést és a javítást szolgálja, a meiózis az ivarsejteket hozza létre.
+A mitózis szakaszai
+Profázis: láthatóvá válnak a kromoszómák
+Metafázis: a kromoszómák középen sorakoznak fel
+Anafázis: a testvérkromatidák szétválnak
+Telofázis: két új sejtmag jön létre
+Vizsgatipp: metafázis = középen (M = middle).
+Ismétlésre
+A mitózis és a meiózis különbségei táblázatban
+Mi a crossing over, egy mondatban
+Oldj meg 2 tavalyi feladatot
+Tanulási rutin
+25 perc fókusz
+5 perc szünet
+Megvan a 4 kör?
+Hosszú szünet: 20 perc
+Sprint 14 · Fizetési folyamat v2
+Sprinttábla
+Backlog
+Kuponkód mező
+PDF-számla e-mailben
+Pénznem választása
+PAY-212 Kártyaűrlap ellenőrzése (Can)
+PAY-215 3D Secure átirányítás (Elif)
+Review alatt
+PAY-209 Kosárösszesítő komponens
+PAY-201 Fizetési szolgáltató SDK frissítése
+PAY-204 Hibaüzenetek szövege
+Sprintcél
+A vásárlók 3 lépésben fizetnek kártyával.\nA lemorzsolódás 18%-ról 12%-ra csökken.
+A 3D Secure után üres a kosár. Megnézzük, meddig él a session?
+Igen, a cookie SameSite beállítása miatt van. Holnap reggel ránézek.
+Specifikáció: Fizetési folyamat v2
+Fizetési folyamat v2
+Cél: 5 helyett 3 lépés legyen a fizetés, és legyenek könnyen érthetők a hibaüzenetek.
+Terjedelem
+Cím és kártyaadatok egy oldalon
+Egykattintásos fizetés mentett kártyával
+A kosár megmarad a 3D Secure után is
+Elfogadási kritériumok
+A kártyaszám már gépelés közben ellenőrződik
+Hiba esetén a mező piros lesz, és kiírja, mi a teendő
+A 3D Secure után a vásárló ugyanarra az oldalra tér vissza
+Mobilon a megfelelő (numerikus) billentyűzet nyílik meg
+Végpont
+Metódus
+Állapot
+Elkészült
+Architektúra
+Web (böngésző)
+R2 (számlák)
+Sor: e-mail
+Fizetési szolgáltató
+Retró
+Jól ment 🙂
+Pair programminggal 2 nap alatt kész lett a kártyaűrlap.\nA CI már csak 6 perc.
+Nehéz volt 😮‍💨
+Későn jött meg a design.\nA fizetési szolgáltató lassú a tesztkörnyezetben.
+Kipróbáljuk 🧪
+A design legyen meg a sprint elejére.\nPéntekenként 15 perc demó.
+Kiadási naptár
+Napi stand-up
+Sprintdemó
+v2.4 kiadás (canary 10%)
+v2.4 mindenkinek
+Brief: Demlik Kávézó · Téli kampány
+Demlik Kávézó · Téli kampány
+Ügyfél: Demlik Kávézó (12 üzlet). Célcsoport: 22–35 éves, a városban dolgozó emberek, akik reggelente sietnek.
+Célkitűzés
+A téli menü bemutatása (fahéjas latte, gesztenyés mocha)
+Az appos rendelések növelése 25%-kal januárban
+Leadandók
+Fő vizuál és 3 variáció
+Instagram: 6 poszt, 10 sztori
+Üzletben kihelyezett plakát (50×70)
+15 mp-es Reels-videó
+Az ügyfél megjegyzése: „Meleg és barátságos legyen, ne céges hangulatú.”
+Költségvetés és dátumok
+Tétel
+Összeg
+Dátum
+Forgatás
+Design
+Média
+Ötletek · szavazás
+„Az első korty”
+Közeli képek a reggeli első kortyról.\nSzlogen: „A tél első kortya a Demlikben vár.”
+„Kávézótérkép”
+A város téli térképe, minden üzlet egy meleg megálló.\nAz app mutassa a legközelebbit.
+„A barista mesél”
+Minden üzlet baristája megosztja a saját téli receptjét.\nReels-sorozat.
+Ügyfél
+Döntés
+Nyertes: „A barista mesél”.\n„Az első korty” képei a plakátra kerülnek.
+Moodboard és színek
+#5B3A29\nKávé
+#E8C9A0\nTejhab
+#C2462E\nFahéj
+#F6F1EA\nPapír
+Tipográfia
+Címek: lekerekített, meleg talpas betű.\nSzöveg: egyszerű groteszk.\nKézírás csak kis helyeken, aláírásként.
+Gőz, kötött pulóver, párás ablak, reggeli fény
+Koncepció
+Reels-forgatókönyv
+Sztorisablonok
+Tervezés alatt
+Fő vizuál v2 (İrem)
+Plakátterv
+Az ügyfélnél
+Szlogen és szövegek
+Élesben
+Kampány bejelentése (teaser)
+Lehetne kicsit nagyobb a logó a fő vizuálon?
+Persze, 15%-kal nagyobbra veszem, és holnap küldök két változatot.
+Tartalomnaptár
+Teaser sztori
+Forgatási nap: kadıköyi üzlet
+1. poszt: Az első korty
+Reels: A barista mesél #1
+2. poszt: Téli menü
+Reels: A barista mesél #2
+Vásárlói út
+Meglátja a Reelst
+Megnyitja a profilt
+Van a közelben kávézó?
+Rendel az appban
+Kedvezmény az első rendelésre
+Üdv itt 👋
+Dupla kattintás üres helyre: új cetli.\nHúzd a kártyát az áthelyezéshez, kattints rá duplán a szerkesztéshez.\nB: fejkiürítés, O: fókuszútvonal indítása.
+A mai 3 dolog
+Válaszolj az e-mailekre\nFejezd be a prezentációt\nMenj el sétálni
+Fejezd be a prezentációt
+Az utolsó két dia és az összefoglaló.\nLegyen kész, ne tökéletes.
+Szünet
+Igyál vizet, nyújtózz, 5 perc képernyő nélkül.

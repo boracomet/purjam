@@ -1,0 +1,168 @@
+Izu a
+Ihe omume ụlọ mgbakọ na mwepụ
+Derivative: ajụjụ 12\nIntegral: ajụjụ 8\nJụọ onye nkụzi maka ihe ndị m mejọrọ
+Akụkọ nnwale kemịstrị
+See eserese data\nDee mmechi\nEdensibịa
+Okwu Bekee
+Unit 7, okwu 30\nUgboro 2 na Quizlet
+Ihe dị m n'obi
+Mee ka kaadị ọbá akwụkwọ m dị ọhụrụ\nKedu mgbe ụlọ mgbatị ahụ na-emeghe?\nOnyinye ncheta ọmụmụ maka Mama
+Ozi nye onwe m
+Ka ọ gwụ, ọ bụghị ka o zuo okè.\nỌ bụrụ na ị rapara, were nkeji 5 zuo ike, bidozie na nzọụkwụ kacha nta.
+Ule na ụbọchị nnyefe
+Nyefee akụkọ nnwale kemịstrị
+Ule mgbakọ na mwepụ nke etiti ọkara afọ
+Ngosi bayọlọjị
+Obere ule Bekee
+Ihe omume ụlọ akụkọ ihe mere eme
+Otu ọmụmụ ihe (ọbá akwụkwọ)
+Ọrụ ngo: Ngosi bayọlọjị
+Ọrụ maka ngosi
+Ihe a ga-eme
+Ihu akwụkwọ na ndịna
+Ndepụta isi mmalite
+A na-eme ya
+Eserese mitosis (Mert)
+Tebụl ntụnyere meiosis (Ayşe)
+Emechara
+Ahọrọla isiokwu: nkewa mkpụrụ ndụ
+Nkwado onye nkụzi
+M ga-emecha eserese ndị ahụ tupu Fraịde, ị ga-etinye ha na slaịdị?
+Ọ dị mma, ka anyị mụgharịa ya ọnụ n'ụtụtụ Satọdee.
+Ndetu klas: Nkewa mkpụrụ ndụ
+Nkewa mkpụrụ ndụ
+E nwere ụdị abụọ: mitosis maka uto na ndozi, meiosis maka mkpụrụ ndụ ọmụmụ.
+Agba mitosis dị iche iche
+Prophase: chromosome na-amalite ịpụta ìhè
+Metaphase: chromosome na-ahazi n'ahịrị n'etiti
+Anaphase: chromatid nwanne na-ekewa
+Telophase: nucleus ọhụrụ abụọ na-etolite
+Ndụmọdụ ule: metaphase = etiti (M = middle).
+Ihe a ga-amụgharị
+Tebụl ọdịiche dị n'etiti mitosis na meiosis
+Gịnị bụ crossing over, n'otu ahịrịokwu
+Zaa ajụjụ 2 nke afọ gara aga
+Usoro ọmụmụ ihe
+Lekwasị anya nkeji 25
+Ezumike nkeji 5
+Ọ gbaala ugboro 4?
+Ezumike ogologo: nkeji 20
+Sprint 14 · Usoro ịkwụ ụgwọ v2
+Bọọdụ sprint
+Backlog
+Oghere koodu kupọn
+PDF akwụkwọ ọnụahịa site n'email
+Nhọrọ ụdị ego
+PAY-212 Nyocha fọm kaadị (Can)
+PAY-215 Ntụgharị gaa na 3D Secure (Elif)
+A na-enyocha ya
+PAY-209 Akụkụ nchịkọta ụgbọ ahịa
+PAY-201 Mmelite SDK nke onye na-ahụ maka ịkwụ ụgwọ
+PAY-204 Ederede ozi njehie
+Ebumnuche sprint
+Ndị ahịa ji kaadị kwụọ ụgwọ na nzọụkwụ 3.\nNdị na-ahapụ n'etiti ga-esi na 18% daa na 12%.
+Ụgbọ ahịa na-atọgbọrọ chakoo mgbe e si na 3D Secure lọta. Ka anyị lelee oge session?
+Ee, ọ bụ ntọala SameSite nke cookie. M ga-ele ya anya echi ụtụtụ.
+Nkọwa ọrụ: Usoro ịkwụ ụgwọ v2
+Usoro ịkwụ ụgwọ v2
+Ihe anyị chọrọ: belata nzọụkwụ ịkwụ ụgwọ site na 5 ruo 3, meekwa ka ozi njehie dị mfe nghọta.
+Oke ọrụ
+Adreesị na nkọwa kaadị n'otu ibe
+Iji kaadị echekwara kwụọ ụgwọ n'otu ọpịpị
+Debe ụgbọ ahịa mgbe e si na 3D Secure lọta
+Ihe e ji anabata ọrụ
+A na-elele nọmba kaadị ka a na-ede ya
+Ọ bụrụ na njehie dị, oghere ahụ na-acha ọbara ọbara ma kwuo ihe a ga-eme
+Mgbe 3D Secure gasịrị, onye ahịa na-alaghachi n'otu ibe ahụ
+Na ekwentị, ahụigodo kwesịrị ekwesị na-emepe (nke ọnụọgụ)
+Endpoint
+Ụzọ eme ya
+Ọnọdụ
+Ọ dị njikere
+Nhazi sistemụ
+Weebụ (ihe nchọgharị)
+R2 (akwụkwọ ọnụahịa)
+Kwụ n'ahịrị: email
+Onye na-ahụ maka ịkwụ ụgwọ
+Retro
+Ihe gara nke ọma 🙂
+Pair programming mere ka fọm kaadị gwụ n'ụbọchị 2.\nCI na-ewe nkeji 6 ugbu a.
+Ihe siri ike 😮‍💨
+Atụmatụ imewe bịara n'azụ oge.\nOnye na-ahụ maka ịkwụ ụgwọ na-adị nwayọ na gburugburu nnwale.
+Anyị ga-anwale 🧪
+Nweta imewe na mmalite sprint.\nDemo nkeji 15 kwa Fraịde.
+Kalịnda mwepụta
+Stand-up kwa ụbọchị
+Demo nke sprint
+Mwepụta v2.4 (canary 10%)
+v2.4 maka mmadụ niile
+Nkọwa mkpirikpi: Kọfị Demlik · Mkpọsa oge oyi
+Kọfị Demlik · Mkpọsa oge oyi
+Onye ahịa: Kọfị Demlik (alaka 12). Ndị a na-agwa: ndị gbara afọ 22–35 na-arụ ọrụ n'obodo ukwu ma na-eme ọsọ ọsọ n'ụtụtụ.
+Ebumnobi
+Kpọsaa menu oge oyi (latte sinamọn, mocha chestnut)
+Bulie ọda ngwa site na 25% na Jenụwarị
+Ihe a ga-enyefe
+Isi foto na ụdị ya 3
+Instagram: post 6, akụkọ 10
+Posta ụlọ ahịa (50×70)
+Vidiyo Reels nke sekọnd 15
+Ozi onye ahịa: “Ka ọ na-ekpo ọkụ n'obi, dịkwa ka nke enyi; ka ọ ghara ịdị ka nke nnukwu ụlọ ọrụ.”
+Mmefu ego na ụbọchị
+Ihe
+Ego ole
+Ụbọchị
+Ise foto
+Imewe
+Mgbasa ozi
+Echiche · ịtụ vootu
+“Ọṅụṅụ mbụ”
+Foto si nso nke ọṅụṅụ mbụ n'ụtụtụ.\nOkwu mkpọsa: “Ọṅụṅụ mbụ nke oge oyi dị na Demlik.”
+“Maapụ alaka”
+Maapụ obodo n'oge oyi, alaka ọ bụla bụ ebe nkwụsị na-ekpo ọkụ.\nGosi alaka kacha nso n'ime ngwa.
+“Barista na-akọ”
+Barista nke alaka ọ bụla na-ekerịta otú o si eme ọṅụṅụ oge oyi nke ya.\nUsoro Reels.
+Onye ahịa
+Mkpebi
+Nke meriri: “Barista na-akọ”.\nFoto “Ọṅụṅụ mbụ” ga-aga na posta.
+Moodboard na agba
+#5B3A29\nKọfị
+#E8C9A0\nỤfụfụ
+#C2462E\nSinamọn
+#F6F1EA\nAkwụkwọ
+Ụdị mkpụrụedemede
+Isiokwu: serif gbara okirikiri, na-ekpo ọkụ.\nEderede: grotesque dị mfe.\nIhe odide aka naanị n'obere ebe, dị ka mbinye aka.
+Uzuoku, swịta a kpara akpa, windo nwere igirigi, ìhè ụtụtụ
+Echiche isi
+Ederede Reels
+Ụdị ndebiri akụkọ
+A na-emepụta ya
+Isi foto v2 (İrem)
+Nhazi posta
+Ọ dị n'aka onye ahịa
+Okwu mkpọsa na ederede
+Ebipụtala
+Ọkwa mkpọsa (teaser)
+Akara ụlọ ọrụ ọ ga-adịtụ ibu karịa n'isi foto?
+N'ezie, m ga-eme ka o buo ibu site na 15% ma zipụ nhọrọ abụọ echi.
+Kalịnda ọdịnaya
+Akụkọ teaser
+Ụbọchị ise foto: alaka Kadıköy
+Post 1: Ọṅụṅụ mbụ
+Reels: Barista na-akọ #1
+Post 2: Menu oge oyi
+Reels: Barista na-akọ #2
+Njem onye ahịa
+Ọ hụrụ Reel
+O mepere profaịlụ
+Alaka ọ dị nso?
+Ọ na-enye ọda na ngwa
+Mbelata ọnụahịa maka ọda mbụ
+Nnọọ 👋
+Pịa ebe tọgbọrọ chakoo ugboro abụọ: ndetu ọhụrụ.\nDọkpụrụ kaadị iji bugharịa ya, pịa ugboro abụọ iji dezie.\nB: wụpụta echiche, O: malite ụzọ nleba anya.
+Ihe 3 nke taa
+Zaghachi email\nMechaa ngosi ahụ\nGaa ije
+Mechaa ngosi ahụ
+Slaịdị abụọ ikpeazụ na nchịkọta.\nKa ọ gwụ, ọ bụghị ka o zuo okè.
+Ezumike
+Ṅụọ mmiri, gbatịa ahụ, nkeji 5 na-enweghị ihuenyo.

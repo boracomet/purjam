@@ -1,0 +1,168 @@
+Bu hepde
+Matematikadan öý işi
+Önüm: 12 mesele\nIntegral: 8 mesele\nÝalňyşlary mugallymdan sora
+Himiýadan laboratoriýa hasabaty
+Grafikleri çyz\nNetijäni ýaz\nEdebiýat sanawy
+Iňlis sözleri
+7-nji bölüm, 30 söz\nQuizletde 2 aýlaw
+Kellämdäkiler
+Kitaphana kartyny uzalt\nSport zaly sagat näçede açylýar?\nEjeme doglan gün sowgady
+Özüme bellik
+Kämil däl, gutaran bolsun.\nIlişip galsaň, 5 minut dynç al, soň iň kiçi ädimden başla.
+Synaglar we tabşyryş möhletleri
+Himiýa hasabatyny tabşyrmaly
+Matematikadan aralyk synag
+Biologiýadan prezentasiýa
+Iňlis dilinden test
+Taryhdan öý işi
+Okuw topary (kitaphana)
+Taslama: biologiýadan prezentasiýa
+Prezentasiýa işleri
+Edilmeli
+Sahap we mazmuny
+Çeşmeleriň sanawy
+Edilýär
+Mitoz suratlary (Mert)
+Meýozy deňeşdirme tablisasy (Ayşe)
+Gutardy
+Tema saýlandy: öýjügiň bölünişi
+Mugallymyň razyçylygy
+Suratlary anna gününe çenli gutararyn, slaýdlara sen goýarmyň?
+Bolýar, şenbe güni irden bile türgenleşeliň.
+Sapak ýazgylary: öýjügiň bölünişi
+Öýjügiň bölünişi
+Iki görnüşi bar: mitoz ösüş we dikeliş üçin, meýoz jyns öýjükleri üçin.
+Mitozyň döwürleri
+Profaza: hromosomalar görnüp başlaýar
+Metafaza: hromosomalar merkezde hatara düzülýär
+Anafaza: uýa hromatidler aýrylyşýar
+Telofaza: iki täze ýadro emele gelýär
+Synag üçin maslahat: metafaza = merkezde (M = merkez).
+Gaýtalamaly
+Mitoz bilen meýozyň tapawutlary tablisasy
+Krossingower näme, bir sözlem bilen
+Geçen ýylky 2 soragy çöz
+Okuw tertibi
+25 min üns
+5 min dynç
+4 aýlaw boldumy?
+Uzyn dynç: 20 min
+Sprint 14 · Töleg akymy v2
+Sprint tagtasy
+Backlog
+Promokod meýdançasy
+Hasap-faktura PDF-ini poçta bilen ibermek
+Walýuta saýlamak
+PAY-212 Kart formasyny barlamak (Can)
+PAY-215 3D Secure ugrukdyrmasy (Elif)
+Barlagda
+PAY-209 Sebet jemi komponenti
+PAY-201 Töleg prowaýderiniň SDK täzelenmesi
+PAY-204 Ýalňyşlyk habarlarynyň tekstleri
+Sprintiň maksady
+Kart bilen töleg 3 ädimde gutarýar.\nTölegi taşlap gidenler 18%-den 12%-e düşýär.
+3D Secure-den gaýdylanda sebet boşap galýar. Sessiýanyň dowamlylygyny barlalymy?
+Hawa, cookie-niň SameSite sazlamasy sebäpli. Ertir irden seredýärin.
+Spesifikasiýa: töleg akymy v2
+Töleg akymy v2
+Maksat: töleg ädimlerini 5-den 3-e düşürmek we ýalňyşlyk habarlaryny düşnükli etmek.
+Işiň çägi
+Salgy we kart maglumatlary bir sahypada
+Saklanan kart bilen bir basyşda tölemek
+3D Secure-den gaýdylanda sebet saklanýar
+Kabul ediş şertleri
+Kart belgisi ýazylýan wagty barlanýar
+Ýalňyşlyk bolsa, meýdança gyzarýar we näme etmelidigini aýdýar
+3D Secure-den soň şol bir sahypa açylýar
+Telefonda dogry klawiatura açylýar (sanly)
+Endpoint
+Usul
+Ýagdaýy
+Taýýar
+Arhitektura
+Web (brauzer)
+R2 (hasap-fakturalar)
+Nobat: e-poçta
+Töleg prowaýderi
+Retro
+Gowy geçdi 🙂
+Jübüt programmirläp, kart formasyny 2 günde gutardyk.\nCI indi 6 minut alýar.
+Kyn boldy 😮‍💨
+Dizaýn giç geldi.\nTöleg prowaýderi test gurşawynda haýal işleýär.
+Synap göreris 🧪
+Dizaýny sprintiň başynda almaly.\nHer anna 15 min demo.
+Relizler senenamasy
+Gündelik stendap
+Sprint demosy
+v2.4 relizi (canary 10%)
+v2.4 hemmelere açyk
+Brif: Demlik kofehanasy · Gyş kampaniýasy
+Demlik kofehanasy · Gyş kampaniýasy
+Müşderi: Demlik kofehanasy (12 şahamça). Auditoriýa: şäherde işleýän, irden howlugýan 22–35 ýaşly adamlar.
+Niýetimiz
+Gyş menýusyny tanatmak (darçynly latte, kaştanly mokka)
+Ýanwarda programmadaky sargytlary 25% artdyrmak
+Näme tabşyrýarys
+Esasy wizual we 3 görnüşi
+Instagram: 6 post, 10 storis
+Kofehananyň içine plakat (50×70)
+15 sek Reels wideosy
+Müşderiniň islegi: “Ýyly we mähirli; korporatiw görünmesin”.
+Býujet we möhletler
+Çykdajy
+Möçberi
+Senesi
+Surata düşüriş
+Dizaýn
+Media
+Pikirler · ses bermek
+“Ilkinji owurt”
+Irdenki ilkinji owurduň ýakyn plany.\nŞygar: “Gyşyň ilkinji owurdy Demlikde”.
+“Şahamçalar kartasy”
+Şäheriň gyş kartasy, her şahamça ýyly duralga.\nProgrammada iň ýakyn şahamçany görkezmek.
+“Barista gürrüň berýär”
+Her şahamçanyň baristasy öz gyş reseptini paýlaşýar.\nReels tapgyry.
+Müşderi
+Karar
+Ýeňiji: “Barista gürrüň berýär”.\n“Ilkinji owurt” kadrlary plakata çykýar.
+Mudbord we reňkler
+#5B3A29\nKofe
+#E8C9A0\nKöpük
+#C2462E\nDarçyn
+#F6F1EA\nKagyz
+Tipografika
+Sözbaşylar: tegelek antikwa, ýyly.\nTekst: ýönekeý grotesk.\nElýazma şrift diňe gol ýaly kiçi ýerlerde.
+Bug, örülen switer, buglanan äpişge, irdenki ýagtylyk
+Konsepsiýa
+Reels ssenariýasy
+Storis şablonlary
+Dizaýnda
+Esasy wizual v2 (İrem)
+Plakatyň maketi
+Müşderide
+Şygar we tekstler
+Çap edildi
+Kampaniýanyň anonsy (tizer)
+Esasy wizualdaky logotipi birneme ulaltsa bolarmy?
+Elbetde, 15% ulaldyp, ertir iki görnüş ibererin.
+Kontent senenamasy
+Tizer storis
+Surata düşüriş güni: Kadıköy şahamçasy
+1-nji post: Ilkinji owurt
+Reels: Barista gürrüň berýär №1
+2-nji post: Gyş menýusy
+Reels: Barista gürrüň berýär №2
+Müşderiniň ýoly
+Reelsi görýär
+Profile girýär
+Ýakynda şahamça barmy?
+Programmada sargyt edýär
+Ilkinji sargyda arzanladyş
+Hoş geldiň 👋
+Boş ýere iki gezek bas: täze bellik.\nKarty süýşürmek üçin süýrä, üýtgetmek üçin iki gezek bas.\nB: kelläni boşatmak, O: üns ýoluny başlatmak.
+Şu günki 3 iş
+Hatlara jogap ber\nPrezentasiýany gutar\nGezelenje çyk
+Prezentasiýany gutar
+Soňky iki slaýd we jemi.\nKämil däl, gutaran bolsun.
+Dynç
+Suw iç, gerin, 5 minut ekransyz.

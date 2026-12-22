@@ -1,0 +1,168 @@
+Tento týden
+Úkol z matematiky
+Derivace: 12 příkladů\nIntegrály: 8 příkladů\nZeptat se v hodině na chyby
+Protokol z chemie
+Nakreslit grafy\nNapsat závěr\nZdroje
+Anglická slovíčka
+Lekce 7, 30 slovíček\n2 kola na Quizletu
+Co mám v hlavě
+Prodloužit průkazku do knihovny\nV kolik otvírá posilovna?\nDárek mámě k narozeninám
+Vzkaz pro sebe
+Hlavně hotové, ne dokonalé.\nKdyž se zasekneš, dej si 5 minut pauzu a pak začni nejmenším krokem.
+Zkoušky a termíny
+Odevzdat protokol z chemie
+Pololetní test z matematiky
+Prezentace z biologie
+Test z angličtiny
+Úkol z dějepisu
+Studijní skupina (knihovna)
+Projekt: prezentace z biologie
+Úkoly k prezentaci
+Udělat
+Titulní snímek a obsah
+Seznam zdrojů
+Rozdělané
+Nákresy mitózy (Mert)
+Srovnávací tabulka meiózy (Ayşe)
+Hotovo
+Téma vybráno: buněčné dělení
+Téma schválené ve škole
+Nákresy dokončím do pátku, dáš je pak do prezentace?
+Jasně, v sobotu ráno si to spolu zkusíme nanečisto.
+Zápisky z hodiny: Buněčné dělení
+Buněčné dělení
+Jsou dva druhy: mitóza pro růst a opravu, meióza pro pohlavní buňky.
+Fáze mitózy
+Profáze: chromozomy začínají být vidět
+Metafáze: chromozomy se seřadí uprostřed
+Anafáze: sesterské chromatidy se rozcházejí
+Telofáze: vznikají dvě nová jádra
+Tip ke zkoušce: metafáze = uprostřed (M = mezi póly).
+K zopakování
+Tabulka rozdílů mezi mitózou a meiózou
+Co je crossing-over, jednou větou
+Vyřešit 2 loňské otázky
+Studijní rutina
+25 min soustředění
+5 min pauza
+Už 4 kola?
+Dlouhá pauza: 20 min
+Sprint 14 · Platební proces v2
+Nástěnka sprintu
+Backlog
+Pole pro slevový kód
+Faktura v PDF e-mailem
+Výběr měny
+PAY-212 Validace formuláře karty (Can)
+PAY-215 Přesměrování 3D Secure (Elif)
+V review
+PAY-209 Komponenta souhrnu košíku
+PAY-201 Aktualizace SDK platební brány
+PAY-204 Texty chybových hlášek
+Cíl sprintu
+Platba kartou ve 3 krocích.\nPodíl nedokončených plateb klesne z 18 % na 12 %.
+Po návratu z 3D Secure je košík prázdný. Zkontrolujeme platnost session?
+Ano, je to nastavením SameSite u cookie. Podívám se na to zítra ráno.
+Specifikace: Platební proces v2
+Platební proces v2
+Účel: zkrátit platbu z 5 kroků na 3 a mít srozumitelné chybové hlášky.
+Rozsah
+Adresa a údaje o kartě na jedné stránce
+Platba uloženou kartou na jedno kliknutí
+Zachování košíku po návratu z 3D Secure
+Akceptační kritéria
+Číslo karty se ověřuje už při psaní
+Při chybě pole zčervená a napoví, co dělat
+Po 3D Secure se zákazník vrátí na stejnou stránku
+Na mobilu se otevře správná klávesnice (číselná)
+Endpoint
+Metoda
+Stav
+Připraveno
+Architektura
+Web (prohlížeč)
+R2 (faktury)
+Fronta: e-mail
+Platební brána
+Retro
+Povedlo se 🙂
+Díky párovému programování byl formulář karty hotový za 2 dny.\nCI teď trvá 6 minut.
+Dalo zabrat 😮‍💨
+Design přišel pozdě.\nPlatební brána je v testovacím prostředí pomalá.
+Zkusíme 🧪
+Dostat design hned na začátku sprintu.\nV pátek 15 min demo.
+Kalendář vydání
+Denní stand-up
+Demo sprintu
+Vydání v2.4 (canary 10 %)
+v2.4 pro všechny
+Brief: Kavárna Demlik · Zimní kampaň
+Kavárna Demlik · Zimní kampaň
+Klient: Kavárna Demlik (12 poboček). Cílová skupina: lidé ve věku 22–35 let, kteří pracují ve městě a ráno spěchají.
+Cíl
+Představit zimní menu (skořicové latte, kaštanové mocha)
+Zvýšit v lednu objednávky v aplikaci o 25 %
+Výstupy
+Klíčový vizuál a 3 varianty
+Instagram: 6 příspěvků, 10 stories
+Plakát do poboček (50×70)
+15s video na Reels
+Poznámka klienta: „Hřejivě a přátelsky; ať to nepůsobí korporátně.“
+Rozpočet a termíny
+Položka
+Částka
+Datum
+Natáčení
+Design
+Média
+Nápady · hlasování
+„První doušek“
+Detailní záběry prvního ranního doušku.\nSlogan: „První doušek zimy je v Demliku.“
+„Mapa poboček“
+Zimní mapa města, každá pobočka je hřejivá zastávka.\nV aplikaci ukázat nejbližší pobočku.
+„Barista vypráví“
+Barista z každé pobočky prozradí svůj zimní recept.\nSérie Reels.
+Klient
+Rozhodnutí
+Vítěz: „Barista vypráví“.\nZáběry z „Prvního doušku“ půjdou na plakát.
+Moodboard a barvy
+#5B3A29\nKáva
+#E8C9A0\nPěna
+#C2462E\nSkořice
+#F6F1EA\nPapír
+Typografie
+Nadpisy: zaoblené patkové písmo, hřejivé.\nText: jednoduchý grotesk.\nRukopis jen v detailech, třeba jako podpis.
+Pára, pletený svetr, zamlžené okno, ranní světlo
+Koncept
+Scénář Reels
+Šablony stories
+V designu
+Klíčový vizuál v2 (İrem)
+Rozvržení plakátu
+U klienta
+Slogan a texty
+Zveřejněno
+Oznámení kampaně (teaser)
+Mohlo by být logo na klíčovém vizuálu o trochu větší?
+Jasně, zvětším ho o 15 % a zítra pošlu dvě varianty.
+Kalendář obsahu
+Teaser do stories
+Den natáčení: pobočka Kadıköy
+Příspěvek 1: První doušek
+Reels: Barista vypráví #1
+Příspěvek 2: Zimní menu
+Reels: Barista vypráví #2
+Cesta zákazníka
+Uvidí Reel
+Otevře profil
+Je poblíž pobočka?
+Objedná v aplikaci
+Sleva na první objednávku
+Vítej 👋
+Dvojklikni na prázdné místo: nový lístek.\nKartu přesuneš tažením, dvojklikem ji upravíš.\nB: vyprázdnění hlavy, O: spustit trasu soustředění.
+3 věci na dnešek
+Odpovědět na e-maily\nDokončit prezentaci\nJít na procházku
+Dokončit prezentaci
+Poslední dva snímky a shrnutí.\nHlavně hotové, ne dokonalé.
+Pauza
+Napij se vody, protáhni se, 5 minut bez obrazovky.

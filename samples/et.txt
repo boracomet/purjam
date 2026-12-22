@@ -1,0 +1,168 @@
+See nädal
+Matemaatika kodutöö
+Tuletised: 12 ülesannet\nIntegraalid: 8 ülesannet\nKüsi õpetajalt vigade kohta
+Keemia laboriaruanne
+Joonista graafikud\nKirjuta kokkuvõte\nViited
+Inglise keele sõnavara
+7. peatükk, 30 sõna\n2 ringi Quizletis
+Mis mul mõttes on
+Pikenda raamatukogukaarti\nMis kell jõusaal avatakse?\nEmale sünnipäevakingitus
+Märge endale
+Valmis, mitte täiuslik.\nKui jääd toppama, tee 5 minutit pausi ja alusta siis kõige väiksemast sammust.
+Eksamid ja tähtajad
+Esita keemia laboriaruanne
+Matemaatika vaheeksam
+Bioloogia esitlus
+Inglise keele tunnikontroll
+Ajaloo kodutöö
+Õpperühm (raamatukogu)
+Projekt: Bioloogia esitlus
+Esitluse ülesanded
+Teha
+Tiitelleht ja sisukord
+Allikate loend
+Töös
+Mitoosi joonised (Mert)
+Meioosi võrdlustabel (Ayşe)
+Valmis
+Teema valitud: raku jagunemine
+Õpetaja heakskiit
+Saan joonised reedeks valmis. Kas paned need slaididele?
+Muidugi, teeme laupäeva hommikul koos proovi.
+Tunnikonspekt: Raku jagunemine
+Raku jagunemine
+Liike on kaks: mitoos kasvuks ja parandamiseks, meioos sugurakkude jaoks.
+Mitoosi etapid
+Profaas: kromosoomid muutuvad nähtavaks
+Metafaas: kromosoomid rivistuvad keskele
+Anafaas: tütarkromatiidid eralduvad
+Telofaas: tekib kaks uut tuuma
+Eksaminipp: metafaas = keskel (M = mediaan).
+Kordamiseks
+Mitoosi ja meioosi erinevuste tabel
+Mis on ristsiire, ühe lausega
+Lahenda 2 eelmise aasta ülesannet
+Õppimisrutiin
+Keskendu 25 min
+5 min pausi
+Kas 4 ringi on täis?
+Pikk paus: 20 min
+Sprint 14 · Maksevoog v2
+Sprinditahvel
+Backlog
+Sooduskoodi väli
+Arve PDF e-postiga
+Valuuta valik
+PAY-212 Kaardivormi valideerimine (Can)
+PAY-215 3D Secure’i ümbersuunamine (Elif)
+Ülevaatamisel
+PAY-209 Ostukorvi kokkuvõtte komponent
+PAY-201 Makseteenuse SDK uuendus
+PAY-204 Veateadete tekstid
+Sprindi eesmärk
+Klient maksab kaardiga 3 sammuga.\nKatkestamine langeb 18%-lt 12%-le.
+Pärast 3D Secure’ist naasmist on ostukorv tühi. Kas vaatame seansi kestuse üle?
+Jah, asi on küpsise SameSite’i seades. Vaatan seda homme hommikul.
+Spetsifikatsioon: Maksevoog v2
+Maksevoog v2
+Siht: vähendada makse samme 5-lt 3-le ja teha veateated kergesti mõistetavaks.
+Ulatus
+Aadress ja kaardiandmed ühel lehel
+Ühe klõpsuga makse salvestatud kaardiga
+Ostukorv säilib pärast 3D Secure’ist naasmist
+Vastuvõtukriteeriumid
+Kaardi numbrit kontrollitakse sisestamise ajal
+Vea korral muutub väli punaseks ja ütleb, mida teha
+Pärast 3D Secure’i naaseb klient samale lehele
+Mobiilis avaneb õige klaviatuur (numbrid)
+Otspunkt
+Meetod
+Olek
+Kasutusvalmis
+Arhitektuur
+Veeb (brauser)
+R2 (arved)
+Järjekord: e-post
+Makseteenuse pakkuja
+Retro
+Läks hästi 🙂
+Paarisprogrammeerimisega sai kaardivorm 2 päevaga valmis.\nCI võtab nüüd 6 minutit.
+Oli raske 😮‍💨
+Disain jäi hiljaks.\nMakseteenus on testkeskkonnas aeglane.
+Proovime järele 🧪
+Disain kätte sprindi alguses.\nReedeti 15 min demo.
+Väljalasete kalender
+Igapäevane püstijalakoosolek
+Sprindi demo
+v2.4 väljalase (canary 10%)
+v2.4 kõigile
+Lähteülesanne: Demliku kohvikud · Talvekampaania
+Demliku kohvikud · Talvekampaania
+Klient: Demliku kohvikud (12 kohvikut). Sihtrühm: 22–35-aastased, kes töötavad linnas ja kellel on hommikuti kiire.
+Eesmärk
+Tutvustada talvemenüüd (kaneelilatte, kastanimokka)
+Suurendada jaanuaris äpi tellimusi 25%
+Üleantavad tööd
+Põhivisuaal ja 3 variatsiooni
+Instagram: 6 postitust, 10 lugu
+Plakat kohvikutesse (50×70)
+15 s Reelsi video
+Kliendi märkus: „Soe ja sõbralik; ei tohi mõjuda suurfirmalikult.”
+Eelarve ja kuupäevad
+Kirje
+Summa
+Kuupäev
+Võtted
+Disain
+Meedia
+Ideed · hääletus
+„Esimene lonks”
+Lähivõtted hommikusest esimesest lonksust.\nHüüdlause: „Talve esimene lonks on Demlikus.”
+„Kohvikute kaart”
+Linna talvekaart, kus iga kohvik on soe peatus.\nNäita äpis lähimat kohvikut.
+„Barista jutustab”
+Iga kohviku barista jagab oma talveretsepti.\nReelsi sari.
+Klient
+Otsus
+Võitja: „Barista jutustab”.\n„Esimese lonksu” pildid lähevad plakatile.
+Meeleolutahvel ja värvid
+#5B3A29\nKohv
+#E8C9A0\nPiimavaht
+#C2462E\nKaneel
+#F6F1EA\nPaber
+Tüpograafia
+Pealkirjad: ümar ja soe seriifkiri.\nTekst: lihtne grotesk.\nKäekiri ainult väikestes kohtades, näiteks allkirjana.
+Aur, kootud kampsun, udune aken, hommikuvalgus
+Kontseptsioon
+Reelsi stsenaarium
+Lugude mallid
+Kujundamisel
+Põhivisuaal v2 (İrem)
+Plakati küljendus
+Kliendi käes
+Hüüdlause ja tekstid
+Avaldatud
+Kampaania teadaanne (tiiser)
+Kas logo võiks põhivisuaalil natuke suurem olla?
+Muidugi, teen selle 15% suuremaks ja saadan homme kaks varianti.
+Sisukalender
+Tiiserlugu
+Võttepäev: Kadıköy kohvik
+1. postitus: Esimene lonks
+Reels: Barista jutustab #1
+2. postitus: Talvemenüü
+Reels: Barista jutustab #2
+Kliendi teekond
+Näeb Reelsi videot
+Avab profiili
+Kas lähedal on kohvik?
+Tellib äpis
+Esimese tellimuse soodustus
+Tere tulemast 👋
+Topeltklõps tühjal alal: uus märge.\nLohista kaarti, et seda liigutada; muutmiseks tee topeltklõps.\nB: mõtete tühjendamine, O: alusta fookusrada.
+Tänased 3 asja
+Vasta e-kirjadele\nLõpeta esitlus\nMine jalutama
+Lõpeta esitlus
+Viimased kaks slaidi ja kokkuvõte.\nValmis, mitte täiuslik.
+Paus
+Joo vett, siruta end, 5 minutit ilma ekraanita.

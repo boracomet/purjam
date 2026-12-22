@@ -1,0 +1,168 @@
+Wiiki eno
+Omulimu gw'okubala ogw'ewaka
+Derivative: ebibuuzo 12\nIntegral: ebibuuzo 8\nBuuza omusomesa ku nsobi
+Lipoota ya laabu eya kemisitule
+Kuba giraafu\nWandiika ekifundikira\nEnsibuko z'obubaka
+Ebigambo by'Olungereza
+Unit 7, ebigambo 30\nEmirundi 2 ku Quizlet
+Ebiri ku birowoozo byange
+Okuzza obuggya kkaadi yange ey'etterekero ly'ebitabo\nJjiimu eggulawo ssaawa mmeka?\nEkirabo kya Maama eky'amazaalibwa
+Obubaka bwange nze
+Kiggwe, tekyetaaga kuba kituukiridde.\nBw'olemererwa, wummulako eddakiika 5, olwo otandike n'eddaala erisinga obutono.
+Ebigezo n'ennaku ezisembayo
+Okuwaayo lipoota ya laabu eya kemisitule
+Ekigezo ky'okubala eky'omu makkati g'olusoma
+Okwanjula kwa bayologiya
+Akagezo k'Olungereza
+Omulimu gw'ebyafaayo ogw'ewaka
+Ekibiina ky'okusoma (etterekero ly'ebitabo)
+Pulojekiti: Okwanjula kwa bayologiya
+Emirimu gy'okwanjula
+Eby'okukola
+Olupapula olusooka n'ebirimu
+Olukalala lw'ensibuko
+Bikolebwako
+Ebifaananyi bya mitosis (Mert)
+Olubaawo olugeraageranya meiosis (Ayşe)
+Kiwedde
+Omutwe gulondeddwa: okwawukana kw'obutoffaali
+Olukusa lw'omusomesa
+Nja kumaliriza ebifaananyi ku Lwokutaano, onoobiteeka ku slayidi?
+Kale, twegezeemu ffembi ku Lwomukaaga ku makya.
+Ebiwandiiko by'omu kibiina: Okwawukana kw'obutoffaali
+Okwawukana kw'obutoffaali
+Waliwo ebika bibiri: mitosis ey'okukula n'okuddaabiriza, meiosis ey'obutoffaali bw'okuzaala.
+Emitendera gya mitosis
+Prophase: chromosome zitandika okulabika
+Metaphase: chromosome zisimba olunyiriri mu makkati
+Anaphase: chromatid ez'oluganda zaawukana
+Telophase: nucleus bbiri empya zeetondebwa
+Amagezi g'ekigezo: metaphase = mu makkati (M = makkati).
+Eby'okuddamu okusoma
+Olubaawo lw'enjawulo wakati wa mitosis ne meiosis
+Crossing over kye ki, mu sentensi emu
+Ddamu ebibuuzo 2 eby'omwaka oguwedde
+Enkola y'okusoma
+Ssaako omwoyo eddakiika 25
+Okuwummula eddakiika 5
+Emirundi 4 giwedde?
+Okuwummula okuwanvu: eddakiika 20
+Sprint 14 · Enkola y'okusasula v2
+Olubaawo lwa sprint
+Backlog
+Ekifo kya koodi ya kkuponi
+PDF ya invoyisi ku email
+Okulonda ekika kya ssente
+PAY-212 Okukakasa foomu ya kkaadi (Can)
+PAY-215 Okusindika ku 3D Secure (Elif)
+Kyekenneenyezebwa
+PAY-209 Ekitundu ky'okufunza akagaali
+PAY-201 Okutereeza SDK y'omuwi w'okusasula
+PAY-204 Ebigambo by'obubaka bw'ensobi
+Ekigendererwa kya sprint
+Bakasitoma basasule ne kkaadi mu mitendera 3.\nAbalekera mu makkati bakendeere okuva ku 18% okutuuka ku 12%.
+Akagaali kasigala nga kalere ng'okomyewo okuva ku 3D Secure. Tukebere obuwanvu bwa session?
+Yee, nteekateeka ya SameSite eya cookie. Nja kugitunulako enkya ku makya.
+Ebikwata ku mulimu: Enkola y'okusasula v2
+Enkola y'okusasula v2
+Ekigendererwa: okukendeeza emitendera gy'okusasula okuva ku 5 okutuuka ku 3 n'okwanguya okutegeera obubaka bw'ensobi.
+Omulimu we gukoma
+Endagiriro n'ebikwata ku kkaadi ku lupapula lumu
+Okusasula n'okunyiga omulundi gumu ne kkaadi eterekeddwa
+Kuuma akagaali ng'ovudde ku 3D Secure
+Ebisaanyizo by'okukkiriza
+Ennamba ya kkaadi ekeberebwa ng'ewandiikibwa
+Bwe wabaawo ensobi, ekifo kimyuka ne kigamba eky'okukola
+Oluvannyuma lwa 3D Secure kasitoma addayo ku lupapula lwe lumu
+Ku ssimu kibboodi entuufu yeggulawo (ey'ennamba)
+Endpoint
+Enkola
+Embeera
+Kyetegese
+Enzimba y'enkola
+Web (bulawuza)
+R2 (invoyisi)
+Olunyiriri: email
+Omuwi w'okusasula
+Retro
+Ebyagenze obulungi 🙂
+Pair programming yatumalirizisa foomu ya kkaadi mu nnaku 2.\nCI kati etwala eddakiika 6.
+Ebyabadde ebizibu 😮‍💨
+Dizayini yatuuse kikeerezi.\nOmuwi w'okusasula agenda mpola mu kifo ky'okugezesa.
+Tunaagezaako 🧪
+Tufune dizayini ku ntandikwa ya sprint.\nDemo ya ddakiika 15 ku Lwokutaano.
+Kalenda y'okufulumya
+Stand-up eya buli lunaku
+Demo ya sprint
+Okufulumya v2.4 (canary 10%)
+v2.4 eri buli muntu
+Okunnyonnyola okufunze: Demlik Kaawa · Kampeyini y'omu butiti
+Demlik Kaawa · Kampeyini y'omu butiti
+Kasitoma: Demlik Kaawa (amatabi 12). Be tugenderera: abantu ab'emyaka 22–35 abakolera mu kibuga era ababeera mu bwangu ku makya.
+Ebigendererwa
+Okulangirira menyu y'omu butiti (latte eya mdalasini, mocha ya chestnut)
+Okwongera ku oda z'omu app ebitundu 25% mu Gatonnya
+Ebinaaweebwayo
+Ekifaananyi ekikulu n'enkyukakyuka zaakyo 3
+Instagram: posito 6, emboozi 10
+Ekipande ky'omu dduuka (50×70)
+Vidiyo ya Reels eya sikonda 15
+Obubaka bwa kasitoma: “Kibugume era kya mukwano; tekirina kufaanana nga kya kkampuni nnene.”
+Embalirira n'ennaku
+Ekintu
+Omuwendo
+Olunaku
+Okukwata ebifaananyi
+Dizayini
+Okulanga
+Ebirowoozo · okulonda
+“Omumiro ogusooka”
+Ebifaananyi eby'okumpi eby'omumiro ogusooka ku makya.\nEkigambo ekisikiriza: “Omumiro ogusooka ogw'omu butiti guli Demlik.”
+“Maapu y'amatabi”
+Maapu y'ekibuga ey'omu butiti, buli ttabi kifo kya bbugumu eky'okuyimiriramu.\nLaga ettabi erisinga okuba okumpi mu app.
+“Barista anyumya”
+Barista wa buli ttabi agabana enkola ye ey'ekyokunywa eky'omu butiti.\nOmuddirirwa gwa Reels.
+Kasitoma
+Okusalawo
+Ekiwangudde: “Barista anyumya”.\nEbifaananyi bya “Omumiro ogusooka” bijja ku kipande.
+Moodboard ne langi
+#5B3A29\nKaawa
+#E8C9A0\nEjjovu
+#C2462E\nMdalasini
+#F6F1EA\nOlupapula
+Enkula y'ennukuta
+Emitwe: serif eyeetooloovu, ey'ebbugumu.\nEbigambo: grotesque ennyangu.\nEmpandiika y'omukono mu bifo bitono byokka, ng'omukono oguteekebwa ku kiwandiiko.
+Omukka, sweta enduke, eddirisa eririko olufu, ekitangaala ky'oku makya
+Endowooza
+Sikulipiti ya Reels
+Tempuleeti z'emboozi
+Kikolebwako dizayini
+Ekifaananyi ekikulu v2 (İrem)
+Enteekateeka y'ekipande
+Kiri ewa kasitoma
+Ekigambo ekisikiriza n'ebiwandiiko
+Kifulumiziddwa
+Ekirango kya kampeyini (teaser)
+Akabonero kasobola okuba akanene katono ku kifaananyi ekikulu?
+Kale nnyo, nja kukagaziya ebitundu 15% nsindike ebyokulondako bibiri enkya.
+Kalenda y'ebifulumizibwa
+Emboozi ya teaser
+Olunaku lw'okukwata ebifaananyi: ettabi lya Kadıköy
+Posito 1: Omumiro ogusooka
+Reels: Barista anyumya #1
+Posito 2: Menyu y'omu butiti
+Reels: Barista anyumya #2
+Olugendo lwa kasitoma
+Alaba Reel
+Aggulawo profayiro
+Waliwo ettabi okumpi?
+Aweereza oda mu app
+Okukendeeza ku muwendo gwa oda esooka
+Tukwanirizza 👋
+Nyiga emirundi ebiri awatali kintu: ekiwandiiko ekipya.\nWalula kkaadi okugisengula, nyiga emirundi ebiri okugikyusa.\nB: okuggyamu ebiri mu mutwe, O: tandika ekkubo ly'okussaako omwoyo.
+Ebintu 3 ebya leero
+Ddamu email\nMaliriza okwanjula\nGenda otambuleko
+Maliriza okwanjula
+Slayidi bbiri ezisembayo n'okufunza.\nKiggwe, tekyetaaga kuba kituukiridde.
+Okuwummula
+Nywa amazzi, weegolole, eddakiika 5 nga tewali ssikulini.

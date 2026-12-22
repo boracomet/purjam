@@ -1,0 +1,168 @@
+Esta semana
+Lição de matemática
+Derivadas: 12 questões\nIntegrais: 8 questões\nTirar dúvidas dos erros na aula
+Relatório do laboratório de química
+Desenhar os gráficos\nEscrever a conclusão\nReferências
+Vocabulário de inglês
+Unidade 7, 30 palavras\n2 rodadas no Quizlet
+O que está na minha cabeça
+Renovar a carteirinha da biblioteca\nQue horas abre a academia?\nPresente de aniversário para a mamãe
+Nota para mim
+Feito é melhor que perfeito.\nSe travar, pare 5 minutos e recomece pelo menor passo.
+Provas e entregas
+Entregar o relatório de química
+Prova parcial de matemática
+Apresentação de biologia
+Teste de inglês
+Lição de história
+Grupo de estudo (biblioteca)
+Projeto: apresentação de biologia
+Tarefas da apresentação
+A fazer
+Capa e sumário
+Lista de fontes
+Em andamento
+Desenhos da mitose (Mert)
+Tabela comparativa da meiose (Ayşe)
+Concluído
+Tema escolhido: divisão celular
+Aprovação na aula
+Termino os desenhos até sexta, você coloca nos slides?
+Claro, vamos ensaiar juntos no sábado de manhã.
+Anotações de aula: divisão celular
+Divisão celular
+Existem dois tipos: mitose, para crescimento e reparo, e meiose, para as células reprodutivas.
+As fases da mitose
+Prófase: os cromossomos ficam visíveis
+Metáfase: os cromossomos se alinham no meio
+Anáfase: as cromátides-irmãs se separam
+Telófase: formam-se dois novos núcleos
+Dica para a prova: metáfase = no meio (M = meio).
+Para revisar
+Tabela de diferenças entre mitose e meiose
+O que é crossing-over, em uma frase
+Resolver 2 questões do ano passado
+Rotina de estudo
+25 min de foco
+5 min de pausa
+Já foram 4 rodadas?
+Pausa longa: 20 min
+Sprint 14 · Fluxo de pagamento v2
+Quadro da sprint
+Backlog
+Campo de cupom
+PDF da fatura por e-mail
+Escolha da moeda
+PAY-212 Validação do formulário do cartão (Can)
+PAY-215 Redirecionamento 3D Secure (Elif)
+Em revisão
+PAY-209 Componente de resumo do carrinho
+PAY-201 Atualização do SDK de pagamento
+PAY-204 Textos das mensagens de erro
+Meta da sprint
+Pagar com cartão em 3 passos.\nReduzir o abandono de 18% para 12%.
+O carrinho fica vazio na volta do 3D Secure. Vamos conferir a duração da sessão?
+Sim, é a configuração SameSite do cookie. Vejo isso amanhã de manhã.
+Especificação: fluxo de pagamento v2
+Fluxo de pagamento v2
+Objetivo: reduzir os passos do pagamento de 5 para 3 e deixar as mensagens de erro claras.
+Escopo
+Endereço e cartão em uma só página
+Pagamento em um clique com cartão salvo
+Manter o carrinho na volta do 3D Secure
+Critérios de aceitação
+O número do cartão é validado durante a digitação
+Em caso de erro, o campo fica vermelho e diz o que fazer
+Depois do 3D Secure, volta-se à mesma página
+No celular, abre o teclado certo (numérico)
+Endpoint
+Método
+Status
+Pronto
+Arquitetura
+Web (navegador)
+R2 (faturas)
+Fila: e-mail
+Provedor de pagamento
+Retro
+Foi bem 🙂
+Com pair programming, o formulário do cartão ficou pronto em 2 dias.\nA CI agora leva 6 minutos.
+Foi difícil 😮‍💨
+O design chegou tarde.\nO provedor de pagamento é lento no ambiente de teste.
+Vamos testar 🧪
+Entregar o design no início da sprint.\nDemo de 15 min às sextas.
+Calendário de versões
+Reunião diária
+Demo da sprint
+Versão v2.4 (canary 10%)
+v2.4 para todos
+Briefing: Café Demlik · Campanha de inverno
+Café Demlik · Campanha de inverno
+Cliente: Café Demlik (12 lojas). Público: pessoas de 22 a 35 anos que trabalham na cidade e têm pressa de manhã.
+Objetivo
+Divulgar o cardápio de inverno (latte de canela, mocha de castanha)
+Aumentar em 25% os pedidos pelo app em janeiro
+Entregas
+Imagem principal e 3 variações
+Instagram: 6 posts, 10 stories
+Cartaz para as lojas (50×70)
+Vídeo de Reels de 15 s
+Observação do cliente: “Acolhedor e sincero; não pode parecer corporativo.”
+Orçamento e datas
+Item
+Valor
+Data
+Filmagem
+Design
+Mídia
+Ideias · votação
+“Primeiro gole”
+Closes do primeiro gole da manhã.\nSlogan: “O primeiro gole do inverno é no Demlik.”
+“Mapa das lojas”
+Um mapa de inverno da cidade, cada loja é uma parada quentinha.\nMostrar no app a loja mais próxima.
+“Histórias de barista”
+Em cada loja, alguém do balcão conta a própria receita de inverno.\nSérie de Reels.
+Cliente
+Decisão
+Vencedora: “Histórias de barista”.\nAs imagens de “Primeiro gole” vão para o cartaz.
+Moodboard e cores
+#5B3A29\nCafé
+#E8C9A0\nEspuma
+#C2462E\nCanela
+#F6F1EA\nPapel
+Tipografia
+Títulos: serifa arredondada e acolhedora.\nTexto: grotesca simples.\nLetra manuscrita só em detalhes, como uma assinatura.
+Vapor, suéter de tricô, vidro embaçado, luz da manhã
+Conceito
+Roteiro do Reels
+Modelos de stories
+No design
+Imagem principal v2 (İrem)
+Layout do cartaz
+Com o cliente
+Slogan e textos
+No ar
+Anúncio da campanha (teaser)
+O logo pode ficar um pouco maior na imagem principal?
+Claro, aumento 15% e envio duas opções amanhã.
+Calendário de conteúdo
+Story teaser
+Dia de filmagem: loja de Kadıköy
+Post 1: Primeiro gole
+Reels: Histórias de barista #1
+Post 2: Cardápio de inverno
+Reels: Histórias de barista #2
+Jornada do cliente
+Vê o Reels
+Entra no perfil
+Tem uma loja por perto?
+Pede pelo app
+Desconto no primeiro pedido
+Boas-vindas 👋
+Clique duplo em um espaço vazio: nova nota.\nArraste um cartão para mover, clique duplo para editar.\nB: esvaziar a mente, O: iniciar a rota de foco.
+As 3 tarefas de hoje
+Responder e-mails\nTerminar a apresentação\nSair para caminhar
+Terminar a apresentação
+Os dois últimos slides e o resumo.\nFeito é melhor que perfeito.
+Pausa
+Beba água, alongue-se, 5 minutos sem tela.

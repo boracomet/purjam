@@ -1,0 +1,168 @@
+This week
+Maths homework
+Derivatives: 12 questions\nIntegrals: 8 questions\nAsk the teacher about mistakes
+Chemistry lab report
+Draw the graphs\nWrite the conclusion\nReferences
+English vocabulary
+Unit 7, 30 words\n2 rounds on Quizlet
+On my mind
+Renew my library card\nWhen does the gym open?\nBirthday present for Mum
+Note to self
+Done, not perfect.\nIf you get stuck, take 5 minutes, then start with the smallest step.
+Exams and deadlines
+Hand in chemistry lab report
+Maths midterm
+Biology presentation
+English quiz
+History homework
+Study group (library)
+Project: Biology presentation
+Presentation tasks
+To do
+Cover and contents
+List of sources
+Doing
+Mitosis drawings (Mert)
+Meiosis comparison table (Ayşe)
+Done
+Topic chosen: cell division
+Teacher's approval
+I'll finish the drawings by Friday, will you put them on the slides?
+Sure, let's rehearse together on Saturday morning.
+Class notes: Cell division
+Cell division
+There are two kinds: mitosis for growth and repair, meiosis for reproductive cells.
+The stages of mitosis
+Prophase: chromosomes become visible
+Metaphase: chromosomes line up in the middle
+Anaphase: sister chromatids separate
+Telophase: two new nuclei form
+Exam tip: metaphase = middle (M = middle).
+To revise
+Table of differences between mitosis and meiosis
+What is crossing over, in one sentence
+Solve 2 of last year's questions
+Study routine
+Focus for 25 min
+5 min break
+4 rounds yet?
+Long break: 20 min
+Sprint 14 · Payment flow v2
+Sprint board
+Backlog
+Coupon code field
+Invoice PDF by email
+Choice of currency
+PAY-212 Card form validation (Can)
+PAY-215 3D Secure redirect (Elif)
+In review
+PAY-209 Cart summary component
+PAY-201 Payment provider SDK update
+PAY-204 Error message texts
+Sprint goal
+Customers pay by card in 3 steps.\nDrop-off goes from 18% down to 12%.
+The cart is empty after coming back from 3D Secure. Shall we check the session lifetime?
+Yes, it's the cookie's SameSite setting. I'll look at it tomorrow morning.
+Spec: Payment flow v2
+Payment flow v2
+Aim: cut the payment steps from 5 to 3 and make error messages easy to understand.
+Scope
+Address and card details on one page
+One-click payment with a saved card
+Keep the cart after returning from 3D Secure
+Acceptance criteria
+The card number is checked while typing
+On an error the field turns red and says what to do
+After 3D Secure the customer returns to the same page
+On mobile the right keyboard opens (numeric)
+Endpoint
+Method
+Status
+Ready
+Architecture
+Web (browser)
+R2 (invoices)
+Queue: email
+Payment provider
+Retro
+Went well 🙂
+Pair programming got the card form done in 2 days.\nCI now takes 6 minutes.
+Was hard 😮‍💨
+The design came late.\nThe payment provider is slow in the test environment.
+We'll try 🧪
+Get the design at the start of the sprint.\n15 min demo on Fridays.
+Release calendar
+Daily stand-up
+Sprint demo
+v2.4 release (canary 10%)
+v2.4 for everyone
+Brief: Demlik Coffee · Winter campaign
+Demlik Coffee · Winter campaign
+Client: Demlik Coffee (12 branches). Audience: people aged 22–35 who work in the city and are in a hurry in the morning.
+Aim
+Announce the winter menu (cinnamon latte, chestnut mocha)
+Raise app orders by 25% in January
+Deliverables
+Key visual and 3 variations
+Instagram: 6 posts, 10 stories
+In-store poster (50×70)
+15 sec Reels video
+Client's note: "Warm and friendly; it shouldn't look corporate."
+Budget and dates
+Item
+Amount
+Date
+Shoot
+Design
+Media
+Ideas · voting
+“First sip”
+Close-ups of the first sip in the morning.\nSlogan: "Winter's first sip is at Demlik."
+“Branch map”
+A winter map of the city, every branch a warm stop.\nShow the nearest branch in the app.
+“The barista tells”
+The barista of each branch shares their own winter recipe.\nA Reels series.
+Client
+Decision
+Winner: “The barista tells”.\nThe “First sip” visuals go on the poster.
+Moodboard and colours
+#5B3A29\nCoffee
+#E8C9A0\nFoam
+#C2462E\nCinnamon
+#F6F1EA\nPaper
+Typography
+Headings: rounded serif, warm.\nText: plain grotesque.\nHandwriting only in small places, like a signature.
+Steam, knitted jumper, misty window, morning light
+Concept
+Reels script
+Story templates
+In design
+Key visual v2 (İrem)
+Poster layout
+With the client
+Slogan and copy
+Live
+Campaign announcement (teaser)
+Could the logo be a bit bigger on the key visual?
+Of course, I'll make it 15% bigger and send two options tomorrow.
+Content calendar
+Teaser story
+Shoot day: Kadıköy branch
+Post 1: First sip
+Reels: The barista tells #1
+Post 2: Winter menu
+Reels: The barista tells #2
+Customer journey
+Sees the Reel
+Opens the profile
+Is there a branch nearby?
+Orders in the app
+First order discount
+Welcome 👋
+Double-click an empty spot: new note.\nDrag a card to move it, double-click to edit.\nB: brain dump, O: start the focus route.
+Today's 3 things
+Answer emails\nFinish the presentation\nGo for a walk
+Finish the presentation
+Last two slides and the summary.\nDone, not perfect.
+Break
+Drink water, stretch, 5 minutes without a screen.

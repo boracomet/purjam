@@ -1,0 +1,168 @@
+Minggu ini
+Kerja rumah matematik
+Pembezaan: 12 soalan\nPengamiran: 8 soalan\nTanya cikgu tentang yang salah
+Laporan makmal kimia
+Lukis graf\nTulis kesimpulan\nRujukan
+Kosa kata bahasa Inggeris
+Unit 7, 30 perkataan\n2 pusingan di Quizlet
+Dalam fikiran saya
+Perbaharui kad perpustakaan\nGim buka pukul berapa?\nHadiah hari jadi untuk Mak
+Nota untuk diri sendiri
+Siap pun cukup, tak perlu sempurna.\nKalau tersekat, rehat 5 minit, kemudian mula dengan langkah paling kecil.
+Peperiksaan dan tarikh akhir
+Hantar laporan makmal kimia
+Peperiksaan pertengahan semester matematik
+Pembentangan biologi
+Kuiz bahasa Inggeris
+Kerja rumah sejarah
+Kumpulan belajar (perpustakaan)
+Projek: Pembentangan biologi
+Tugasan pembentangan
+Perlu dibuat
+Kulit depan dan isi kandungan
+Senarai sumber
+Sedang dibuat
+Lukisan mitosis (Mert)
+Jadual perbandingan meiosis (Ayşe)
+Selesai
+Topik dah dipilih: pembahagian sel
+Kelulusan cikgu
+Saya siapkan lukisan sebelum Jumaat, boleh awak masukkan ke dalam slaid?
+Boleh, jom berlatih sama-sama pagi Sabtu.
+Nota kelas: Pembahagian sel
+Pembahagian sel
+Ada dua jenis: mitosis untuk pertumbuhan dan pembaikan, meiosis untuk sel pembiakan.
+Peringkat mitosis
+Profasa: kromosom mula kelihatan
+Metafasa: kromosom berbaris di tengah
+Anafasa: kromatid kembar berpisah
+Telofasa: dua nukleus baharu terbentuk
+Petua peperiksaan: metafasa = di tengah (M = middle).
+Untuk diulang kaji
+Jadual perbezaan mitosis dan meiosis
+Apa itu pindah silang, dalam satu ayat
+Jawab 2 soalan tahun lepas
+Rutin belajar
+Fokus 25 minit
+Rehat 5 minit
+Dah 4 pusingan?
+Rehat panjang: 20 minit
+Sprint 14 · Aliran pembayaran v2
+Papan sprint
+Backlog
+Ruang kod kupon
+PDF invois melalui e-mel
+Pilihan mata wang
+PAY-212 Pengesahan borang kad (Can)
+PAY-215 Ubah hala 3D Secure (Elif)
+Dalam semakan
+PAY-209 Komponen ringkasan troli
+PAY-201 Kemas kini SDK penyedia pembayaran
+PAY-204 Teks mesej ralat
+Sasaran sprint
+Pelanggan bayar dengan kad dalam 3 langkah.\nKadar tinggal troli turun dari 18% ke 12%.
+Troli jadi kosong selepas kembali dari 3D Secure. Nak semak tempoh sesi?
+Ya, sebab tetapan SameSite pada cookie. Saya tengok pagi esok.
+Spesifikasi: Aliran pembayaran v2
+Aliran pembayaran v2
+Tujuan: kurangkan langkah pembayaran dari 5 ke 3 dan jadikan mesej ralat mudah difahami.
+Skop
+Alamat dan butiran kad pada satu halaman
+Bayar satu klik dengan kad yang disimpan
+Troli kekal selepas kembali dari 3D Secure
+Kriteria penerimaan
+Nombor kad disemak semasa ditaip
+Kalau ada ralat, ruang itu jadi merah dan beritahu apa yang perlu dibuat
+Selepas 3D Secure, pelanggan kembali ke halaman yang sama
+Pada telefon, papan kekunci yang betul dibuka (angka)
+Titik akhir
+Kaedah
+Status
+Sedia
+Seni bina
+Web (pelayar)
+R2 (invois)
+Baris gilir: e-mel
+Penyedia pembayaran
+Retro
+Berjalan lancar 🙂
+Dengan pair programming, borang kad siap dalam 2 hari.\nCI kini ambil 6 minit sahaja.
+Agak mencabar 😮‍💨
+Reka bentuk lambat sampai.\nPenyedia pembayaran perlahan dalam persekitaran ujian.
+Kita akan cuba 🧪
+Dapatkan reka bentuk pada awal sprint.\nDemo 15 minit setiap Jumaat.
+Kalendar keluaran
+Stand-up harian
+Demo sprint
+Keluaran v2.4 (canary 10%)
+v2.4 untuk semua
+Taklimat: Kopi Demlik · Kempen musim sejuk
+Kopi Demlik · Kempen musim sejuk
+Klien: Kopi Demlik (12 cawangan). Sasaran: orang berumur 22–35 tahun yang bekerja di bandar dan selalu terkejar-kejar pada waktu pagi.
+Tujuan
+Hebahkan menu musim sejuk (latte kayu manis, mocha berangan)
+Naikkan pesanan aplikasi sebanyak 25% pada bulan Januari
+Bahan yang diserahkan
+Visual utama dan 3 variasi
+Instagram: 6 hantaran, 10 story
+Poster dalam kedai (50×70)
+Video Reels 15 saat
+Catatan klien: “Mesra dan ikhlas; jangan nampak terlalu korporat.”
+Bajet dan tarikh
+Perkara
+Jumlah
+Tarikh
+Penggambaran
+Reka bentuk
+Media
+Idea · undian
+“Hirupan pertama”
+Gambar dekat hirupan pertama pada waktu pagi.\nSlogan: “Hirupan pertama musim sejuk di Demlik.”
+“Peta cawangan”
+Peta bandar pada musim sejuk, setiap cawangan jadi persinggahan yang hangat.\nTunjukkan cawangan terdekat dalam aplikasi.
+“Barista bercerita”
+Barista di setiap cawangan berkongsi resipi musim sejuk sendiri.\nSiri Reels.
+Klien
+Keputusan
+Pemenang: “Barista bercerita”.\nVisual “Hirupan pertama” digunakan pada poster.
+Moodboard dan warna
+#5B3A29\nKopi
+#E8C9A0\nBuih
+#C2462E\nKayu manis
+#F6F1EA\nKertas
+Tipografi
+Tajuk: serif bulat, hangat.\nTeks: grotesque ringkas.\nTulisan tangan hanya di tempat kecil, macam tandatangan.
+Wap, baju sejuk kait, tingkap berkabus, cahaya pagi
+Konsep
+Skrip Reels
+Templat story
+Sedang direka
+Visual utama v2 (İrem)
+Susun atur poster
+Menunggu klien
+Slogan dan teks
+Sudah disiarkan
+Pengumuman kempen (teaser)
+Boleh besarkan sikit logo pada visual utama?
+Boleh, saya besarkan 15% dan hantar dua pilihan esok.
+Kalendar kandungan
+Story teaser
+Hari penggambaran: cawangan Kadıköy
+Hantaran 1: Hirupan pertama
+Reels: Barista bercerita #1
+Hantaran 2: Menu musim sejuk
+Reels: Barista bercerita #2
+Perjalanan pelanggan
+Nampak Reels
+Buka profil
+Ada cawangan berdekatan?
+Pesan dalam aplikasi
+Diskaun pesanan pertama
+Selamat datang 👋
+Klik dua kali di ruang kosong: nota baharu.\nSeret kad untuk alihkan, klik dua kali untuk edit.\nB: curah minda, O: mulakan laluan fokus.
+3 perkara hari ini
+Balas e-mel\nSiapkan pembentangan\nPergi berjalan kaki
+Siapkan pembentangan
+Dua slaid terakhir dan ringkasan.\nSiap pun cukup, tak perlu sempurna.
+Rehat
+Minum air, regangkan badan, 5 minit tanpa skrin.

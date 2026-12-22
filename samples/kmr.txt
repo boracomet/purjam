@@ -1,0 +1,168 @@
+Ev hefte
+Erka malê ya matematîkê
+Derîvatîv: 12 pirs\nÎntegral: 8 pirs\nŞaşiyan ji mamoste bipirse
+Rapora laboratuwara kîmyayê
+Grafîkan xêz bike\nEncamê binivîse\nÇavkanî
+Peyvên îngilîzî
+Yekîne 7, 30 peyv\n2 ger li Quizletê
+Yên di hişê min de
+Karta pirtûkxaneyê nû bike\nSalona werzîşê kengî vedibe?\nJi bo dayê diyariya rojbûnê
+Not ji bo xwe
+Qediyayî be, ne bêkêmasî.\nHeke tu asê bimînî, 5 deqeyan navberê bide, paşê bi gava herî biçûk dest pê bike.
+Ezmûn û demên dawî
+Radestkirina rapora kîmyayê
+Ezmûna navîn a matematîkê
+Pêşkêşiya biyolojiyê
+Kurteezmûna îngilîzî
+Erka malê ya dîrokê
+Koma xebatê (pirtûkxane)
+Proje: Pêşkêşiya biyolojiyê
+Peywirên pêşkêşiyê
+Bê kirin
+Berg û naverok
+Lîsteya çavkaniyan
+Tê kirin
+Xêzên mîtozê (Mert)
+Tabloya berawirdkirina mayozê (Ayşe)
+Qediya
+Mijar hat hilbijartin: dabeşbûna xaneyê
+Erêkirina mamoste
+Ez ê xêzan heta înê biqedînim, tu wan têxî slaytan?
+Belê, em sibeha şemiyê bi hev re prova bikin.
+Notên dersê: Dabeşbûna xaneyê
+Dabeşbûna xaneyê
+Du cure hene: mîtoz ji bo mezinbûn û sererastkirinê, mayoz ji bo xaneyên zayendî.
+Qonaxên mîtozê
+Profaz: kromozom xuya dibin
+Metafaz: kromozom li navîn rêz dibin
+Anafaz: kromatîdên xwişk ji hev vediqetin
+Telofaz: du navikên nû çêdibin
+Serişteya ezmûnê: metafaz = li navîn (M = middle).
+Ji bo dubarekirinê
+Tabloya cudahiyên mîtoz û mayozê
+Krosîng-over çi ye, bi hevokekê
+2 pirsên sala borî çareser bike
+Rûtîna xebatê
+25 deqe hûrbûn
+5 deqe navber
+4 ger temam bûn?
+Navbera dirêj: 20 deqe
+Sprint 14 · Herikîna dayînê v2
+Panoya sprintê
+Backlog
+Qada koda kuponê
+PDFa fatûreyê bi e-nameyê
+Hilbijartina pereyî
+PAY-212 Piştrastkirina forma kartê (Can)
+PAY-215 Beralîkirina 3D Secure (Elif)
+Tê nirxandin
+PAY-209 Pêkhateya kurteya selikê
+PAY-201 Nûkirina SDKya dabînkera dayînê
+PAY-204 Metnên peyamên çewtiyê
+Armanca sprintê
+Mişterî bi kartê di 3 gavan de pere dide.\nRêjeya dev jê berdanê ji 18% dadikeve 12%.
+Piştî vegera ji 3D Secure selik vala dibe. Em li dirêjahiya danişînê binêrin?
+Erê, ji ber mîhenga SameSite ya cookieyê ye. Ez ê sibê serê sibehê lê binêrim.
+Taybetmendî: Herikîna dayînê v2
+Herikîna dayînê v2
+Mebest: gavên dayînê ji 5an daxistina 3yan û peyamên çewtiyê hêsan kirin.
+Çarçove
+Navnîşan û agahiyên kartê di rûpelekê de
+Dayîna bi yek tikê, bi karta tomarkirî
+Piştî vegera ji 3D Secure selik tê parastin
+Pîvanên pejirandinê
+Hejmara kartê di dema nivîsandinê de tê kontrolkirin
+Di çewtiyê de qad sor dibe û dibêje divê çi bê kirin
+Piştî 3D Secure mişterî vedigere heman rûpelê
+Li mobîlê klavyeya rast vedibe (hejmarî)
+Endpoint
+Rêbaz
+Rewş
+Amade
+Avahîsazî
+Web (gerok)
+R2 (fatûre)
+Dor: e-name
+Dabînkera dayînê
+Retro
+Baş çû 🙂
+Bi pair programming forma kartê di 2 rojan de qediya.\nCI niha 6 deqe ye.
+Zehmet bû 😮‍💨
+Sêwiran dereng hat.\nDabînkera dayînê di hawirdora testê de hêdî ye.
+Em ê biceribînin 🧪
+Em sêwiranê di destpêka sprintê de bistînin.\nRojên înê demoya 15 deqeyan.
+Salnameya weşanan
+Civîna rojane
+Demoya sprintê
+Weşana v2.4 (canary 10%)
+v2.4 ji bo her kesî
+Brief: Qehwexaneya Demlik · Kampanyaya zivistanê
+Qehwexaneya Demlik · Kampanyaya zivistanê
+Mişterî: Qehwexaneya Demlik (12 şaxe). Temaşevan: mirovên 22–35 salî yên ku li bajêr dixebitin û serê sibehê lezgîn in.
+Armanc
+Danasîna menuya zivistanê (latteya bi darçînê, mochaya bi şabelûtê)
+Di çileyê de 25% zêdekirina siparîşên ji sepanê
+Yên ku bên radestkirin
+Dîmena sereke û 3 guherto
+Instagram: 6 şandî, 10 çîrok
+Afîşa nav şaxeyê (50×70)
+Vîdyoya Reelsê ya 15 çirkeyan
+Nota mişterî: “Germ û dostane be; bila fermî xuya neke.”
+Budce û dîrok
+Babet
+Mîqdar
+Dîrok
+Kişandin
+Sêwiran
+Medya
+Raman · dengdan
+“Qurta yekem”
+Dîmenên ji nêz ve yên qurta yekem a sibehê.\nSlogan: “Qurta yekem a zivistanê li Demlikê ye.”
+“Nexşeya şaxeyan”
+Nexşeya zivistanî ya bajêr, her şaxe rawestgeheke germ.\nDi sepanê de şaxeya herî nêzîk nîşan bide.
+“Barîsta vedibêje”
+Li her şaxeyê barîsta reçeteya xwe ya zivistanê parve dike.\nRêzeke Reelsê.
+Mişterî
+Biryar
+Serketî: “Barîsta vedibêje”.\nDîmenên “Qurta yekem” dê li ser afîşê bin.
+Moodboard û reng
+#5B3A29\nQehwe
+#E8C9A0\nKef
+#C2462E\nDarçîn
+#F6F1EA\nKaxez
+Tîpografî
+Sernav: serîfa gilover, germ.\nNivîs: groteska sade.\nDestnivîs tenê li cihên biçûk, wek îmzeyê.
+Hilm, fanêleya hûnandî, cama bi hilm, ronahiya sibehê
+Têgeh
+Senaryoya Reelsê
+Şablonên çîrokan
+Di sêwiranê de
+Dîmena sereke v2 (İrem)
+Rûpelsaziya afîşê
+Li cem mişterî
+Slogan û nivîs
+Di weşanê de
+Ragihandina kampanyayê (teaser)
+Gelo logo dikare li ser dîmena sereke hinekî mezintir be?
+Helbet, ez ê 15% mezin bikim û sibê du vebijarkan bişînim.
+Salnameya naverokê
+Çîroka teaserê
+Roja kişandinê: şaxeya Kadıköyê
+Şandî 1: Qurta yekem
+Reels: Barîsta vedibêje #1
+Şandî 2: Menuya zivistanê
+Reels: Barîsta vedibêje #2
+Rêwîtiya mişterî
+Reelsê dibîne
+Profîlê vedike
+Li nêzîk şaxe heye?
+Di sepanê de siparîş dike
+Daxistina siparîşa yekem
+Bi xêr hatî 👋
+Li cihekî vala du caran bitikîne: nota nû.\nJi bo veguhastinê kartê bikişîne, ji bo guherandinê du caran bitikîne.\nB: valakirina hişê, O: rêya balê bide destpêkirin.
+3 karên îro
+Bersiva e-nameyan bide\nPêşkêşiyê biqedîne\nDerkeve meşê
+Pêşkêşiyê biqedîne
+Du slaytên dawî û kurte.\nQediyayî be, ne bêkêmasî.
+Navber
+Avê vexwe, xwe vezelîne, 5 deqe bê ekran.

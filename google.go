@@ -177,7 +177,7 @@ func googleCallback(c *gin.Context) {
 	authMu.Unlock()
 	adoptGuest(c, u.ID)
 	if fresh {
-		afterSignup(u)
+		afterSignup(u, pageLang(c))
 	}
 	setSession(c, u)
 	if iv != nil {

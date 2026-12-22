@@ -1,0 +1,168 @@
+Iki cyumweru
+Umukoro w'imibare
+Derivative: ibibazo 12\nIntegral: ibibazo 8\nBaza mwarimu ku makosa
+Raporo ya laboratwari y'ubutabire
+Shushanya ibishushanyo\nAndika umwanzuro\nInyandiko zifashishijwe
+Amagambo y'Icyongereza
+Unit 7, amagambo 30\nInshuro 2 kuri Quizlet
+Ibiri mu mutwe wanjye
+Kongeresha igihe ikarita y'isomero\nJimu ifungura saa ngahe?\nImpano y'isabukuru ya Mama
+Ubutumwa niyandikiye
+Birangire, si ngombwa ko biba bitunganye.\nNiba uhuye n'ikibazo, ruhuka iminota 5, hanyuma uhere ku ntambwe nto cyane.
+Ibizamini n'amatariki ntarengwa
+Gutanga raporo ya laboratwari y'ubutabire
+Ikizamini cy'imibare cyo hagati mu gihembwe
+Ikiganiro cy'ibinyabuzima
+Isuzuma rigufi ry'Icyongereza
+Umukoro w'amateka
+Itsinda ryo kwiga (isomero)
+Umushinga: Ikiganiro cy'ibinyabuzima
+Imirimo y'ikiganiro
+Gukorwa
+Igifuniko n'ibirimo
+Urutonde rw'inkomoko
+Birimo gukorwa
+Ibishushanyo bya mitosis (Mert)
+Imbonerahamwe igereranya meiosis (Ayşe)
+Byarangiye
+Insanganyamatsiko yatoranyijwe: ukwigabanya k'uturemangingo
+Uruhushya rwa mwarimu
+Nzarangiza ibishushanyo bitarenze ku wa Gatanu, uzabishyira muri slayidi?
+Yego, tuzitoze hamwe ku wa Gatandatu mu gitondo.
+Ibyanditswe mu ishuri: Ukwigabanya k'uturemangingo
+Ukwigabanya k'uturemangingo
+Hari ubwoko bubiri: mitosis yo gukura no gusana, meiosis y'uturemangingo tw'imyororokere.
+Ibyiciro bya mitosis
+Prophase: chromosome zitangira kugaragara
+Metaphase: chromosome zitonda umurongo hagati
+Anaphase: chromatid z'impanga ziratandukana
+Telophase: nucleus ebyiri nshya ziraremwa
+Inama y'ikizamini: metaphase = hagati (M = middle).
+Ibyo gusubiramo
+Imbonerahamwe y'itandukaniro hagati ya mitosis na meiosis
+Crossing over ni iki, mu nteruro imwe
+Subiza ibibazo 2 byo mu mwaka ushize
+Gahunda yo kwiga
+Kwibanda iminota 25
+Ikiruhuko cy'iminota 5
+Wageze ku nshuro ya 4?
+Ikiruhuko kirekire: iminota 20
+Sprint 14 · Uburyo bwo kwishyura v2
+Ikibaho cya sprint
+Backlog
+Umwanya wa kode ya kupo
+PDF y'inyemezabuguzi kuri imeyili
+Guhitamo ifaranga
+PAY-212 Kugenzura fomu y'ikarita (Can)
+PAY-215 Kohereza kuri 3D Secure (Elif)
+Birimo gusuzumwa
+PAY-209 Igice cy'incamake y'agatebo
+PAY-201 Kuvugurura SDK y'utanga serivisi yo kwishyura
+PAY-204 Amagambo y'ubutumwa bw'amakosa
+Intego ya sprint
+Abakiriya bishyure n'ikarita mu ntambwe 3.\nAbacikiriza bagabanuke bave kuri 18% bagere kuri 12%.
+Agatebo gasigara karimo ubusa iyo umuntu avuye kuri 3D Secure. Turebe igihe session imara?
+Yego, ni igenamiterere rya SameSite rya cookie. Nzabireba ejo mu gitondo.
+Ibisobanuro bya tekiniki: Uburyo bwo kwishyura v2
+Uburyo bwo kwishyura v2
+Icyo tugamije: kugabanya intambwe zo kwishyura zikava kuri 5 zikagera kuri 3, no gutuma ubutumwa bw'amakosa bwumvikana byoroshye.
+Aho umurimo ugarukira
+Aderesi n'amakuru y'ikarita ku ipaji imwe
+Kwishyura ukanze rimwe n'ikarita yabitswe
+Kugumana agatebo nyuma yo kuva kuri 3D Secure
+Ibisabwa ngo byemerwe
+Nimero y'ikarita igenzurwa mu gihe yandikwa
+Iyo habaye ikosa, umwanya uhinduka umutuku ukavuga icyo gukora
+Nyuma ya 3D Secure umukiriya asubira ku ipaji yari ariho
+Kuri telefone hafunguka mwandikisho ikwiye (y'imibare)
+Endpoint
+Uburyo
+Imimerere
+Biriteguye
+Imiterere ya sisitemu
+Urubuga (mushakisha)
+R2 (inyemezabuguzi)
+Umurongo: imeyili
+Utanga serivisi yo kwishyura
+Retro
+Ibyagenze neza 🙂
+Pair programming yatumye fomu y'ikarita irangira mu minsi 2.\nCI ubu ifata iminota 6.
+Ibyari bikomeye 😮‍💨
+Igishushanyo mbonera cyatinze kuza.\nUtanga serivisi yo kwishyura aratinda mu igeragezwa.
+Tuzagerageza 🧪
+Kubona igishushanyo mbonera sprint igitangira.\nDemo y'iminota 15 ku wa Gatanu.
+Kalendari yo gusohora
+Stand-up ya buri munsi
+Demo ya sprint
+Gusohora v2.4 (canary 10%)
+v2.4 kuri bose
+Incamake y'umushinga: Demlik Ikawa · Ubukangurambaga bw'igihe cy'ubukonje
+Demlik Ikawa · Ubukangurambaga bw'igihe cy'ubukonje
+Umukiriya: Demlik Ikawa (amashami 12). Abagenewe ubutumwa: abantu b'imyaka 22–35 bakorera mu mujyi kandi baba bihuta mu gitondo.
+Intego
+Kumenyekanisha menu y'igihe cy'ubukonje (latte ya sinamoni, mocha ya chestnut)
+Kongera komande zo kuri app ho 25% muri Mutarama
+Ibizatangwa
+Ishusho nyamukuru n'ubundi buryo bwayo 3
+Instagram: ibyo gutangaza 6, inkuru 10
+Icyapa cyo mu iduka (50×70)
+Videwo ya Reels y'amasegonda 15
+Ubutumwa bw'umukiriya: “Bibe bisusurutsa kandi bya gicuti; ntibigaragare nk'iby'ikigo kinini.”
+Ingengo y'imari n'amatariki
+Ikintu
+Amafaranga
+Itariki
+Gufata amashusho
+Igishushanyo mbonera
+Kwamamaza
+Ibitekerezo · gutora
+“Umusogongero wa mbere”
+Amashusho ya hafi y'umusogongero wa mbere wa mu gitondo.\nInteruro yamamaza: “Umusogongero wa mbere w'igihe cy'ubukonje uri kuri Demlik.”
+“Ikarita y'amashami”
+Ikarita y'umujyi mu bukonje, buri shami ni ahantu ho guhagarara hashyushye.\nKwerekana ishami riri hafi muri app.
+“Barista aravuga”
+Barista wa buri shami asangiza abandi uko ategura ikinyobwa cye cy'igihe cy'ubukonje.\nUruhererekane rwa Reels.
+Umukiriya
+Icyemezo
+Icyatsinze: “Barista aravuga”.\nAmashusho ya “Umusogongero wa mbere” azajya ku cyapa.
+Moodboard n'amabara
+#5B3A29\nIkawa
+#E8C9A0\nIfuro
+#C2462E\nSinamoni
+#F6F1EA\nUrupapuro
+Imyandikire y'inyuguti
+Imitwe: serif yihese, isusurutsa.\nUmwandiko: grotesque yoroheje.\nUmukono w'intoki ahantu hato gusa, nka sinyatire.
+Umwuka ushyushye, umupira uboshye, idirishya ririho igihu, urumuri rwa mu gitondo
+Igitekerezo shingiro
+Inyandiko ya Reels
+Inyandikorugero z'inkuru
+Birimo gushushanywa
+Ishusho nyamukuru v2 (İrem)
+Imiterere y'icyapa
+Biri ku mukiriya
+Interuro yamamaza n'amagambo
+Byatangajwe
+Itangazo ry'ubukangurambaga (teaser)
+Ese ikirango cyaba kinini ho gato ku ishusho nyamukuru?
+Birumvikana, nzacyongera ho 15% maze ejo nohereze amahitamo abiri.
+Kalendari y'ibitangazwa
+Inkuru ya teaser
+Umunsi wo gufata amashusho: ishami rya Kadıköy
+Itangazo 1: Umusogongero wa mbere
+Reels: Barista aravuga #1
+Itangazo 2: Menu y'igihe cy'ubukonje
+Reels: Barista aravuga #2
+Urugendo rw'umukiriya
+Abona Reel
+Afungura umwirondoro
+Hari ishami riri hafi?
+Atumiza kuri app
+Igabanyirizwa kuri komande ya mbere
+Murakaza neza 👋
+Kanda kabiri ahantu hatariho ikintu: inyandiko nshya.\nKurura ikarita uyimure, kanda kabiri uyihindure.\nB: gusohora ibiri mu mutwe, O: tangira inzira yo kwibanda.
+Ibintu 3 by'uyu munsi
+Subiza imeyili\nRangiza ikiganiro\nJya gutembera n'amaguru
+Rangiza ikiganiro
+Slayidi ebyiri za nyuma n'incamake.\nBirangire, si ngombwa ko biba bitunganye.
+Ikiruhuko
+Nywa amazi, irambure, iminota 5 udakoresha ecran.

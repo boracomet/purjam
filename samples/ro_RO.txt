@@ -1,0 +1,168 @@
+Săptămâna asta
+Temă la mate
+Derivate: 12 exerciții\nIntegrale: 8 exerciții\nÎntreabă la oră despre greșeli
+Referat de laborator la chimie
+Desenează graficele\nScrie concluzia\nBibliografie
+Vocabular la engleză
+Unitatea 7, 30 de cuvinte\n2 runde pe Quizlet
+Ce am pe cap
+Reînnoiește permisul de bibliotecă\nLa ce oră se deschide sala?\nCadou pentru mama, de ziua ei
+Notă pentru mine
+Gata, nu perfect.\nDacă te blochezi, ia 5 minute pauză, apoi începe cu cel mai mic pas.
+Examene și termene
+De predat referatul la chimie
+Parțial la matematică
+Prezentare la biologie
+Test la engleză
+Temă la istorie
+Grup de studiu (bibliotecă)
+Proiect: prezentarea la biologie
+Sarcini pentru prezentare
+De făcut
+Copertă și cuprins
+Lista surselor
+În lucru
+Desene cu mitoza (Mert)
+Tabel comparativ pentru meioză (Ayşe)
+Gata
+Tema aleasă: diviziunea celulară
+Aprobare de la profesor(ă)
+Termin desenele până vineri. Le pui tu pe slide-uri?
+Sigur, hai să repetăm împreună sâmbătă dimineață.
+Notițe de curs: diviziunea celulară
+Diviziunea celulară
+Sunt două feluri: mitoza, pentru creștere și reparare, și meioza, pentru celulele reproducătoare.
+Etapele mitozei
+Profaza: cromozomii devin vizibili
+Metafaza: cromozomii se aliniază la mijloc
+Anafaza: cromatidele surori se separă
+Telofaza: se formează două nuclee noi
+Pont pentru examen: metafază = mijloc (M = mijloc).
+De recapitulat
+Tabel cu diferențele dintre mitoză și meioză
+Ce este crossing-overul, într-o propoziție
+Rezolvă 2 subiecte de anul trecut
+Rutină de studiu
+Concentrare 25 min
+Pauză de 5 min
+Ai făcut 4 runde?
+Pauză lungă: 20 min
+Sprint 14 · Flux de plată v2
+Panoul sprintului
+Backlog
+Câmp pentru cod de reducere
+Factură PDF pe e-mail
+Alegerea monedei
+PAY-212 Validarea formularului de card (Can)
+PAY-215 Redirecționare 3D Secure (Elif)
+În review
+PAY-209 Componenta de sumar al coșului
+PAY-201 Actualizare SDK procesator de plăți
+PAY-204 Textele mesajelor de eroare
+Obiectivul sprintului
+Plata cu cardul se face în 3 pași.\nRata de abandon scade de la 18% la 12%.
+Coșul e gol după întoarcerea din 3D Secure. Verificăm cât durează sesiunea?
+Da, e din cauza setării SameSite a cookie-ului. Mă uit mâine dimineață.
+Specificație: Flux de plată v2
+Flux de plată v2
+Scop: mai puțini pași la plată, 3 în loc de 5, și mesaje de eroare ușor de înțeles.
+Ce acoperă
+Adresa și datele cardului pe o singură pagină
+Plată cu un singur clic, cu cardul salvat
+Coșul se păstrează după întoarcerea din 3D Secure
+Criterii de acceptare
+Numărul cardului se verifică în timp ce e tastat
+La eroare, câmpul se face roșu și spune ce e de făcut
+După 3D Secure, clientul revine pe aceeași pagină
+Pe mobil se deschide tastatura potrivită (numerică)
+Endpoint
+Metodă
+Stare
+Pregătit
+Arhitectură
+Web (browser)
+R2 (facturi)
+Coadă: e-mail
+Procesator de plăți
+Retrospectivă
+A mers bine 🙂
+Prin pair programming, formularul de card a fost gata în 2 zile.\nCI durează acum 6 minute.
+A fost greu 😮‍💨
+Designul a venit târziu.\nProcesatorul de plăți e lent în mediul de test.
+Vom încerca 🧪
+Designul să fie predat la începutul sprintului.\nDemo de 15 min vinerea.
+Calendarul versiunilor
+Daily stand-up
+Demo de sprint
+Lansare v2.4 (canary 10%)
+v2.4 pentru toată lumea
+Brief: Cafeneaua Demlik · Campanie de iarnă
+Cafeneaua Demlik · Campanie de iarnă
+Client: Cafeneaua Demlik (12 locații). Public: oameni de 22–35 de ani care lucrează în oraș și se grăbesc dimineața.
+Scop
+Să anunțăm meniul de iarnă (latte cu scorțișoară, mocha cu castane)
+Să creștem comenzile din aplicație cu 25% în ianuarie
+Livrabile
+Vizual principal și 3 variante
+Instagram: 6 postări, 10 story-uri
+Afiș pentru cafenele (50×70)
+Video Reels de 15 sec
+Nota clientului: „Cald și prietenos; să nu pară corporatist.”
+Buget și termene
+Articol
+Sumă
+Dată
+Filmare
+Design
+Media
+Idei · vot
+„Prima înghițitură”
+Prim-planuri cu prima înghițitură a dimineții.\nSlogan: „Prima înghițitură a iernii e la Demlik.”
+„Harta cafenelelor”
+O hartă de iarnă a orașului, fiecare cafenea e un popas cald.\nArată în aplicație cea mai apropiată cafenea.
+„Povestește barista”
+Barista din fiecare cafenea își spune propria rețetă de iarnă.\nO serie de Reels.
+Client
+Decizie
+Câștigă: „Povestește barista”.\nVizualurile „Prima înghițitură” merg pe afiș.
+Moodboard și culori
+#5B3A29\nCafea
+#E8C9A0\nSpumă
+#C2462E\nScorțișoară
+#F6F1EA\nHârtie
+Tipografie
+Titluri: serif rotunjit, cald.\nText: grotesc simplu.\nScris de mână doar în locuri mici, ca o semnătură.
+Abur, pulover tricotat, geam aburit, lumină de dimineață
+Concept
+Scenariu pentru Reels
+Șabloane de story
+La design
+Vizual principal v2 (İrem)
+Macheta afișului
+La client
+Slogan și texte
+Publicat
+Anunțul campaniei (teaser)
+Poate fi logoul puțin mai mare pe vizualul principal?
+Sigur, îl fac cu 15% mai mare și trimit mâine două variante.
+Calendar de conținut
+Story teaser
+Zi de filmare: cafeneaua din Kadıköy
+Postarea 1: Prima înghițitură
+Reels: Povestește barista #1
+Postarea 2: Meniul de iarnă
+Reels: Povestește barista #2
+Parcursul clientului
+Vede Reel-ul
+Deschide profilul
+E vreo cafenea în apropiere?
+Comandă în aplicație
+Reducere la prima comandă
+Bun venit 👋
+Dublu clic pe un loc gol: notiță nouă.\nTrage un card ca să-l muți, dublu clic ca să-l editezi.\nB: eliberare minte, O: pornește ruta de concentrare.
+Cele 3 lucruri de azi
+Răspunde la e-mailuri\nTermină prezentarea\nIeși la o plimbare
+Termină prezentarea
+Ultimele două slide-uri și rezumatul.\nGata, nu perfect.
+Pauză
+Bea apă, întinde-te, 5 minute fără ecran.

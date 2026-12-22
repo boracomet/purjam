@@ -1,0 +1,168 @@
+Minggu ini
+PR matematika
+Turunan: 12 soal\nIntegral: 8 soal\nTanya guru soal yang salah
+Laporan praktikum kimia
+Gambar grafiknya\nTulis kesimpulan\nDaftar pustaka
+Kosakata bahasa Inggris
+Unit 7, 30 kata\n2 putaran di Quizlet
+Yang ada di pikiranku
+Perpanjang kartu perpustakaan\nGym buka jam berapa?\nKado ulang tahun buat Mama
+Catatan untuk diri sendiri
+Yang penting selesai, tidak harus sempurna.\nKalau mentok, istirahat 5 menit, lalu mulai dari langkah terkecil.
+Jadwal ujian dan tenggat
+Kumpulkan laporan praktikum kimia
+UTS matematika
+Presentasi biologi
+Kuis bahasa Inggris
+PR sejarah
+Kelompok belajar (perpustakaan)
+Proyek: Presentasi biologi
+Tugas presentasi
+Akan dikerjakan
+Sampul dan daftar isi
+Daftar sumber
+Sedang dikerjakan
+Gambar mitosis (Mert)
+Tabel perbandingan meiosis (Ayşe)
+Selesai
+Topik sudah dipilih: pembelahan sel
+Persetujuan guru
+Gambarnya aku selesaikan sebelum Jumat, kamu yang masukkan ke slide, ya?
+Oke, Sabtu pagi kita latihan bareng, yuk.
+Catatan pelajaran: Pembelahan sel
+Pembelahan sel
+Ada dua jenis: mitosis untuk pertumbuhan dan perbaikan, meiosis untuk sel reproduksi.
+Tahap-tahap mitosis
+Profase: kromosom mulai terlihat
+Metafase: kromosom berjajar di tengah
+Anafase: kromatid saudara berpisah
+Telofase: terbentuk dua inti baru
+Tips ujian: metafase = memusat di tengah (M = memusat).
+Untuk diulang
+Tabel perbedaan mitosis dan meiosis
+Apa itu pindah silang, dalam satu kalimat
+Kerjakan 2 soal tahun lalu
+Rutinitas belajar
+Fokus 25 menit
+Istirahat 5 menit
+Sudah 4 putaran?
+Istirahat panjang: 20 menit
+Sprint 14 · Alur pembayaran v2
+Papan sprint
+Backlog
+Kolom kode kupon
+PDF faktur lewat email
+Pilihan mata uang
+PAY-212 Validasi formulir kartu (Can)
+PAY-215 Pengalihan 3D Secure (Elif)
+Sedang ditinjau
+PAY-209 Komponen ringkasan keranjang
+PAY-201 Pembaruan SDK penyedia pembayaran
+PAY-204 Teks pesan error
+Target sprint
+Pelanggan membayar dengan kartu dalam 3 langkah.\nYang batal bayar turun dari 18% ke 12%.
+Keranjang jadi kosong setelah kembali dari 3D Secure. Kita cek masa berlaku session-nya?
+Iya, gara-gara setelan SameSite di cookie. Besok pagi aku lihat.
+Spesifikasi: Alur pembayaran v2
+Alur pembayaran v2
+Tujuan: memangkas langkah pembayaran dari 5 jadi 3 dan membuat pesan error mudah dipahami.
+Cakupan
+Alamat dan data kartu dalam satu halaman
+Bayar sekali klik dengan kartu tersimpan
+Isi keranjang tetap ada setelah kembali dari 3D Secure
+Kriteria penerimaan
+Nomor kartu langsung dicek saat diketik
+Kalau ada error, kolom jadi merah dan memberi tahu apa yang harus dilakukan
+Setelah 3D Secure, pelanggan kembali ke halaman yang sama
+Di ponsel, keyboard yang tepat terbuka (angka)
+Endpoint
+Metode
+Status
+Siap
+Arsitektur
+Web (browser)
+R2 (faktur)
+Antrean: email
+Penyedia pembayaran
+Retro
+Berjalan baik 🙂
+Berkat pair programming, formulir kartu jadi dalam 2 hari.\nCI sekarang cuma 6 menit.
+Terasa berat 😮‍💨
+Desain datang terlambat.\nPenyedia pembayaran lambat di lingkungan pengujian.
+Akan kita coba 🧪
+Desain diserahkan di awal sprint.\nDemo 15 menit tiap Jumat.
+Kalender rilis
+Stand-up harian
+Demo sprint
+Rilis v2.4 (canary 10%)
+v2.4 untuk semua orang
+Brief: Kopi Demlik · Kampanye musim dingin
+Kopi Demlik · Kampanye musim dingin
+Klien: Kopi Demlik (12 cabang). Audiens: usia 22–35 tahun, bekerja di kota, dan selalu buru-buru di pagi hari.
+Tujuan
+Memperkenalkan menu musim dingin (latte kayu manis, mocha kastanye)
+Menaikkan pesanan lewat aplikasi 25% di bulan Januari
+Hasil yang diserahkan
+Visual utama dan 3 variasi
+Instagram: 6 postingan, 10 story
+Poster di dalam kedai (50×70)
+Video Reels 15 detik
+Catatan klien: “Hangat dan akrab; jangan sampai terasa korporat.”
+Anggaran dan tanggal
+Pos
+Jumlah
+Tanggal
+Pemotretan
+Desain
+Media
+Ide · pemungutan suara
+“Seruput pertama”
+Foto close-up seruput pertama di pagi hari.\nSlogan: “Seruput pertama musim dingin ada di Demlik.”
+“Peta cabang”
+Peta kota di musim dingin, tiap cabang jadi persinggahan yang hangat.\nTampilkan cabang terdekat di aplikasi.
+“Barista bercerita”
+Barista di tiap cabang membagikan resep musim dinginnya sendiri.\nSeri Reels.
+Klien
+Keputusan
+Pemenang: “Barista bercerita”.\nVisual “Seruput pertama” dipakai di poster.
+Moodboard dan warna
+#5B3A29\nKopi
+#E8C9A0\nBusa
+#C2462E\nKayu manis
+#F6F1EA\nKertas
+Tipografi
+Judul: serif membulat, hangat.\nTeks: grotesque polos.\nTulisan tangan hanya di bagian kecil, seperti tanda tangan.
+Uap, sweter rajut, jendela berembun, cahaya pagi
+Konsep
+Naskah Reels
+Templat story
+Sedang didesain
+Visual utama v2 (İrem)
+Tata letak poster
+Menunggu klien
+Slogan dan teks
+Sudah tayang
+Pengumuman kampanye (teaser)
+Logo di visual utama bisa dibuat sedikit lebih besar?
+Tentu, aku perbesar 15% dan besok kukirim dua pilihan.
+Kalender konten
+Story teaser
+Hari pemotretan: cabang Kadıköy
+Postingan 1: Seruput pertama
+Reels: Barista bercerita #1
+Postingan 2: Menu musim dingin
+Reels: Barista bercerita #2
+Perjalanan pelanggan
+Melihat Reels
+Membuka profil
+Ada cabang di dekat sini?
+Pesan lewat aplikasi
+Diskon pesanan pertama
+Selamat datang 👋
+Klik dua kali di ruang kosong: catatan baru.\nSeret kartu untuk memindahkan, klik dua kali untuk mengedit.\nB: tuang pikiran, O: mulai rute fokus.
+3 hal untuk hari ini
+Balas email\nSelesaikan presentasi\nJalan kaki sebentar
+Selesaikan presentasi
+Dua slide terakhir dan ringkasan.\nYang penting selesai, tidak harus sempurna.
+Istirahat
+Minum air, regangkan badan, 5 menit tanpa layar.

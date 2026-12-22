@@ -1,0 +1,168 @@
+Leli sonto
+Umsebenzi wasekhaya wezibalo
+Ama-derivative: imibuzo engu-12\nAma-integral: imibuzo engu-8\nBuza uthisha ngamaphutha
+Umbiko waselebhu wekhemistri
+Dweba amagrafu\nBhala isiphetho\nImithombo
+Amagama esiNgisi
+Unit 7, amagama angu-30\nImizuliswano emi-2 ku-Quizlet
+Okusemqondweni wami
+Vuselela ikhadi lami lomtapo wolwazi\nIvula nini ijimu?\nIsipho sosuku lokuzalwa sikaMama
+Umlayezo oya kimi
+Kuqedwe, kungadingeki kuphelele.\nUma ubambeka, thatha ikhefu lemizuzu emi-5, bese uqala ngesinyathelo esincane kunazo zonke.
+Izivivinyo nezinsuku zokugcina
+Hambisa umbiko waselebhu wekhemistri
+Isivivinyo sezibalo saphakathi nethemu
+Iphrezentheshini yebhayoloji
+Isivivinyo esifushane sesiNgisi
+Umsebenzi wasekhaya womlando
+Iqembu lokufunda (umtapo wolwazi)
+Iphrojekthi: Iphrezentheshini yebhayoloji
+Imisebenzi yephrezentheshini
+Okuzokwenziwa
+Ikhava nokuqukethwe
+Uhlu lwemithombo
+Kuyenziwa
+Imidwebo ye-mitosis (Mert)
+Ithebula lokuqhathanisa i-meiosis (Ayşe)
+Kuqediwe
+Isihloko sikhethiwe: ukuhlukana kwamaseli
+Imvume kathisha
+Ngizoyiqeda imidwebo ngaphambi kukaLwesihlanu, uzoyifaka yini kumaslayidi?
+Kulungile, masiziprakthize ndawonye ngoMgqibelo ekuseni.
+Amanothi asekilasini: Ukuhlukana kwamaseli
+Ukuhlukana kwamaseli
+Kunezinhlobo ezimbili: i-mitosis yokukhula nokulungisa, i-meiosis yamaseli okuzala.
+Izigaba ze-mitosis
+I-prophase: ama-chromosome aqala ukubonakala
+I-metaphase: ama-chromosome ahlelana phakathi nendawo
+I-anaphase: ama-chromatid angodade ayahlukana
+I-telophase: kwakheka ama-nucleus amabili amasha
+Ithiphu yesivivinyo: i-metaphase = maphakathi (M = maphakathi).
+Okuzobuyekezwa
+Ithebula lomehluko phakathi kwe-mitosis ne-meiosis
+Kuyini i-crossing over, ngomusho owodwa
+Xazulula imibuzo emi-2 yangonyaka odlule
+Indlela yokufunda
+Gxila imizuzu engu-25
+Ikhefu lemizuzu emi-5
+Sekuyimizuliswano emi-4?
+Ikhefu elide: imizuzu engu-20
+I-Sprint 14 · Inqubo yokukhokha v2
+Ibhodi le-sprint
+I-backlog
+Indawo yekhodi yekhuphoni
+I-PDF ye-invoyisi nge-imeyili
+Ukukhetha uhlobo lwemali
+PAY-212 Ukuqinisekiswa kwefomu yekhadi (Can)
+PAY-215 Ukudluliselwa ku-3D Secure (Elif)
+Kuyabuyekezwa
+PAY-209 Ingxenye yesifinyezo senqola
+PAY-201 Isibuyekezo se-SDK yomhlinzeki wokukhokha
+PAY-204 Imibhalo yemilayezo yamaphutha
+Umgomo we-sprint
+Amakhasimende akhokhe ngekhadi ngezinyathelo ezi-3.\nAbashiya phakathi behle besuka ku-18% baye ku-12%.
+Inqola ayinalutho uma ubuya ku-3D Secure. Sihlole yini isikhathi se-session?
+Yebo, yisilungiselelo se-SameSite se-cookie. Ngizosibheka kusasa ekuseni.
+Incazelo yomsebenzi: Inqubo yokukhokha v2
+Inqubo yokukhokha v2
+Inhloso: ukunciphisa izinyathelo zokukhokha zisuke ku-5 ziye ku-3, nokwenza imilayezo yamaphutha iqondakale kalula.
+Ububanzi bomsebenzi
+Ikheli nemininingwane yekhadi ekhasini elilodwa
+Ukukhokha ngokuchofoza okukodwa ngekhadi eligciniwe
+Gcina inqola ngemva kokubuya ku-3D Secure
+Izidingo zokwamukelwa
+Inombolo yekhadi ihlolwa ngenkathi ibhalwa
+Uma kunephutha, indawo iba bomvu isho okumele kwenziwe
+Ngemva kwe-3D Secure ikhasimende libuyela ekhasini elifanayo
+Efonini kuvuleka ikhibhodi efanele (yezinombolo)
+I-endpoint
+Indlela
+Isimo
+Sekulungile
+Ukwakheka kwesistimu
+Iwebhu (isiphequluli)
+R2 (ama-invoyisi)
+Ulayini: i-imeyili
+Umhlinzeki wokukhokha
+I-retro
+Okuhambe kahle 🙂
+I-pair programming yenze ifomu yekhadi yaphela ngezinsuku ezi-2.\nI-CI manje ithatha imizuzu emi-6.
+Obekunzima 😮‍💨
+Umklamo ufike sekwephuzile.\nUmhlinzeki wokukhokha uhamba kancane endaweni yokuhlola.
+Esizokuzama 🧪
+Sithole umklamo ekuqaleni kwe-sprint.\nIdemo yemizuzu engu-15 ngoLwesihlanu.
+Ikhalenda yokukhishwa
+I-stand-up yansuku zonke
+Idemo ye-sprint
+Ukukhishwa kwe-v2.4 (canary 10%)
+v2.4 kuwo wonke umuntu
+Isifinyezo somsebenzi: Demlik Khofi · Umkhankaso wasebusika
+Demlik Khofi · Umkhankaso wasebusika
+Iklayenti: Demlik Khofi (amagatsha angu-12). Okukhulunywa nabo: abantu abaneminyaka engu-22–35 abasebenza edolobheni futhi abajahile ekuseni.
+Izinhloso
+Ukumemezela imenyu yasebusika (i-latte yesinamoni, i-mocha ye-chestnut)
+Ukukhuphula ama-oda e-app ngo-25% ngoJanuwari
+Okuzolethwa
+Isithombe esiyinhloko nezinhlobo zaso ezi-3
+Instagram: okuthunyelwe okungu-6, izindaba ezingu-10
+Iphosta yasesitolo (50×70)
+Ividiyo ye-Reels yamasekhondi angu-15
+Umlayezo weklayenti: “Kufudumale kube nobungane; kungabukeki njengokwenkampani enkulu.”
+Isabelomali nezinsuku
+Into
+Inani lemali
+Usuku
+Ukuthwebula
+Umklamo
+Ezokukhangisa
+Imibono · ukuvota
+“Umhabulo wokuqala”
+Izithombe eziseduze zomhabulo wokuqala ekuseni.\nIsiqubulo: “Umhabulo wokuqala wasebusika useDemlik.”
+“Imephu yamagatsha”
+Imephu yasebusika yedolobha, igatsha ngalinye liyisitobhi esifudumele.\nBonisa igatsha eliseduze ku-app.
+“I-barista iyaxoxa”
+I-barista yegatsha ngalinye yabelana ngeresiphi yayo yasebusika.\nUchungechunge lwe-Reels.
+Iklayenti
+Isinqumo
+Owinile: “I-barista iyaxoxa”.\nIzithombe ze-“Umhabulo wokuqala” zizoya kuphosta.
+I-moodboard nemibala
+#5B3A29\nIkhofi
+#E8C9A0\nIgwebu
+#C2462E\nIsinamoni
+#F6F1EA\nIphepha
+Isitayela sezinhlamvu
+Izihloko: i-serif eyindilinga, efudumele.\nUmbhalo: i-grotesque elula.\nUmbhalo wesandla ezindaweni ezincane kuphela, njengesiginesha.
+Isitimu, ijezi elinithiwe, ifasitela elinenkungu, ukukhanya kwasekuseni
+Umqondo oyinhloko
+Iskripthi se-Reels
+Izifanekiso zezindaba
+Kuyaklanywa
+Isithombe esiyinhloko v2 (İrem)
+Ukuhleleka kwephosta
+Kukuklayenti
+Isiqubulo nemibhalo
+Kushicilelwe
+Isimemezelo somkhankaso (teaser)
+Ingabe ilogo ingaba nkudlwana esithombeni esiyinhloko?
+Impela, ngizoyikhulisa ngo-15% ngithumele izinketho ezimbili kusasa.
+Ikhalenda yokuqukethwe
+Indaba ye-teaser
+Usuku lokuthwebula: igatsha lase-Kadıköy
+Okuthunyelwe 1: Umhabulo wokuqala
+Reels: I-barista iyaxoxa #1
+Okuthunyelwe 2: Imenyu yasebusika
+Reels: I-barista iyaxoxa #2
+Uhambo lwekhasimende
+Libona i-Reel
+Livula iphrofayela
+Likhona igatsha eliseduze?
+Lenza i-oda ku-app
+Isaphulelo se-oda lokuqala
+Siyakwamukela 👋
+Chofoza kabili endaweni engenalutho: inothi elisha.\nHudula ikhadi ukuze ulihambise, chofoza kabili ukuze ulihlele.\nB: ukuthulula ingqondo, O: qala umzila wokugxila.
+Izinto ezi-3 zanamuhla
+Phendula ama-imeyili\nQeda iphrezentheshini\nPhuma uyohambahamba
+Qeda iphrezentheshini
+Amaslayidi amabili okugcina nesifinyezo.\nKuqedwe, kungadingeki kuphelele.
+Ikhefu
+Phuza amanzi, zelule, imizuzu emi-5 ngaphandle kwesikrini.

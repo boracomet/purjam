@@ -8,7 +8,8 @@ import (
 // Three example canvases that show PurJam in real use: a student's term, a
 // software team's sprint and a creative agency's campaign. They are added
 // once on first start (and again from the admin panel if deleted). Every
-// person and company in them is made up.
+// person and company in them is made up. They are written in Turkish here and
+// shown in their owner's language: a text changed here changes in samples/ too.
 
 type demoBuilder struct {
 	b    *BoardState
@@ -82,7 +83,7 @@ func (d *demoBuilder) calendar(who, title string, x, y float64, items ...*CalIte
 }
 
 func (d *demoBuilder) pin(who, text string, x, y float64) *Card {
-	return d.add(&Card{Kind: "pin", Title: cut(text, 60), X: x, Y: y, Author: who,
+	return d.add(&Card{Kind: "pin", Title: cut(text, pinTitle), X: x, Y: y, Author: who,
 		Comments: []*Comment{{ID: randomID(), Who: who, Text: text, Time: d.t}}})
 }
 
@@ -173,7 +174,7 @@ func demoStudent() *Canvas {
 	d.link(b, c, "arrow")
 	d.link(c, e, "arrow")
 	d.link(c, a, "curve")
-	return &Canvas{ID: randomID(), Name: "Örnek · Öğrenci: dönem planı", Time: nowMs(), Board: d.b}
+	return &Canvas{ID: randomID(), Name: sampleName(sampleStudent, "tr"), Sample: sampleStudent, Lang: "tr", Time: nowMs(), Board: d.b}
 }
 
 /* ---------- software team ---------- */
@@ -234,7 +235,7 @@ func demoSoftware() *Canvas {
 		cal(7, "09:00", "v2.4 sürümü (canary %10)", false),
 		cal(9, "09:00", "v2.4 herkese açık", false),
 	)
-	return &Canvas{ID: randomID(), Name: "Örnek · Yazılım ekibi: sprint", Time: nowMs(), Board: d.b}
+	return &Canvas{ID: randomID(), Name: sampleName(sampleSoftware, "tr"), Sample: sampleSoftware, Lang: "tr", Time: nowMs(), Board: d.b}
 }
 
 /* ---------- creative agency ---------- */
@@ -302,7 +303,7 @@ func demoAgency() *Canvas {
 	d.link(s2, s3, "arrow")
 	d.link(s3, s4, "arrow")
 	d.link(s4, s5, "arrow")
-	return &Canvas{ID: randomID(), Name: "Örnek · Kreatif ajans: kampanya", Time: nowMs(), Board: d.b}
+	return &Canvas{ID: randomID(), Name: sampleName(sampleAgency, "tr"), Sample: sampleAgency, Lang: "tr", Time: nowMs(), Board: d.b}
 }
 
 // addDemoCanvases adds the example canvases that are not there yet and
@@ -314,12 +315,14 @@ func addDemoCanvases(owner string) int {
 		cv.Owner, cv.LinkRole, cv.Guests = owner, "off", "off"
 		exists := false
 		for _, c := range canvases {
-			if c.Name == cv.Name && c.Owner == owner {
+			c.markSample()
+			if c.Sample == cv.Sample && c.Owner == owner {
 				exists = true
 			}
 		}
 		if !exists {
 			cv.Board = tidyBoard(cv.Board)
+			cv.translate(langFor(owner))
 			canvases = append(canvases, cv)
 			n++
 		}

@@ -1,0 +1,168 @@
+Ngayong linggo
+Takdang-aralin sa math
+Derivatives: 12 tanong\nIntegrals: 8 tanong\nItanong sa guro ang mga mali
+Lab report sa chemistry
+Iguhit ang mga graph\nIsulat ang konklusyon\nMga sanggunian
+Bokabularyo sa Ingles
+Unit 7, 30 salita\n2 round sa Quizlet
+Mga nasa isip ko
+I-renew ang library card\nAnong oras nagbubukas ang gym?\nRegalo sa kaarawan ni Mama
+Paalala sa sarili
+Basta matapos, hindi kailangang perpekto.\nKapag natigil ka, magpahinga nang 5 minuto, saka magsimula sa pinakamaliit na hakbang.
+Mga exam at deadline
+Ipasa ang lab report sa chemistry
+Midterm sa math
+Presentasyon sa biology
+Quiz sa Ingles
+Takdang-aralin sa kasaysayan
+Study group (aklatan)
+Proyekto: Presentasyon sa biology
+Mga gawain sa presentasyon
+Gagawin
+Pabalat at nilalaman
+Listahan ng mga sanggunian
+Ginagawa
+Mga drowing ng mitosis (Mert)
+Talahanayan ng paghahambing sa meiosis (Ayşe)
+Tapos na
+Napili na ang paksa: paghahati ng cell
+Pag-apruba ng guro
+Tatapusin ko ang mga drowing bago mag-Biyernes, ikaw na ba ang maglalagay sa slides?
+Sige, sabay tayong mag-ensayo sa Sabado ng umaga.
+Mga tala sa klase: Paghahati ng cell
+Paghahati ng cell
+May dalawang uri: mitosis para sa paglaki at pagkumpuni, meiosis para sa mga reproductive cell.
+Mga yugto ng mitosis
+Prophase: nakikita na ang mga chromosome
+Metaphase: pumipila sa gitna ang mga chromosome
+Anaphase: naghihiwalay ang magkapatid na chromatid
+Telophase: nabubuo ang dalawang bagong nucleus
+Tip sa exam: metaphase = magkakahanay sa gitna (M = magkakahanay).
+Babalikan pa
+Talahanayan ng pagkakaiba ng mitosis at meiosis
+Ano ang crossing over, sa isang pangungusap
+Sagutan ang 2 tanong noong nakaraang taon
+Routine sa pag-aaral
+Mag-focus nang 25 min
+5 min na pahinga
+Naka-4 na round na ba?
+Mahabang pahinga: 20 min
+Sprint 14 · Daloy ng pagbabayad v2
+Board ng sprint
+Backlog
+Field para sa coupon code
+PDF ng invoice sa email
+Pagpili ng currency
+PAY-212 Pag-validate ng card form (Can)
+PAY-215 Pag-redirect sa 3D Secure (Elif)
+Nirerebyu
+PAY-209 Component ng buod ng cart
+PAY-201 Pag-update ng SDK ng payment provider
+PAY-204 Mga teksto ng error message
+Target ng sprint
+Makakabayad ang customer gamit ang card sa 3 hakbang.\nBababa ang mga umaatras mula 18% hanggang 12%.
+Walang laman ang cart pagbalik mula sa 3D Secure. Tingnan kaya natin kung gaano katagal ang session?
+Oo, dahil iyon sa SameSite setting ng cookie. Titingnan ko bukas ng umaga.
+Spec: Daloy ng pagbabayad v2
+Daloy ng pagbabayad v2
+Layunin: gawing 3 na lang ang 5 hakbang sa pagbabayad at gawing madaling maintindihan ang mga error message.
+Saklaw
+Address at detalye ng card sa iisang page
+Isang click na pagbabayad gamit ang naka-save na card
+Hindi nawawala ang laman ng cart pagbalik mula sa 3D Secure
+Mga pamantayan sa pagtanggap
+Sinusuri ang numero ng card habang tina-type
+Kapag may error, pumupula ang field at sinasabi kung ano ang gagawin
+Pagkatapos ng 3D Secure, babalik ang customer sa parehong page
+Sa mobile, tamang keyboard ang lumalabas (pang-numero)
+Endpoint
+Paraan
+Katayuan
+Handa na
+Arkitektura
+Web (browser)
+R2 (mga invoice)
+Pila: email
+Payment provider
+Retro
+Naging maayos 🙂
+Dahil sa pair programming, natapos ang card form sa loob ng 2 araw.\n6 na minuto na lang ang CI.
+Naging mahirap 😮‍💨
+Huli nang dumating ang disenyo.\nMabagal ang payment provider sa test environment.
+Susubukan natin 🧪
+Kunin ang disenyo sa simula ng sprint.\n15 min na demo tuwing Biyernes.
+Kalendaryo ng release
+Araw-araw na stand-up
+Demo ng sprint
+Release ng v2.4 (canary 10%)
+v2.4 para sa lahat
+Brief: Demlik Coffee · Kampanyang pangtaglamig
+Demlik Coffee · Kampanyang pangtaglamig
+Kliyente: Demlik Coffee (12 sangay). Audience: mga taong edad 22–35 na nagtatrabaho sa lungsod at laging nagmamadali sa umaga.
+Layunin
+Ipakilala ang menu sa taglamig (cinnamon latte, chestnut mocha)
+Pataasin nang 25% ang mga order sa app sa Enero
+Mga ihahatid
+Pangunahing visual at 3 bersyon
+Instagram: 6 na post, 10 story
+Poster sa loob ng tindahan (50×70)
+15 segundong Reels video
+Bilin ng kliyente: “Mainit at palakaibigan; huwag magmukhang pang-korporasyon.”
+Badyet at mga petsa
+Aytem
+Halaga
+Petsa
+Shooting
+Disenyo
+Media
+Mga ideya · botohan
+“Unang higop”
+Mga close-up ng unang higop sa umaga.\nSlogan: “Ang unang higop ng taglamig ay nasa Demlik.”
+“Mapa ng mga sangay”
+Mapa ng lungsod sa taglamig, bawat sangay ay mainit na hintuan.\nIpakita sa app ang pinakamalapit na sangay.
+“Kuwento ng barista”
+Ibinabahagi ng barista ng bawat sangay ang sarili niyang recipe sa taglamig.\nIsang serye ng Reels.
+Kliyente
+Desisyon
+Panalo: “Kuwento ng barista”.\nGagamitin sa poster ang mga visual ng “Unang higop”.
+Moodboard at mga kulay
+#5B3A29\nKape
+#E8C9A0\nBula
+#C2462E\nKanela
+#F6F1EA\nPapel
+Tipograpiya
+Mga pamagat: bilugang serif, mainit ang dating.\nTeksto: simpleng grotesque.\nSulat-kamay sa maliliit na bahagi lang, parang pirma.
+Singaw, niniting na sweater, mahamog na bintana, liwanag ng umaga
+Konsepto
+Script ng Reels
+Mga template ng story
+Idinidisenyo
+Pangunahing visual v2 (İrem)
+Layout ng poster
+Nasa kliyente
+Slogan at mga teksto
+Naka-post na
+Anunsyo ng kampanya (teaser)
+Puwede bang lakihan nang kaunti ang logo sa pangunahing visual?
+Siyempre, lalakihan ko nang 15% at magpapadala ako ng dalawang opsyon bukas.
+Kalendaryo ng content
+Teaser na story
+Araw ng shooting: sangay sa Kadıköy
+Post 1: Unang higop
+Reels: Kuwento ng barista #1
+Post 2: Menu sa taglamig
+Reels: Kuwento ng barista #2
+Paglalakbay ng customer
+Nakikita ang Reel
+Binubuksan ang profile
+May malapit bang sangay?
+Umo-order sa app
+Diskuwento sa unang order
+Maligayang pagdating 👋
+I-double-click ang bakanteng lugar: bagong tala.\nI-drag ang card para ilipat, i-double-click para i-edit.\nB: brain dump, O: simulan ang focus route.
+3 bagay para sa araw na ito
+Sagutin ang mga email\nTapusin ang presentasyon\nMaglakad-lakad
+Tapusin ang presentasyon
+Huling dalawang slide at ang buod.\nBasta matapos, hindi kailangang perpekto.
+Pahinga
+Uminom ng tubig, mag-unat, 5 minutong walang screen.

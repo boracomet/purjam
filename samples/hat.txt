@@ -1,0 +1,168 @@
+Semèn sa a
+Devwa matematik
+Derive: 12 kesyon\nEntegral: 8 kesyon\nMande pwofesè a esplikasyon sou erè yo
+Rapò laboratwa chimi
+Desine graf yo\nEkri konklizyon an\nReferans
+Vokabilè angle
+Inite 7, 30 mo\n2 tou sou Quizlet
+Sa k nan tèt mwen
+Renouvle kat bibliyotèk mwen\nA ki lè jim nan louvri?\nKado anivèsè pou Manman m
+Nòt pou tèt mwen
+Fini pi bon pase pafè.\nSi w bloke, pran 5 minit, epi kòmanse ak pi piti etap la.
+Egzamen ak dat limit
+Remèt rapò laboratwa chimi a
+Egzamen matematik mitan semès
+Prezantasyon byoloji
+Ti tès angle
+Devwa istwa
+Gwoup etid (bibliyotèk)
+Pwojè: Prezantasyon byoloji
+Tach pou prezantasyon an
+Pou fè
+Kouvèti ak tab matyè
+Lis sous yo
+Ap fèt
+Desen mitoz (Mert)
+Tablo konparezon meyoz (Ayşe)
+Fini
+Sijè a chwazi: divizyon selil
+Pwofesè a dakò
+M ap fini desen yo anvan vandredi, èske w ap mete yo nan diapozitiv yo?
+Wi, ann repete ansanm samdi maten.
+Nòt kou: Divizyon selil
+Divizyon selil
+Gen de kalite: mitoz pou kwasans ak reparasyon, meyoz pou selil repwodiksyon.
+Etap mitoz yo
+Pwofaz: kwomozòm yo vin vizib
+Metafaz: kwomozòm yo aliyen nan mitan
+Anafaz: kwomatid sè yo separe
+Telofaz: de nouvo nwayo fòme
+Konsèy pou egzamen: metafaz = mitan (M = mitan).
+Pou revize
+Tablo diferans ant mitoz ak meyoz
+Kisa kwazman (crossing-over) ye, nan yon sèl fraz
+Rezoud 2 nan kesyon ane pase yo
+Woutin etid
+Konsantre pandan 25 min
+Poz 5 min
+4 tou deja?
+Poz long: 20 min
+Sprint 14 · Pwosesis peman v2
+Tablo sprint lan
+Travay k ap tann
+Chan pou kòd koupon
+PDF fakti pa imèl
+Chwa deviz
+PAY-212 Validasyon fòm kat la (Can)
+PAY-215 Redireksyon 3D Secure (Elif)
+Ap revize
+PAY-209 Konpozan rezime panye a
+PAY-201 Mizajou SDK founisè peman an
+PAY-204 Tèks mesaj erè yo
+Objektif sprint lan
+Kliyan yo peye ak kat nan 3 etap.\nTo abandon an desann soti 18% rive 12%.
+Panye a vid lè w tounen soti nan 3D Secure. Èske nou tcheke dire sesyon an?
+Wi, se reglaj SameSite cookie a ki lakòz sa. M ap gade sa demen maten.
+Espesifikasyon: Pwosesis peman v2
+Pwosesis peman v2
+Bi: desann etap peman yo soti 5 rive 3 epi fè mesaj erè yo fasil pou konprann.
+Sa ki ladan l
+Adrès ak enfòmasyon kat sou yon sèl paj
+Peye nan yon sèl klik ak yon kat ki anrejistre
+Kenbe panye a apre retou soti nan 3D Secure
+Kritè akseptasyon
+Nimewo kat la verifye pandan w ap tape
+Si gen erè, chan an vin wouj epi li di sa pou fè
+Apre 3D Secure kliyan an tounen sou menm paj la
+Sou telefòn, bon klavye a louvri (chif)
+Pwen aksè
+Metòd
+Estati
+Pare
+Achitekti
+Wèb (navigatè)
+R2 (fakti)
+Fil datant: imèl
+Founisè peman
+Retwospektiv
+Sa te mache byen 🙂
+Gras ak pwogramasyon an pè, fòm kat la te fini nan 2 jou.\nKounye a CI a pran 6 minit.
+Sa te difisil 😮‍💨
+Konsepsyon an te rive ta.\nFounisè peman an mache dousman nan anviwònman tès la.
+N ap eseye 🧪
+Resevwa konsepsyon an nan kòmansman sprint lan.\nDemo 15 min chak vandredi.
+Kalandriye vèsyon yo
+Reyinyon chak jou
+Demo sprint lan
+Vèsyon v2.4 (canary 10%)
+v2.4 pou tout moun
+Brief: Kafe Demlik · Kanpay ivè
+Kafe Demlik · Kanpay ivè
+Kliyan: Kafe Demlik (12 branch). Piblik: moun 22–35 an k ap travay nan vil la epi ki prese lematen.
+Bi
+Anonse meni ivè a (latte kannèl, mocha chatèy)
+Ogmante kòmand nan aplikasyon an 25% an janvye
+Sa pou livre
+Vizyèl prensipal ak 3 varyasyon
+Instagram: 6 piblikasyon, 10 istwa
+Afich nan boutik la (50×70)
+Videyo Reels 15 segonn
+Nòt kliyan an: “Cho epi zanmitay; li pa dwe sanble ak gwo konpayi.”
+Bidjè ak dat
+Atik
+Montan
+Dat
+Filmaj
+Konsepsyon
+Medya
+Lide · vòt
+“Premye gòje”
+Gwo plan sou premye gòje maten an.\nSlogan: “Premye gòje ivè a se nan Demlik.”
+“Kat branch yo”
+Yon kat ivè vil la, chak branch se yon arè cho.\nMontre branch ki pi pre a nan aplikasyon an.
+“Barista a rakonte”
+Barista chak branch pataje pwòp resèt ivè pa li.\nYon seri Reels.
+Kliyan
+Desizyon
+Lide ki genyen: “Barista a rakonte”.\nVizyèl “Premye gòje” yo pral sou afich la.
+Moodboard ak koulè
+#5B3A29\nKafe
+#E8C9A0\nKim
+#C2462E\nKannèl
+#F6F1EA\nPapye
+Tipografi
+Tit: serif awondi, cho.\nTèks: grotesk senp.\nEkriti alamen sèlman nan ti kote, tankou yon siyati.
+Vapè, chanday trikote, fenèt anbrimen, limyè maten
+Konsèp
+Senaryo Reels
+Modèl istwa
+Nan konsepsyon
+Vizyèl prensipal v2 (İrem)
+Mizanpaj afich la
+Nan men kliyan an
+Slogan ak tèks
+Pibliye
+Anons kanpay la (teaser)
+Èske logo a ta ka yon ti jan pi gwo sou vizyèl prensipal la?
+Wi, byen si, m ap fè l 15% pi gwo epi m ap voye de opsyon demen.
+Kalandriye kontni
+Istwa teaser
+Jou filmaj: branch Kadıköy
+Piblikasyon 1: Premye gòje
+Reels: Barista a rakonte #1
+Piblikasyon 2: Meni ivè
+Reels: Barista a rakonte #2
+Pakou kliyan an
+Wè Reel la
+Louvri pwofil la
+Èske gen yon branch toupre?
+Kòmande nan aplikasyon an
+Rabè sou premye kòmand lan
+Byenveni 👋
+Klike de fwa sou yon espas vid: nouvo nòt.\nTrennen yon kat pou deplase l, klike de fwa pou modifye l.\nB: vide lide, O: kòmanse wout konsantrasyon an.
+3 bagay pou jodi a
+Reponn imèl yo\nFini prezantasyon an\nAl mache
+Fini prezantasyon an
+De dènye diapozitiv yo ak rezime a.\nFini pi bon pase pafè.
+Poz
+Bwè dlo, detire kò w, 5 minit san ekran.

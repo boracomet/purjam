@@ -188,19 +188,20 @@ func userID(c *gin.Context) string {
 
 // afterSignup gives a new account its place: the setup account takes over the
 // canvases made before it, everyone else starts with one empty canvas.
-func afterSignup(u *User) {
+func afterSignup(u *User, lang string) {
 	mu.Lock()
 	defer mu.Unlock()
 	if u.Admin {
 		claimCanvases(u.ID)
 		claimComponents(u.ID)
 	}
+	speak(u.ID, lang)
 	mine := false
 	for _, c := range canvases {
-		mine = mine || (c.Owner == u.ID && c.Name == "İlk canvasım")
+		mine = mine || (c.Owner == u.ID && c.Sample == sampleFirst)
 	}
 	if !mine { // everyone starts with an empty canvas of their own, next to the how-to board and examples
-		newCanvas("İlk canvasım", u.ID)
+		sampleCanvas(sampleFirst, u.ID, langFor(u.ID))
 	}
 	homeCanvas(u.ID)
 	scheduleSave()
@@ -428,7 +429,7 @@ func register(c *gin.Context) {
 		setupDone()
 	}
 	adoptGuest(c, u.ID) // a trial canvas becomes theirs, so no empty one is made
-	afterSignup(u)
+	afterSignup(u, pageLang(c))
 	setSession(c, u)
 	out := inviteGrant(iv, u.ID)
 	out["user"] = userJSON(u)
@@ -763,6 +764,9 @@ func adminSettings(c *gin.Context) {
 	if req.Demos {
 		me := userID(c)
 		mu.Lock()
+		if l := pageLang(c); l != "" {
+			userLang[me] = l
+		}
 		n := addDemoCanvases(me)
 		if n > 0 {
 			broadcastList()

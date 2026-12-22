@@ -1,0 +1,168 @@
+Esta semana
+Deberes de matemáticas
+Derivadas: 12 ejercicios\nIntegrales: 8 ejercicios\nPreguntar los fallos en clase
+Informe de laboratorio de química
+Dibujar las gráficas\nEscribir la conclusión\nBibliografía
+Vocabulario de inglés
+Unidad 7, 30 palabras\n2 rondas en Quizlet
+Lo que tengo en la cabeza
+Renovar el carné de la biblioteca\n¿A qué hora abre el gimnasio?\nRegalo de cumpleaños para mamá
+Nota para mí
+Mejor hecho que perfecto.\nSi te atascas, descansa 5 minutos y empieza por el paso más pequeño.
+Exámenes y entregas
+Entregar el informe de química
+Parcial de matemáticas
+Presentación de biología
+Prueba de inglés
+Deberes de historia
+Grupo de estudio (biblioteca)
+Proyecto: presentación de biología
+Tareas de la presentación
+Por hacer
+Portada e índice
+Lista de fuentes
+En curso
+Dibujos de la mitosis (Mert)
+Tabla comparativa de la meiosis (Ayşe)
+Hecho
+Tema elegido: la división celular
+Visto bueno en clase
+Termino los dibujos para el viernes, ¿los pones tú en las diapositivas?
+Vale, ensayamos juntos el sábado por la mañana.
+Apuntes: la división celular
+La división celular
+Hay dos tipos: la mitosis, para crecer y reparar, y la meiosis, para las células reproductoras.
+Las fases de la mitosis
+Profase: los cromosomas se hacen visibles
+Metafase: los cromosomas se alinean en el medio
+Anafase: las cromátidas hermanas se separan
+Telofase: se forman dos núcleos nuevos
+Truco para el examen: metafase = en medio (M = medio).
+Para repasar
+Tabla de diferencias entre mitosis y meiosis
+Qué es el entrecruzamiento, en una frase
+Resolver 2 preguntas del año pasado
+Rutina de estudio
+25 min de concentración
+5 min de descanso
+¿Ya van 4 rondas?
+Descanso largo: 20 min
+Sprint 14 · Proceso de pago v2
+Tablero del sprint
+Backlog
+Campo de código de descuento
+Factura en PDF por correo
+Elección de moneda
+PAY-212 Validación del formulario de tarjeta (Can)
+PAY-215 Redirección de 3D Secure (Elif)
+En revisión
+PAY-209 Componente de resumen del carrito
+PAY-201 Actualización del SDK de pagos
+PAY-204 Textos de los mensajes de error
+Objetivo del sprint
+Pagar con tarjeta en 3 pasos.\nBajar el abandono del 18 % al 12 %.
+El carrito se vacía al volver de 3D Secure, ¿revisamos la duración de la sesión?
+Sí, es por el ajuste SameSite de la cookie. Lo miro mañana por la mañana.
+Especificación: proceso de pago v2
+Proceso de pago v2
+Finalidad: reducir los pasos del pago de 5 a 3 y hacer que los mensajes de error se entiendan.
+Alcance
+Dirección y tarjeta en una sola página
+Pago en un clic con tarjeta guardada
+Conservar el carrito al volver de 3D Secure
+Criterios de aceptación
+El número de tarjeta se comprueba al escribir
+Si hay un error, el campo se pone rojo y dice qué hacer
+Después de 3D Secure se vuelve a la misma página
+En el móvil se abre el teclado correcto (numérico)
+Endpoint
+Método
+Estado
+Listo
+Arquitectura
+Web (navegador)
+R2 (facturas)
+Cola: correo
+Proveedor de pagos
+Retro
+Salió bien 🙂
+Con pair programming, el formulario de tarjeta estuvo listo en 2 días.\nLa CI ya tarda solo 6 minutos.
+Costó 😮‍💨
+El diseño llegó tarde.\nEl proveedor de pagos va lento en el entorno de pruebas.
+Vamos a probar 🧪
+Entregar el diseño al empezar el sprint.\nDemo de 15 min los viernes.
+Calendario de versiones
+Reunión diaria
+Demo del sprint
+Versión v2.4 (canary 10 %)
+v2.4 para todo el mundo
+Brief: Café Demlik · Campaña de invierno
+Café Demlik · Campaña de invierno
+Cliente: Café Demlik (12 locales). Público: personas de 22 a 35 años que trabajan en la ciudad y van con prisa por la mañana.
+Finalidad
+Anunciar el menú de invierno (latte de canela, mocha de castaña)
+Aumentar un 25 % los pedidos en la app en enero
+Entregables
+Imagen principal y 3 variaciones
+Instagram: 6 publicaciones, 10 historias
+Cartel para los locales (50×70)
+Vídeo de Reels de 15 s
+Nota del cliente: «Cálido y cercano; que no parezca corporativo».
+Presupuesto y fechas
+Concepto
+Importe
+Fecha
+Rodaje
+Diseño
+Medios
+Ideas · votación
+«El primer sorbo»
+Primeros planos del primer sorbo de la mañana.\nEslogan: «El primer sorbo del invierno, en Demlik».
+«Mapa de locales»
+Un mapa invernal de la ciudad, cada local es una parada cálida.\nMostrar en la app el local más cercano.
+«Cuentan los baristas»
+En cada local, alguien de la barra comparte su receta de invierno.\nSerie de Reels.
+Cliente
+Decisión
+Ganadora: «Cuentan los baristas».\nLas imágenes de «El primer sorbo» irán en el cartel.
+Moodboard y colores
+#5B3A29\nCafé
+#E8C9A0\nEspuma
+#C2462E\nCanela
+#F6F1EA\nPapel
+Tipografía
+Títulos: serif redondeada y cálida.\nTexto: grotesca sencilla.\nLetra manuscrita solo en detalles pequeños, como una firma.
+Vapor, jersey de punto, cristal empañado, luz de la mañana
+Idea creativa
+Guion del Reel
+Plantillas de historias
+En diseño
+Imagen principal v2 (İrem)
+Composición del cartel
+Con el cliente
+Eslogan y textos
+Publicado
+Anuncio de la campaña (teaser)
+¿Puede ser el logo un poco más grande en la imagen principal?
+Claro, lo agrando un 15 % y mañana envío dos opciones.
+Calendario de contenidos
+Historia teaser
+Día de rodaje: local de Kadıköy
+Publicación 1: El primer sorbo
+Reels: Cuentan los baristas n.º 1
+Publicación 2: Menú de invierno
+Reels: Cuentan los baristas n.º 2
+Recorrido del cliente
+Ve el Reel
+Entra en el perfil
+¿Hay un local cerca?
+Pide en la app
+Descuento en el primer pedido
+Te damos la bienvenida 👋
+Doble clic en un espacio vacío: nota nueva.\nArrastra una tarjeta para moverla, doble clic para editarla.\nB: vaciar la mente, O: iniciar la ruta de enfoque.
+Las 3 cosas de hoy
+Responder correos\nTerminar la presentación\nSalir a caminar
+Terminar la presentación
+Las dos últimas diapositivas y el resumen.\nMejor hecho que perfecto.
+Descanso
+Bebe agua, estírate, 5 minutos sin pantalla.

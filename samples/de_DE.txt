@@ -1,0 +1,168 @@
+Diese Woche
+Mathe-Hausaufgaben
+Ableitungen: 12 Aufgaben\nIntegrale: 8 Aufgaben\nFehler mit der Lehrkraft klären
+Chemie-Laborbericht
+Diagramme zeichnen\nFazit schreiben\nQuellen
+Englisch-Vokabeln
+Unit 7, 30 Wörter\n2 Runden auf Quizlet
+Was mir im Kopf herumgeht
+Bibliotheksausweis verlängern\nWann öffnet das Fitnessstudio?\nGeburtstagsgeschenk für Mama
+Notiz an mich
+Fertig ist besser als perfekt.\nWenn du festhängst: 5 Minuten Pause, dann mit dem kleinsten Schritt anfangen.
+Prüfungen und Abgaben
+Chemie-Laborbericht abgeben
+Mathe-Zwischenprüfung
+Biologie-Präsentation
+Englisch-Quiz
+Geschichts-Hausaufgabe
+Lerngruppe (Bibliothek)
+Projekt: Biologie-Präsentation
+Aufgaben für die Präsentation
+Zu erledigen
+Titelfolie und Inhalt
+Quellenliste
+In Arbeit
+Zeichnungen zur Mitose (Mert)
+Vergleichstabelle zur Meiose (Ayşe)
+Fertig
+Thema gewählt: Zellteilung
+Okay der Lehrkraft
+Ich mache die Zeichnungen bis Freitag fertig. Setzt du sie in die Folien ein?
+Klar, lass uns am Samstagmorgen zusammen proben.
+Mitschrift: Zellteilung
+Zellteilung
+Es gibt zwei Arten: Mitose für Wachstum und Reparatur, Meiose für Keimzellen.
+Die Phasen der Mitose
+Prophase: Chromosomen werden sichtbar
+Metaphase: Chromosomen ordnen sich in der Mitte an
+Anaphase: Schwesterchromatiden trennen sich
+Telophase: zwei neue Zellkerne entstehen
+Prüfungstipp: Metaphase = Mitte (M = Mitte).
+Zum Wiederholen
+Tabelle: Unterschiede zwischen Mitose und Meiose
+Was ist Crossing-over, in einem Satz
+2 Aufgaben vom letzten Jahr lösen
+Lernroutine
+25 Min. Fokus
+5 Min. Pause
+Schon 4 Runden?
+Lange Pause: 20 Min.
+Sprint 14 · Bezahlvorgang v2
+Sprint-Board
+Backlog
+Feld für Gutscheincode
+Rechnungs-PDF per E-Mail
+Auswahl der Währung
+PAY-212 Prüfung des Kartenformulars (Can)
+PAY-215 3D-Secure-Weiterleitung (Elif)
+Im Review
+PAY-209 Komponente Warenkorbübersicht
+PAY-201 SDK-Update des Zahlungsanbieters
+PAY-204 Texte der Fehlermeldungen
+Sprint-Ziel
+Kartenzahlung in 3 Schritten.\nAbbruchrate von 18 % auf 12 % senken.
+Nach der Rückkehr von 3D Secure ist der Warenkorb leer. Prüfen wir die Session-Dauer?
+Ja, das liegt an der SameSite-Einstellung des Cookies. Ich sehe es mir morgen früh an.
+Spezifikation: Bezahlvorgang v2
+Bezahlvorgang v2
+Ziel: die Schritte beim Bezahlen von 5 auf 3 verringern und Fehlermeldungen verständlich machen.
+Umfang
+Adresse und Kartendaten auf einer Seite
+Zahlung mit gespeicherter Karte per Klick
+Warenkorb bleibt nach 3D Secure erhalten
+Abnahmekriterien
+Die Kartennummer wird schon beim Tippen geprüft
+Bei einem Fehler wird das Feld rot und sagt, was zu tun ist
+Nach 3D Secure geht es auf derselben Seite weiter
+Auf dem Handy öffnet sich die richtige Tastatur (Ziffern)
+Endpunkt
+Methode
+Status
+Bereit
+Architektur
+Web (Browser)
+R2 (Rechnungen)
+Warteschlange: E-Mail
+Zahlungsanbieter
+Retro
+Lief gut 🙂
+Dank Pair Programming war das Kartenformular in 2 Tagen fertig.\nDie CI braucht nur noch 6 Minuten.
+War schwierig 😮‍💨
+Das Design kam spät.\nDer Zahlungsanbieter ist in der Testumgebung langsam.
+Probieren wir aus 🧪
+Design schon zu Beginn des Sprints liefern.\nFreitags 15 Min. Demo.
+Release-Kalender
+Tägliches Stand-up
+Sprint-Demo
+Release v2.4 (Canary 10 %)
+v2.4 für alle
+Briefing: Demlik Kaffee · Winterkampagne
+Demlik Kaffee · Winterkampagne
+Kunde: Demlik Kaffee (12 Filialen). Zielgruppe: Menschen von 22 bis 35, die in der Stadt arbeiten und es morgens eilig haben.
+Ziel
+Das Wintermenü bekannt machen (Zimt-Latte, Maronen-Mocha)
+App-Bestellungen im Januar um 25 % steigern
+Lieferumfang
+Hauptmotiv und 3 Varianten
+Instagram: 6 Beiträge, 10 Storys
+Plakat für die Filialen (50×70)
+Reels-Video, 15 Sek.
+Anmerkung des Kunden: „Warm und nahbar; es soll nicht nach Konzern aussehen.“
+Budget und Termine
+Posten
+Betrag
+Datum
+Dreh
+Design
+Media
+Ideen · Abstimmung
+„Der erste Schluck“
+Nahaufnahmen vom ersten Schluck am Morgen.\nSlogan: „Der erste Schluck des Winters: bei Demlik.“
+„Filialkarte“
+Eine Winterkarte der Stadt, jede Filiale ein warmer Halt.\nIn der App die nächste Filiale zeigen.
+„Baristas erzählen“
+Aus jeder Filiale verrät jemand an der Bar das eigene Winterrezept.\nEine Reels-Serie.
+Kunde
+Entscheidung
+Gewonnen: „Baristas erzählen“.\nDie Motive von „Der erste Schluck“ kommen aufs Plakat.
+Moodboard und Farben
+#5B3A29\nKaffee
+#E8C9A0\nMilchschaum
+#C2462E\nZimt
+#F6F1EA\nPapier
+Typografie
+Überschrift: runde, warme Serifenschrift.\nText: schlichte Grotesk.\nHandschrift nur an kleinen Stellen, etwa als Unterschrift.
+Dampf, Strickpullover, beschlagenes Fenster, Morgenlicht
+Konzept
+Reels-Drehbuch
+Story-Vorlagen
+Im Design
+Hauptmotiv v2 (İrem)
+Plakatlayout
+Beim Kunden
+Slogan und Texte
+Veröffentlicht
+Kampagnenankündigung (Teaser)
+Könnte das Logo im Hauptmotiv etwas größer sein?
+Klar, ich mache es 15 % größer und schicke morgen zwei Varianten.
+Content-Kalender
+Teaser-Story
+Drehtag: Filiale Kadıköy
+Beitrag 1: Der erste Schluck
+Reels: Baristas erzählen #1
+Beitrag 2: Wintermenü
+Reels: Baristas erzählen #2
+Customer Journey
+Sieht das Reel
+Öffnet das Profil
+Filiale in der Nähe?
+Bestellt in der App
+Rabatt auf die erste Bestellung
+Willkommen 👋
+Doppelklick auf eine freie Stelle: neue Notiz.\nKarte ziehen zum Verschieben, Doppelklick zum Bearbeiten.\nB: Kopf leeren, O: Fokus-Route starten.
+Meine 3 Aufgaben für heute
+E-Mails beantworten\nPräsentation fertigstellen\nSpazieren gehen
+Präsentation fertigstellen
+Die letzten zwei Folien und die Zusammenfassung.\nFertig ist besser als perfekt.
+Pause
+Wasser trinken, strecken, 5 Minuten ohne Bildschirm.

@@ -1,0 +1,168 @@
+Ista semana
+Deberes de matematicas
+Derivadas: 12 exercicios\nIntegrals: 8 exercicios\nPreguntar as errors en clase
+Informe d’o laboratorio de quimica
+Dibuixar os graficos\nEscribir a conclusión\nBibliografía
+Vocabulario d’anglés
+Unidat 7, 30 parolas\n2 rondas en Quizlet
+O que tiengo en a capeza
+Renovar o carnet d’a biblioteca\nA qué hora ubre o chimnasio?\nRegalo de cumpleanyos ta mama
+Nota ta yo
+Feito, no perfecto.\nSi t’encallas, para 5 minutos y torna a empecipiar por o paso más chicot.
+Examens y entregas
+Entregar l’informe de quimica
+Parcial de matematicas
+Presentación de biolochía
+Preba d’anglés
+Deberes d’historia
+Grupo d’estudio (biblioteca)
+Prochecto: presentación de biolochía
+Fainas d’a presentación
+Por fer
+Portada y indiz
+Lista de fuents
+En marcha
+Dibuixos d’a mitosi (Mert)
+Tabla comparativa d’a meyosi (Ayşe)
+Feito
+Tema trigau: a división celular
+Visto bueno d’o profesorau
+Remataré os dibuixos antes d’o viernes, los metes tu en as diapositivas?
+Vale, ensayamos chuntos o sabado por o maitín.
+Apuntes de clase: a división celular
+A división celular
+Bi ha dos tipos: a mitosi, ta creixer y reparar, y a meyosi, ta las celulas reproductoras.
+As fases d’a mitosi
+Profase: os cromosomas se fan visibles
+Metafase: os cromosomas s’alinian en o meyo
+Anafase: as cromatidas chirmanas se deseparan
+Telofase: se forman dos nucleos nuevos
+Truco ta l’examen: metafase = meyo (M = meyo).
+Ta repasar
+Tabla de diferencias entre mitosi y meyosi
+Qué ye l’entrecruzamiento, en una frase
+Resolver 2 preguntas de l’anyo pasau
+Rutina d’estudio
+25 min de concentración
+5 min de pausa
+Ya van 4 rondas?
+Pausa larga: 20 min
+Sprint 14 · Proceso de pago v2
+Tablero d’o sprint
+Backlog
+Campo ta o codigo de descuento
+Factura en PDF por correu
+Selección de moneda
+PAY-212 Validación d’o formulario d’a tarcheta (Can)
+PAY-215 Redirección de 3D Secure (Elif)
+En revisión
+PAY-209 Component de resumen d’o carret
+PAY-201 Actualización d’o SDK d’o furnidor de pagos
+PAY-204 Textos d’os mensaches d’error
+Obchectivo d’o sprint
+Pagar con tarcheta en 3 pasos.\nBaixar l’abandono d’o 18% a o 12%.
+O carret queda vuedo en tornar de 3D Secure. Miramos quánto dura a sesión?
+Sí, ye por l’achuste SameSite d’a cookie. Lo miro manyana por o maitín.
+Especificación: proceso de pago v2
+Proceso de pago v2
+Finalidat: pasar de 5 a 3 pasos de pago y fer que os mensaches d’error s’entiendan.
+Alcance
+Adreza y datos d’a tarcheta en una sola pachina
+Pago con un clic con una tarcheta alzada
+Conservar o carret en tornar de 3D Secure
+Criterios d’acceptación
+O numero d’a tarcheta se compreba mientres s’escribe
+Si bi ha una error, o campo se mete royo y diz qué cal fer
+Dimpués de 3D Secure se torna a la mesma pachina
+En o mobil s’ubre o teclau adequau (numerico)
+Punto d’acceso
+Metodo
+Estau
+Presto
+Arquitectura
+Web (navegador)
+R2 (facturas)
+Coda: correu electronico
+Furnidor de pagos
+Retro
+Ha iu bien 🙂
+Con pair programming, o formulario d’a tarcheta estió feito en 2 días.\nAgora a CI tarda 6 minutos.
+Ha costau 😮‍💨
+O disenyo plegó tarde.\nO furnidor de pagos va lento en l’entorno de prebas.
+Lo prebaremos 🧪
+Tener o disenyo a l’inicio d’o sprint.\nDemo de 15 min os viernes.
+Calandario de versions
+Reunión diaria
+Demo d’o sprint
+Versión v2.4 (canary 10%)
+v2.4 ta totz
+Briefing: Café Demlik · Campanya d’hibierno
+Café Demlik · Campanya d’hibierno
+Client: Café Demlik (12 locals). Publico: chent de 22 a 35 anyos que treballa en a ciudat y va con prisa por o maitín.
+Proposito
+Anunciar a carta d’hibierno (latte de canela, moca de castanya)
+Aumentar un 25% os pedius en l’app en chinero
+Entregables
+Imachen prencipal y 3 variacions
+Instagram: 6 publicacions, 10 historias
+Cartel ta os locals (50×70)
+Video de Reels de 15 s
+Nota d’o client: «Calido y amigable; que no pareixca corporativo.»
+Presupuesto y calendatas
+Concepto
+Importe
+Calendata
+Rodache
+Disenyo
+Medios
+Ideyas · votación
+«O primer glop»
+Primers planos d’o primer glop d’o maitín.\nEslogan: «O primer glop de l’hibierno ye en o Demlik.»
+«Mapa de locals»
+Un mapa d’hibierno d’a ciudat, cada local ye una parada calient.\nAmostrar o local más cercano en l’app.
+«Parola de barista»
+En cada local, qui fa o café comparte a suya recepta d’hibierno.\nUna serie de Reels.
+Client
+Decisión
+Ideya ganadera: «Parola de barista».\nAs imachens d’«O primer glop» van en o cartel.
+Moodboard y colors
+#5B3A29\nCafé
+#E8C9A0\nEscuma
+#C2462E\nCanela
+#F6F1EA\nPaper
+Tipografía
+Titols: serif redondiada y calida.\nTexto: grotesca simpla.\nLetra a man nomás en puestos chicotz, como una sinyatura.
+Vapor, chersé de punto, finestra entelada, luz d’o maitín
+Ideya creativa
+Guión d’os Reels
+Plantillas d’historias
+En fase de disenyo
+Imachen prencipal v2 (İrem)
+Composición d’o cartel
+En mans d’o client
+Eslogan y textos
+Publicau
+Anuncio d’a campanya (teaser)
+Podría estar o logo bella mica más gran en l’imachen prencipal?
+Claro, lo fo un 15% más gran y manyana ninvio dos opcions.
+Calandario de contenius
+Historia teaser
+Día de rodache: local de Kadıköy
+Publicación 1: O primer glop
+Reels: Parola de barista #1
+Publicación 2: Carta d’hibierno
+Reels: Parola de barista #2
+Recorriu d’o client
+Veye o Reel
+Ubre o perfil
+Bi ha bell local cerca?
+Fa o pediu en l’app
+Descuento en o primer pediu
+Te damos a bienvenida 👋
+Fe dople clic en un espacio vuedo: nota nueva.\nArrocega una tarcheta ta mover-la, fe dople clic ta editar-la.\nB: buidau mental, O: empecipiar a ruta d’enfoque.
+As 3 cosas de hue
+Responder os correus\nRematar a presentación\nSalir a caminar
+Rematar a presentación
+As dos zagueras diapositivas y o resumen.\nFeito, no perfecto.
+Pausa
+Bebe augua, estira-te, 5 minutos sin pantalla.

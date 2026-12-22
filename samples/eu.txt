@@ -1,0 +1,168 @@
+Aste hau
+Matematikako etxeko lanak
+Deribatuak: 12 ariketa\nIntegralak: 8 ariketa\nGaldetu irakasleari akatsez
+Kimikako laborategi-txostena
+Marraztu grafikoak\nIdatzi ondorioa\nErreferentziak
+Ingeleseko hiztegia
+7. unitatea, 30 hitz\n2 itzuli Quizlet-en
+Buruan ditudanak
+Berritu liburutegiko txartela\nNoiz irekitzen dute gimnasioa?\nAmaren urtebetetzerako oparia
+Oharra niretzat
+Eginda, ez perfektu.\nTrabatzen bazara, hartu 5 minutuko atsedena, eta hasi urratsik txikienetik.
+Azterketak eta epemugak
+Kimikako txostena entregatu
+Matematikako azterketa partziala
+Biologiako aurkezpena
+Ingeleseko testa
+Historiako lana
+Ikasketa-taldea (liburutegia)
+Proiektua: Biologiako aurkezpena
+Aurkezpeneko zereginak
+Egiteko
+Azala eta aurkibidea
+Iturrien zerrenda
+Egiten
+Mitosiaren marrazkiak (Mert)
+Meiosiaren konparazio-taula (Ayşe)
+Eginda
+Gaia aukeratuta: zelula-zatiketa
+Irakaslearen oniritzia
+Ostiralerako bukatuko ditut marrazkiak, zuk jarriko dituzu diapositibetan?
+Bai, entsegua elkarrekin egingo dugu larunbat goizean.
+Klaseko apunteak: Zelula-zatiketa
+Zelula-zatiketa
+Bi mota daude: mitosia hazteko eta konpontzeko, meiosia ugalketa-zeluletarako.
+Mitosiaren faseak
+Profasea: kromosomak ikusgai bihurtzen dira
+Metafasea: kromosomak erdian lerrokatzen dira
+Anafasea: kromatida ahizpak bereizten dira
+Telofasea: bi nukleo berri sortzen dira
+Azterketarako trikimailua: metafasea = erdian (M = middle).
+Errepasatzeko
+Mitosiaren eta meiosiaren arteko aldeen taula
+Zer da crossing-overra, esaldi batean
+Ebatzi iazko 2 galdera
+Ikasteko errutina
+Fokua 25 minutuz
+5 minutuko atsedena
+4 itzuli egin dituzu?
+Atseden luzea: 20 min
+14. sprinta · Ordainketa-fluxua v2
+Sprintaren taula
+Backlog
+Kupoi-kodearen eremua
+Faktura PDFan, posta elektronikoz
+Moneta aukeratzea
+PAY-212 Txartel-formularioaren balidazioa (Can)
+PAY-215 3D Secure birbideratzea (Elif)
+Berrikusten
+PAY-209 Saskiaren laburpenaren osagaia
+PAY-201 Ordainketa-hornitzailearen SDKa eguneratzea
+PAY-204 Errore-mezuen testuak
+Sprintaren helburua
+Bezeroek 3 urratsetan ordaintzen dute txartelarekin.\nUzte-tasa % 18tik % 12ra jaisten da.
+Saskia hutsik dago 3D Secure-tik itzultzean. Saioaren iraupena begiratuko dugu?
+Bai, cookiearen SameSite ezarpena da. Bihar goizean begiratuko dut.
+Zehaztapena: Ordainketa-fluxua v2
+Ordainketa-fluxua v2
+Asmoa: ordainketa-urratsak 5etik 3ra murriztea eta errore-mezuak ulerterraz egitea.
+Irismena
+Helbidea eta txartelaren datuak orri bakarrean
+Klik bakarreko ordainketa, gordetako txartelarekin
+Saskia gordetzea 3D Secure-tik itzuli ondoren
+Onarpen-irizpideak
+Txartelaren zenbakia idatzi ahala egiaztatzen da
+Errorea badago, eremua gorritu eta zer egin esaten du
+3D Secure-ren ondoren bezeroa orri berera itzultzen da
+Mugikorrean teklatu egokia irekitzen da (zenbakizkoa)
+Endpointa
+Metodoa
+Egoera
+Prest
+Arkitektura
+Weba (nabigatzailea)
+R2 (fakturak)
+Ilara: posta elektronikoa
+Ordainketa-hornitzailea
+Atzera begirakoa
+Ondo joan da 🙂
+Pair programming eginda, txartel-formularioa 2 egunetan amaitu dugu.\nCIak 6 minutu behar ditu orain.
+Zaila izan da 😮‍💨
+Diseinua berandu iritsi da.\nOrdainketa-hornitzailea motela da proba-ingurunean.
+Probatuko dugu 🧪
+Diseinua sprintaren hasieran jasotzea.\n15 minutuko demoa ostiraletan.
+Bertsioen egutegia
+Eguneroko bilera
+Sprintaren demoa
+v2.4 bertsioa (canary % 10)
+v2.4 denentzat
+Briefa: Demlik Kafetegia · Neguko kanpaina
+Demlik Kafetegia · Neguko kanpaina
+Bezeroa: Demlik Kafetegia (12 lokal). Publikoa: 22–35 urteko jendea, hirian lan egiten duena eta goizean presaka dabilena.
+Helburua
+Neguko menua iragartzea (kanela-lattea, gaztaina-moka)
+Aplikazioko eskaerak % 25 igotzea urtarrilean
+Entregatzekoak
+Irudi nagusia eta 3 aldaera
+Instagram: 6 argitalpen, 10 istorio
+Lokaletarako kartela (50×70)
+15 segundoko Reels bideoa
+Bezeroaren oharra: «Beroa eta hurbilekoa; ez dezala enpresa-itxurarik izan.»
+Aurrekontua eta datak
+Kontzeptua
+Zenbatekoa
+Data
+Filmazioa
+Diseinua
+Hedabideak
+Ideiak · bozketa
+«Lehen hurrupa»
+Goizeko lehen hurrupa, gertu-gertutik.\nLeloa: «Neguko lehen hurrupa, Demlik-en.»
+«Lokalen mapa»
+Hiriaren neguko mapa, lokal bakoitza geltoki bero bat.\nErakutsi hurbilen dagoen lokala aplikazioan.
+«Barista kontalari»
+Lokal bakoitzeko baristak bere neguko errezeta kontatzen du.\nReels sail bat.
+Bezeroa
+Erabakia
+Irabazlea: «Barista kontalari».\n«Lehen hurrupa»ren irudiak kartelean joango dira.
+Moodboarda eta koloreak
+#5B3A29\nKafea
+#E8C9A0\nAparra
+#C2462E\nKanela
+#F6F1EA\nPapera
+Tipografia
+Izenburuak: serif biribildua, beroa.\nTestua: grotesko soila.\nEskuzko letra leku txikietan bakarrik, sinadura baten gisan.
+Lurruna, puntuzko jertsea, leiho lausotua, goizeko argia
+Kontzeptu sortzailea
+Reelsen gidoia
+Istorioetarako txantiloiak
+Diseinatzen
+Irudi nagusia v2 (İrem)
+Kartelaren maketazioa
+Bezeroaren esku
+Leloa eta testuak
+Argitaratuta
+Kanpainaren iragarkia (teaserra)
+Logoa pixka bat handiagoa izan daiteke irudi nagusian?
+Noski, % 15 handituko dut eta bihar bi aukera bidaliko ditut.
+Edukien egutegia
+Teaser istorioa
+Filmazio-eguna: Kadıköyko lokala
+1. argitalpena: Lehen hurrupa
+Reels: Barista kontalari #1
+2. argitalpena: Neguko menua
+Reels: Barista kontalari #2
+Bezeroaren ibilbidea
+Reela ikusten du
+Profila irekitzen du
+Ba al dago lokalik gertu?
+Aplikazioan eskatzen du
+Lehen eskaerako deskontua
+Ongi etorri 👋
+Egin klik bikoitza leku huts batean: ohar berria.\nArrastatu txartela mugitzeko, klik bikoitza editatzeko.\nB: burua hustu, O: hasi foku-ibilbidea.
+Gaurko 3 gauzak
+Erantzun mezuei\nBukatu aurkezpena\nAtera paseatzera
+Bukatu aurkezpena
+Azken bi diapositibak eta laburpena.\nEginda, ez perfektu.
+Atsedenaldia
+Edan ura, luzatu gorputza, 5 minutu pantailarik gabe.

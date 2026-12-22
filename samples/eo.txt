@@ -1,0 +1,168 @@
+Ĉi tiu semajno
+Hejmtasko pri matematiko
+Derivaĵoj: 12 ekzercoj\nIntegraloj: 8 ekzercoj\nDemandu en la leciono pri la eraroj
+Laboratoria raporto pri kemio
+Desegnu la grafikaĵojn\nVerku la konkludon\nFontindikoj
+Anglaj vortoj
+Unuo 7, 30 vortoj\n2 rondoj en Quizlet
+En mia kapo
+Renovigi mian bibliotekan karton\nKiam malfermiĝas la sportejo?\nNaskiĝtaga donaco por panjo
+Noto al mi
+Farita, ne perfekta.\nSe vi blokiĝas, paŭzu 5 minutojn, poste komencu per la plej eta paŝo.
+Ekzamenoj kaj limdatoj
+Transdoni la raporton pri kemio
+Mezsemestra ekzameno pri matematiko
+Prezento pri biologio
+Testeto pri la angla
+Hejmtasko pri historio
+Studgrupo (biblioteko)
+Projekto: Prezento pri biologio
+Taskoj por la prezento
+Farenda
+Kovrilo kaj enhavo
+Listo de fontoj
+Farata
+Desegnoj de mitozo (Mert)
+Kompara tabelo pri mejozo (Ayşe)
+Farite
+Temo elektita: ĉeldividiĝo
+Aprobo de la instruisto
+Mi finos la desegnojn ĝis vendredo, ĉu vi metos ilin en la lumbildojn?
+Certe, ni provludu kune sabate matene.
+Lecionaj notoj: Ĉeldividiĝo
+Ĉeldividiĝo
+Estas du specoj: mitozo por kreskado kaj riparado, mejozo por generaj ĉeloj.
+La fazoj de mitozo
+Profazo: la kromosomoj iĝas videblaj
+Metafazo: la kromosomoj viciĝas en la mezo
+Anafazo: la fratinaj kromatidoj disiĝas
+Telofazo: formiĝas du novaj nukleoj
+Ekzamena konsilo: metafazo = mezo (M = mezo).
+Ripetenda
+Tabelo de diferencoj inter mitozo kaj mejozo
+Kio estas krucinterŝanĝo, en unu frazo
+Solvu 2 demandojn de la pasinta jaro
+Studrutino
+Fokuso dum 25 min
+Paŭzo de 5 min
+Ĉu jam 4 rondoj?
+Longa paŭzo: 20 min
+Sprinto 14 · Pagofluo v2
+Tabulo de la sprinto
+Restlisto
+Kampo por kuponkodo
+PDF-fakturo per retpoŝto
+Elekto de valuto
+PAY-212 Kontrolo de la kartoformularo (Can)
+PAY-215 Alidirekto al 3D Secure (Elif)
+En revizio
+PAY-209 Komponanto por la ĉaroresumo
+PAY-201 Ĝisdatigo de la SDK de la pagoservo
+PAY-204 Tekstoj de erarmesaĝoj
+Celo de la sprinto
+Klientoj pagas per karto en 3 paŝoj.\nLa forlaso falas de 18% al 12%.
+La ĉaro estas malplena post reveno de 3D Secure. Ĉu ni kontrolu la daŭron de la seanco?
+Jes, kulpas la agordo SameSite de la kuketo. Mi rigardos morgaŭ matene.
+Specifo: Pagofluo v2
+Pagofluo v2
+Celo: malpliigi la pagopaŝojn de 5 al 3 kaj igi la erarmesaĝojn facile kompreneblaj.
+Amplekso
+Adreso kaj kartodetaloj sur unu paĝo
+Unuklaka pago per konservita karto
+La ĉaro restas post reveno de 3D Secure
+Akceptokriterioj
+La kartonumero estas kontrolata dum tajpado
+Ĉe eraro la kampo ruĝiĝas kaj diras, kion fari
+Post 3D Secure la kliento revenas al la sama paĝo
+Sur telefono malfermiĝas la ĝusta klavaro (cifera)
+Finpunkto
+Metodo
+Stato
+Preta
+Arkitekturo
+Reto (retumilo)
+R2 (fakturoj)
+Vico: retpoŝto
+Pagoservo
+Retrorigardo
+Iris bone 🙂
+Per duopa programado la kartoformularo pretiĝis en 2 tagoj.\nCI nun daŭras 6 minutojn.
+Estis malfacile 😮‍💨
+La dezajno venis malfrue.\nLa pagoservo estas malrapida en la testa medio.
+Ni provos 🧪
+Ricevi la dezajnon komence de la sprinto.\n15-minuta demonstro vendrede.
+Kalendaro de eldonoj
+Ĉiutaga kunveneto
+Demonstro de la sprinto
+Eldono v2.4 (canary 10%)
+v2.4 por ĉiuj
+Resumo: Kafejo Demlik · Vintra kampanjo
+Kafejo Demlik · Vintra kampanjo
+Kliento: Kafejo Demlik (12 filioj). Celgrupo: homoj 22–35-jaraj, kiuj laboras en la urbo kaj hastas matene.
+Kion ni celas
+Anonci la vintran menuon (cinama latteo, kaŝtana mokao)
+Pliigi la mendojn en la aplikaĵo je 25% en januaro
+Liverotaĵoj
+Ĉefa bildo kaj 3 variaĵoj
+Instagram: 6 afiŝoj, 10 rakontoj
+Murafiŝo por la filioj (50×70)
+15-sekunda Reels-video
+Noto de la kliento: “Varma kaj amika; ĝi ne aspektu firmaeca.”
+Buĝeto kaj datoj
+Ero
+Sumo
+Dato
+Filmado
+Dezajno
+Reklamejoj
+Ideoj · voĉdonado
+“Unua gluto”
+Deproksimaj bildoj de la unua matena gluto.\nSlogano: “La unua gluto de vintro estas ĉe Demlik.”
+“Mapo de filioj”
+Vintra mapo de la urbo, ĉiu filio estas varma haltejo.\nMontru la plej proksiman filion en la aplikaĵo.
+“La baristo rakontas”
+La baristo de ĉiu filio dividas sian propran vintran recepton.\nSerio de Reels.
+Kliento
+Decido
+Gajninto: “La baristo rakontas”.\nLa bildoj de “Unua gluto” iros sur la murafiŝon.
+Etostabulo kaj koloroj
+#5B3A29\nKafo
+#E8C9A0\nŜaŭmo
+#C2462E\nCinamo
+#F6F1EA\nPapero
+Tipografio
+Titoloj: rondeta serifa tiparo, varma.\nTeksto: simpla senserifa.\nManskribo nur en malgrandaj lokoj, kiel subskribo.
+Vaporo, trikita pulovero, nebula fenestro, matena lumo
+Koncepto
+Scenaro por Reels
+Ŝablonoj por rakontoj
+En dezajnado
+Ĉefa bildo v2 (İrem)
+Aranĝo de la murafiŝo
+Ĉe la kliento
+Slogano kaj tekstoj
+Publikigita
+Anonco de la kampanjo (antaŭgusto)
+Ĉu la emblemo povus esti iom pli granda sur la ĉefa bildo?
+Kompreneble, mi pligrandigos ĝin je 15% kaj sendos du variantojn morgaŭ.
+Kalendaro de enhavo
+Antaŭgusta rakonto
+Filmotago: filio en Kadıköy
+Afiŝo 1: Unua gluto
+Reels: La baristo rakontas #1
+Afiŝo 2: Vintra menuo
+Reels: La baristo rakontas #2
+Vojo de la kliento
+Vidas la Reels-videon
+Malfermas la profilon
+Ĉu estas filio proksime?
+Mendas en la aplikaĵo
+Rabato por la unua mendo
+Bonvenon 👋
+Duoble alklaku malplenan lokon: nova noto.\nTrenu karton por movi ĝin, duoble alklaku por redakti.\nB: mensa malplenigo, O: komenci la fokusan itineron.
+La 3 aferoj de hodiaŭ
+Respondi retmesaĝojn\nFini la prezenton\nIri promeni
+Fini la prezenton
+La lastaj du lumbildoj kaj la resumo.\nFarita, ne perfekta.
+Paŭzo
+Trinku akvon, streĉu vin, 5 minutojn sen ekrano.

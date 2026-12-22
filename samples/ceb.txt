@@ -1,0 +1,168 @@
+Karong semanaha
+Asaynment sa math
+Derivatives: 12 ka pangutana\nIntegrals: 8 ka pangutana\nPangutan-a ang magtutudlo bahin sa mga sayop
+Lab report sa chemistry
+Idrowing ang mga graph\nIsulat ang konklusyon\nMga reperensya
+Bokabularyo sa Iningles
+Unit 7, 30 ka pulong\n2 ka round sa Quizlet
+Naa sa akong hunahuna
+I-renew ang library card\nUnsang orasa mag-abli ang gym?\nRegalo sa adlaw nga natawhan ni Mama
+Pahinumdom sa kaugalingon
+Basta mahuman, dili kinahanglang perpekto.\nKon mapunggan ka, pahulay og 5 minutos, dayon sugdi sa pinakagamay nga lakang.
+Mga eksam ug deadline
+Isumite ang lab report sa chemistry
+Midterm sa math
+Presentasyon sa biology
+Quiz sa Iningles
+Asaynment sa kasaysayan
+Grupo sa pagtuon (librarya)
+Proyekto: Presentasyon sa biology
+Mga buluhaton sa presentasyon
+Buhaton
+Hapin ug mga sulod
+Listahan sa mga tinubdan
+Gibuhat pa
+Mga drowing sa mitosis (Mert)
+Talaan sa pagtandi sa meiosis (Ayşe)
+Nahuman
+Napili na ang hilisgutan: pagbahin sa selula
+Pag-uyon sa magtutudlo
+Humanon nako ang mga drowing sa dili pa mag-Biyernes, ikaw na ba ang mobutang sa mga slide?
+Sige, mag-ensayo ta og dungan sa Sabado sa buntag.
+Mga nota sa klase: Pagbahin sa selula
+Pagbahin sa selula
+Duha ang klase: mitosis para sa pagtubo ug pag-ayo, meiosis para sa mga selula sa pagsanay.
+Mga hugna sa mitosis
+Prophase: makita na ang mga chromosome
+Metaphase: maglinya ang mga chromosome sa tunga
+Anaphase: magbulag ang managsoong chromatid
+Telophase: maporma ang duha ka bag-ong nucleus
+Tip sa eksam: metaphase = maglinya sa tunga (M = maglinya).
+Balikan og tuon
+Talaan sa kalainan sa mitosis ug meiosis
+Unsa ang crossing over, sa usa ka tudling-pulong
+Tubaga ang 2 ka pangutana sa miaging tuig
+Rutina sa pagtuon
+Pokus og 25 min
+5 min nga pahulay
+Naka-4 na ba ka round?
+Taas nga pahulay: 20 min
+Sprint 14 · Dagan sa pagbayad v2
+Board sa sprint
+Backlog
+Field para sa coupon code
+PDF sa invoice pinaagi sa email
+Pagpili og kwarta (currency)
+PAY-212 Pag-validate sa card form (Can)
+PAY-215 Pag-redirect sa 3D Secure (Elif)
+Gisusi pa
+PAY-209 Component sa summary sa cart
+PAY-201 Pag-update sa SDK sa payment provider
+PAY-204 Mga teksto sa mensahe sa sayop
+Tumong sa sprint
+Makabayad ang kustomer gamit ang card sa 3 ka lakang.\nMokunhod ang dili mopadayon gikan sa 18% ngadto sa 12%.
+Wala nay sulod ang cart pagbalik gikan sa 3D Secure. Susihon ba nato kon unsa ka dugay ang session?
+Oo, tungod na sa SameSite nga setting sa cookie. Tan-awon nako ugma sa buntag.
+Spec: Dagan sa pagbayad v2
+Dagan sa pagbayad v2
+Katuyoan: himoong 3 na lang ang 5 ka lakang sa pagbayad ug himoong sayon sabton ang mga mensahe sa sayop.
+Sakop
+Adres ug detalye sa card sa usa ka panid
+Usa ka click nga pagbayad gamit ang na-save nga card
+Magpabilin ang sulod sa cart pagbalik gikan sa 3D Secure
+Mga sukdanan sa pagdawat
+Susihon ang numero sa card samtang gi-type
+Kon naay sayop, mopula ang field ug mosulti kon unsay buhaton
+Human sa 3D Secure, mobalik ang kustomer sa mao gihapong panid
+Sa mobile, moabli ang saktong keyboard (pang-numero)
+Endpoint
+Pamaagi
+Kahimtang
+Andam na
+Arkitektura
+Web (browser)
+R2 (mga invoice)
+Pila: email
+Payment provider
+Retro
+Maayo ang dagan 🙂
+Tungod sa pair programming, nahuman ang card form sulod sa 2 ka adlaw.\n6 na lang ka minuto ang CI.
+Naglisod ta 😮‍💨
+Naulahi pag-abot ang disenyo.\nHinay ang payment provider sa test environment.
+Sulayan nato 🧪
+Kuhaon ang disenyo sa sinugdanan sa sprint.\n15 min nga demo kada Biyernes.
+Kalendaryo sa release
+Adlaw-adlaw nga stand-up
+Demo sa sprint
+Release sa v2.4 (canary 10%)
+v2.4 para sa tanan
+Brief: Demlik Coffee · Kampanya sa tingtugnaw
+Demlik Coffee · Kampanya sa tingtugnaw
+Kliyente: Demlik Coffee (12 ka branch). Audience: mga tawo nga 22–35 anyos nga nagtrabaho sa siyudad ug nagdali kada buntag.
+Katuyoan
+Ipaila ang menu sa tingtugnaw (cinnamon latte, chestnut mocha)
+Pataason og 25% ang mga order sa app sa Enero
+Mga ihatod
+Pangunang hulagway ug 3 ka bersyon
+Instagram: 6 ka post, 10 ka story
+Poster sulod sa tindahan (50×70)
+15 segundos nga Reels video
+Pahibalo sa kliyente: “Init ug mahigalaon; dili unta morag pangkorporasyon.”
+Badyet ug mga petsa
+Butang
+Kantidad
+Petsa
+Shooting
+Disenyo
+Media
+Mga ideya · botasyon
+“Unang higop”
+Mga close-up sa unang higop sa buntag.\nSlogan: “Ang unang higop sa tingtugnaw naa sa Demlik.”
+“Mapa sa mga branch”
+Mapa sa siyudad sa tingtugnaw, matag branch usa ka init nga hunonganan.\nIpakita sa app ang pinakaduol nga branch.
+“Sugilanon sa barista”
+Ang barista sa matag branch mopaambit sa kaugalingong resipe sa tingtugnaw.\nUsa ka serye sa Reels.
+Kliyente
+Desisyon
+Daog: “Sugilanon sa barista”.\nGamiton sa poster ang mga hulagway sa “Unang higop”.
+Moodboard ug mga kolor
+#5B3A29\nKape
+#E8C9A0\nBula
+#C2462E\nKanela
+#F6F1EA\nPapel
+Tipograpiya
+Mga ulohan: lingin nga serif, init og dating.\nTeksto: yano nga grotesque.\nSinulat sa kamot sa gagmayng bahin lang, sama sa pirma.
+Alisngaw, ginansilyo nga sweater, naalisngawan nga bintana, kahayag sa buntag
+Konsepto
+Script sa Reels
+Mga template sa story
+Gidisenyo pa
+Pangunang hulagway v2 (İrem)
+Layout sa poster
+Naa sa kliyente
+Slogan ug mga teksto
+Na-post na
+Pahibalo sa kampanya (teaser)
+Mahimo bang padak-an og gamay ang logo sa pangunang hulagway?
+Siyempre, padak-an nako og 15% ug magpadala ko og duha ka kapilian ugma.
+Kalendaryo sa content
+Teaser nga story
+Adlaw sa shooting: branch sa Kadıköy
+Post 1: Unang higop
+Reels: Sugilanon sa barista #1
+Post 2: Menu sa tingtugnaw
+Reels: Sugilanon sa barista #2
+Panaw sa kustomer
+Makakita sa Reel
+Moabli sa profile
+Naa bay duol nga branch?
+Mo-order sa app
+Diskwento sa unang order
+Maayong pag-abot 👋
+I-double click ang bakante nga lugar: bag-ong nota.\nI-drag ang kard aron ibalhin, i-double click aron usbon.\nB: brain dump, O: sugdan ang ruta sa pokus.
+3 ka butang karong adlawa
+Tubaga ang mga email\nHumana ang presentasyon\nPaglakaw-lakaw
+Humana ang presentasyon
+Kataposang duha ka slide ug ang summary.\nBasta mahuman, dili kinahanglang perpekto.
+Pahulay
+Inom og tubig, pag-inat, 5 minutos nga walay screen.

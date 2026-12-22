@@ -1,0 +1,168 @@
+Questa emna
+Pensum da matematica
+Derivaziuns: 12 pensums\nIntegrals: 8 pensums\nDumandar en scola davart ils sbagls
+Rapport dal labor da chemia
+Dissegnar ils grafics\nScriver la conclusiun\nBibliografia
+Vocabulari englais
+Unitad 7, 30 pleds\n2 rundas sin Quizlet
+Quai che jau hai el chau
+Renovar mia carta da biblioteca\nCura avra il center da fitness?\nRegal d’anniversari per la mamma
+Notizia per mai
+Finì, betg perfetg.\nSche ti na vegns betg vinavant, fa ina pausa da 5 minutas e cumenza alura cun il pli pitschen pass.
+Examens e termins
+Consegnar il rapport da chemia
+Examen intermediar da matematica
+Preschentaziun da biologia
+Quiz d’englais
+Pensum d’istorgia
+Gruppa da studi (biblioteca)
+Project: preschentaziun da biologia
+Incumbensas da la preschentaziun
+Da far
+Pagina da titel e cuntegn
+Glista da las funtaunas
+En lavur
+Dissegns da la mitosa (Mert)
+Tabella cumparativa da la meiosa (Ayşe)
+Finì
+Tema tschernì: la divisiun da las cellas
+Approvaziun da la persuna d’instrucziun
+Jau finesch ils dissegns fin venderdi, mettas ti els en las slides?
+Gea, lain far ina prova ensemen sonda la damaun.
+Notizias da l’instrucziun: la divisiun da las cellas
+La divisiun da las cellas
+I dat dus tips: la mitosa per crescher e reparar, la meiosa per las cellas reproductivas.
+Las fasas da la mitosa
+Profasa: ils cromosoms daventan visibels
+Metafasa: ils cromosoms s’alineeschan en il mez
+Anafasa: las cromatidas soras sa separan
+Telofasa: dus novs nucleus sa furman
+Tip per l’examen: metafasa = mez (M = mez).
+Da repeter
+Tabella da las differenzas tranter mitosa e meiosa
+Tge è il crossing-over, en ina frasa
+Schliar 2 dumondas da l’onn passà
+Rutina da studi
+25 min concentraziun
+5 min pausa
+Gia 4 rundas?
+Pausa lunga: 20 min
+Sprint 14 · Process da pajament v2
+Tavla dal sprint
+Backlog
+Champ per il code da rabat
+Quint sco PDF per e-mail
+Tscherna da la valuta
+PAY-212 Controlla dal formular da carta (Can)
+PAY-215 Renviament 3D Secure (Elif)
+En controlla
+PAY-209 Cumponenta resumaziun dal chanaster
+PAY-201 Actualisaziun dal SDK dal purschider da pajament
+PAY-204 Texts dals messadis d’errur
+Finamira dal sprint
+Pajar cun carta en 3 pass.\nReducir las interrupziuns da 18 % a 12 %.
+Il chanaster è vid suenter il return da 3D Secure. Duain nus controllar la durada da la sesida?
+Gea, quai è il parameter SameSite dal cookie. Jau guard quai damaun marvegl.
+Specificaziun: process da pajament v2
+Process da pajament v2
+Intent: reducir ils pass da pajament da 5 a 3 e far messadis d’errur chapaivels.
+Dimensiun
+Adressa e datas da la carta sin ina pagina
+Pajament cun in clic cun ina carta memorisada
+Mantegnair il chanaster suenter il return da 3D Secure
+Criteris d’acceptanza
+Il numer da la carta vegn controllà durant tippar
+En cas d’errur daventa il champ cotschen e di tge far
+Suenter 3D Secure turn’ins sin la medema pagina
+Sin il telefonin s’avra la dretga tastatura (numerica)
+Punct d’access
+Metoda
+Status
+Pront
+Architectura
+Web (navigatur)
+R2 (quints)
+Colonna da spetga: e-mail
+Purschider da pajament
+Retro
+Bain gartegià 🙂
+Cun pair programming è il formular da carta stà finì en 2 dis.\nLa CI dovra ussa 6 minutas.
+Grev 😮‍💨
+Il design è arrivà tard.\nIl purschider da pajament è plaun en l’ambient da test.
+Nus empruvain 🧪
+Avair il design a l’entschatta dal sprint.\nDemo da 15 min mintga venderdi.
+Chalender da versiuns
+Inscunter dal di
+Demo dal sprint
+Versiun v2.4 (canary 10 %)
+v2.4 per tuts
+Briefing: Café Demlik · Campagna d’enviern
+Café Demlik · Campagna d’enviern
+Client: Café Demlik (12 filialas). Public: glieud da 22 fin 35 onns che lavura en citad e ha prescha la damaun.
+Mira
+Annunziar la carta d’enviern (latte cun chanella, mocha cun chastagna)
+Augmentar las empustaziuns en l’app per 25 % il schaner
+Products finals
+Visual principal e 3 variaziuns
+Instagram: 6 posts, 10 stories
+Placat en la filiala (50×70)
+Video da Reels da 15 s
+Remartga dal client: «Chaud ed amiaivel; i na duai betg parair uffizial.»
+Budget e datas
+Post
+Import
+Data
+Filmar
+Design
+Medias
+Ideas · votaziun
+«Emprim sitg»
+Maletgs da datiers da l’emprim sitg la damaun.\nSlogan: «L’emprim sitg da l’enviern è tar Demlik.»
+«Charta da las filialas»
+Ina charta d’enviern da la citad, mintga filiala è ina fermada chauda.\nMussar la filiala la pli datiers en l’app.
+«Baristas raquintan»
+En mintga filiala parta la persuna che fa il café ses agen recept d’enviern.\nIna seria da Reels.
+Client
+Decisiun
+Idea victura: «Baristas raquintan».\nIls visuals da «Emprim sitg» van sin il placat.
+Moodboard e colurs
+#5B3A29\nCafé
+#E8C9A0\nStgima
+#C2462E\nChanella
+#F6F1EA\nPalpiri
+Tipografia
+Titels: serif radund e chaud.\nText: grotesca simpla.\nScrittira a maun mo en lieus pitschens, sco ina suttascripziun.
+Vapur, pullover da launa, fanestra tschajerusa, glisch da la damaun
+Concept
+Scenari dals Reels
+Models da stories
+En elavuraziun grafica
+Visual principal v2 (İrem)
+Layout dal placat
+Tar il client
+Slogan e texts
+Publitgà
+Annunzia da la campagna (teaser)
+Pudess il logo esser in pau pli grond sin il visual principal?
+Natiral, jau al fatsch 15 % pli grond e tramet damaun duas variantas.
+Chalender da cuntegns
+Story da teaser
+Di da filmar: filiala da Kadıköy
+Post 1: Emprim sitg
+Reels: Baristas raquintan #1
+Post 2: Carta d’enviern
+Reels: Baristas raquintan #2
+Viadi dal client
+Vesa il Reel
+Avra il profil
+Datti ina filiala en vischinanza?
+Empusta en l’app
+Rabat sin l’emprima empustaziun
+Bainvegni 👋
+Clicca duas giadas sin ina surfatscha vida: nova notizia.\nTira ina charta per la spustar, clicca duas giadas per la modifitgar.\nB: svidar il chau, O: cumenzar la ruta da focus.
+Las 3 chaussas dad oz
+Respunder als e-mails\nFinir la preschentaziun\nIr a spass
+Finir la preschentaziun
+Las ultimas duas slides e la resumaziun.\nFinì, betg perfetg.
+Pausa
+Baiva aua, ta stenda, 5 minutas senza visur.

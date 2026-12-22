@@ -1,0 +1,168 @@
+Aquesta setmana
+Devers de matas
+Derivadas : 12 exercicis\nIntegralas : 8 exercicis\nDemandar las errors en classa
+Rapòrt del laboratòri de quimia
+Traçar los grafics\nEscriure la conclusion\nBibliografia
+Vocabulari d’anglés
+Unitat 7, 30 mots\n2 torns sus Quizlet
+Çò qu’ai en cap
+Renovar la carta de la bibliotèca\nA quina ora dobrís la sala d’espòrt ?\nPresent d’anniversari per mamà
+Nòta per ieu
+Acabat, pas perfièch.\nSe quicòm te blòca, pren 5 minutas, puèi torna partir de l’etapa mai pichona.
+Examens e datas limit
+Rendre lo rapòrt de quimia
+Parcial de matas
+Presentacion de biologia
+Interrogacion d’anglés
+Devers d’istòria
+Grop d’estudi (bibliotèca)
+Projècte : presentacion de biologia
+Prètzfaches de la presentacion
+De far
+Cobèrta e ensenhador
+Lista de las fonts
+En cors
+Dessenhs de la mitòsi (Mert)
+Taula comparativa de la meiòsi (Ayşe)
+Acabat
+Tèma causit : la division cellulara
+Acòrdi del professorat
+Acabarai los dessenhs abans divendres, los metràs dins las diapositivas ?
+D’acòrdi, repetam amassa dissabte de matin.
+Nòtas de cors : la division cellulara
+La division cellulara
+N’i a doas menas : la mitòsi, per créisser e reparar, e la meiòsi, per las cellulas reproductoras.
+Las fasas de la mitòsi
+Profasa : los cromosòmas venon visibles
+Metafasa : los cromosòmas s’alinhan al mitan
+Anafasa : las cromatidas sòrres se separan
+Telofasa : se forman dos nuclèus novèls
+Astúcia per l’examen : metafasa = mitan (M = mitan).
+De repassar
+Taula de las diferéncias entre mitòsi e meiòsi
+Qué es l’encrosament (crossing-over), en una frasa
+Resòlvre 2 questions de l’an passat
+Rotina d’estudi
+25 min de concentracion
+5 min de pausa
+Ja 4 torns ?
+Pausa longa : 20 min
+Sprint 14 · Procès de pagament v2
+Tablèu del sprint
+Backlog
+Camp pel còdi promocional
+Factura en PDF per corrièl
+Causida de la moneda
+PAY-212 Validacion del formulari de carta (Can)
+PAY-215 Redireccion 3D Secure (Elif)
+En revision
+PAY-209 Component resumit del panièr
+PAY-201 Mesa a jorn del SDK del prestatari de pagament
+PAY-204 Tèxtes dels messatges d’error
+Objectiu del sprint
+Pagar per carta en 3 etapas.\nFar baissar l’abandon de 18 % a 12 %.
+Lo panièr se voida al retorn de 3D Secure. Agacham quant dura la session ?
+Òc, es a causa del reglatge SameSite del cookie. Agacharai aquò deman de matin.
+Especificacion : procès de pagament v2
+Procès de pagament v2
+Tòca : passar de 5 a 3 etapas de pagament e rendre los messatges d’error de bon comprene.
+Perimètre
+Adreça e carta sus una sola pagina
+Pagament en un clic amb una carta enregistrada
+Servar lo panièr al retorn de 3D Secure
+Critèris d’acceptacion
+Lo numèro de carta es verificat pendent la picada
+En cas d’error, lo camp ven roge e ditz de qué far
+Aprèp 3D Secure, òm torna a la meteissa pagina
+Sul mobil, lo bon clavièr se dobrís (numeric)
+Punt d’accès
+Metòde
+Estat
+Prèst
+Arquitectura
+Web (navigador)
+R2 (facturas)
+Fila d’espèra : corrièl
+Prestatari de pagament
+Retrò
+S’es plan passat 🙂
+Gràcias al pair programming, lo formulari de carta foguèt acabat en 2 jorns.\nAra la CI dura 6 minutas.
+Foguèt dur 😮‍💨
+Lo dessenh arribèt tard.\nLo prestatari de pagament es lent dins l’environament de tèst.
+Ensajarem 🧪
+Aver lo dessenh a la debuta del sprint.\nDemò de 15 min lo divendres.
+Calendièr de las versions
+Reünion del jorn
+Demò del sprint
+Version v2.4 (canary 10 %)
+v2.4 per totes
+Brief : Cafè Demlik · Campanha d’ivèrn
+Cafè Demlik · Campanha d’ivèrn
+Client : Cafè Demlik (12 botigas). Public : lo monde de 22 a 35 ans que trabalhan en vila e que son preissats lo matin.
+Objectiu
+Anonciar la carta d’ivèrn (latte a la canèla, mocà a la castanha)
+Aumentar de 25 % las comandas dins l’aplicacion en genièr
+Liurables
+Visual principal e 3 variacions
+Instagram : 6 publicacions, 10 istòrias
+Aficha en botiga (50×70)
+Vidèo Reels de 15 s
+Nòta del client : « Calorós e amistós ; que semble pas institucional. »
+Budgèt e datas
+Pòste
+Montant
+Data
+Filmatge
+Dessenh
+Mèdias
+Idèas · vòte
+« Primièra golada »
+Plans sarrats de la primièra golada del matin.\nEslogan : « La primièra golada de l’ivèrn es a cò de Demlik. »
+« Mapa de las botigas »
+Una mapa d’ivèrn de la vila, cada botiga es una pausa al cald.\nMostrar la botiga mai pròcha dins l’aplicacion.
+« Paraula de barista »
+Dins cada botiga, lo o la barista parteja sa recèpta d’ivèrn.\nUna seria de Reels.
+Client
+Decision
+Idèa ganhanta : « Paraula de barista ».\nLos visuals de « Primièra golada » van sus l’aficha.
+Moodboard e colors
+#5B3A29\nCafè
+#E8C9A0\nEscuma
+#C2462E\nCanèla
+#F6F1EA\nPapièr
+Tipografia
+Títols : serif redonda e calorosa.\nTèxt : grotesca simpla.\nEscritura a la man sonque en pichons endreches, coma una signatura.
+Vapor, pullòver de lana, fenèstra entelada, lum del matin
+Concèpte
+Scenari dels Reels
+Modèls d’istòrias
+En creacion
+Visual principal v2 (İrem)
+Mesa en pagina de l’aficha
+A cò del client
+Eslogan e tèxtes
+En linha
+Anóncia de la campanha (teaser)
+Lo lògo poiriá èsser un pauc mai grand sul visual principal ?
+Solide, l’agrandirai de 15 % e deman mandarai doas opcions.
+Calendièr dels contenguts
+Istòria teaser
+Jorn de filmatge : botiga de Kadıköy
+Publicacion 1 : Primièra golada
+Reels : Paraula de barista #1
+Publicacion 2 : Carta d’ivèrn
+Reels : Paraula de barista #2
+Percors del client
+Vei lo Reel
+Dobrís lo perfil
+I a una botiga pròcha ?
+Comanda dins l’aplicacion
+Rebais sus la primièra comanda
+La benvenguda 👋
+Doble-clica sus un espaci void : nòta novèla.\nLissa una carta per la desplaçar, doble-clica per la modificar.\nB : voidatge mental, O : començar lo camin de concentracion.
+Las 3 causas d’uèi
+Respondre als corrièls\nAcabar la presentacion\nAnar caminar
+Acabar la presentacion
+Las doas darrièras diapositivas e lo resumit.\nAcabat, pas perfièch.
+Pausa
+Beu d’aiga, estira-te, 5 minutas sens ecran.

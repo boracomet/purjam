@@ -1,0 +1,168 @@
+Haec hebdomas
+Pensum mathematicum
+Derivatae: 12 quaestiones\nIntegralia: 8 quaestiones\nDe erroribus in schola quaere
+Relatio laboratorii chemici
+Graphica delinea\nConclusionem scribe\nFontes adde
+Vocabula Anglica
+Unitas 7, 30 vocabula\n2 circuitus in Quizlet
+Quae in mente habeo
+Tesseram bibliothecae renova\nQuota hora gymnasium aperitur?\nDonum natalicium matri
+Notula mihi ipsi
+Factum, non perfectum.\nSi haeres, 5 minuta quiesce, deinde a minimo gradu incipe.
+Probationes et termini
+Relationem chemicam trade
+Probatio mathematica media
+Expositio biologica
+Probatiuncula Anglica
+Pensum historicum
+Grex studiorum (bibliotheca)
+Propositum: expositio biologica
+Opera expositionis
+Agenda
+Frons et index rerum
+Index fontium
+In opere
+Imagines mitosis (Mert)
+Tabula comparativa meiosis (Ayşe)
+Factum
+Thema electum: divisio cellularum
+Approbatio magistri
+Imagines ante diem Veneris perficiam; tune eas in paginis pones?
+Ita, die Saturni mane una exerceamus.
+Notae scholae: divisio cellularum
+Divisio cellularum
+Duo genera sunt: mitosis ad crescendum et reparandum, meiosis ad cellulas genitales.
+Gradus mitosis
+Prophasis: chromosomata conspicua fiunt
+Metaphasis: chromosomata in medio ordinantur
+Anaphasis: chromatides sorores separantur
+Telophasis: duo nuclei novi formantur
+Consilium: metaphasis = medium (M = medium).
+Repetenda
+Tabula differentiarum inter mitosin et meiosin
+Quid sit decussatio (crossing-over), una sententia
+Solve 2 quaestiones anni prioris
+Consuetudo studendi
+25 min intentionis
+5 min pausae
+Iamne 4 circuitus?
+Pausa longa: 20 min
+Sprint 14 · Processus solutionis v2
+Tabula sprint
+Backlog
+Campus codicis deminutionis
+Ratio PDF per epistulam
+Electio monetae
+PAY-212 Probatio formulae chartae (Can)
+PAY-215 Translatio ad 3D Secure (Elif)
+In recognitione
+PAY-209 Pars summarii corbis
+PAY-201 Renovatio SDK provisoris solutionum
+PAY-204 Verba nuntiorum erroris
+Propositum sprint
+Charta 3 gradibus solvere.\nAbeuntes a 18% ad 12% minuere.
+Corbis vacua est post reditum a 3D Secure. Inspiciamusne quamdiu sessio duret?
+Ita, propter optionem SameSite crustuli. Cras mane inspiciam.
+Descriptio: processus solutionis v2
+Processus solutionis v2
+Consilium: gradus solutionis a 5 ad 3 minuere et nuntios erroris claros facere.
+Ambitus
+Inscriptio et charta in una pagina
+Solutio uno ictu per chartam servatam
+Corbem post reditum a 3D Secure servare
+Condiciones approbationis
+Numerus chartae inter scribendum probatur
+Si error est, campus rubescit et quid faciendum sit dicit
+Post 3D Secure ad eandem paginam reditur
+In telephono claviatura apta aperitur (numerica)
+Punctum aditus
+Methodus
+Status
+Paratum
+Architectura
+Web (navigatrum)
+R2 (rationes)
+Ordo: epistulae
+Provisor solutionum
+Retrospectus
+Bene cessit 🙂
+Programmando bini formulam chartae 2 diebus perfecimus.\nCI nunc 6 minuta poscit.
+Difficile fuit 😮‍💨
+Designatio sero venit.\nProvisor solutionum in ambitu probationis lentus est.
+Experiemur 🧪
+Designationem initio sprint habere.\nDemonstratio 15 min diebus Veneris.
+Calendarium editionum
+Conventus cotidianus
+Demonstratio sprint
+Editio v2.4 (canary 10%)
+v2.4 omnibus
+Breviarium: Caffea Demlik · Inceptum hibernum
+Caffea Demlik · Inceptum hibernum
+Cliens: Caffea Demlik (12 tabernae). Destinatarii: homines 22–35 annorum qui in urbe laborant et mane festinant.
+Finis
+Indicem hibernum nuntiare (caffea cum lacte et cinnamo, mocha castanea)
+Mandata in applicatione mense Ianuario 25% augere
+Tradenda
+Imago princeps et 3 variationes
+Instagram: 6 nuntii, 10 fabulae
+Tabula in taberna affixa (50×70)
+Pellicula Reels 15 s
+Nota clientis: “Calidum et amicum; ne nimis negotiosum videatur.”
+Sumptus et dies
+Res
+Summa
+Dies
+Pelliculatio
+Designatio
+Media
+Notiones · suffragium
+“Primus haustus”
+Imagines propinquae primi haustus matutini.\nSententia: “Primus hiemis haustus apud Demlik est.”
+“Tabula tabernarum”
+Tabula hiberna urbis, quaeque taberna statio calida est.\nProximam tabernam in applicatione monstrare.
+“Barista narrat”
+In quaque taberna barista praeceptum hibernum suum narrat.\nSeries Reels.
+Cliens
+Iudicium
+Notio victrix: “Barista narrat”.\nImagines “Primi haustus” in tabula affixa ponentur.
+Moodboard et colores
+#5B3A29\nCaffea
+#E8C9A0\nSpuma
+#C2462E\nCinnamum
+#F6F1EA\nCharta
+Typographia
+Tituli: litterae rotundae cum serifis, calidae.\nTextus: litterae simplices sine serifis.\nManu scripta tantum locis parvis, velut subscriptio.
+Vapor, tunica lanea, fenestra nebulosa, lux matutina
+Notio
+Scriptum pro Reels
+Exemplaria fabularum
+In designatione
+Imago princeps v2 (İrem)
+Compositio tabulae affixae
+Apud clientem
+Sententia et verba
+Editum
+Nuntius incepti (teaser)
+Potestne insigne in imagine principe paulo maius esse?
+Certe, 15% maius faciam et cras duas optiones mittam.
+Calendarium rerum edendarum
+Fabula praevia
+Dies pelliculationis: taberna Kadıköy
+Nuntius 1: Primus haustus
+Reels: Barista narrat #1
+Nuntius 2: Index hibernus
+Reels: Barista narrat #2
+Iter clientis
+Reel videt
+Paginam aperit
+Estne taberna prope?
+In applicatione mandat
+Deminutio primi mandati
+Te salvere iubemus 👋
+In spatio vacuo bis preme: nova notula.\nChartam trahe ut moveas, bis preme ut mutes.\nB: exoneratio mentis, O: iter intentionis incipe.
+3 res hodiernae
+Epistulis responde\nExpositionem perfice\nAmbulatum exi
+Expositionem perfice
+Duae paginae ultimae et summarium.\nFactum, non perfectum.
+Pausa
+Aquam bibe, te extende, 5 minutis sine scrinio.

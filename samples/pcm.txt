@@ -1,0 +1,168 @@
+Dis week
+Maths assignment
+Derivatives: 12 question\nIntegrals: 8 question\nAsk teacher about wetin I miss
+Report for chemistry lab
+Draw di graph dem\nWrite di conclusion\nWhere I get di info
+English words to learn
+Unit 7, 30 words\n2 rounds for Quizlet
+Wetin dey my mind
+Renew my library card\nWhich time gym dey open?\nBirthday gift for Mama
+Note to myself
+Make e just finish, e no need perfect.\nIf you stuck, rest 5 minutes, den start with di smallest step.
+Exam and submission dates
+Submit chemistry lab report
+Maths mid-semester test
+Biology talk for class
+English test
+History assignment
+Reading group (library)
+Project: Biology talk for class
+Work for di class talk
+To do
+Cover and wetin dey inside
+List of where info come from
+Dey do am
+Mitosis drawing dem (Mert)
+Table wey compare meiosis (Ayşe)
+Don finish
+We don pick topic: how cell dey divide
+Make teacher approve am
+I go finish di drawing dem before Friday, you fit put dem for di slides?
+No wahala, make we practise together Saturday morning.
+Class note: How cell dey divide
+How cell dey divide
+E get two kinds: mitosis na for growth and repair, meiosis na for di cells wey dey born pikin.
+Di stages of mitosis
+Prophase: chromosomes start to show
+Metaphase: chromosomes line up for middle
+Anaphase: sister chromatids comot from each other
+Telophase: two new nucleus form
+Exam tip: metaphase = for middle (M = middle).
+To read again
+Table of how mitosis and meiosis different
+Wetin be crossing over, for one sentence
+Solve 2 of last year question dem
+How I dey read
+Face am for 25 min
+Rest 5 min
+E don reach 4 rounds?
+Long rest: 20 min
+Sprint 14 · How payment dey go v2
+Sprint board
+Backlog
+Space for coupon code
+Send invoice PDF with email
+Choose which money
+PAY-212 Check di card form (Can)
+PAY-215 Send go 3D Secure (Elif)
+Dey check am
+PAY-209 Component wey show wetin dey cart
+PAY-201 Update di payment company SDK
+PAY-204 Wetin error messages go talk
+Wetin dis sprint wan reach
+Customer go pay with card for 3 steps.\nPeople wey dey leave halfway go drop from 18% to 12%.
+Cart dey empty after person come back from 3D Secure. Make we check how long session dey last?
+Yes, na di cookie SameSite setting cause am. I go look am tomorrow morning.
+Spec: How payment dey go v2
+How payment dey go v2
+Aim: cut payment steps from 5 to 3 and make error messages easy to understand.
+Wetin dey inside di work
+Address and card details dey one page
+Pay with one click with card wey dem don save
+Cart no go empty after person come back from 3D Secure
+Wetin must dey before we accept am
+E dey check card number as you dey type
+If error dey, di box go turn red and talk wetin to do
+After 3D Secure, customer go come back to di same page
+For phone, di correct keyboard go open (numbers)
+Endpoint
+Method
+How e be
+Don ready
+How di system take join
+Web (browser)
+R2 (invoice dem)
+Queue: email
+Payment company
+Retro
+E go well 🙂
+Pair programming make us finish di card form for 2 days.\nCI now dey take just 6 minutes.
+E hard us 😮‍💨
+Design come late.\nPayment company dey slow for test environment.
+We go try am 🧪
+Make design ready when sprint dey start.\n15 min demo every Friday.
+Calendar for release
+Everyday stand-up
+Sprint demo
+v2.4 don dey come out (canary 10%)
+v2.4 for everybody
+Brief: Demlik Coffee · Cold season campaign
+Demlik Coffee · Cold season campaign
+Client: Demlik Coffee (12 branches). Who we dey talk to: people wey be 22–35, dey work for town and dey rush for morning.
+Aim
+Tell people about di cold season menu (cinnamon latte, chestnut mocha)
+Make app orders go up 25% for January
+Wetin we go deliver
+Main picture and 3 other versions
+Instagram: 6 posts and 10 stories
+Poster for inside shop (50×70)
+15 seconds Reels video
+Wetin client talk: “Make e warm and friendly; e no suppose look like big company own.”
+Money and dates
+Wetin e be
+How much
+Date
+Shooting
+Design
+Media
+Ideas · make we vote
+“First sip”
+Close-up of di first sip for morning.\nSlogan: “Di first sip for cold season dey Demlik.”
+“Map of branches”
+Cold season map of di town, every branch na warm place to stop.\nShow di branch wey near pass for di app.
+“Barista dey yarn”
+Di barista for each branch go share dia own cold season recipe.\nE go be Reels series.
+Client
+Wetin we decide
+Di one wey win: “Barista dey yarn”.\nDi “First sip” pictures go dey di poster.
+Moodboard and colour dem
+#5B3A29\nCoffee colour
+#E8C9A0\nCoffee foam
+#C2462E\nCinnamon colour
+#F6F1EA\nPaper colour
+How di letters go look
+Headings: round serif, warm.\nText: simple grotesque.\nHandwriting only for small places, like signature.
+Steam, knitted sweater, window wey fog cover, morning light
+Main idea
+Script for Reels
+Template for stories
+Dey design am
+Main picture v2 (İrem)
+How poster go arrange
+E dey with client
+Slogan and di words
+E don go live
+Tell people say campaign dey come (teaser)
+Di logo for di main picture fit big small?
+Sure, I go make am 15% bigger and send two options tomorrow.
+Calendar for content
+Teaser story
+Shooting day: Kadıköy branch
+Post 1: First sip
+Reels: Barista dey yarn #1
+Post 2: Cold season menu
+Reels: Barista dey yarn #2
+How customer dey waka
+See di Reel
+Open di profile
+Any branch dey near here?
+Order for di app
+Discount for first order
+Welcome 👋
+Click empty space two times: new note.\nDrag card to move am, click two times to edit am.\nB: empty brain, O: start focus route.
+3 things for today
+Answer emails\nFinish di presentation\nGo waka small
+Finish di presentation
+Last two slides and di summary.\nMake e just finish, e no need perfect.
+Rest
+Drink water, stretch body, 5 minutes without screen.

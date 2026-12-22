@@ -1,0 +1,168 @@
+Minggu ieu
+PR matematika
+Turunan: 12 soal\nIntegral: 8 soal\nTanyakeun ka guru soal nu salah
+Laporan praktikum kimia
+Gambar grafikna\nTulis kacindekanana\nDaftar pustaka
+Kecap basa Inggris
+Unit 7, 30 kecap\n2 puteran dina Quizlet
+Nu aya dina pikiran
+Panjangan kartu perpustakaan\nGym muka jam sabaraha?\nKado ulang taun keur Mamah
+Catetan keur diri sorangan
+Nu penting réngsé, teu kudu sampurna.\nMun mentok, reureuh 5 menit, terus mimitian ti léngkah pangleutikna.
+Jadwal ujian jeung wates waktu
+Kumpulkeun laporan praktikum kimia
+Ujian tengah seméster matematika
+Présentasi biologi
+Kuis basa Inggris
+PR sajarah
+Kelompok diajar (perpustakaan)
+Proyék: Présentasi biologi
+Pancén présentasi
+Kudu dipigawé
+Jilid jeung daptar eusi
+Daptar sumber
+Keur dipigawé
+Gambar mitosis (Mert)
+Tabél babandingan méiosis (Ayşe)
+Réngsé
+Topikna geus dipilih: beulahna sél
+Panyatujuan guru
+Gambarna ku kuring diréngsékeun saméméh Juma’ah, pangasupkeun kana slide, nya?
+Heug, isuk-isuk poé Saptu urang latihan babarengan.
+Catetan palajaran: Beulahna sél
+Beulahna sél
+Aya dua rupa: mitosis pikeun tumuwuh jeung ngoméan, méiosis pikeun sél réproduksi.
+Tahap-tahap mitosis
+Profase: kromosom mimiti katémbong
+Métafase: kromosom ngabaris di tengah
+Anafase: kromatid sadulur papisah
+Télofase: dua inti anyar kabentuk
+Tip ujian: métafase = madya, di tengah (M = madya).
+Kudu dibalikan
+Tabél béda mitosis jeung méiosis
+Naon ari pindah silang, dina sakalimah
+Pigawé 2 soal taun kamari
+Rutinitas diajar
+Fokus 25 menit
+Reureuh 5 menit
+Geus 4 puteran?
+Reureuh panjang: 20 menit
+Sprint 14 · Alur pamayaran v2
+Papan sprint
+Backlog
+Kolom kode kupon
+PDF faktur maké surélék
+Pilihan mata uang
+PAY-212 Validasi formulir kartu (Can)
+PAY-215 Pangalihan 3D Secure (Elif)
+Keur dipariksa
+PAY-209 Komponén ringkesan karanjang
+PAY-201 Ngamutahirkeun SDK panyadia pamayaran
+PAY-204 Téks talatah kasalahan
+Targét sprint
+Palanggan mayar ku kartu dina 3 léngkah.\nNu teu jadi mayar turun ti 18% ka 12%.
+Karanjangna jadi kosong sabada balik ti 3D Secure. Urang pariksa umur session-na?
+Enya, gara-gara setélan SameSite dina cookie. Isukan isuk-isuk ku kuring ditingali.
+Spésifikasi: Alur pamayaran v2
+Alur pamayaran v2
+Tujuan: ngurangan léngkah pamayaran ti 5 jadi 3 sarta nyieun talatah kasalahan gampang kaharti.
+Ambahan
+Alamat jeung data kartu dina sakaca
+Mayar sakali klik ku kartu nu geus disimpen
+Eusi karanjang tetep aya sabada balik ti 3D Secure
+Kritéria ditarimana
+Nomer kartu langsung dipariksa bari diketik
+Mun aya kasalahan, kolomna jadi beureum jeung méré nyaho kudu kumaha
+Sabada 3D Secure, palanggan balik ka kaca nu sarua
+Dina HP, keyboard nu bener muka (angka)
+Endpoint
+Métode
+Status
+Siap
+Arsitéktur
+Web (panyungsi)
+R2 (faktur)
+Antrian: surélék
+Panyadia pamayaran
+Retro
+Lancar 🙂
+Ku pair programming, formulir kartu anggeus dina 2 poé.\nCI ayeuna ngan 6 menit.
+Karasa beurat 😮‍💨
+Désainna telat datang.\nPanyadia pamayaran laun di lingkungan uji coba.
+Rék dicoba 🧪
+Désain dibikeun di awal sprint.\nDémo 15 menit unggal Juma’ah.
+Kalénder rilis
+Stand-up poéan
+Démo sprint
+Rilis v2.4 (canary 10%)
+v2.4 keur saréréa
+Brief: Kopi Demlik · Kampanye usum tiris
+Kopi Demlik · Kampanye usum tiris
+Klién: Kopi Demlik (12 cabang). Sasaran: jalma umur 22–35 taun nu digawé di kota sarta sok rurusuhan isuk-isuk.
+Tujuan
+Ngawanohkeun ménu usum tiris (latte kayu manis, mocha kastanye)
+Naékkeun pesenan tina aplikasi 25% dina bulan Januari
+Hasil nu dibikeun
+Visual utama jeung 3 variasi
+Instagram: 6 kiriman, 10 story
+Poster di jero kedéy (50×70)
+Vidéo Reels 15 detik
+Catetan klién: “Haneut jeung soméah; ulah katémbong kaku kawas kantoran.”
+Anggaran jeung tanggal
+Pos
+Jumlah
+Tanggal
+Pamotrétan
+Désain
+Média
+Gagasan · voting
+“Suruput kahiji”
+Poto deukeut suruput kahiji dina waktu isuk.\nSlogan: “Suruput kahiji usum tiris aya di Demlik.”
+“Peta cabang”
+Peta kota dina usum tiris, unggal cabang jadi tempat reureuh nu haneut.\nTémbongkeun cabang pangdeukeutna dina aplikasi.
+“Barista ngadongéng”
+Barista di unggal cabang ngabagikeun resép usum tirisna sorangan.\nSéri Reels.
+Klién
+Kaputusan
+Nu meunang: “Barista ngadongéng”.\nVisual “Suruput kahiji” dipaké dina poster.
+Moodboard jeung warna
+#5B3A29\nKopi
+#E8C9A0\nBudah
+#C2462E\nKayu manis
+#F6F1EA\nKertas
+Tipografi
+Judul: serif buleud, haneut.\nTéks: grotesque basajan.\nTulisan leungeun ngan di tempat leutik, kawas tanda tangan.
+Haseup cai panas, switer rajut, kaca jandéla ngembun, cahaya isuk
+Konsép
+Naskah Reels
+Témplat story
+Keur didésain
+Visual utama v2 (İrem)
+Tata perenah poster
+Nungguan klién
+Slogan jeung téks
+Geus tayang
+Béwara kampanye (teaser)
+Logo dina visual utama bisa digedéan saeutik?
+Bisa, ku kuring digedéan 15%, isukan dikirim dua pilihan.
+Kalénder kontén
+Story teaser
+Poé pamotrétan: cabang Kadıköy
+Kiriman 1: Suruput kahiji
+Reels: Barista ngadongéng #1
+Kiriman 2: Ménu usum tiris
+Reels: Barista ngadongéng #2
+Lalampahan palanggan
+Ningali Reels
+Muka profil
+Aya cabang nu deukeut?
+Mesen tina aplikasi
+Potongan harga pesenan kahiji
+Wilujeng sumping 👋
+Klik dua kali dina rohangan kosong: catetan anyar.\nSéréd kartu pikeun mindahkeun, klik dua kali pikeun ngédit.\nB: curah pipikiran, O: ngamimitian ruteu fokus.
+3 hal keur poé ieu
+Balesan surélék\nRéngsékeun présentasi\nLeuleumpangan
+Réngsékeun présentasi
+Dua slide pamungkas jeung ringkesan.\nNu penting réngsé, teu kudu sampurna.
+Reureuh
+Nginum cai, ngulet, 5 menit tanpa layar.

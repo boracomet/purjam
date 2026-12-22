@@ -1,0 +1,168 @@
+Ši savaitė
+Matematikos namų darbai
+Išvestinės: 12 uždavinių\nIntegralai: 8 uždaviniai\nPer paskaitą paklausti apie klaidas
+Chemijos laboratorinio ataskaita
+Nubraižyti grafikus\nParašyti išvadas\nLiteratūros sąrašas
+Anglų kalbos žodžiai
+7 skyrius, 30 žodžių\n2 ratai su Quizlet
+Kas sukasi galvoje
+Pratęsti bibliotekos kortelę\nKada atsidaro sporto klubas?\nGimtadienio dovana mamai
+Žinutė sau
+Svarbu baigti, o ne padaryti tobulai.\nJei užstrigsi, pailsėk 5 minutes ir pradėk nuo mažiausio žingsnio.
+Egzaminai ir terminai
+Atiduoti chemijos ataskaitą
+Matematikos tarpinis egzaminas
+Biologijos pristatymas
+Anglų kalbos testas
+Istorijos namų darbai
+Mokymosi grupė (biblioteka)
+Projektas: biologijos pristatymas
+Pristatymo užduotys
+Reikia padaryti
+Titulinė skaidrė ir turinys
+Šaltinių sąrašas
+Daroma
+Mitozės piešiniai (Mert)
+Mejozės palyginimo lentelė (Ayşe)
+Padaryta
+Tema pasirinkta: ląstelės dalijimasis
+Dėstytojų pritarimas gautas
+Piešinius baigsiu iki penktadienio, ar įkelsi juos į skaidres?
+Gerai, šeštadienio rytą kartu parepetuokime.
+Paskaitos užrašai: ląstelės dalijimasis
+Ląstelės dalijimasis
+Yra dvi rūšys: mitozė – augimui ir atsinaujinimui, mejozė – lytinėms ląstelėms.
+Mitozės fazės
+Profazė: chromosomos tampa matomos
+Metafazė: chromosomos išsirikiuoja viduryje
+Anafazė: seserinės chromatidės atsiskiria
+Telofazė: susidaro du nauji branduoliai
+Patarimas egzaminui: metafazė = viduryje (M = middle).
+Pakartoti
+Mitozės ir mejozės skirtumų lentelė
+Kas yra krosingoveris, vienu sakiniu
+Išspręsti 2 pernykščius uždavinius
+Mokymosi rutina
+25 min. susitelkimo
+5 min. pertrauka
+Ar jau 4 ratai?
+Ilga pertrauka: 20 min.
+14 sprintas · Mokėjimo eiga v2
+Sprinto lenta
+Backlogas
+Nuolaidos kodo laukas
+Sąskaitos PDF el. paštu
+Valiutos pasirinkimas
+PAY-212 Kortelės formos tikrinimas (Can)
+PAY-215 3D Secure nukreipimas (Elif)
+Peržiūrima
+PAY-209 Krepšelio suvestinės komponentas
+PAY-201 Mokėjimų teikėjo SDK atnaujinimas
+PAY-204 Klaidų pranešimų tekstai
+Sprinto tikslas
+Mokėjimas kortele per 3 žingsnius.\nNebaigtų mokėjimų dalis sumažėja nuo 18 % iki 12 %.
+Grįžus iš 3D Secure krepšelis tuščias. Patikriname sesijos trukmę?
+Taip, dėl slapuko SameSite nustatymo. Pažiūrėsiu rytoj ryte.
+Specifikacija: mokėjimo eiga v2
+Mokėjimo eiga v2
+Paskirtis: sumažinti mokėjimo žingsnių skaičių nuo 5 iki 3 ir padaryti klaidų pranešimus suprantamus.
+Apimtis
+Adresas ir kortelės duomenys viename puslapyje
+Mokėjimas išsaugota kortele vienu spustelėjimu
+Krepšelis išlieka grįžus iš 3D Secure
+Priėmimo kriterijai
+Kortelės numeris tikrinamas jau rašant
+Įvykus klaidai laukas parausta ir pasako, ką daryti
+Po 3D Secure pirkėjas grįžta į tą patį puslapį
+Telefone atsidaro tinkama klaviatūra (skaičių)
+Galinis taškas
+Metodas
+Būsena
+Paruošta
+Architektūra
+Žiniatinklis (naršyklė)
+R2 (sąskaitos)
+Eilė: el. paštas
+Mokėjimų teikėjas
+Retro
+Pavyko 🙂
+Programuojant poromis kortelės forma buvo baigta per 2 dienas.\nCI dabar trunka 6 minutes.
+Buvo sunku 😮‍💨
+Dizainas atėjo vėlai.\nMokėjimų teikėjas testinėje aplinkoje lėtas.
+Išbandysime 🧪
+Gauti dizainą sprinto pradžioje.\nPenktadieniais 15 min. demonstracija.
+Versijų kalendorius
+Kasdienis stand-upas
+Sprinto demonstracija
+v2.4 versija (canary 10 %)
+v2.4 visiems
+Užduotis: kavinė Demlik · Žiemos kampanija
+Kavinė Demlik · Žiemos kampanija
+Klientas: kavinė Demlik (12 filialų). Auditorija: 22–35 m. žmonės, kurie dirba mieste ir rytais skuba.
+Tikslas
+Pristatyti žiemos meniu (latė su cinamonu, moka su kaštonais)
+Sausį 25 % padidinti užsakymų skaičių programėlėje
+Ką pateikiame
+Pagrindinis vizualas ir 3 variantai
+Instagram: 6 įrašai, 10 istorijų
+Plakatas filialams (50×70)
+15 sek. Reels vaizdo įrašas
+Kliento pastaba: „Šilta ir draugiška; neturi atrodyti korporatyviai.“
+Biudžetas ir datos
+Išlaidos
+Suma
+Data
+Filmavimas
+Dizainas
+Medija
+Idėjos · balsavimas
+„Pirmas gurkšnis“
+Pirmo ryto gurkšnio kadrai iš arti.\nŠūkis: „Pirmas žiemos gurkšnis – kavinėje Demlik.“
+„Filialų žemėlapis“
+Žieminis miesto žemėlapis, kiekvienas filialas – šilta stotelė.\nProgramėlėje rodyti artimiausią filialą.
+„Barista pasakoja“
+Kiekvieno filialo barista pasidalija savo žiemos receptu.\nReels serija.
+Klientas
+Sprendimas
+Laimėjo „Barista pasakoja“.\n„Pirmo gurkšnio“ kadrai keliaus į plakatą.
+Nuotaikų lenta ir spalvos
+#5B3A29\nKava
+#E8C9A0\nPuta
+#C2462E\nCinamonas
+#F6F1EA\nPopierius
+Tipografika
+Antraštės: užapvalintas šiltas šriftas su serifais.\nTekstas: paprastas groteskas.\nRanka rašytas šriftas tik smulkmenose, pavyzdžiui, kaip parašas.
+Garai, nertas megztinis, aprasojęs langas, ryto šviesa
+Koncepcija
+Reels scenarijus
+Istorijų šablonai
+Kuriamas dizainas
+Pagrindinis vizualas v2 (İrem)
+Plakato maketas
+Pas klientą
+Šūkis ir tekstai
+Paskelbta
+Kampanijos anonsas (tizeris)
+Ar logotipas pagrindiniame vizuale galėtų būti šiek tiek didesnis?
+Žinoma, padidinsiu 15 % ir rytoj atsiųsiu du variantus.
+Turinio kalendorius
+Anonso istorija
+Filmavimo diena: Kadıköy filialas
+1 įrašas: Pirmas gurkšnis
+Reels: Barista pasakoja #1
+2 įrašas: Žiemos meniu
+Reels: Barista pasakoja #2
+Kliento kelionė
+Pamato Reels įrašą
+Atidaro profilį
+Ar netoliese yra filialas?
+Užsako programėlėje
+Nuolaida pirmam užsakymui
+Sveiki 👋
+Dukart spustelėk tuščią vietą: naujas lapelis.\nTempk kortelę, kad ją perkeltum, dukart spustelėk, kad redaguotum.\nB: minčių iškrova, O: pradėti dėmesio maršrutą.
+3 šios dienos darbai
+Atsakyti į el. laiškus\nBaigti pristatymą\nIšeiti pasivaikščioti
+Baigti pristatymą
+Paskutinės dvi skaidrės ir santrauka.\nSvarbu baigti, o ne padaryti tobulai.
+Pertrauka
+Atsigerk vandens, pasirąžyk, 5 minutės be ekrano.

@@ -1,0 +1,168 @@
+Ta teden
+Domača naloga iz matematike
+Odvodi: 12 nalog\nIntegrali: 8 nalog\nPri pouku vprašaj o napakah
+Laboratorijsko poročilo iz kemije
+Nariši grafe\nNapiši zaključek\nViri
+Angleške besede
+Enota 7, 30 besed\n2 kroga na Quizletu
+Kaj mi roji po glavi
+Podaljšaj člansko izkaznico knjižnice\nKdaj se odpre fitnes?\nDarilo za mamin rojstni dan
+Sporočilo zase
+Narejeno, ne popolno.\nČe se ti zatakne, si vzemi 5 minut odmora, nato začni z najmanjšim korakom.
+Izpiti in roki
+Oddaja poročila iz kemije
+Kolokvij iz matematike
+Predstavitev pri biologiji
+Kviz iz angleščine
+Domača naloga iz zgodovine
+Učna skupina (knjižnica)
+Projekt: predstavitev pri biologiji
+Naloge za predstavitev
+Treba narediti
+Naslovnica in kazalo
+Seznam virov
+V delu
+Risbe mitoze (Mert)
+Primerjalna tabela mejoze (Ayşe)
+Končano
+Tema izbrana: celična delitev
+Tema potrjena pri pouku
+Risbe končam do petka, jih potem vstaviš v prosojnice?
+Velja, v soboto zjutraj skupaj povadiva.
+Zapiski s predavanj: Celična delitev
+Celična delitev
+Obstajata dve vrsti: mitoza za rast in obnovo, mejoza za spolne celice.
+Faze mitoze
+Profaza: kromosomi postanejo vidni
+Metafaza: kromosomi se razvrstijo na sredini
+Anafaza: sestrski kromatidi se ločita
+Telofaza: nastaneta dve novi jedri
+Namig za izpit: metafaza = na sredini (M = med poloma).
+Za ponovitev
+Tabela razlik med mitozo in mejozo
+Kaj je crossing-over, v enem stavku
+Reši 2 lanski nalogi
+Učna rutina
+25 min osredotočenosti
+5 min odmora
+So že 4 krogi?
+Dolg odmor: 20 min
+Sprint 14 · Potek plačila v2
+Tabla sprinta
+Backlog
+Polje za kodo kupona
+Račun v PDF po e-pošti
+Izbira valute
+PAY-212 Preverjanje obrazca za kartico (Can)
+PAY-215 Preusmeritev 3D Secure (Elif)
+V pregledu
+PAY-209 Komponenta povzetka košarice
+PAY-201 Posodobitev SDK ponudnika plačil
+PAY-204 Besedila sporočil o napakah
+Cilj sprinta
+Plačilo s kartico v 3 korakih.\nDelež opuščenih plačil pade z 18 % na 12 %.
+Po vrnitvi iz 3D Secure je košarica prazna. Preveriva trajanje seje?
+Ja, kriva je nastavitev SameSite pri piškotku. Pogledam jutri zjutraj.
+Specifikacija: Potek plačila v2
+Potek plačila v2
+Namen: skrajšati plačilo s 5 korakov na 3 in poskrbeti za razumljiva sporočila o napakah.
+Obseg
+Naslov in podatki o kartici na eni strani
+Plačilo s shranjeno kartico z enim klikom
+Košarica ostane po vrnitvi iz 3D Secure
+Merila sprejemljivosti
+Številka kartice se preverja že med tipkanjem
+Ob napaki polje pordeči in pove, kaj storiti
+Po 3D Secure se stranka vrne na isto stran
+Na telefonu se odpre prava tipkovnica (številska)
+Končna točka
+Metoda
+Stanje
+Pripravljeno
+Arhitektura
+Splet (brskalnik)
+R2 (računi)
+Čakalna vrsta: e-pošta
+Ponudnik plačil
+Retro
+Šlo je dobro 🙂
+S programiranjem v paru je bil obrazec za kartico narejen v 2 dneh.\nCI zdaj traja 6 minut.
+Bilo je težko 😮‍💨
+Dizajn je prišel pozno.\nPonudnik plačil je v testnem okolju počasen.
+Poskusimo 🧪
+Dizajn naj bo na voljo že na začetku sprinta.\nOb petkih 15 min dema.
+Koledar izdaj
+Dnevni stand-up
+Demo sprinta
+Izdaja v2.4 (canary 10 %)
+v2.4 za vse
+Brief: Kavarna Demlik · Zimska kampanja
+Kavarna Demlik · Zimska kampanja
+Naročnik: Kavarna Demlik (12 poslovalnic). Ciljna skupina: ljudje, stari 22–35 let, ki delajo v mestu in se jim zjutraj mudi.
+Cilj
+Predstaviti zimski meni (cimetov latte, kostanjeva mocha)
+Januarja povečati naročila v aplikaciji za 25 %
+Kaj oddamo
+Glavni vizual in 3 različice
+Instagram: 6 objav, 10 zgodb
+Plakat za poslovalnice (50×70)
+15-sekundni video za Reels
+Opomba naročnika: »Toplo in prijazno; naj ne deluje korporativno.«
+Proračun in datumi
+Postavka
+Znesek
+Datum
+Snemanje
+Oblikovanje
+Mediji
+Ideje · glasovanje
+»Prvi požirek«
+Bližnji posnetki prvega jutranjega požirka.\nSlogan: »Prvi požirek zime je v Demliku.«
+»Zemljevid poslovalnic«
+Zimski zemljevid mesta, vsaka poslovalnica je topel postanek.\nV aplikaciji pokaži najbližjo poslovalnico.
+»Barista pripoveduje«
+Barista iz vsake poslovalnice deli svoj zimski recept.\nSerija Reels.
+Naročnik
+Odločitev
+Zmagovalna ideja: »Barista pripoveduje«.\nPosnetki »Prvega požirka« gredo na plakat.
+Moodboard in barve
+#5B3A29\nKava
+#E8C9A0\nPena
+#C2462E\nCimet
+#F6F1EA\nPapir
+Tipografija
+Naslovi: zaobljena serifna pisava, topla.\nBesedilo: preprost grotesk.\nRokopis samo v detajlih, na primer kot podpis.
+Para, pleten pulover, zarošeno okno, jutranja svetloba
+Koncept
+Scenarij za Reels
+Predloge za zgodbe
+V oblikovanju
+Glavni vizual v2 (İrem)
+Postavitev plakata
+Pri naročniku
+Slogan in besedila
+Objavljeno
+Napoved kampanje (teaser)
+Je lahko logotip na glavnem vizualu malo večji?
+Seveda, povečam ga za 15 % in jutri pošljem dve možnosti.
+Koledar vsebin
+Napovedna zgodba
+Dan snemanja: poslovalnica Kadıköy
+Objava 1: Prvi požirek
+Reels: Barista pripoveduje #1
+Objava 2: Zimski meni
+Reels: Barista pripoveduje #2
+Pot stranke
+Vidi Reel
+Odpre profil
+Je poslovalnica v bližini?
+Naroči v aplikaciji
+Popust na prvo naročilo
+Živijo 👋
+Dvoklikni na prazen prostor: nov zapisek.\nKartico premakneš z vlečenjem, urediš z dvoklikom.\nB: praznjenje misli, O: začni pot osredotočenosti.
+Današnje 3 stvari
+Odgovori na e-pošto\nDokončaj predstavitev\nPojdi na sprehod
+Dokončaj predstavitev
+Zadnji dve prosojnici in povzetek.\nNarejeno, ne popolno.
+Odmor
+Popij vodo, pretegni se, 5 minut brez zaslona.

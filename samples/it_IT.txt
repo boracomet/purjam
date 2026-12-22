@@ -1,0 +1,168 @@
+Questa settimana
+Compiti di matematica
+Derivate: 12 esercizi\nIntegrali: 8 esercizi\nChiedere degli errori in classe
+Relazione di laboratorio di chimica
+Disegnare i grafici\nScrivere le conclusioni\nBibliografia
+Vocaboli di inglese
+Unità 7, 30 parole\n2 giri su Quizlet
+Cosa ho in testa
+Rinnovare la tessera della biblioteca\nA che ora apre la palestra?\nRegalo di compleanno per la mamma
+Nota per me
+Meglio fatto che perfetto.\nSe ti blocchi, fai 5 minuti di pausa, poi riparti dal passo più piccolo.
+Esami e scadenze
+Consegnare la relazione di chimica
+Esame intermedio di matematica
+Presentazione di biologia
+Quiz di inglese
+Compiti di storia
+Gruppo di studio (biblioteca)
+Progetto: presentazione di biologia
+Attività per la presentazione
+Da fare
+Copertina e indice
+Elenco delle fonti
+In corso
+Disegni della mitosi (Mert)
+Tabella di confronto della meiosi (Ayşe)
+Fatto
+Argomento scelto: la divisione cellulare
+Approvazione in classe
+Finisco i disegni entro venerdì, li inserisci tu nelle slide?
+Va bene, sabato mattina proviamo insieme.
+Appunti: la divisione cellulare
+La divisione cellulare
+Ce ne sono due tipi: la mitosi per la crescita e la riparazione, la meiosi per le cellule riproduttive.
+Le fasi della mitosi
+Profase: i cromosomi diventano visibili
+Metafase: i cromosomi si allineano al centro
+Anafase: i cromatidi fratelli si separano
+Telofase: si formano due nuovi nuclei
+Trucco per l'esame: metafase = in mezzo (M = mezzo).
+Da ripassare
+Tabella delle differenze tra mitosi e meiosi
+Cos'è il crossing-over, in una frase
+Risolvere 2 domande dell'anno scorso
+Routine di studio
+25 min di concentrazione
+5 min di pausa
+Già 4 giri?
+Pausa lunga: 20 min
+Sprint 14 · Flusso di pagamento v2
+Bacheca dello sprint
+Backlog
+Campo codice sconto
+Fattura PDF via e-mail
+Scelta della valuta
+PAY-212 Validazione del modulo carta (Can)
+PAY-215 Reindirizzamento 3D Secure (Elif)
+In revisione
+PAY-209 Componente riepilogo carrello
+PAY-201 Aggiornamento SDK dei pagamenti
+PAY-204 Testi dei messaggi di errore
+Obiettivo dello sprint
+Pagare con carta in 3 passaggi.\nRidurre l'abbandono dal 18% al 12%.
+Al ritorno da 3D Secure il carrello è vuoto. Controlliamo la durata della sessione?
+Sì, dipende dall'impostazione SameSite del cookie. Ci guardo domani mattina.
+Specifica: flusso di pagamento v2
+Flusso di pagamento v2
+Scopo: ridurre i passaggi di pagamento da 5 a 3 e rendere chiari i messaggi di errore.
+Ambito
+Indirizzo e carta in un'unica pagina
+Pagamento con un clic con carta salvata
+Conservare il carrello al ritorno da 3D Secure
+Criteri di accettazione
+Il numero della carta viene verificato durante la digitazione
+In caso di errore il campo diventa rosso e dice cosa fare
+Dopo 3D Secure si torna alla stessa pagina
+Su mobile si apre la tastiera giusta (numerica)
+Endpoint
+Metodo
+Stato
+Pronto
+Architettura
+Web (browser)
+R2 (fatture)
+Coda: e-mail
+Fornitore di pagamenti
+Retro
+È andata bene 🙂
+Con il pair programming il modulo carta è stato finito in 2 giorni.\nOra la CI dura 6 minuti.
+È stato difficile 😮‍💨
+Il design è arrivato tardi.\nIl fornitore di pagamenti è lento nell'ambiente di test.
+Proveremo 🧪
+Consegnare il design a inizio sprint.\nDemo di 15 min il venerdì.
+Calendario dei rilasci
+Riunione quotidiana
+Demo dello sprint
+Rilascio v2.4 (canary 10%)
+v2.4 per tutti
+Brief: Caffè Demlik · Campagna invernale
+Caffè Demlik · Campagna invernale
+Cliente: Caffè Demlik (12 locali). Pubblico: persone tra 22 e 35 anni che lavorano in città e la mattina vanno di fretta.
+Obiettivo
+Annunciare il menu invernale (latte alla cannella, mocha alla castagna)
+Aumentare del 25% gli ordini dall'app a gennaio
+Materiali da consegnare
+Immagine principale e 3 varianti
+Instagram: 6 post, 10 storie
+Manifesto per i locali (50×70)
+Video Reels di 15 s
+Nota del cliente: "Caldo e sincero; non deve sembrare aziendale."
+Budget e date
+Voce
+Importo
+Data
+Riprese
+Design
+Media
+Idee · votazione
+“Il primo sorso”
+Primi piani del primo sorso del mattino.\nSlogan: "Il primo sorso d'inverno è da Demlik."
+“Mappa dei locali”
+Una mappa invernale della città, ogni locale è una sosta calda.\nMostrare nell'app il locale più vicino.
+“Il barista racconta”
+In ogni locale chi sta al banco racconta la propria ricetta invernale.\nSerie di Reels.
+Cliente
+Decisione
+Vince: “Il barista racconta”.\nLe immagini di “Il primo sorso” andranno sul manifesto.
+Moodboard e colori
+#5B3A29\nCaffè
+#E8C9A0\nSchiuma
+#C2462E\nCannella
+#F6F1EA\nCarta
+Tipografia
+Titoli: serif arrotondato e caldo.\nTesto: grotesco semplice.\nScrittura a mano solo nei piccoli dettagli, come una firma.
+Vapore, maglione di lana, vetro appannato, luce del mattino
+Concept
+Sceneggiatura del Reel
+Modelli di storie
+In lavorazione
+Immagine principale v2 (İrem)
+Impaginazione del manifesto
+Dal cliente
+Slogan e testi
+Online
+Annuncio della campagna (teaser)
+Il logo può essere un po' più grande nell'immagine principale?
+Certo, lo ingrandisco del 15% e domani mando due opzioni.
+Calendario dei contenuti
+Storia teaser
+Giorno di riprese: locale di Kadıköy
+Post 1: Il primo sorso
+Reels: Il barista racconta #1
+Post 2: Menu invernale
+Reels: Il barista racconta #2
+Percorso del cliente
+Vede il Reel
+Apre il profilo
+C'è un locale vicino?
+Ordina dall'app
+Sconto sul primo ordine
+Ti diamo il benvenuto 👋
+Doppio clic su uno spazio vuoto: nuova nota.\nTrascina una scheda per spostarla, doppio clic per modificarla.\nB: svuota la mente, O: avvia il percorso di concentrazione.
+Le 3 cose di oggi
+Rispondere alle e-mail\nFinire la presentazione\nFare una passeggiata
+Finire la presentazione
+Le ultime due slide e il riepilogo.\nMeglio fatto che perfetto.
+Pausa
+Bevi acqua, fai stretching, 5 minuti senza schermo.

@@ -613,6 +613,9 @@ func boardSocket(c *gin.Context) {
 	}
 
 	mu.Lock()
+	if speak(uid, pageLang(c)) { // its samples, in the language it uses now
+		scheduleSave()
+	}
 	cv := findCanvas(c.Query("canvas"))
 	if cv == nil || roleOf(cv, uid) == "" {
 		if isGuest(uid) { // a guest needs a link to a canvas that lets guests in
