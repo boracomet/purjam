@@ -39,23 +39,23 @@ All relative times are `t = abs_time - 172.00 s`:
 | `4.08 s` | `176.08 s` | Pre-drop pickup (`str=3.57`) | Tight anticipation dip + blue radial glow charge |
 | **`4.50 s`** | **`176.50 s`** | **MASSIVE DROP (RMS `0.574`, low `88.1`)** | **Hero logo scale-up (ease-out spring overshoot) + concentric `#0d99ff` rings + "PurJam" reveal** |
 | `8.21 s` | `180.21 s` | Phrase downbeat (`str=7.49`) | Cut to Scene 2: Sticky notes & to-dos |
-| `8.69 s` | `180.69 s` | Beat 9 | `"Fikirler"` mint sticky note pops in |
-| `9.14 s` | `181.14 s` | Beat 10 | `"Mola"` sky-blue sticky note pops in + hand-drawn arrow/underline |
-| `10.06 s` | `182.06 s` | Beat 12 (`str=6.62`) | Cursor `"Selin"` checks off `"Sunumu bitir"` (`1 / 3`) + particle burst |
-| `10.95 s` | `182.95 s` | Beat 14 | Cursor `"Selin"` checks off `"Tasarımı paylaş"` (`2 / 3`) |
+| `8.69 s` | `180.69 s` | Beat 9 | `"Ideas"` mint sticky note pops in |
+| `9.14 s` | `181.14 s` | Beat 10 | `"Break"` sky-blue sticky note pops in + hand-drawn arrow/underline |
+| `10.06 s` | `182.06 s` | Beat 12 (`str=6.62`) | Cursor `"Emma"` checks off `"Sunumu bitir"` (`1 / 3`) + particle burst |
+| `10.95 s` | `182.95 s` | Beat 14 | Cursor `"Emma"` checks off `"Share the design"` (`2 / 3`) |
 | `11.88 s` | `183.88 s` | Phrase downbeat (`str=6.54`) | Cut to Scene 3: Realtime team collaboration |
-| `12.16 s` | `184.16 s` | Beat 17 pickup | Voice chat bubble (`Sesli sohbet · 3 kişi bağlı`) pops in with live waveform |
-| `13.42 s` | `185.42 s` | Mid-phrase beat | `"Mert"` finishes green underline; `"Deniz"` drops `"Harika! +1"` reaction |
-| `13.86 s` | `185.86 s` | Beat 20 | `"Ece"` drops blue comment pin & thread (`"Harika fikir, bunu hemen ana akışa ekleyelim!"`) |
+| `12.16 s` | `184.16 s` | Beat 17 pickup | Voice chat bubble (`Voice chat · 3 people here`) pops in with live waveform |
+| `13.42 s` | `185.42 s` | Mid-phrase beat | `"Max"` finishes green underline; `"Dan"` drops `"Harika! +1"` reaction |
+| `13.86 s` | `185.86 s` | Beat 20 | `"Ella"` drops blue comment pin & thread (`"Great idea, let's add it to the main flow!"`) |
 | `15.60 s` | `187.60 s` | Phrase downbeat (`str=6.06`) | Cut to Scene 4: Focus timer (`25:00`) |
 | `16.52 s` | `188.52 s` | 2-beat tick | Timer ticks `25:00 -> 24:59`; focused task card slides in |
-| `17.44 s` | `189.44 s` | 2-beat tick (`str=5.68`) | Timer ticks `24:59 -> 24:58`; `"Bildirimler sessizde"` badge fades in |
+| `17.44 s` | `189.44 s` | 2-beat tick (`str=5.68`) | Timer ticks `24:59 -> 24:58`; `"Notifications muted"` badge fades in |
 | `18.35 s` | `190.35 s` | 2-beat tick | Timer ticks `24:58 -> 24:57` |
 | `19.26 s` | `191.26 s` | Phrase downbeat + lift (`str=6.71`) | Cut to Scene 5: Share canvas with link |
-| `19.95 s` | `191.95 s` | Strong beat (`str=7.49`) | Cursor clicks `"Paylaş"` -> Share modal opens (`purjam.app/c/odak-alani`) |
-| `21.12 s` | `193.12 s` | Strong beat (`str=8.77`) | Cursor clicks `"Kopyala"` -> `"Kopyalandı ✓"` + `"Bağlantı kopyalandı"` toast |
-| `21.62 s` | `193.62 s` | Post-copy beat | New teammate `"Can"` avatar pops in + `"Can · katıldı!"` cursor enters board |
-| **`22.98 s`** | **`194.98 s`** | **Peak downbeat (`str=11.49`)** | **Cut to Scene 6: End Card (Logo + "PurJam" + "Ücretsiz başla" `#0d99ff` pill)** |
+| `19.95 s` | `191.95 s` | Strong beat (`str=7.49`) | Cursor clicks `"Share"` -> Share modal opens (`purjam.com/c/focus-space`) |
+| `21.12 s` | `193.12 s` | Strong beat (`str=8.77`) | Cursor clicks `"Copy"` -> `"Copied ✓"` + `"Link copied"` toast |
+| `21.62 s` | `193.62 s` | Post-copy beat | New teammate `"Chris"` avatar pops in + `"Chris · joined!"` cursor enters board |
+| **`22.98 s`** | **`194.98 s`** | **Peak downbeat (`str=11.49`)** | **Cut to Scene 6: End Card (Logo + "PurJam" + "Start for free" `#0d99ff` pill)** |
 | `24.70 s` | `196.70 s` | Fade-out start | Audio smoothly fades out over `1.50 s`; End Card held crisp for `~2.7 s` |
 | `26.20 s` | `198.20 s` | End | Final frame (`786` total frames @ `30 fps`) |
 
@@ -64,28 +64,28 @@ All relative times are `t = abs_time - 172.00 s`:
 ## Scene Timeline & Visual Design
 1. **Scene 1 — Opening Logo Assembly & Hero Scale-Up (`0.00 s – 8.21 s`)**
    - Exact 5 SVG paths from `assets/purjam-logo.svg` assemble one by one on riser beats over a `#1e1e1e` whiteboard dot grid with soft vignette and faint blueprint guides.
-   - On the `4.50 s` drop, the assembled mark scales smoothly up (`1.04x -> 1.76x`) using a damped spring ease-out with subtle overshoot, followed by `"PurJam"` (`Inter ExtraBold`) and `"DEHB dostu ortak çalışma alanı"`.
+   - On the `4.50 s` drop, the assembled mark scales smoothly up (`1.04x -> 1.76x`) using a damped spring ease-out with subtle overshoot, followed by `"PurJam"` (`Inter ExtraBold`) and `"ADHD-friendly shared workspace"`.
 2. **Scene 2 — Sticky Notes, To-Do & Drawing (`8.21 s – 11.88 s`)**
-   - Caption: **"Dağınık zihne düzenli bir alan"**
-   - Shows handwritten-style (`Patrick Hand`) sticky notes (`"Bugünün 3 işi"`, `"Fikirler"`, `"Mola"`), geometric `"Öncelik Kartı"` with `#0d99ff` selection handles, animated hand-drawn blue connector arrow & underline, and cursor `"Selin"` checking off two to-do items with live progress (`0/3 -> 1/3 -> 2/3`).
+   - Caption: **"A calm space for a busy mind"**
+   - Shows handwritten-style (`Patrick Hand`) sticky notes (`"Today's top 3"`, `"Ideas"`, `"Break"`), geometric `"Priority card"` with `#0d99ff` selection handles, animated hand-drawn blue connector arrow & underline, and cursor `"Emma"` checking off two to-do items with live progress (`0/3 -> 1/3 -> 2/3`).
 3. **Scene 3 — Realtime Team Collaboration (`11.88 s – 15.60 s`)**
-   - Caption: **"Ekibinle aynı anda"**
-   - Shows floating voice chat pill (`"Sesli sohbet · 3 kişi bağlı"`) with pulsing `#0d99ff` active-speaker ring and beat-reactive waveform, three live multiplayer cursors (`"Ece"`, `"Mert"`, `"Deniz"`), card snap-alignment, freehand highlight stroke, `"+1"` reaction, and an interactive comment pin + thread card.
+   - Caption: **"Together, live"**
+   - Shows floating voice chat pill (`"Voice chat · 3 people here"`) with pulsing `#0d99ff` active-speaker ring and beat-reactive waveform, three live multiplayer cursors (`"Ella"`, `"Max"`, `"Dan"`), card snap-alignment, freehand highlight stroke, `"+1"` reaction, and an interactive comment pin + thread card.
 4. **Scene 4 — Focus Timer & Calm Flow (`15.60 s – 19.26 s`)**
-   - Caption: **"Odaklan, mola ver, devam et"**
-   - Background notes gently dim to emphasize distraction-free calm; centered circular `#0d99ff` glowing progress ring ticks `25:00 -> 24:59 -> 24:58 -> 24:57`, paired with `"Şu anki odak"`, `"5 dk mola sonra"`, and `"Bildirimler sessizde"`.
+   - Caption: **"Focus, take a break, keep going"**
+   - Background notes gently dim to emphasize distraction-free calm; centered circular `#0d99ff` glowing progress ring ticks `25:00 -> 24:59 -> 24:58 -> 24:57`, paired with `"Current focus"`, `"5 min break next"`, and `"Notifications muted"`.
 5. **Scene 5 — Instant Link Sharing (`19.26 s – 22.98 s`)**
-   - Caption: **"Tek bağlantıyla paylaş"**
-   - Mini PurJam canvas window (`"Ürün Planı"`) where cursor clicks `"Paylaş"`, opens the link modal (`purjam.app/c/odak-alani`), clicks `"Kopyala"` -> `"Kopyalandı ✓"` + confirmation toast, and new teammate `"Can"` immediately joins the canvas.
+   - Caption: **"Share with one link"**
+   - Mini PurJam canvas window (`"Product plan"`) where cursor clicks `"Share"`, opens the link modal (`purjam.com/c/focus-space`), clicks `"Copy"` -> `"Copied ✓"` + confirmation toast, and new teammate `"Chris"` immediately joins the canvas.
 6. **Scene 6 — End Card (`22.98 s – 26.20 s`)**
-   - Centered PurJam logo + `"PurJam"` wordmark + `"Dağınık düşünceler, tek düzenli alan."` + `#0d99ff` pill CTA button `"Ücretsiz başla"` with subtle diagonal sheen sweep, held cleanly for ~2.7 seconds.
+   - Centered PurJam logo + `"PurJam"` wordmark + `"Scattered thoughts, one calm space."` + `#0d99ff` pill CTA button `"Start for free"` with subtle diagonal sheen sweep, held cleanly for ~2.7 seconds.
 
 ---
 
 ## Implementation & Verification
 - **Rendering pipeline**: `src/scene.html` (100% deterministic `window.renderAt(t)` pure-function animation with locally bundled `@fontsource/inter` and `@fontsource/patrick-hand` including `latin-ext` for Turkish glyphs) rendered via `playwright-core` using the local cached Chromium headless shell (`scripts/render_frames.js`, 4 parallel pages), then muxed with `/opt/homebrew/bin/ffmpeg` in `render.sh`.
 - **Visual & audio QA performed**:
-  - Inspected all 8 preview PNGs before full render; caught and fixed minor overlaps (shifted Scene 2 arrow off `"Fikirler"` text, aligned `"Mola"` underline cleanly inside the card, centered Selin's cursor clicks on checkboxes, separated `"Mert"`, `"Deniz"`, and `"Ece"` cursor resting positions in Scene 3 so zero badges overlap, and balanced the Scene 5 mini-board layout).
+  - Inspected all 8 preview PNGs before full render; caught and fixed minor overlaps (shifted Scene 2 arrow off `"Ideas"` text, aligned `"Break"` underline cleanly inside the card, centered Emma's cursor clicks on checkboxes, separated `"Max"`, `"Dan"`, and `"Ella"` cursor resting positions in Scene 3 so zero badges overlap, and balanced the Scene 5 mini-board layout).
   - Verified the final encoded `out/purjam-promo.mp4` by watching sampled frames alongside the muxed audio track (`0–26.2 s`) and inspecting extracted H.264 stills (`ffprobe` confirmed `1080x1920`, `30 fps`, `h264 yuv420p`, `aac 192 kbps`, `26.20 s`, safe areas respected, zero extra purple accents, zero Figma branding).
 
 ---
@@ -104,5 +104,5 @@ All music section boundaries (`172.00 s – 198.20 s`, `26.20 s`), fade timings 
 3. **Wording**:
    - Updated `'Tuvali paylaş'` to `'Bu canvası paylaş'` and audited the project to ensure no occurrences of `'tuval'` remain.
 4. **Verification**:
-   - Re-rendered `out/purjam-promo.mp4` and all 8 stills in `out/frames/` via `./render.sh` (`1080x1920`, `30 fps`, `h264 yuv420p`, `aac 192k`, `26.20 s`, `8.1 MB`), extracted H.264 frames from every scene (`s1`–`s6`, including Can joining via link), visually verified zero clipping/overlaps, and listened to the normalized final audio track.
+   - Re-rendered `out/purjam-promo.mp4` and all 8 stills in `out/frames/` via `./render.sh` (`1080x1920`, `30 fps`, `h264 yuv420p`, `aac 192k`, `26.20 s`, `8.1 MB`), extracted H.264 frames from every scene (`s1`–`s6`, including Chris joining via link), visually verified zero clipping/overlaps, and listened to the normalized final audio track.
 

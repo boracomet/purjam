@@ -8,7 +8,7 @@ anything outside it. Do not install global software; if you need a package, use 
 PurJam: a full-screen, realtime, FigJam-like note canvas built for people with ADHD.
 Features to show: sticky notes and cards, to-do lists, drawing/shapes, voice chat with the team,
 a focus timer (25:00), comments, sharing a canvas with a link. Tone: calm, playful, focused.
-Language of on-screen text: Turkish.
+Language of on-screen text: English.
 
 ## Deliverable
 `out/purjam-promo.mp4` — 1080x1920 (vertical 9:16), 30 fps, H.264 yuv420p, AAC 192k, about 20–30 s.
@@ -28,11 +28,11 @@ Also `out/frames/` with ~8 PNG stills from key moments, and `NOTES.md` explainin
   on beats, assemble, then the whole logo SCALES UP smoothly (ease-out with a tiny overshoot) and
   the word "PurJam" appears beside/below it. This logo scale-up is the hero moment; make it feel premium.
 - Middle: 3–4 quick scenes drawn in code (no screenshots of real data): sticky notes popping onto
-  the canvas with handwritten-ish short Turkish text ("Bugünün 3 işi", "Mola", "Fikirler"), a to-do
+  the canvas with handwritten-ish short English text ("Today's top 3", "Break", "Ideas"), a to-do
   getting checked, a cursor with a name tag moving, a voice chat bubble with avatars, a focus timer
-  ring counting. One short Turkish caption per scene, big and readable, e.g.
-  "Dağınık zihne düzenli bir alan", "Ekibinle aynı anda", "Odaklan, mola ver, devam et".
-- END card: logo + "PurJam" + "Ücretsiz başla" in a blue #0d99ff pill button, held ~2.5 s.
+  ring counting. One short English caption per scene, big and readable, e.g.
+  "A calm space for a busy mind", "Together, live", "Focus, take a break, keep going".
+- END card: logo + "PurJam" + "Start for free" in a blue #0d99ff pill button, held ~2.5 s.
 - Motion: smooth easing, no jank, motion blur not required. Keep text inside safe area
   (≥ 120 px from top/bottom, ≥ 80 px sides). No Figma logos or branding anywhere.
 
