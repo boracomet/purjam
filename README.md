@@ -20,7 +20,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 
 [![Release](https://img.shields.io/github/v/release/boracomet/purjam?color=0d99ff&label=release)](https://github.com/boracomet/purjam/releases/latest)
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
-![Single binary](https://img.shields.io/badge/single%20binary-41%20MB-1e1e1e)
+![Single binary](https://img.shields.io/badge/single%20binary-63%20MB-1e1e1e)
 ![SQLite or Postgres](https://img.shields.io/badge/db-SQLite%20%7C%20Postgres-336791)
 ![TR / EN](https://img.shields.io/badge/i18n-TR%20%7C%20EN-e95429)
 
@@ -54,9 +54,10 @@ a focus timer, "What now?", comments and voice chat, together, live.
 | ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
 | 👥 **Live together** | Live cursors, following someone's screen, chat channels with files and voice messages, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
 | 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, full-screen docs, auto layout, Mermaid diagrams with templates, images and files, components |
+| 🎨 **Design pages** | Frames, shapes, text and pictures with auto layout (row, column, grid), ready-made site sections, SVG and Figma `.fig` files opened and saved, export as PNG, JPG, WebP, AVIF, SVG, PDF or a one-file web page |
 | 🎬 **Media and documents** | YouTube, Spotify, Vimeo, Loom, Google Docs and Figma players, uploaded videos and PDFs, Word and Excel files opened as documents and tables, a small image editor |
 | 📱 **Anywhere** | Works without internet, sits on your phone's home screen, a one-tap quick note, reminders while the app is closed |
-| 🎤 **Presenting** | Every section is a slide; the others follow along, or call everyone over to where you are |
+| 🎤 **Presenting** | Every section is a slide, or make a deck on a design page and save it as one PDF; the others follow along, or call everyone over to where you are |
 | 🔗 **Sharing** | Link access (off / view / edit), your own roles, hiding cards, pages and channels from some of them, guests, invites, password-locked canvases, published read-only sections |
 | 🔐 **Accounts** | Email + password or Google, admin panel, an account page with export and delete, first-run `/setup` with a token |
 | 📦 **Easy to host** | One static Go binary (UI and SQLite inside), or Docker; Postgres and S3/R2 by environment variables |
@@ -113,14 +114,14 @@ sends every move to everyone else on the canvas.
 
 | Disk | Size |
 |---|---|
-| Binary (with the whole interface and music loops) | **41 MB** |
-| Docker image (Alpine + binary) | ~50–55 MB |
+| Binary (with the whole interface and music loops) | **63 MB** |
+| Docker image (Alpine + binary) | ~75 MB |
 | Empty data folder after first start | 0.2 MB |
 | After the load test (≈300 cards, backups) | 4.6 MB |
 
 Drawing in the browser (Chrome, same machine), one full redraw of the canvas:
 
-| Cards on the canvas | 0.4.0 | Now |
+| Cards on the canvas | 0.4.0 | 0.5.5 |
 |---|---|---|
 | 2,000 | 67 ms | **5.5 ms** |
 | 4,500 | 150 ms | **15 ms** |
@@ -231,13 +232,16 @@ Then say something like *"Plan my week on my PurJam canvas"* or *"Show the state
 ## Canvas and collaboration
 
 - **Infinite canvas.** Pan with the hand tool, Space or two fingers. Zoom with ⌘/Ctrl + wheel or a pinch. `F` fits everything.
-- **Canvases** (left panel, `C`): multiple canvases, each can have its own password (bcrypt). Layers and components.
+- **Canvases and pages** (left panel, `C`): every canvas with its pages in one list; `⌘K` finds both by name. **+** asks whether a new canvas opens with notes and cards, a design or slides. Two clicks on a name change it. Each canvas can have its own password (bcrypt). Layers and components are in the main menu.
 - **Live**: every tab sees the same canvas over WebSocket. Edit lock, smooth cursors.
 - **People menu**: FigJam-style overlapping avatars, "+N" and the list of names. Click a name to jump to that person's cursor.
 - **Follow someone**: click a face at the top right and your screen goes where theirs goes, page changes too, with a frame in their colour. They are told. Moving the canvas yourself, `Esc` or **Stop following** ends it.
 - **Roles**: besides "can view" and "can edit", the owner can create roles (Share → Manage roles) and choose what each may do: edit cards, delete, tick tasks, upload, comment, chat, manage channels, voice, record player, votes, present, manage pages, invite and publish, restore history, hide things. Give a role to a person, to an invite or to the canvas link. The server checks every action.
 - **Who can see this?** Hide a card, a section with everything in it, a page or a chat channel from the roles you choose. Hidden things are never sent to those people, and never appear on a published page. The address of a picture or file someone saw before it was hidden keeps working for them.
 - **Presenting** (`⌥⇧P`): every section is a slide, in reading order. Arrow keys, Space or a tap move on. Everyone else on the canvas is taken along and can step out at any time. **Bring everyone to me** moves the others to what you are looking at, once.
+- **Design pages** (**Add page** → Design page): frames for a phone, a website, a post or a slide, with shapes, text, pictures and auto layout. Everyone sees the others draw, live. A frame with a layout can be saved as a web page that follows the width of the screen.
+- **Slides** (**Add page** → Presentation): every frame is a slide, in the order of its number. Present them full screen, or download all of them as one PDF whose text can be searched.
+- **Figma files**: drop a `.fig` file on a design page to open it, each of its pages on a page of its own, or save a page as `.fig`. Layers, texts and auto layout stay editable. It is not a perfect copy: some effects are simplified, and a grid keeps its places but not its rule in the saved file.
 - **Undo / redo** (⌘Z / ⌘⇧Z): per person and per tab. A drag or a burst of typing undoes as one step; deleted cards come back.
 - **Chat channels** (round button at the bottom left, `⇧D`): text and voice channels per canvas, like Discord. In full screen the people stand beside the chat, by role or by who is online, as you like; click someone to see their role and what it may do (the owner can change it right there). Keep them in one panel, open one in its own window, or put it on the canvas as a card. `@name` notifies; unread channels are marked. Send pictures, videos and documents with the paper clip, by dropping them on the channel or by pasting; put any of them, or the channel itself, on the canvas by dragging it there. A channel can also fill the screen. The last 500 messages of each channel are kept.
 - **Cursor chat** (`/`): type next to your cursor; others see it live and it is not saved.
@@ -330,6 +334,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `roles.go` | Roles, permissions, hiding things from roles |
 | `media.go` | Players, videos, PDFs, chat files, presenting |
 | `extras.go` | Undo/redo, batch changes, comments, breakdown, focus room, finished-today counts |
+| `design.go` | Design pages: the shared drawing, what each change may hold, saving |
 | `mcp.go`, `aitools.go`, `agent.go` | The MCP server at `/mcp`, its tools, and the AI's cursor and steps on the canvas |
 | `aikeys.go` | App passwords and OAuth for connected AIs |
 | `notes.go`, `push.go` | Quick notes, reminders while the app is closed (Web Push) |
@@ -342,7 +347,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `design*.js` (design pages, slides, export), `figread.js` and `figwrite.js` (Figma files), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form) |
 
 ## Languages
 
