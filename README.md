@@ -339,7 +339,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form) |
 
 ## Languages
 
