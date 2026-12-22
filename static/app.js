@@ -138,6 +138,7 @@ function onMessage(m) {
     send({ type: 'join', name: S.user?.name || S.name || 'Misafir', color: S.color });
     S.page = localStorage['page:' + S.canvas] || '';
     if (S.page) send({ type: 'page', id: S.page });
+    if (m.id !== 'offline') flushLocal(m.board);
     keepEditing(m.board); flushOutbox();
     setTimeout(focusShareSync, 300);
   }

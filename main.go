@@ -122,6 +122,7 @@ func main() {
 	landing, _ := fs.ReadFile(static, "landing.html")
 	app := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-cache")
+		c.Header("X-Page", "app") // for sw.js: this is what opens without internet
 		setCSP(c, index, "'none'")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, index))
 	}
@@ -168,6 +169,19 @@ func main() {
 	r.GET("/admin", page("admin.html"))
 	r.GET("/account", page("account.html"))
 	r.GET("/connect", page("connect.html"))
+	r.GET("/note", page("note.html"))
+	r.POST("/note", func(c *gin.Context) { c.Redirect(http.StatusSeeOther, "/note") }) // shared from a phone's share menu: sw.js takes it before it gets here
+	r.GET("/api/note", noteInfo)
+	r.POST("/api/note", limit(limitNote), noteNew)
+	root := func(name, ctype string) gin.HandlerFunc {
+		raw, _ := fs.ReadFile(static, name)
+		return func(c *gin.Context) {
+			c.Header("Cache-Control", "no-cache")
+			c.Data(http.StatusOK, ctype, raw)
+		}
+	}
+	r.GET("/sw.js", root("sw.js", "text/javascript; charset=utf-8"))
+	r.GET("/manifest.webmanifest", root("manifest.webmanifest", "application/manifest+json"))
 	r.Any("/mcp", mcp)
 	r.GET("/.well-known/oauth-protected-resource", oauthResource)
 	r.GET("/.well-known/oauth-protected-resource/mcp", oauthResource)

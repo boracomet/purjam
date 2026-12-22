@@ -1,0 +1,23 @@
+{
+  "id": "/app",
+  "name": "PurJam",
+  "short_name": "PurJam",
+  "description": "A calm, shared canvas for ADHD minds",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/static/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/static/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Quick note", "short_name": "Note", "url": "/note", "icons": [{ "src": "/static/favicon-180.png", "sizes": "180x180", "type": "image/png" }] }
+  ],
+  "share_target": {
+    "action": "/note", "method": "POST", "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

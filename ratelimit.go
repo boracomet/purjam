@@ -111,6 +111,7 @@ var (
 	limitLoginPC = newLimiter("logindev", 8, 15*time.Minute, 8)    // the same, from a browser that signed in to it before
 	limitPhotos  = newLimiter("photos", 30, time.Minute, 20)       // photo searches passed on to Unsplash or Openverse
 	limitMail    = newLimiter("mail", 20, time.Hour, 10)           // anything that sends e-mail
+	limitNote    = newLimiter("note", 60, time.Minute, 60)         // quick notes, also many at once after a time offline
 	limitCreate  = newLimiter("create", 20, time.Hour, 10)         // trial canvases, published pages
 	limitUpload  = newLimiter("upload", 60, 10*time.Minute, 30)    // images and files
 	limitSocket  = newLimiter("socket", 30, time.Minute, 30)       // websocket connects
