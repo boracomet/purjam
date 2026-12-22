@@ -177,9 +177,26 @@ func limitAll(c *gin.Context) {
 // CF-Connecting-IP names the visitor. Headers are believed only from those
 // hops, so nobody can pick their own address by sending them.
 func clientIP(c *gin.Context) string {
-	ip := hostIP(c.Request.RemoteAddr)
+	ip := lastHop(c)
 	if ip == nil {
 		return c.Request.RemoteAddr
+	}
+	if fromCloudflare(ip) {
+		if p := net.ParseIP(strings.TrimSpace(c.GetHeader("CF-Connecting-IP"))); p != nil {
+			ip = p
+		}
+	}
+	if ip.To4() == nil { // an IPv6 user usually holds a whole /64
+		return ip.Mask(net.CIDRMask(64, 128)).String() + "/64"
+	}
+	return ip.String()
+}
+
+// lastHop is the address the request came from as far as our own proxy tells.
+func lastHop(c *gin.Context) net.IP {
+	ip := hostIP(c.Request.RemoteAddr)
+	if ip == nil {
+		return nil
 	}
 	if ip.IsLoopback() || ip.IsPrivate() {
 		if xff := c.GetHeader("X-Forwarded-For"); xff != "" {
@@ -191,15 +208,7 @@ func clientIP(c *gin.Context) string {
 			ip = p
 		}
 	}
-	if fromCloudflare(ip) {
-		if p := net.ParseIP(strings.TrimSpace(c.GetHeader("CF-Connecting-IP"))); p != nil {
-			ip = p
-		}
-	}
-	if ip.To4() == nil { // an IPv6 user usually holds a whole /64
-		return ip.Mask(net.CIDRMask(64, 128)).String() + "/64"
-	}
-	return ip.String()
+	return ip
 }
 
 func hostIP(addr string) net.IP {

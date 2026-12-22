@@ -10,6 +10,8 @@
 <link rel="alternate icon" href="/static/favicon.ico?v=2">
 <link rel="apple-touch-icon" href="/static/favicon-180.png?v=2">
 <link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="/static/support.css">
+<link rel="stylesheet" href="/static/admin.css">
 <link rel="stylesheet" href="/static/langpicker.css">
 <script src="/static/langs.js"></script>
 <script src="/static/i18n.js"></script>
@@ -26,15 +28,20 @@
 </header>
 <main class="adminWrap">
   <div class="err" id="err" role="alert" hidden></div>
-  <section class="stats" id="stats"></section>
   <nav class="aTabs" role="tablist">
-    <button data-tab="users" class="on" role="tab">Üyeler</button>
+    <button data-tab="overview" class="on" role="tab">Genel bakış</button>
+    <button data-tab="users" role="tab">Üyeler</button>
     <button data-tab="canvases" role="tab">Canvaslar</button>
+    <button data-tab="links" role="tab">Bağlantılar</button>
+    <button data-tab="support" role="tab">Destek<i class="nb" id="supN" hidden></i></button>
     <button data-tab="settings" role="tab">Ayarlar</button>
   </nav>
   <section id="body"></section>
 </main>
 <div class="toast" id="toast" hidden></div>
+<script src="/static/support.js"></script>
+<script src="/static/worldmap.js"></script>
+<script src="/static/adminstats.js"></script>
 <script src="/static/admin.js"></script>
 </body>
 </html>

@@ -46,16 +46,40 @@ const MENU = () => [
     ['Kısayollar', '?', () => $('#helpBtn').click()],
     ['Ses ayarları', '', () => openVoicePanel()],
     ['GitHub ve sürüm notları', '', () => window.open('https://github.com/boracomet/purjam', '_blank', 'noopener')],
+    ...(S.user ? [['Geri bildirim gönder', '', () => openFeedback()], [supUnread[0] ? `Taleplerim · ${supUnread[0]} yeni yanıt` : 'Taleplerim', '', () => { location.href = '/account#support'; }]] : []),
     ['Destek: support@purjam.com', '', () => { location.href = 'mailto:support@purjam.com'; }],
     ...(S.user ? [
       '-',
       ['Davet bağlantısı oluştur', '', () => quickInvite()],
       ['Hesap ayarları', '', () => { location.href = '/account'; }],
-      ...(S.user.admin ? [['Admin paneli', '', () => { location.href = '/admin'; }]] : []),
+      ...(S.user.admin ? [[supUnread[1] ? `Admin paneli · ${supUnread[1]} yeni talep` : 'Admin paneli', '', () => { location.href = supUnread[1] ? '/admin#support' : '/admin'; }]] : []),
       ['Çıkış yap', '', () => logOut()],
     ] : []),
   ]],
 ];
+
+// News of support tickets (support.go): a dot on the menu, and a word when one comes in
+let supUnread = [0, 0]; // answers to read, tickets waiting for an admin
+const _onMessageS = onMessage;
+onMessage = function (m) {
+  _onMessageS(m);
+  if (m.id && m.board) supUnread = m.supportNews || [0, 0];
+  if (m.support) {
+    const s = m.support;
+    if (s.what === 'answer') supUnread[0]++; else if (s.what === 'team') supUnread[1]++;
+    supToast({ supGot: 'Talebin alındı', supAnswer: 'Talebin yanıtlandı', supNew: 'Yeni destek talebi', supMore: 'Talebe yeni mesaj' }[s.key] || 'Talebin yanıtlandı', s.subject, s.what === 'team' ? '/admin#support' : '/account#support');
+  }
+  $('#appMenuBtn').classList.toggle('news', supUnread[0] + supUnread[1] > 0);
+};
+function supToast(line, subject, url) {
+  if (document.hidden && !localStorage.push && 'Notification' in window && Notification.permission === 'granted') { try { new Notification(tr('PurJam destek'), { body: `${tr(line)}: ${subject}` }).onclick = () => { focus(); location.href = url; }; } catch {} }
+  document.querySelector('.supToast')?.remove();
+  const a = document.createElement('a');
+  a.className = 'supToast'; a.href = url; a.setAttribute('role', 'status');
+  a.innerHTML = `<img src="/static/purjam-logo.svg?v=2" alt=""><span><b>PurJam destek</b><span>${esc(line)}</span><small data-user>${esc(subject)}</small></span><button type="button" aria-label="Kapat">×</button>`;
+  a.querySelector('button').onclick = e => { e.preventDefault(); a.remove(); };
+  document.body.append(a); setTimeout(() => a.remove(), 12000);
+}
 
 function openSide(tab) { S.side = tab; localStorage.side = tab; renderSide(); }
 function toggleAppMenu(open = $('#appMenu').hidden) {

@@ -52,7 +52,7 @@ var (
 	pushSubs  []*PushSub
 	pushOwn   *ecdsa.PrivateKey // who the messages come from (VAPID)
 	pushHTTP  = &http.Client{Timeout: 12 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	pushWords = []string{"soon", "now", "today", "test", "testBody"}
+	pushWords = []string{"soon", "now", "today", "test", "testBody", "supTitle", "supGot", "supAnswer", "supNew", "supMore"}
 	b64       = base64.RawURLEncoding
 )
 
@@ -189,7 +189,7 @@ func dropPush(gone func(*PushSub) bool) {
 /* ---------- what is due ---------- */
 
 type pushNote struct {
-	Kind  string `json:"kind"` // "soon", "today", "test"
+	Kind  string `json:"kind"` // "soon", "today", "support", "test"
 	Title string `json:"title"`
 	Body  string `json:"body"`
 	Tag   string `json:"tag"`

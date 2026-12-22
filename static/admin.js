@@ -1,8 +1,11 @@
 'use strict';
-// Admin panel: members, canvases, storage and sign-in settings.
+// Admin panel: the overview (adminstats.js), members, canvases, support
+// tickets (support.js) and settings.
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let data = null, tab = ['users', 'canvases', 'settings'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'users', filter = '';
+const TABS = ['overview', 'users', 'canvases', 'links', 'support', 'settings'];
+let data = null, tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+const find = { users: '', canvases: '' }, sort = { users: ['seen', -1], canvases: ['time', -1] };
 
 const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1073741824).toFixed(2) + ' GB';
 const fmtDate = t => t ? new Date(t).toLocaleDateString(typeof LOCALE === 'string' ? LOCALE : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -43,42 +46,83 @@ async function load() {
   data.config = await fetch('/api/admin/config').then(x => x.json()).catch(() => ({}));
   const me = data.users.find(u => u.id === data.me);
   $('#who').textContent = me ? me.name : '';
+  supBadge(data.tickets);
   render();
 }
 
+let sup = null;
+const supBadge = n => { $('#supN').textContent = n; $('#supN').hidden = !n; };
 function render() {
-  const s = data.stats;
-  $('#stats').innerHTML = [
-    ['Üye', s.users], ['Canvas', s.canvases], ['Kart', s.cards],
-    ['Depolama', fmtSize(s.used), `${s.files} dosya · ${({ disk: 'disk', r2: 'Cloudflare R2', s3: 'S3' })[s.storage]}`],
-    ['Veritabanı', s.db === 'postgres' ? 'Postgres' : 'SQLite'],
-  ].map(([k, v, sub]) => `<div class="stat"><small>${k}</small><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('');
-  document.querySelectorAll('.aTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('#body').innerHTML = tab === 'users' ? usersHTML() : tab === 'canvases' ? canvasesHTML() : settingsHTML();
-  if (tab === 'users') { const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  document.querySelectorAll('.aTabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
+  if (tab === 'support') { if (sup) sup.mount($('#body')); else sup = supPanel($('#body'), { team: true, news: supBadge }); return; }
+  $('#body').onclick = $('#body').oninput = null; $('#body').className = '';
+  if (tab === 'overview') { showOverview(); return; }
+  if (tab === 'links') { showLinks(); return; }
+  if (tab === 'settings') { $('#body').innerHTML = settingsHTML(); return; }
+  drawTable();
+  loadStats().then(() => { if (tab === 'users' || tab === 'canvases') drawTable(); }).catch(() => {});
+}
+function drawTable() {
+  const i = $('#q'), had = document.activeElement === i && i, at = had && i.selectionStart;
+  $('#body').innerHTML = tab === 'users' ? usersHTML() : canvasesHTML();
+  if (had) { $('#q').focus(); $('#q').setSelectionRange(at, at); }
 }
 
+// a column head that sorts; the first press puts the most first
+const th = (key, label, cls = '') => { const [k, dir] = sort[tab], on = k === key; return `<th class="${cls}" aria-sort="${on ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${key}">${label}</button></th>`; };
+function sorted(rows, val) {
+  const [k, dir] = sort[tab];
+  return rows.map(r => [val[k](r), r]).sort(([a], [b]) => (typeof a === 'string' ? a.localeCompare(b, LOCALE) : a - b) * dir).map(([, r]) => r);
+}
+const low = s => s.toLocaleLowerCase(LOCALE);
+
 function usersHTML() {
-  const f = filter.toLocaleLowerCase('tr');
-  const rows = data.users.filter(u => !f || (u.name + ' ' + u.email).toLocaleLowerCase('tr').includes(f));
-  return `<div class="tblHead"><input id="q" class="search" placeholder="Ad ya da e-postayla ara" value="${esc(filter)}"><span class="grow"></span><small>${rows.length} üye</small></div>
+  const d = ST.d, act = id => d?.people[id] || { min: 0, acts: 0 }, room = id => d?.room.owners[id]?.size || 0, own = {};
+  for (const c of data.canvases) own[c.uid] = (own[c.uid] || 0) + 1;
+  const rows = sorted(data.users.filter(u => !find.users || low(`${u.name} ${u.email} ${u.country ? placeName(u.country) : ''}`).includes(low(find.users))),
+    { name: u => low(u.name), country: u => u.country ? placeName(u.country) : '\uffff', min: u => act(u.id).min, room: u => room(u.id), own: u => own[u.id] || 0, seen: u => u.seen || 0, time: u => u.time || 0 });
+  const quota = d?.room.quota || 0;
+  return `<div class="tblHead"><input id="q" class="search" type="search" placeholder="Ad, e-posta ya da ülke ara" aria-label="Ad, e-posta ya da ülke ara" value="${esc(find.users)}"><span class="grow"></span><small>${rows.length} üye</small></div>
   <div class="tblWrap"><table class="tbl">
-    <thead><tr><th>Üye</th><th>Giriş</th><th>Katıldı</th><th>Son görülme</th><th>Rol</th><th>Durum</th><th></th></tr></thead>
+    <thead><tr>${th('name', 'Üye')}${th('country', 'Ülke')}${th('min', 'Etkin süre', 'num')}${th('room', 'Depolama', 'num')}${th('own', 'Canvas', 'num')}${th('seen', 'Son görülme')}${th('time', 'Katıldı')}<th>Rol</th><th>Durum</th></tr></thead>
     <tbody>${rows.map(u => `<tr class="${u.disabled ? 'off' : ''}">
-      <td><div class="person">${u.avatar ? `<img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i style="background:hsl(${hue(u.name)} 65% 52%)">${esc(initials(u.name))}</i>`}<span><b>${esc(u.name)}${u.id === data.me ? ' <em>sen</em>' : ''}</b><small>${esc(u.email || 'e-posta yok')}</small></span></div></td>
-      <td>${esc(u.provider)}</td><td>${fmtDate(u.time)}</td><td>${ago(u.seen)}</td>
+      <td><button type="button" class="person open" data-person="${esc(u.id)}" title="Ayrıntıları aç">${face(u)}<span><b>${esc(u.name)}${u.id === data.me ? ' <em>sen</em>' : ''}</b><small>${esc(u.email || 'e-posta yok')}</small></span></button></td>
+      <td class="land" data-user>${u.country ? `${flag(u.country)} ${esc(placeName(u.country))}` : '<span class="dim">—</span>'}</td>
+      <td class="num" data-user>${act(u.id).min ? fmtMin(act(u.id).min) : '<span class="dim">—</span>'}</td>
+      <td class="num" data-user>${room(u.id) ? `${fmtSize(room(u.id))}${quota ? `<span class="hbar" title="${pf.format(room(u.id) / quota)}"><i style="width:${Math.max(2, Math.min(100, room(u.id) / quota * 100))}%"></i></span>` : ''}` : '<span class="dim">—</span>'}</td>
+      <td class="num" data-user>${own[u.id] || '<span class="dim">—</span>'}</td><td>${ago(u.seen)}</td><td data-user>${fmtDate(u.time)}</td>
       <td><select class="role" data-role="${u.id}" ${u.id === data.me ? 'disabled title="Kendi rolünü değiştiremezsin"' : ''} aria-label="Rol"><option value="member">Üye</option><option value="admin" ${u.admin ? 'selected' : ''}>Admin</option></select></td>
-      <td><label class="sw"><input type="checkbox" data-active="${u.id}" ${u.disabled ? '' : 'checked'} ${u.id === data.me ? 'disabled' : ''}><i></i></label><small class="swLbl">${u.disabled ? 'Kapalı' : 'Açık'}</small></td>
-      <td>${u.id === data.me ? '' : `<button class="link danger" data-del="${u.id}" data-name="${esc(u.name)}">Sil</button>`}</td>
-    </tr>`).join('') || '<tr><td colspan="7" class="empty">Henüz üye yok.</td></tr>'}</tbody>
-  </table></div>`;
+      <td><label class="sw"><input type="checkbox" data-active="${u.id}" ${u.disabled ? '' : 'checked'} ${u.id === data.me ? 'disabled' : ''} aria-label="Durum"><i></i></label><small class="swLbl">${u.disabled ? 'Kapalı' : 'Açık'}</small></td>
+    </tr>`).join('') || '<tr><td colspan="9" class="empty">Eşleşen üye yok.</td></tr>'}</tbody>
+  </table></div>
+  <p class="note">Etkin süre: son ${ST.days} gün. Ayrıntılar için üyenin adına bas.</p>`;
 }
 
 function canvasesHTML() {
-  return `<div class="tblWrap"><table class="tbl">
-    <thead><tr><th>Canvas</th><th>Sahibi</th><th>Kart</th><th>Şu an içeride</th><th>Şifre</th><th>Oluşturuldu</th><th></th></tr></thead>
-    <tbody>${data.canvases.map(c => `<tr><td data-user><b>${esc(c.name)}</b></td><td data-user>${esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td>${c.cards}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td>${fmtDate(c.time)}</td><td class="acts2"><a class="link" href="/#c=${esc(c.id)}">Aç</a> <button class="link danger" data-cvdel="${esc(c.id)}" data-name="${esc(c.name)}">Sil</button></td></tr>`).join('')}</tbody>
+  const size = id => ST.d?.room.canvases[id] || 0;
+  const rows = sorted(data.canvases.filter(c => !find.canvases || low(`${c.name} ${c.owner}`).includes(low(find.canvases))),
+    { name: c => low(c.name), owner: c => low(c.owner || ''), cards: c => c.cards, size: c => size(c.id), people: c => c.people, time: c => c.time || 0 });
+  return `<div class="tblHead"><input id="q" class="search" type="search" placeholder="Canvas ya da sahip ara" aria-label="Canvas ya da sahip ara" value="${esc(find.canvases)}"><span class="grow"></span><small>${rows.length} canvas</small></div>
+  <div class="tblWrap"><table class="tbl">
+    <thead><tr>${th('name', 'Canvas')}${th('owner', 'Sahibi')}${th('cards', 'Kart', 'num')}${th('size', 'Depolama', 'num')}${th('people', 'Şu an içeride')}<th>Şifre</th>${th('time', 'Oluşturuldu')}<th></th></tr></thead>
+    <tbody>${rows.map(c => `<tr><td data-user><b>${esc(c.name)}</b></td><td data-user>${userOf(c.uid) ? `<button type="button" class="link" data-person="${esc(c.uid)}">${esc(c.owner)}</button>` : esc(c.owner || '—')}${c.members ? ` <small class="dim">+${c.members}</small>` : ''}</td><td class="num" data-user>${nf.format(c.cards)}</td><td class="num" data-user>${size(c.id) ? fmtSize(size(c.id)) : '<span class="dim">—</span>'}</td><td>${c.people ? `<span class="live">${c.people} kişi</span>` : '—'}</td><td>${c.locked ? 'Var' : '—'}</td><td data-user>${fmtDate(c.time)}</td><td class="acts2"><a class="link" href="/#c=${esc(c.id)}">Aç</a> <button class="link danger" data-cvdel="${esc(c.id)}" data-name="${esc(c.name)}">Sil</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">Eşleşen canvas yok.</td></tr>'}</tbody>
   </table></div>`;
+}
+
+// what is open to the outside (links.go)
+async function showLinks() {
+  let d; try { d = await get('/api/admin/links'); } catch (x) { toast(x.message); return; }
+  if (tab !== 'links') return;
+  const who = c => userOf(c.uid) ? `<button type="button" class="link" data-person="${esc(c.uid)}">${esc(c.owner)}</button>` : esc(c.owner);
+  const may = { off: '<span class="dim">Giremez</span>', view: 'Görüntüleyebilir', edit: 'Düzenleyebilir' };
+  const table = (heads, rows, none) => rows.length ? `<div class="tblWrap"><table class="tbl"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="none">${none}</p>`;
+  $('#body').innerHTML = `<p class="note first">Google ve diğer arama motorları bu bağlantıları listelemesin diye her biri “noindex” işareti taşır.</p>
+    <h3 class="sub">Yayınlanan bölümler <small class="dim" data-user>${d.published.length}</small></h3>
+    ${table(['Bölüm', 'Canvas', 'Sahibi', 'Şifre', 'Açıldı', 'Bitiş', ''], d.published.map(p => `<tr><td data-user><b>${esc(p.section || '—')}</b></td><td data-user>${esc(p.name)}</td><td data-user>${who(p)}</td><td>${p.password ? 'Var' : '—'}</td><td data-user>${fmtDate(p.time)}</td><td data-user>${fmtDate(p.exp)}</td><td class="acts2"><a class="link" href="/p/${esc(p.slug)}" target="_blank" rel="noopener">Aç</a> <button class="link danger" data-unpub="${esc(p.slug)}">Yayından kaldır</button></td></tr>`), 'Yayında bölüm yok.')}
+    <h3 class="sub">Bağlantıyla açılan canvaslar <small class="dim" data-user>${d.open.length}</small></h3>
+    ${table(['Canvas', 'Sahibi', 'Bağlantıyla gelen hesaplar', 'Misafirler', 'Şifre', ''], d.open.map(c => `<tr><td data-user><b>${esc(c.name)}</b></td><td data-user>${who(c)}</td><td>${c.role ? `<span data-user>${esc(c.role)}</span>` : may[c.link] || may.off}</td><td>${may[c.guests] || may.off}</td><td>${c.locked ? 'Var' : '—'}</td><td class="acts2"><a class="link" href="/app#c=${esc(c.id)}">Aç</a> <button class="link danger" data-unlink="${esc(c.id)}" data-name="${esc(c.name)}">Bağlantıyı kapat</button></td></tr>`), 'Bağlantıyla açılan canvas yok.')}
+    <h3 class="sub">Bekleyen davetler <small class="dim" data-user>${d.invites.length}</small></h3>
+    ${table(['Canvas', 'Davet eden', 'Bitiş'], d.invites.map(i => `<tr><td data-user>${esc(i.canvas || '—')}</td><td data-user>${esc(i.by || '—')}</td><td data-user>${fmtDate(i.exp)}</td></tr>`), 'Bekleyen davet yok.')}`;
 }
 
 const field = (id, label, val, opts = {}) => `<label class="fld"><span>${label}</span><input id="${id}" ${opts.type ? `type="${opts.type}"` : ''} value="${esc(val ?? '')}" placeholder="${esc(opts.ph || '')}" autocomplete="off" spellcheck="false"></label>`;
@@ -139,8 +183,10 @@ function settingsHTML() {
   </div>`;
 }
 
-document.querySelector('.aTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; history.replaceState(null, '', tab === 'users' ? location.pathname : '#' + tab); render(); } });
-$('#body').addEventListener('input', e => { if (e.target.id === 'q') { filter = e.target.value; render(); } });
+document.querySelector('.aTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; history.replaceState(null, '', tab === 'overview' ? location.pathname : '#' + tab); render(); } });
+addEventListener('hashchange', () => { const t = location.hash.slice(1) || 'overview'; if (TABS.includes(t) && t !== tab && data) { tab = t; render(); } });
+$('#body').addEventListener('input', e => { if (e.target.id === 'q') { find[tab] = e.target.value; drawTable(); } });
+$('#body').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-person]')) { e.preventDefault(); openPerson(e.target.dataset.person); } });
 $('#body').addEventListener('change', async e => {
   const t = e.target;
   // only the switches and role menus save on change; text fields wait for Kaydet,
@@ -153,14 +199,26 @@ $('#body').addEventListener('change', async e => {
   } catch (x) { t.checked = !t.checked; toast(x.message); }
   load();
 });
+async function deleteUser(b) {
+  if (!confirm(`${b.dataset.name} hesabı silinsin mi? Bu geri alınamaz; canvaslardaki kartları kalır.`)) return false;
+  try { await post('/api/admin/user', { id: b.dataset.del, delete: true }); toast('Hesap silindi'); ST.d = null; load(); return true; } catch (x) { toast(x.message); return false; }
+}
 $('#body').addEventListener('click', async e => {
-  const del = e.target.closest('[data-del]');
-  if (del && confirm(`${del.dataset.name} hesabı silinsin mi? Bu geri alınamaz; canvaslardaki kartları kalır.`)) {
-    try { await post('/api/admin/user', { id: del.dataset.del, delete: true }); toast('Hesap silindi'); load(); } catch (x) { toast(x.message); }
+  const who = e.target.closest('[data-person]'); if (who) { openPerson(who.dataset.person); return; }
+  const unpub = e.target.closest('[data-unpub]'), unlink = e.target.closest('[data-unlink]');
+  if (unpub && confirm('Bu bölüm yayından kaldırılsın mı? Bağlantısı bir daha açılmaz.') || unlink && confirm(`"${unlink.dataset.name}" canvasının bağlantısı kapatılsın mı? Yalnızca adıyla davet edilenler girebilir.`)) {
+    try { await post('/api/admin/unlink', unpub ? { slug: unpub.dataset.unpub } : { canvas: unlink.dataset.unlink }); toast('Bağlantı kapatıldı'); } catch (x) { toast(x.message); }
+    showLinks(); return;
+  }
+  const by = e.target.closest('[data-sort]');
+  if (by) { const [k, dir] = sort[tab], n = by.dataset.sort; sort[tab] = [n, k === n ? -dir : ['name', 'owner', 'country'].includes(n) ? 1 : -1]; drawTable(); $(`[data-sort="${n}"]`).focus(); return; }
+  for (const [name, set] of Object.entries({ days: v => { ST.days = localStorage.adminDays = +v; }, metric: v => { ST.metric = v; }, who: v => { ST.who = v; } })) {
+    const b = e.target.closest(`[data-${name}]`); if (!b) continue;
+    set(b.dataset[name]); await showOverview(); $(`[data-${name}="${b.dataset[name]}"]`)?.focus(); return;
   }
   const cvdel = e.target.closest('[data-cvdel]');
   if (cvdel && confirm(`"${cvdel.dataset.name}" canvası silinsin mi? İçindeki tüm kartlar gider; silmeden önce bir yedek alınır.`)) {
-    try { await post('/api/admin/canvas', { id: cvdel.dataset.cvdel, delete: true }); toast('Canvas silindi'); load(); } catch (x) { toast(x.message); }
+    try { await post('/api/admin/canvas', { id: cvdel.dataset.cvdel, delete: true }); toast('Canvas silindi'); ST.d = null; load(); } catch (x) { toast(x.message); }
   }
   const id = e.target.id, v = s => $('#' + s).value.trim();
   try {
@@ -200,3 +258,4 @@ $('#body').addEventListener('click', async e => {
   }
 });
 load();
+setInterval(() => { if (tab === 'overview' && data && !document.hidden && !document.querySelector('dialog[open]')) showOverview(true); }, 60000); // who is here now
