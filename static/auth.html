@@ -28,6 +28,7 @@
 <script src="/static/langpicker.js"></script>
 </head>
 <body class="authPage">
+<div class="authSide">
 <header class="siteTop"><a class="brand" href="/welcome"><img src="/static/purjam-logo.svg?v=2" alt=""><span>PurJam</span></a><span class="grow"></span><div data-lang-picker></div></header>
 <main class="authWrap">
   <h1 id="title">PurJam'e giriş yap</h1>
@@ -54,7 +55,10 @@
   <p class="switch" id="switch"></p>
   <p class="fine" id="fine">Bir canvas bağlantın varsa hesap açmadan da açabilirsin; canvasın sahibi misafirlere izin veriyorsa doğrudan girersin.</p>
 </main>
+</div>
+<aside class="scene" id="scene" aria-hidden="true"></aside>
 <script src="/static/password.js"></script>
 <script src="/static/auth.js"></script>
+<script src="/static/authscene.js"></script>
 </body>
 </html>

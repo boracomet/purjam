@@ -37,7 +37,8 @@ type User struct {
 	Disabled bool   `json:"disabled,omitempty"`
 	Time     int64  `json:"time"`
 	Seen     int64  `json:"seen,omitempty"`
-	Epoch    int    `json:"epoch,omitempty"` // bumped to sign out every browser (password change, disable)
+	Country  string `json:"country,omitempty"` // where they last were, two letters (stats.go)
+	Epoch    int    `json:"epoch,omitempty"`   // bumped to sign out every browser (password change, disable)
 
 	Keys map[string]string `json:"keys,omitempty"` // their own keyboard shortcuts, where they differ from the defaults
 }
@@ -277,8 +278,12 @@ func currentUser(c *gin.Context) *User {
 	defer authMu.Unlock()
 	for _, u := range accounts.Users {
 		if u.ID == parts[0] && !u.Disabled && hmac.Equal([]byte(sign(parts[0]+"."+parts[1]+"."+strconv.Itoa(u.Epoch))), []byte(parts[2])) {
-			if now := nowMs(); now-u.Seen > 5*60*1000 {
+			from := country(c)
+			if now := nowMs(); now-u.Seen > 5*60*1000 || (from != "" && u.Country == "") {
 				u.Seen = now
+				if from != "" {
+					u.Country = from
+				}
 				saveAccounts()
 			}
 			cp := *u
@@ -421,7 +426,7 @@ func register(c *gin.Context) {
 			return
 		}
 	}
-	u := &User{ID: randomID(), Name: name, Email: email, PassHash: string(hash), Time: nowMs(), Seen: nowMs()}
+	u := &User{ID: randomID(), Name: name, Email: email, PassHash: string(hash), Time: nowMs(), Seen: nowMs(), Country: country(c)}
 	addUser(u)
 	saveAccounts()
 	authMu.Unlock()
@@ -630,6 +635,7 @@ func adminOverview(c *gin.Context) {
 		Disabled bool   `json:"disabled"`
 		Time     int64  `json:"time"`
 		Seen     int64  `json:"seen"`
+		Country  string `json:"country"`
 		Avatar   string `json:"avatar"`
 	}
 	authMu.Lock()
@@ -641,7 +647,7 @@ func adminOverview(c *gin.Context) {
 		} else if u.Google != "" {
 			p = "Google"
 		}
-		users = append(users, row{u.ID, u.Name, u.Email, p, u.Admin, u.Disabled, u.Time, u.Seen, u.Avatar})
+		users = append(users, row{u.ID, u.Name, u.Email, p, u.Admin, u.Disabled, u.Time, u.Seen, u.Country, u.Avatar})
 	}
 	requireLoginOn := accounts.RequireLogin
 	invites := len(accounts.Invites)
@@ -656,13 +662,14 @@ func adminOverview(c *gin.Context) {
 		Locked  bool   `json:"locked"`
 		Time    int64  `json:"time"`
 		Owner   string `json:"owner"`
+		OwnerID string `json:"uid"`
 		Members int    `json:"members"`
 	}
 	mu.Lock()
 	cvs := make([]cvRow, 0, len(canvases))
 	cards := 0
 	for _, cv := range canvases {
-		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), cv.Board.heads(), cv.PassHash != "", cv.Time, userCard(cv.Owner).Name, len(cv.Members)})
+		cvs = append(cvs, cvRow{cv.ID, cv.Name, len(cv.Board.Cards), cv.Board.heads(), cv.PassHash != "", cv.Time, userCard(cv.Owner).Name, cv.Owner, len(cv.Members)})
 		cards += len(cv.Board.Cards)
 	}
 	mu.Unlock()
@@ -670,8 +677,9 @@ func adminOverview(c *gin.Context) {
 	pubs := len(publishes)
 	pubMu.Unlock()
 	used, files := blobs.Usage()
+	_, waiting := supportNews("", true)
 	c.JSON(200, gin.H{
-		"me": currentUser(c).ID, "users": users, "canvases": cvs,
+		"tickets": waiting, "me": currentUser(c).ID, "users": users, "canvases": cvs,
 		"stats": gin.H{"users": len(users), "canvases": len(cvs), "cards": cards, "publishes": pubs, "invites": invites,
 			"db": dbKind, "storage": blobs.Kind(), "used": used, "files": files, "google": googleEnabled(), "requireLogin": requireLoginOn},
 	})
@@ -703,6 +711,8 @@ func adminUser(c *gin.Context) {
 		if gone == "" {
 			return
 		}
+		statForget(gone)
+		supportForget(gone)
 		mu.Lock()
 		for _, cv := range canvases {
 			if cv.Owner == gone {

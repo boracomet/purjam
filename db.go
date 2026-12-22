@@ -88,6 +88,37 @@ func dbAll() ([][]byte, error) {
 	return out, rows.Err()
 }
 
+// dbPrefix reads the documents whose key begins with p.
+func dbPrefix(p string) (map[string][]byte, error) {
+	out := map[string][]byte{}
+	if db == nil { // tests
+		return out, nil
+	}
+	rows, err := db.Query(`SELECT k, v FROM kv WHERE k LIKE $1`, p+"%")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var k string
+		var v []byte
+		if err := rows.Scan(&k, &v); err != nil {
+			return nil, err
+		}
+		out[k] = v
+	}
+	return out, rows.Err()
+}
+
+func dbDrop(k string) {
+	if db == nil {
+		return
+	}
+	if _, err := db.Exec(`DELETE FROM kv WHERE k = $1`, k); err != nil {
+		log.Printf("silinemedi (%s): %v", k, err)
+	}
+}
+
 func dbGet(k string) ([]byte, bool) {
 	v, ok, err := dbRead(k)
 	if err != nil {

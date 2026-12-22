@@ -69,5 +69,7 @@ func uploadImage(c *gin.Context) {
 		return
 	}
 	rememberBlob("uploads/" + name)
+	statCount(uid, "file", 1)
+	statCount(uid, "bytes", int64(n+len(rest)))
 	c.JSON(http.StatusOK, gin.H{"url": "/uploads/" + name})
 }
