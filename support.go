@@ -110,6 +110,13 @@ func (t *Ticket) last(team bool) int64 {
 	return 0
 }
 
+// tick is the time for what happens on a ticket now: always later than all that
+// happened on it before, so an answer in the same millisecond as the question,
+// or as a look at it, is still news. Called with supportMu held.
+func (t *Ticket) tick() int64 {
+	return max(nowMs(), t.last(true)+1, t.last(false)+1, t.Read+1, t.TeamAt+1)
+}
+
 func (t *Ticket) news() bool     { return t.last(true) > t.Read }
 func (t *Ticket) teamNews() bool { return t.State != "closed" && t.last(false) > t.TeamAt }
 
@@ -293,8 +300,7 @@ func supportPost(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	now := nowMs()
-	msg := &TicketMsg{ID: randomID(), Team: team, Who: u.Name, Text: text, Files: files, Time: now}
+	msg := &TicketMsg{ID: randomID(), Team: team, Who: u.Name, Text: text, Files: files}
 
 	supportMu.Lock()
 	if code, why = refuse(); code != 0 {
@@ -313,10 +319,12 @@ func supportPost(c *gin.Context) {
 			subject = short(strings.Join(strings.Fields(text), " "), 60)
 		}
 		what = "new"
-		t = &Ticket{ID: randomID(), User: u.ID, Kind: kind, Subject: subject, Time: now,
+		t = &Ticket{ID: randomID(), User: u.ID, Kind: kind, Subject: subject, Time: nowMs(),
 			Lang: field("lang", 20), About: cut(field("about", 200)+" · "+c.Request.UserAgent(), 400)}
 		tickets = append(tickets, t)
 	}
+	now := t.tick() // not before the lock: its owner may have looked while the files were stored
+	msg.Time = now
 	t.Msgs = append(t.Msgs, msg)
 	if team {
 		t.State, t.TeamAt = "answered", now
@@ -354,9 +362,9 @@ func supportState(c *gin.Context) {
 		return
 	}
 	if req.Team {
-		t.TeamAt = nowMs()
+		t.TeamAt = t.tick()
 	} else {
-		t.Read = nowMs()
+		t.Read = t.tick()
 	}
 	if req.State == "closed" || req.State == "open" {
 		t.State = req.State

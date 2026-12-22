@@ -30,6 +30,9 @@ func supportSetup(t *testing.T) func(who, method, path, ctype string, body []byt
 	old := tickets
 	tickets = nil
 	supportMu.Unlock()
+	limitSupport.mu.Lock()
+	limitSupport.m = map[string]*bucket{} // what another test sent does not count here
+	limitSupport.mu.Unlock()
 	t.Cleanup(func() {
 		dataDir, blobs = oldDir, oldBlobs
 		authMu.Lock()
@@ -165,5 +168,27 @@ func TestTicketNeedsWords(t *testing.T) {
 	}
 	if len(tickets) != 0 {
 		t.Fatal("it was kept")
+	}
+}
+
+// All in one millisecond, or with the clock set back: what comes later is later.
+func TestTicketTimesNeverTie(t *testing.T) {
+	ahead := nowMs() + 60_000
+	tk := &Ticket{State: "open", Read: ahead, Msgs: []*TicketMsg{{Time: ahead}}}
+	if !tk.teamNews() || tk.news() {
+		t.Fatal("a question is news to the team only")
+	}
+	at := tk.tick()
+	tk.Msgs, tk.TeamAt = append(tk.Msgs, &TicketMsg{Team: true, Time: at}), at
+	if !tk.news() || tk.teamNews() {
+		t.Error("an answer is news to the owner only")
+	}
+	if tk.Read = tk.tick(); tk.news() {
+		t.Error("still news after reading")
+	}
+	at = tk.tick()
+	tk.Msgs, tk.Read = append(tk.Msgs, &TicketMsg{Time: at}), at
+	if !tk.teamNews() || tk.news() {
+		t.Error("a second question is news to the team only")
 	}
 }
