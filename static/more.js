@@ -136,7 +136,7 @@ function renderToday() {
   const row = (x, label, sub) => `<div class="tdRow${x.done ? ' done' : ''}"><button class="tdChk" data-td="${x.kind}" data-id="${x.c.id}" ${x.it ? `data-item="${x.it.id}"` : ''} aria-label="Tamamlandı">${x.done ? I.check : ''}</button>
       <button class="tdText" data-go="${x.c.id}"><b>${esc(label)}</b>${sub ? `<small>${sub}</small>` : ''}</button></div>`;
   const fs = focusers();
-  const days = [...Array(7)].map((_, i) => { const k = dayKey(addDays(wk, i)); return `<span class="wkDay${k === today() ? ' today' : ''}${w[k] ? ' won' : ''}" title="${esc(longDate(k))}: ${w[k] || 0} iş"><i>${w[k] ? '✓' : ''}</i>${'PSÇPCCP'[i]}</span>`; }).join('');
+  const days = [...Array(7)].map((_, i) => { const k = dayKey(addDays(wk, i)); return `<span class="wkDay${k === today() ? ' today' : ''}${w[k] ? ' won' : ''}" title="${esc(longDate(k))}: ${w[k] || 0} iş"><i>${w[k] ? '✓' : ''}</i>${addDays(wk, i).toLocaleDateString(LOCALE, { weekday: 'narrow' })}</span>`; }).join('');
   pop.innerHTML = `<div class="tpHead"><b>Bugün</b><small>${esc(longDate(today()))}</small><button class="icon" data-td="close" aria-label="Kapat">${I.x}</button></div>
     <div class="tdStreak"><div><b>${streak() ? `🔥 ${streak()} gün` : '🌱 Yeni başlangıç'}</b><small>${w[today()] ? `bugün ${w[today()]} iş bitti` : 'bugün henüz bir şey bitmedi, sorun değil'} · bu hafta ${weekTotal(wk)}</small></div><div class="wk">${days}</div></div>
     ${!items.length ? '<div class="tdEmpty">Bugün için tarihli iş ya da rota yok. <button data-td="now" class="link">Şimdi ne yapayım?</button></div>' : ''}

@@ -15,11 +15,13 @@ document.documentElement.lang = langToHtmlTag(LANG);
 document.documentElement.dir = LANG_META.dir || 'ltr';
 
 let EN = {}, EN_RX = [];
+const PHRASES = {}, PHRASES_EN = {}; // texts with holes: the language's own, and in English (phrases.js)
 
 // Load only the chosen language's dictionary synchronously before first render.
 if (LANG !== 'tr') {
   const selfScript = document.currentScript || document.querySelector('script[src*="/static/i18n.js"]');
   const qs = selfScript && selfScript.src.includes('?') ? '?' + selfScript.src.split('?')[1] : '';
+  document.write('<script src="/static/phrases.js' + qs + '"><\/script>');
   document.write('<script src="/static/i18n/' + encodeURIComponent(LANG) + '.js' + qs + '"><\/script>');
 }
 
@@ -38,9 +40,26 @@ function tr(s) {
 }
 function look(t) {
   if (EN[t] !== undefined) return EN[t];
+  const own = phrase(LANG.startsWith('en') ? PHRASES_EN : PHRASES, t);
+  if (own !== undefined) return own;
   for (const [rx, rep] of EN_RX) if (rx.test(t)) return t.replace(rx, rep);
+  return phrase(PHRASES_EN, t); // English, not Turkish, where the language has nothing yet
+}
+const holesOf = new Map(); // dictionary → [regex, kinds of its holes, translation], the most exact first
+function phrase(dict, t) {
+  if (dict[t] !== undefined) return dict[t];
+  if (!holesOf.has(dict)) holesOf.set(dict, Object.entries(dict).filter(([k]) => /\{[nt]?\}/.test(k)).sort(([a], [b]) => b.replace(/\{[nt]?\}/g, '').length - a.replace(/\{[nt]?\}/g, '').length)
+    .map(([k, v]) => [new RegExp('^' + k.split(/\{[nt]?\}/).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).reduce((a, x, i) => a + (k.match(/\{[nt]?\}/g)[i - 1] === '{n}' ? '(\\d+)' : '(.+?)') + x) + '$', 's'), k.match(/\{[nt]?\}/g), v]));
+  for (const [rx, kinds, v] of holesOf.get(dict)) {
+    const m = rx.exec(t); if (!m) continue;
+    const forms = v.split('|'), n = m[1 + kinds.indexOf('{n}')];
+    const form = !kinds.includes('{n}') ? forms[0] : forms[Math.min({ one: 0, few: 1 }[plural(+n)] ?? 9, forms.length - 1)]; // one|few|many
+    return form.replace(/\{(\d)\}/g, (_, i) => kinds[i - 1] === '{t}' ? tr(m[i]) : m[i]);
+  }
   return undefined;
 }
+const PLURAL = (() => { try { return new Intl.PluralRules(LOCALE); } catch { return null; } })();
+const plural = n => PLURAL && !LANG.startsWith('en') ? PLURAL.select(n) : n === 1 ? 'one' : 'other';
 
 if (LANG !== 'tr') {
   // Where people's own words (and language picker names) live: never translated.

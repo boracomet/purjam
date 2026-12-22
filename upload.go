@@ -21,6 +21,10 @@ func uploadImage(c *gin.Context) {
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
 	ok := cv != nil && allowed(cv, c.Query("token"), uid, "files")
+	owner := ""
+	if ok {
+		owner = cv.Owner
+	}
 	mu.Unlock()
 	if !ok {
 		c.JSON(http.StatusForbidden, gin.H{"error": "Bu canvasa yükleme izni yok"})
@@ -52,6 +56,10 @@ func uploadImage(c *gin.Context) {
 	}
 	if ok, wait := limitBytes.allowN(clientIP(c), float64(n+len(rest))); !ok {
 		tooMany(c, wait)
+		return
+	}
+	if !roomFor(owner, int64(n+len(rest))) {
+		storageFull(c)
 		return
 	}
 	name := randomID() + ext

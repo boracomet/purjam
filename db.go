@@ -67,6 +67,27 @@ func dbRead(k string) ([]byte, bool, error) {
 	return []byte(v), err == nil, err
 }
 
+// dbAll reads every document.
+func dbAll() ([][]byte, error) {
+	if db == nil { // tests
+		return nil, nil
+	}
+	rows, err := db.Query(`SELECT v FROM kv`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := [][]byte{}
+	for rows.Next() {
+		var v []byte
+		if err := rows.Scan(&v); err != nil {
+			return nil, err
+		}
+		out = append(out, v)
+	}
+	return out, rows.Err()
+}
+
 func dbGet(k string) ([]byte, bool) {
 	v, ok, err := dbRead(k)
 	if err != nil {

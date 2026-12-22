@@ -170,6 +170,7 @@ func resetPassword(c *gin.Context) {
 	authMu.Unlock()
 	limitLoginID.forget(strings.ToLower(cp.Name))
 	limitLoginID.forget(strings.ToLower(cp.Email))
+	limitLoginPC.forget(cp.ID)
 	closeSockets(cp.ID)
 	adoptGuest(c, cp.ID)
 	setSession(c, &cp)

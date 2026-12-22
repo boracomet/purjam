@@ -17,6 +17,11 @@ function ago(t) {
 const initials = n => (n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr');
 const hue = s => [...(s || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+async function get(url) {
+  const r = await fetch(url), j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Olmadı');
+  return j;
+}
 async function post(url, body) {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
@@ -93,7 +98,7 @@ function googleHTML() {
 function smtpHTML() {
   const c = data.config || {};
   return `<div class="card"><h3>E-posta (SMTP) <span class="pillTag ${c.mailOn ? 'ok' : ''}">${c.mailOn ? 'Açık' : 'Kapalı'}</span></h3>
-    <p class="help">Davetler e-postayla gider. Gmail için smtp.gmail.com, port 587 ve bir uygulama şifresi; Resend, Mailgun, SES gibi servislerin SMTP bilgileri de olur.</p>
+    <p class="help">Davetler ve şifre sıfırlama bağlantıları e-postayla gider. Gmail için smtp.gmail.com, port 587 ve bir uygulama şifresi; Resend, Mailgun, SES gibi servislerin SMTP bilgileri de olur.</p>
     <div class="fields two">
       ${field('mHost', 'Sunucu', c.smtpHost, { ph: 'smtp.ornek.com' })}
       ${field('mPort', 'Port', c.smtpPort || 587, { type: 'number', ph: '587' })}
@@ -125,6 +130,7 @@ function settingsHTML() {
     <div class="card"><h3>Veri</h3>
       <div class="row"><span><b>Veritabanı: ${s.db === 'postgres' ? 'Postgres' : 'SQLite'}</b><small>${s.db === 'postgres' ? 'DATABASE_URL ile bağlı.' : 'data/purjam.db dosyasında. Postgres için sunucuyu DATABASE_URL=postgres://… ile başlat.'}</small></span></div>
       <div class="row"><span><b>Dosyalar: ${({ disk: 'disk', r2: 'Cloudflare R2', s3: 'S3' })[s.storage]}</b><small>${s.storage === 'disk' ? 'data/uploads ve data/files klasörlerinde. R2 ya da S3 için S3_BUCKET, S3_ENDPOINT, S3_ACCESS_KEY_ID ve S3_SECRET_ACCESS_KEY ayarla.' : 'Dosyalar bucket’ta; PurJam üzerinden, erişim kontrolüyle sunuluyor.'} ${fmtSize(s.used)} kullanılıyor.</small></span></div>
+      <div class="row"><span><b>Kullanılmayan dosyalar</b><small>Hiçbir canvasta, yedekte, yayında ya da profilde geçmeyen, 7 günden eski dosyalar. Sen silmeden hiçbiri silinmez.</small></span><button class="ghost" id="unused">Bul</button></div>
       <div class="row"><span><b>Yayındaki sayfalar ve davetler</b><small>${s.publishes} yayın bağlantısı, ${s.invites} geçerli davet.</small></span></div>
     </div>
     <div class="card"><h3>Örnek canvaslar</h3>
@@ -177,6 +183,18 @@ $('#body').addEventListener('click', async e => {
   } catch (x) { toast(x.message); if (id === 'mTest') e.target.disabled = false; }
   const cp = e.target.closest('[data-copy]');
   if (cp) { navigator.clipboard?.writeText($('#' + cp.dataset.copy).textContent); toast('Kopyalandı'); }
+  if (e.target.id === 'unused') {
+    const b = e.target, before = +b.dataset.before; b.disabled = true;
+    try {
+      if (!before) { // look first; the same button then offers to delete them
+        const j = await get('/api/admin/unused');
+        if (j.files) { b.dataset.before = j.before; b.dataset.n = j.files; b.textContent = `${j.files} dosyayı sil · ${fmtSize(j.bytes)}`; } else toast('Kullanılmayan dosya yok');
+      } else if (confirm(`${b.dataset.n} dosya kalıcı olarak silinsin mi? Bu geri alınamaz.`)) {
+        const j = await post('/api/admin/unused', { before }); toast(`${j.files} dosya silindi`); load();
+      }
+    } catch (x) { toast(x.message); }
+    b.disabled = false;
+  }
   if (e.target.id === 'demos') {
     try { const j = await post('/api/admin/settings', { demos: true }); toast(j.added ? `${j.added} örnek canvas eklendi` : 'Örnek canvasların hepsi zaten var'); load(); } catch (x) { toast(x.message); }
   }

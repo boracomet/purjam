@@ -157,6 +157,7 @@ Open `http://localhost:8080` in the browser. Settings (environment variables, al
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Mail server for invites and password resets. Also in the admin panel, with a test mail button |
 | `ADMIN_EMAILS` | Comma-separated emails that are always admins |
 | `GIPHY_API_KEY` | GIF search through GIPHY |
+| `PLAN_QUOTA_MB` | Storage for the canvases one person owns, in MB (default 1024). Uploads beyond it are refused, nothing is deleted; admins have no limit |
 | `UNSPLASH_ACCESS_KEY` | Photo search through Unsplash; without it photos come from Openverse. Also in the admin panel |
 
 ### Database
@@ -263,6 +264,8 @@ Optional. Without any account, everyone types a name, as before.
 - **Admin**: the first account is the admin (and anyone in `ADMIN_EMAILS`). With no admin left, the oldest account becomes one. Admins see "Admin paneli" in the main menu, at `/admin`: member count, canvases, cards, storage used, database and storage type; the member list (search, sign-in type, joined, last seen) with switches to make someone admin or turn an account off, and delete; the canvas list; and settings (login required, Google sign-in status with setup help, add the example canvases again). Only admins can change "login required".
 - **Invite link**: creates a 7-day link to the canvas you are on. The link opens the canvas even when it has a password.
 - **Login required**: when on, no one without an account can see the canvases, images or search. New accounts can then only be opened with an invite. The session cookie is signed, lasts 30 days and is HttpOnly.
+- **Unused files**: `/admin` → settings finds uploads older than 7 days that no canvas, backup, published page or profile uses, and deletes them when an admin says so. Nothing is deleted by itself.
+- **Wrong passwords** lock an account's name for a while. A browser that signed in to it before has a lock of its own, so a stranger's guesses do not keep the owner out.
 
 ## Phone and tablet
 
@@ -290,11 +293,15 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `backup.go` | Hourly backups, restore, search across canvases |
 | `auth.go` | Accounts, sessions, invites, "login required" |
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
+| `storage.go` | Storage limit per person, finding files nothing uses |
+| `csp.go` | Content security policy of the pages |
 | `static/` | `index.html`, `app.css`, `app.js` (canvas), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
 
 ## Languages
 
-The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; every other language covers all of the interface and the landing page, and `node scripts/check-lang.cjs <code>` checks a translation file.
+The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; `node scripts/check-lang.cjs <code>` checks a translation file.
+
+Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 200 of these sentences in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
 
 Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
 

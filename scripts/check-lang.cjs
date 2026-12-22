@@ -1,7 +1,7 @@
 // node scripts/check-lang.cjs <code>...  (run from the repo root) checks static/i18n/<code>.js and static/landing-i18n/<code>.js
 // against the German files: same Turkish keys, every value translated (non-empty).
 const fs = require('fs'), vm = require('vm');
-const load = f => { const ctx = { EN: {}, EN_RX: [], Object, console }; ctx.window = ctx; ctx.globalThis = ctx;
+const load = f => { const ctx = { EN: {}, EN_RX: [], PHRASES: {}, PHRASES_EN: {}, Object, console }; ctx.window = ctx; ctx.globalThis = ctx;
   let src = fs.readFileSync(f, 'utf8').replace(/^\s*export\s+(const|let|var)\s+/gm, 'var ').replace(/^\s*export\s+default\s+/gm, 'var __default = ');
   vm.runInNewContext(src, ctx); return ctx; };
 const keys = o => Object.keys(o || {});

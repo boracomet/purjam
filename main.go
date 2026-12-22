@@ -121,6 +121,7 @@ func main() {
 	landing, _ := fs.ReadFile(static, "landing.html")
 	app := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-cache")
+		setCSP(c, index, "'none'")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, index))
 	}
 	// Someone not signed in gets the landing page; it sends a canvas or
@@ -132,6 +133,7 @@ func main() {
 			return
 		}
 		c.Header("Cache-Control", "no-cache")
+		setCSP(c, landing, "'none'")
 		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, landing))
 	})
 	r.GET("/app", app)
@@ -145,6 +147,7 @@ func main() {
 			}
 			c.Header("Cache-Control", "no-cache")
 			c.Header("X-Frame-Options", "DENY")
+			setCSP(c, raw, "'none'")
 			c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, raw))
 		}
 	}
@@ -180,6 +183,8 @@ func main() {
 	admin.POST("/settings", adminSettings)
 	admin.GET("/config", adminConfig)
 	admin.POST("/config", adminConfig)
+	admin.GET("/unused", limit(limitHistory), adminUnused)
+	admin.POST("/unused", limit(limitHistory), adminUnused)
 	admin.POST("/mailtest", limit(limitMail), adminMailTest)
 	r.StaticFS("/static", http.FS(static))
 	r.GET("/p/:slug", publishPage(static))

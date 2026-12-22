@@ -821,7 +821,8 @@ const spareCursor = (id, p) => !!p.key && id !== S.me && (p.key === S.board.peop
 // chevron that opens the full list with names.
 const MAX_FACES = 3;
 // an account's photo when it has one (Google photos need no-referrer), else initials
-const peerFace = p => p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(${esc(JSON.stringify(initials(p.name)))}))">` : esc(initials(p.name));
+const peerFace = p => p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
+document.addEventListener('error', e => { const f = e.target; if (f.tagName === 'IMG' && f.dataset.ini) f.replaceWith(f.dataset.ini); }, true);
 function renderPeers() {
   const ppl = persons();
   const extra = ppl.length - MAX_FACES;

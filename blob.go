@@ -48,6 +48,7 @@ type blobStore interface {
 	Put(key string, data []byte, ctype string) error
 	Get(key string) (io.ReadCloser, int64, time.Time, error)
 	Exists(key string) bool
+	Delete(key string) error
 	List(folder string) []blobInfo
 	Usage() (bytes int64, files int)
 }
@@ -97,6 +98,12 @@ func rememberBlob(key string) {
 	knownMu.Unlock()
 }
 
+func forgetBlob(key string) {
+	knownMu.Lock()
+	delete(knownBlob, key)
+	knownMu.Unlock()
+}
+
 func blobExists(key string) bool {
 	knownMu.Lock()
 	ok := knownBlob[key]
@@ -140,6 +147,8 @@ func (d diskBlobs) Exists(key string) bool {
 	_, err := os.Stat(d.path(key))
 	return err == nil
 }
+
+func (d diskBlobs) Delete(key string) error { return os.Remove(d.path(key)) }
 
 func (d diskBlobs) List(folder string) []blobInfo {
 	entries, _ := os.ReadDir(filepath.Join(dataDir, folder))
@@ -322,6 +331,21 @@ func (s *s3Blobs) Exists(key string) bool {
 	}
 	res.Body.Close()
 	return res.StatusCode == 200
+}
+
+func (s *s3Blobs) Delete(key string) error {
+	res, err := s.do("DELETE", key, nil, nil, "")
+	if err != nil {
+		return err
+	}
+	res.Body.Close()
+	if res.StatusCode != 200 && res.StatusCode != 204 {
+		return errors.New(res.Status)
+	}
+	s.usageMu.Lock()
+	s.usageAt = time.Time{}
+	s.usageMu.Unlock()
+	return nil
 }
 
 func (s *s3Blobs) List(folder string) []blobInfo {

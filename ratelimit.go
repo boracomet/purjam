@@ -108,6 +108,8 @@ var (
 	limitAPI     = newLimiter("api", 600, time.Minute, 300)        // every page and API call
 	limitAuth    = newLimiter("auth", 10, time.Minute, 10)         // sign in, sign up, passwords, invites accepted
 	limitLoginID = newLimiter("login", 8, 15*time.Minute, 8)       // failed logins per account name
+	limitLoginPC = newLimiter("logindev", 8, 15*time.Minute, 8)    // the same, from a browser that signed in to it before
+	limitPhotos  = newLimiter("photos", 30, time.Minute, 20)       // photo searches passed on to Unsplash or Openverse
 	limitMail    = newLimiter("mail", 20, time.Hour, 10)           // anything that sends e-mail
 	limitCreate  = newLimiter("create", 20, time.Hour, 10)         // trial canvases, published pages
 	limitUpload  = newLimiter("upload", 60, 10*time.Minute, 30)    // images and files

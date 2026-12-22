@@ -230,6 +230,20 @@ func setSession(c *gin.Context, u *User) {
 	v := u.ID + "." + strconv.FormatInt(exp, 10)
 	c.SetSameSite(http.SameSiteLaxMode)
 	c.SetCookie(sessionCookie, v+"."+sign(v+"."+strconv.Itoa(u.Epoch)), 30*24*3600, "/", "", httpsReq(c), true)
+	c.SetCookie(deviceCookie, u.ID+"."+deviceSign(u), 365*24*3600, "/", "", httpsReq(c), true)
+}
+
+// A browser that signed in once keeps a note of it, also after signing out.
+// Wrong passwords from elsewhere lock an account's name for a while; its owner
+// still gets in from such a browser, which has a lock of its own. The note
+// opens nothing by itself, and a new password makes it void.
+const deviceCookie = "purjam_device"
+
+func deviceSign(u *User) string { return sign("device:" + u.ID + "." + strconv.Itoa(u.Epoch)) }
+
+func knownDevice(c *gin.Context, u *User) bool {
+	v, err := c.Cookie(deviceCookie)
+	return err == nil && u != nil && hmac.Equal([]byte(v), []byte(u.ID+"."+deviceSign(u)))
 }
 
 // findUser is the account with this ID. Called with authMu held.
@@ -423,10 +437,6 @@ func login(c *gin.Context) {
 	}
 	who := strings.TrimSpace(req.Name)
 	whoKey := strings.ToLower(cut(who, 120))
-	if no, wait := limitLoginID.blocked(whoKey); no {
-		tooMany(c, wait)
-		return
-	}
 	authMu.Lock()
 	var u *User
 	for _, x := range accounts.Users { // an e-mail first: a name may look like someone's address
@@ -444,6 +454,14 @@ func login(c *gin.Context) {
 		u, hash = &cp, cp.PassHash
 	}
 	authMu.Unlock()
+	lock := limitLoginID
+	if knownDevice(c, u) {
+		lock, whoKey = limitLoginPC, u.ID
+	}
+	if no, wait := lock.blocked(whoKey); no {
+		tooMany(c, wait)
+		return
+	}
 	if u != nil && hash == "" && u.Google != "" {
 		c.JSON(403, gin.H{"error": "Bu hesap Google ile açıldı: Google ile devam et"})
 		return
@@ -454,7 +472,7 @@ func login(c *gin.Context) {
 		check = dummyHash
 	}
 	if bcrypt.CompareHashAndPassword([]byte(check), []byte(req.Password)) != nil || u == nil || hash == "" {
-		limitLoginID.allow(whoKey) // too many wrong passwords lock this name for a while
+		lock.allow(whoKey) // too many wrong passwords lock this name for a while
 		time.Sleep(400 * time.Millisecond)
 		c.JSON(403, gin.H{"error": "E-posta, ad ya da şifre yanlış"})
 		return

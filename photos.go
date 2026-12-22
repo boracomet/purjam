@@ -72,6 +72,10 @@ func searchPhotos(c *gin.Context) {
 		c.JSON(200, kept)
 		return
 	}
+	if ok, wait := limitPhotos.allow(clientIP(c)); !ok {
+		tooMany(c, wait)
+		return
+	}
 	var out *photoPage
 	if key != "" {
 		out = unsplashPhotos(key, q, page)

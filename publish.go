@@ -382,6 +382,10 @@ func uploadFile(c *gin.Context) {
 	mu.Lock()
 	cv := findCanvas(c.Param("id"))
 	ok := cv != nil && allowed(cv, c.Query("token"), uid, "files")
+	owner := ""
+	if ok {
+		owner = cv.Owner
+	}
 	mu.Unlock()
 	if !ok {
 		c.JSON(403, gin.H{"error": "Bu canvasa yükleme izni yok"})
@@ -418,6 +422,10 @@ func uploadFile(c *gin.Context) {
 	}
 	if ok, wait := limitBytes.allowN(clientIP(c), float64(len(data))); !ok {
 		tooMany(c, wait)
+		return
+	}
+	if !roomFor(owner, int64(len(data))) {
+		storageFull(c)
 		return
 	}
 	name := hexToken(12) + ext
@@ -457,6 +465,7 @@ func publishPage(static fs.FS) gin.HandlerFunc {
 		}
 		c.Header("Cache-Control", "no-cache")
 		c.Header("X-Robots-Tag", "noindex")
+		setCSP(c, page, "*")
 		c.Data(200, "text/html; charset=utf-8", assetVersions(page))
 	}
 }
