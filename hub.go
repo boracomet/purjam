@@ -31,6 +31,7 @@ type client struct {
 	role   string // on this canvas: owner, edit or view
 	// The page understands patches. A tab opened before they existed gets whole boards.
 	patches bool
+	used    int64 // when its person last did something there. Guarded by hub
 }
 
 var hub = struct {
@@ -50,7 +51,7 @@ func sendTo(id string, msg []byte) {
 }
 
 func newClient(canvas, uid, role string) *client {
-	return &client{send: make(chan []byte, 64), board: make(chan []byte, 1), quit: make(chan struct{}), canvas: canvas, uid: uid, role: role}
+	return &client{send: make(chan []byte, 64), board: make(chan []byte, 1), quit: make(chan struct{}), canvas: canvas, uid: uid, role: role, used: nowMs()}
 }
 
 // push queues a message; a client too slow to keep up misses it. Called with
@@ -737,6 +738,9 @@ func boardSocket(c *gin.Context) {
 		case "disconnect":
 			return
 		default:
+			hub.Lock()
+			cl.used = nowMs()
+			hub.Unlock()
 			if m.Type == "join" {
 				m.Key = chatKey(cv, uid)
 			}

@@ -160,3 +160,13 @@ button.link { border: 0; background: none; padding: 0; font-size: inherit; color
 [dir="rtl"] select.role { padding: 0 10px 0 26px; background-position: left 8px center; }
 [dir="rtl"] .sw i::after { left: auto; right: 2px; }
 [dir="rtl"] .sw input:checked + i::after { transform: translateX(-14px); }
+
+/* ---------- /connect: letting an AI in ---------- */
+.connect fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 14px; padding: 10px 14px 14px; display: grid; gap: 9px; }
+.connect legend { font-size: 12.5px; font-weight: 500; padding: 0 6px; margin-inline-start: -6px; }
+.connect label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.connect input { accent-color: var(--accent); margin: 3px 0 0; }
+.connect small { display: block; color: var(--dim); }
+.connect .pick { display: grid; gap: 8px; max-height: 190px; overflow: auto; padding: 2px 0 0 24px; }
+.connect .ghost.big { width: 100%; height: 42px; justify-content: center; margin-top: 8px; }
+.connect .fine b { font-weight: 500; color: var(--txt); overflow-wrap: anywhere; }

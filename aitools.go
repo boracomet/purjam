@@ -92,24 +92,27 @@ func (a *aiCall) canvas(ref string) (*Canvas, error) {
 	}
 	if ref == "" {
 		hub.Lock()
-		open := map[string]bool{}
+		open := map[string]int64{} // the tab used last wins
 		for id, c := range hub.clients {
 			if c.uid == a.k.User && !c.dead && !isAgent(id) {
-				open[c.canvas] = true
+				open[c.canvas] = max(open[c.canvas], c.used)
 			}
 		}
 		hub.Unlock()
-		var first *Canvas
+		var first, now *Canvas
 		for _, cv := range canvases {
 			if !a.mayOpen(cv) {
 				continue
 			}
-			if open[cv.ID] {
-				return cv, nil
+			if open[cv.ID] > 0 && (now == nil || open[cv.ID] > open[now.ID]) {
+				now = cv
 			}
 			if first == nil || (cv.Owner == a.k.User && first.Owner != a.k.User) {
 				first = cv
 			}
+		}
+		if now != nil {
+			return now, nil
 		}
 		if first == nil {
 			return nil, errors.New("This connection has no canvas to work on.")
@@ -912,7 +915,7 @@ func freeSpot(b *BoardState, page string, w, h float64, near *box, skip map[stri
 		}
 	}
 	if len(taken) == 0 {
-		return 0, 0
+		return 80, 110 // clear of the bars at the top of a fresh canvas
 	}
 	free := func(x, y float64) bool {
 		for _, t := range taken {

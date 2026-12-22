@@ -38,6 +38,7 @@ const MENU = () => [
     ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
     ['Geçmiş: önceki haline dön', '', () => historyModal()],
   ]],
+  ['', [['Yapay zekanı bağla', '', () => openAI()]]],
   ['', S.user ? [] : [['Giriş yap / hesap aç', '', () => accountModal()]]],
   // As FigJam's "Help and account": a submenu, not a dialog
   ['Yardım ve hesap', [

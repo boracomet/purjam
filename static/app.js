@@ -239,7 +239,7 @@ setInterval(() => {
 }, 20000);
 function status() {
   const el = $('#status');
-  const n = S.board ? persons().length : 0;
+  const n = S.board ? persons().filter(([, p]) => !p.ai).length : 0;
   el.className = 'status' + (S.live ? ' live' : '');
   el.title = S.live ? (n > 1 ? `Canlı · ${n} kişi` : 'Canlı') : 'Bağlanıyor…';
 }
@@ -393,7 +393,7 @@ function aimCursor(id, p) {
   if (id === S.me || p.x == null || spareCursor(id, p)) return;
   let c = curs[id];
   if (!c) {
-    const el = document.createElement('div'); el.className = 'cursor';
+    const el = document.createElement('div'); el.className = 'cursor' + (p.ai ? ' ai' : '');
     el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8L21 10z"/></svg><span><i></i><b></b></span>';
     $('#cursors').append(el);
     c = curs[id] = { el, x: p.x, y: p.y, tx: p.x, ty: p.y, name: '' };
@@ -512,7 +512,7 @@ function updateCard(el, c, i) {
 
   const handles = S.sel === c.id && (c.image || c.kind === 'doc' || BOXED.has(c.kind)) && !c.locked && S.editing !== c.id ? 'sel' : '';
   if ((c.cols && S.kb.drag?.card === c.id) || (c.kind && S.cal.drag?.card === c.id)) return; // keep the DOM still while an item is dragged
-  const kbState = c.cols ? [S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
+  const kbState = c.cols ? [c.live, S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
   const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.week[c.id], c.view, c.hours, S.cal.input?.card === c.id && [S.cal.input.date, S.cal.input.time], S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
     S.board.cards.filter(x => x.due).map(x => [x.id, x.title, x.due, x.color, x.finished]), S.board.wins?.[S.name]] : 0;
   const vote = S.board.vote, social = [c.stamps, vote && [vote.open, vote.marks.filter(v => v.card === c.id).map(v => v.who), vote.marks.filter(v => v.who === S.name).length]];
@@ -821,7 +821,8 @@ const spareCursor = (id, p) => !!p.key && id !== S.me && (p.key === S.board.peop
 // chevron that opens the full list with names.
 const MAX_FACES = 3;
 // an account's photo when it has one (Google photos need no-referrer), else initials
-const peerFace = p => p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
+const AI_STAR = '<svg viewBox="0 0 24 24" class="aiStar" aria-hidden="true"><path d="M12 2.2c.9 6 3.8 8.9 9.8 9.8-6 .9-8.9 3.8-9.8 9.8-.9-6-3.8-8.9-9.8-9.8 6-.9 8.9-3.8 9.8-9.8z"/></svg>'; // someone's AI, see ai.js
+const peerFace = p => p.ai ? AI_STAR : p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
 document.addEventListener('error', e => { const f = e.target; if (f.tagName === 'IMG' && f.dataset.ini) f.replaceWith(f.dataset.ini); }, true);
 function renderPeers() {
   const ppl = persons();
@@ -837,7 +838,7 @@ function renderPeople() {
   const pop = $('#peoplePop'), c = current();
   const ppl = persons();
   const editing = id => S.board.cards.find(x => x.owner === id);
-  pop.innerHTML = `<div class="ppHead">${ppl.length === 1 ? 'Burada yalnızca sen varsın' : `Bu canvasta ${ppl.length} kişi`}</div>
+  pop.innerHTML = `<div class="ppHead">${ppl.filter(([, p]) => !p.ai).length === 1 ? 'Burada yalnızca sen varsın' : `Bu canvasta ${ppl.filter(([, p]) => !p.ai).length} kişi`}</div>
     <div class="ppList">${ppl.map(([id, p]) => {
       const e = editing(id);
       return `<button class="ppRow" data-pid="${id}" ${id === S.me ? '' : `title="${esc(p.name)} imlecine git"`}>
@@ -1335,20 +1336,20 @@ function renderKanban(el, c, lockedBy) {
   const live = el.querySelector('.kbIn');
   const keep = live && document.activeElement === live ? { v: live.value, a: live.selectionStart, b: live.selectionEnd, add: live.dataset.add } : null;
   el.innerHTML = `<div class="kbHead"><span class="kbIco">${I.kanban}</span><button class="kbTitle" data-kb="title" title="Adını değiştir" ${busy ? 'disabled' : ''}>${esc(c.title)}</button>
-      <span class="kbSum">${total ? `${done}/${total} bitti` : ''}</span></div>
+      <span class="kbSum">${c.live ? `<span class="kbLive" data-t="${c.live}" title="Bir yapay zeka güncel tutuyor"><i></i>${ago(c.live)}</span>` : total ? `${done}/${total} bitti` : ''}</span></div>${c.live && c.body ? `<p class="kbNote" data-user>${esc(c.body)}</p>` : ''}
     <div class="kbCols">${c.cols.map((k, i) => {
-      const last = n > 1 && i === n - 1, wip = n > 2 && i === 1 && k.items.length > 3;
+      const last = n > 1 && i === n - 1 && !c.live, wip = !c.live && n > 2 && i === 1 && k.items.length > 3;
       return `<div class="kbCol${last ? ' done' : ''}" data-col="${k.id}">
         <div class="kbColHead"><i class="dot" style="background:var(--c${i % 6})"></i><span class="cn" data-kb="rename" title="Adını değiştir">${esc(k.name)}</span>
           <span class="cnt${wip ? ' wip' : ''}" ${wip ? 'title="Aynı anda çok iş var: en fazla 3 öneriliyor"' : ''}>${k.items.length}</span>
           ${busy ? '' : `<button data-kb="colmenu" title="Sütun ayarları" aria-label="Sütun ayarları">${I.dots}</button>`}</div>
         <div class="kbItems">${k.items.map(it => S.kb.edit?.card === c.id && S.kb.edit.item === it.id
           ? `<textarea class="kbIn" data-edit="${it.id}" rows="2" aria-label="Kartı düzenle">${esc(it.text)}</textarea>`
-          : `<div class="kbItem" data-item="${it.id}" style="--kc:var(--c${i % 6})"><span>${esc(it.text)}</span>${busy ? '' : `<button class="kx" data-kb="del" title="Sil" aria-label="Sil">${I.x}</button>`}</div>`).join('')}</div>
+          : `<div class="kbItem" data-item="${it.id}" style="--kc:var(--c${i % 6})"><span>${it.tone ? `<i class="tone ${esc(it.tone)}"></i>` : ''}${esc(it.text)}</span>${it.note ? `<small>${esc(it.note)}</small>` : ''}${it.url ? `<button class="kUrl" data-kburl="${esc(it.url)}" title="Bağlantıyı aç" aria-label="Bağlantıyı aç"><svg viewBox="0 0 24 24"><path d="M8 16L17 7M9 7h8v8"/></svg></button>` : ''}${busy ? '' : `<button class="kx" data-kb="del" title="Sil" aria-label="Sil">${I.x}</button>`}</div>`).join('')}</div>
         ${busy ? '' : S.kb.input?.card === c.id && S.kb.input.col === k.id
           ? `<textarea class="kbIn" data-add="${k.id}" rows="2" placeholder="Ne yapılacak? Enter: ekle, Esc: kapat" aria-label="Yeni kart"></textarea>`
           : `<button class="kbAddBtn" data-kb="add">${I.plus}Kart ekle</button>`}</div>`;
-    }).join('')}${busy || n >= 12 ? '' : '<button class="kbNewCol" data-kb="newcol">+ Sütun</button>'}</div>`;
+    }).join('')}${busy || c.live || n >= 12 ? '' : '<button class="kbNewCol" data-kb="newcol">+ Sütun</button>'}</div>`;
   const inp = el.querySelector('.kbIn');
   if (inp) {
     if (keep && (keep.add || '') === (inp.dataset.add || '')) { inp.value = keep.v; inp.setSelectionRange(keep.a, keep.b); }
