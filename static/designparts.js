@@ -24,7 +24,7 @@ const DZ_FRAMES = [
 
 const DZ_INK = '#1e1e1e', DZ_SOFT = '#8a8a93', DZ_LINE = '#d4d4da', DZ_FILL = '#f1f1f4', DZ_MAIN = '#0d99ff';
 const pBox = (x, y, w, h, o) => ({ t: 'rect', x, y, w, h, ...o });
-const pTxt = (x, y, w, tx, fs, o = {}) => ({ t: 'text', x, y, w, h: Math.ceil(fs * 1.3), tx: tr(tx), fs, f: DZ_INK, ...o });
+const pTxt = (x, y, w, tx, fs, o = {}) => ({ t: 'text', x, y, w, h: Math.round(fs * 1.3), tx: tr(tx), fs, f: DZ_INK, ...o });
 const pIco = (x, y, s, ic, c = DZ_INK) => ({ t: 'icon', x, y, w: s, h: s, ic, s: c });
 const pRow = (y, w, ic, a, b) => [{ t: 'ellipse', x: 0, y: y + 12, w: 40, h: 40, f: '#e4e4e9' }, pIco(10, y + 22, 20, ic, DZ_SOFT), pTxt(54, y + 13, w - 90, a, 15, { fw: 600 }), pTxt(54, y + 33, w - 90, b, 13, { f: DZ_SOFT }), pIco(w - 20, y + 23, 18, 'right', DZ_SOFT)];
 

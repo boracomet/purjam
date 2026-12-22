@@ -119,7 +119,7 @@ function dzProps() {
   const box = $('#dzProps'), ns = dzSelNodes(), edit = dzCan(), has = f => ns.length && ns.every(f), any = f => ns.some(f);
   box.classList.toggle('dzNone', !ns.length && DZ.tool !== 'frame');
   const deck = dzDeck().length; if (!DZ.picked) DZ.kind = deck ? 'pdf' : 'png'; // slides are mostly wanted as one PDF
-  const sig = [edit, DZ.ready, DZ.gone, deck, DZ.tool === 'frame', DZ.kind, DZ.scale, DZ.small, DZ.saving, DZ.kind === 'pdf' && dzPdfLots().length, dzSaves.avif, !DZ.nodes.size, ...ns.map(n => [n.id, n.f ? 1 : 0, n.f2 ? 1 : 0, n.s && n.sw ? 1 : 0, n.sh ? 1 : 0, n.lock ? 1 : 0, n.src ? 1 : 0, n.lay, dzInAuto(n) ? 1 : 0, n.p && dzNode(n.p)?.lay].join())].join('|');
+  const sig = [edit, DZ.ready, DZ.gone, deck, DZ.tool === 'frame', DZ.kind, DZ.scale, DZ.small, DZ.saving, DZ.kind === 'pdf' && dzPdfLots().length, dzSaves.avif, !DZ.nodes.size, ...ns.map(n => [n.id, n.f ? 1 : 0, n.f2 ? 1 : 0, n.s && n.sw ? 1 : 0, n.sh ? 1 : 0, n.lock ? 1 : 0, n.src ? 1 : 0, n.lay, n.fn, dzInAuto(n) ? 1 : 0, n.p && dzNode(n.p)?.lay].join())].join('|');
   if (sig !== DZ.panel) { DZ.panel = sig; const top = box.scrollTop; box.innerHTML = dzPropsHTML(ns, edit, has, any); box.scrollTop = top; if (!edit) $$('input, select, [data-seg], [data-act], [data-align]', box).forEach(x => { if (!x.closest('.dzOut')) x.disabled = true; }); }
   dzFill(box, ns);
 }
@@ -128,8 +128,8 @@ function dzPropsHTML(ns, edit, has, any) {
   if (!DZ.ready) return `<p class="dzNote">${S.live ? 'Tasarım açılıyor…' : 'Tasarım sayfası için internet gerekiyor.'}</p>`;
   if (DZ.tool === 'frame' && edit) return `<section class="dzList"><p class="dzNote">Bir boyut seç ya da sayfada sürükleyerek çiz.</p>${dzPresets()}</section>`;
   const frames = dzKids('').filter(id => dzNode(id).t === 'frame');
-  if (!ns.length && dzDeck().length) return `<header><b>Sunum</b></header><p class="dzNote dzDeck">Her çerçeve bir slayt, numara sırasıyla oynar. Sırayı değiştirmek için slaytı adından tutup taşı.</p>` + dzOut('Tüm çerçeveleri indir');
-  if (!ns.length) return (edit ? '<p class="dzNote">Bir parça seç: rengi, boyutu ve yazısı burada değişir.</p>' : '<p class="dzNote">Bu tasarımı yalnızca görüntüleyebilirsin.</p>') + (frames.length ? dzOut('Tüm çerçeveleri indir') : '');
+  if (!ns.length && dzDeck().length) return `<header><b>Sunum</b></header><p class="dzNote dzDeck">Her çerçeve bir slayt, numara sırasıyla oynar. Sırayı değiştirmek için slaytı adından tutup taşı.</p>` + dzOut(DZ.kind === 'fig' ? 'Bütün sayfayı indir' : 'Tüm çerçeveleri indir');
+  if (!ns.length) return (edit ? '<p class="dzNote">Bir parça seç: rengi, boyutu ve yazısı burada değişir.</p>' : '<p class="dzNote">Bu tasarımı yalnızca görüntüleyebilirsin.</p>') + (DZ.kind === 'fig' && DZ.nodes.size ? dzOut('Bütün sayfayı indir') : frames.length ? dzOut('Tüm çerçeveleri indir') : '');
   const one = ns.length === 1 && ns[0], line = has(n => n.t === 'line'), text = has(n => n.t === 'text'), box = any(dzBoxy), group = any(n => n.t === 'group'), canAlign = ns.length > 1 || dzFrameOf(ns[0].id);
   const title = one ? tr(one.t === 'line' && one.a ? 'Ok' : DZ_NAMES[one.t]) : tr(`${ns.length} parça`);
   let h = `<header><b>${esc(title)}</b><span class="grow"></span><button class="icon${any(n => n.lock) ? ' on' : ''}" data-act="lock" title="${any(n => n.lock) ? 'Kilidi aç' : 'Kilitle'}" aria-label="${any(n => n.lock) ? 'Kilidi aç' : 'Kilitle'}">${any(n => n.lock) ? I.lock : I.unlock}</button><button class="icon" data-act="more" title="Daha fazlası" aria-label="Daha fazlası">${I.dots}</button></header>`;
@@ -137,7 +137,7 @@ function dzPropsHTML(ns, edit, has, any) {
   h += `<section class="dzGrid">${dzNum('x', 'X', 'Soldan')}${dzNum('y', 'Y', 'Üstten')}${dzNum('w', '↔', 'Genişlik')}${line ? '' : dzNum('h', 'Y', 'Yükseklik').replace('<i>Y</i>', '<i>↕</i>')}${any(n => n.t === 'frame') ? '' : dzNum('r', '∠', 'Döndür')}${has(n => ['rect', 'frame', 'image'].includes(n.t)) ? dzNum('rad', '◜', 'Köşe yuvarlaklığı') : ''}${dzNum('o', '%', 'Saydamlık')}</section>`;
   if (ns.some(n => dzAuto(dzNode(n.p))) || has(dzAuto)) h += dzSizing(ns, has);
   if (has(n => n.t === 'frame')) h += dzLayout(ns, any);
-  if (text) h += dzSec('Yazı', `<div class="dzRow2">${dzSelc('ff', 'Yazı tipi', [['', 'Sade'], ['serif', 'Tırnaklı'], ['round', 'Yuvarlak'], ['mono', 'Kod']])}${dzSelc('fw', 'Kalınlık', [[400, 'Normal'], [500, 'Orta'], [600, 'Yarı kalın'], [700, 'Kalın'], [800, 'Çok kalın']])}</div>
+  if (text) h += dzSec('Yazı', `<div class="dzRow2">${dzSelc('ff', 'Yazı tipi', [...(ns[0].fn && has(n => n.fn === ns[0].fn) ? [['@', esc(ns[0].fn)]] : []), ['', 'Sade'], ['serif', 'Tırnaklı'], ['round', 'Yuvarlak'], ['mono', 'Kod']])}${dzSelc('fw', 'Kalınlık', [[400, 'Normal'], [500, 'Orta'], [600, 'Yarı kalın'], [700, 'Kalın'], [800, 'Çok kalın']])}</div>
     <div class="dzGrid three">${dzNum('fs', 'A', 'Yazı boyutu')}${dzNum('lh', '≡', 'Satır aralığı')}${dzNum('ls', 'AV', 'Harf aralığı')}</div>
     <div class="dzRow2">${dzSeg('al', [['', 'Sola yasla', '<path d="M4 6h16M4 12h10M4 18h13"/>'], ['center', 'Ortala', '<path d="M4 6h16M7 12h10M5.5 18h13"/>'], ['right', 'Sağa yasla', '<path d="M4 6h16M10 12h10M7 18h13"/>']])}${dzSeg('style', [['it', 'Eğik', '<path d="M10 5h7M7 19h7M14 5l-4 14"/>'], ['ul', 'Altı çizili', '<path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/>']])}</div>`);
   if (!line && !group && has(n => n.t !== 'icon' && (n.t !== 'image' || n.f))) {
@@ -157,8 +157,8 @@ function dzPropsHTML(ns, edit, has, any) {
   return h + dzOut('İndir');
 }
 const dzOut = label => {
-  const kind = DZ.kind, svg = kind === 'svg', pdf = kind === 'pdf', plain = svg || pdf || kind === 'html', kinds = Object.entries(DZ_SAVE).map(([k, [n]]) => `<option value="${k}" ${dzSaves[k] ? '' : 'disabled'}>${dzSaves[k] ? n : `${n} (bu tarayıcıda yok)`}</option>`).join('');
-  return `<section class="dzOut"><h3>Dışa aktar</h3><div class="${plain ? '' : 'dzRow2'}"><select data-sel="kind" aria-label="Tür" title="Tür">${kinds}</select>${plain ? '' : dzSelc('scale', 'Boyut', [[1, '1×'], [2, '2×'], [3, '3×'], [4, '4×']])}</div>${['jpg', 'webp', 'avif', 'pdf'].includes(kind) ? `<div class="dzSeg" role="group" aria-label="Kalite">${[['', 'En iyi kalite'], ['1', 'Küçük dosya']].map(([v, t]) => `<button data-act="small${v}" class="${!!v === !!DZ.small ? 'on' : ''}">${t}</button>`).join('')}</div>` : svg ? '<small>Her boyutta net kalır, sonra düzenlenebilir.</small>' : kind === 'html' ? '<small>Tek dosyalık site. Yerleşimi olan çerçeveler ekrana uyar.</small><button class="dzBtn" data-act="view">Önizle</button>' : ''}<button class="dzBtn wide" data-act="save" ${DZ.saving ? 'disabled' : ''}>${DZ.saving ? 'Hazırlanıyor…' : pdf ? tr(`${dzPdfLots().length} sayfalık PDF indir`) : label}</button></section>`;
+  const kind = DZ.kind, svg = kind === 'svg', pdf = kind === 'pdf', plain = svg || pdf || kind === 'html' || kind === 'fig', kinds = Object.entries(DZ_SAVE).map(([k, [n]]) => `<option value="${k}" ${dzSaves[k] ? '' : 'disabled'}>${dzSaves[k] ? n : `${n} (bu tarayıcıda yok)`}</option>`).join('');
+  return `<section class="dzOut"><h3>Dışa aktar</h3><div class="${plain ? '' : 'dzRow2'}"><select data-sel="kind" aria-label="Tür" title="Tür">${kinds}</select>${plain ? '' : dzSelc('scale', 'Boyut', [[1, '1×'], [2, '2×'], [3, '3×'], [4, '4×']])}</div>${['jpg', 'webp', 'avif', 'pdf'].includes(kind) ? `<div class="dzSeg" role="group" aria-label="Kalite">${[['', 'En iyi kalite'], ['1', 'Küçük dosya']].map(([v, t]) => `<button data-act="small${v}" class="${!!v === !!DZ.small ? 'on' : ''}">${t}</button>`).join('')}</div>` : svg ? '<small>Her boyutta net kalır, sonra düzenlenebilir.</small>' : kind === 'html' ? '<small>Tek dosyalık site. Yerleşimi olan çerçeveler ekrana uyar.</small><button class="dzBtn" data-act="view">Önizle</button>' : kind === 'fig' ? '<small>Katmanlar, yazılar ve yerleşim düzenlenebilir kalır.</small>' : ''}<button class="dzBtn wide" data-act="save" ${DZ.saving ? 'disabled' : ''}>${DZ.saving ? 'Hazırlanıyor…' : pdf ? tr(`${dzPdfLots().length} sayfalık PDF indir`) : label}</button></section>`;
 };
 const DZ_LAYS = [['', 'Serbest', '<rect x="4" y="5" width="7" height="6" rx="1.5"/><rect x="12" y="13" width="8" height="6" rx="1.5"/>'], ['row', 'Yan yana', '<rect x="4" y="6" width="4" height="12" rx="1"/><rect x="10" y="6" width="4" height="12" rx="1"/><rect x="16" y="6" width="4" height="12" rx="1"/>'], ['col', 'Alt alta', '<rect x="6" y="4" width="12" height="4" rx="1"/><rect x="6" y="10" width="12" height="4" rx="1"/><rect x="6" y="16" width="12" height="4" rx="1"/>'], ['grid', 'Izgara', '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>']];
 function dzLayout(ns, any) { // how a frame places what is in it
@@ -206,7 +206,7 @@ function dzFill(box, ns) {
     for (const el of $$('[data-flag]', box)) { const k = el.dataset.flag; el.checked = ns.every(n => n[k]); }
     for (const el of $$('[data-ln]', box)) set(el, ns[0].ln || '');
     for (const el of $$('[data-n="x"], [data-n="y"]', box)) el.disabled = !dzCan() || ns.every(dzInAuto);
-    for (const el of $$('[data-sel]', box)) if (['szw', 'szh'].includes(el.dataset.sel)) { const v = dzSzOf(ns[0], el.dataset.sel); set(el, ns.every(n => dzSzOf(n, el.dataset.sel) === v) ? v : ''); } else if (!['scale', 'kind'].includes(el.dataset.sel)) set(el, el.dataset.sel === 'fw' ? ns[0].fw || 400 : ns[0][el.dataset.sel] || '');
+    for (const el of $$('[data-sel]', box)) if (['szw', 'szh'].includes(el.dataset.sel)) { const v = dzSzOf(ns[0], el.dataset.sel); set(el, ns.every(n => dzSzOf(n, el.dataset.sel) === v) ? v : ''); } else if (!['scale', 'kind'].includes(el.dataset.sel)) set(el, el.dataset.sel === 'fw' ? ns[0].fw || 400 : el.dataset.sel === 'ff' && ns[0].fn ? '@' : ns[0][el.dataset.sel] || '');
   }
   for (const el of $$('[data-sel="scale"]', box)) el.value = DZ.scale; for (const el of $$('[data-sel="kind"]', box)) el.value = DZ.kind;
 }
@@ -254,6 +254,7 @@ dzPB.addEventListener('change', e => {
   if (d.sel === 'scale') { DZ.scale = +el.value; return; } if (d.sel === 'kind') { DZ.kind = el.value; DZ.picked = true; dzPanels(); return; }
   if (d.sel === 'szw' || d.sel === 'szh') { dzSzPut(d.sel, el.value); return; }
   if ('ln' in d) { let v = el.value.trim(); if (v && !/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(v)) v = /^[^\s@]+@[^\s@]+\.\w+$/.test(v) ? 'mailto:' + v : 'https://' + v; if (/[\s"'<>]/.test(v)) toast('Bu bağlantı geçerli değil'); else dzPut('ln', v || null); el.blur(); dzPanels(); return; }
+  if (d.sel === 'ff') { const ff = el.value || null; if (ff !== '@') dzDo(dzSelNodes().map(n => { const s = { ff, fn: null }; return { id: n.id, s: { ...s, ...dzTextFit({ ...n, ...s }) } }; })); return; }
   if (d.sel) dzPut(d.sel, d.sel === 'fw' ? +el.value : el.value || null);
   if (d.chk) dzPut(d.chk, el.checked ? null : true); if (d.flag) dzPut(d.flag, el.checked || null);
 });
@@ -350,7 +351,7 @@ function dzMenu(x, y) {
 /* ---------- saving as a picture: made here in the browser ---------- */
 
 async function dzExport(ids) {
-  if (!DZ.ready || DZ.saving) return; if (DZ.edit) dzEndText(); if (DZ.kind === 'pdf') return dzPdfSave(ids);
+  if (!DZ.ready || DZ.saving) return; if (DZ.edit) dzEndText(); if (DZ.kind === 'pdf') return dzPdfSave(ids); if (DZ.kind === 'fig') return dzExportFig(ids);
   ids = (ids.length ? dzOrder(ids) : dzKids('').filter(id => dzNode(id).t === 'frame')).filter(id => dzNode(id) && !dzNode(id).hid);
   if (!ids.length) { toast('Önce bir çerçeve ya da parça seç'); return; }
   const kind = DZ.kind, lots = ids.every(id => dzIsFrameTop(dzNode(id))) || kind === 'html' ? ids.map(id => [id]) : [ids], used = new Set();
@@ -371,6 +372,16 @@ async function dzExport(ids) {
     }
   } finally { DZ.saving = false; dzPanels(); }
 }
+async function dzExportFig(ids) { // all of it in one file: what is chosen, or the whole page
+  const page = pagesOf().find(p => p.id === DZ.page)?.name || 'Figma', all = !ids.length; ids = dzTop(all ? dzKids('') : dzOrder(ids)); if (!ids.length) { toast('Bu sayfa boş'); return; }
+  const name = ((ids.length === 1 && !all ? dzName(dzNode(ids[0])) : page).replace(/[\\/:*?"<>|\n]+/g, ' ').trim() || 'tasarim').slice(0, 60);
+  DZ.saving = true; dzPanels(); await new Promise(ok => setTimeout(ok, 30));
+  try {
+    await dzLib('figwrite.js'); const got = await fwFile(ids, page); if (!got) { toast('Dosya hazırlanamadı'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(got.blob); a.download = name + '.fig'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    if (got.lost) toast('Bazı görseller dosyaya eklenemedi'); else if (got.plain) toast('İndirildi. Izgaralar yerinde duruyor ama kendiliğinden dizilmez.');
+  } catch (e) { console.warn('fig', e); toast(e.message === 'net' ? 'İnternet gerekiyor' : 'Dosya hazırlanamadı'); } finally { DZ.saving = false; dzPanels(); }
+}
 async function dzRender(ids, k, ground) {
   const b = dzSaveBox(ids); if (!b) return null;
   const w = Math.max(1, Math.round(b.w * k)), h = Math.max(1, Math.round(b.h * k)); if (w > 16000 || h > 16000 || w * h > 120e6) return null;
@@ -389,7 +400,7 @@ function dzStartCard() {
   const el = $('#dzStart'), on = DZ.ready && !DZ.nodes.size && DZ.tool === 'select' && dzCan() && !dzPop.open; if (el.hidden === !on) return;
   el.hidden = !on; if (!on) { el.innerHTML = ''; return; }
   const pick = ['Telefon', 'Web', 'Sunum', 'Instagram gönderisi', 'Hikâye'], all = DZ_FRAMES.flatMap(g => g[1]);
-  el.innerHTML = `<h2>Ne tasarlıyoruz?</h2><div>${pick.map(n => { const [, w, h] = all.find(x => x[0] === n), k = 76 / Math.max(w, h); return `<button data-frame="${n}"><span><i style="width:${w * k}px;height:${h * k}px"></i></span><b>${n}</b><small>${w} × ${h}</small></button>`; }).join('')}<button data-site><span><i class="dzMini" style="width:62px;height:76px"></i></span><b>Site</b><small>hazır bölümlerle</small></button></div><p>Başka boyutlar için <kbd>F</kbd>, boş sayfaya çizmek için alttan bir araç seç.</p>`;
+  el.innerHTML = `<h2>Ne tasarlıyoruz?</h2><div>${pick.map(n => { const [, w, h] = all.find(x => x[0] === n), k = 76 / Math.max(w, h); return `<button data-frame="${n}"><span><i style="width:${w * k}px;height:${h * k}px"></i></span><b>${n}</b><small>${w} × ${h}</small></button>`; }).join('')}<button data-site><span><i class="dzMini" style="width:62px;height:76px"></i></span><b>Site</b><small>hazır bölümlerle</small></button></div><p>Başka boyutlar için <kbd>F</kbd>, boş sayfaya çizmek için alttan bir araç seç.<br>Figma dosyan varsa buraya sürükle ya da <button class="dzFig" data-fig>.fig dosyası aç</button></p>`;
 }
-$('#dzStart').addEventListener('click', e => { if (e.target.closest('[data-site]')) { dzInsertSite('Bütün site'); return; } const f = e.target.closest('[data-frame]')?.dataset.frame; if (f) dzFrameNew(f); });
+$('#dzStart').addEventListener('click', e => { if (e.target.closest('[data-fig]')) { dzPickFile(null, '.fig'); return; } if (e.target.closest('[data-site]')) { dzInsertSite('Bütün site'); return; } const f = e.target.closest('[data-frame]')?.dataset.frame; if (f) dzFrameNew(f); });
 dzTools();

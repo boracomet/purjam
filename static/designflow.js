@@ -17,7 +17,7 @@ const dzHollow = (k, key) => dzFills(k, key) && !dzAuto(k) && k.t !== 'text'; //
 function dzFlowRun(root, at = DZ_WORLD) {
   const memo = new Map(), ops = [], N = v => v || 0, sum = a => a.reduce((s, v) => s + v, 0);
   const kin = n => at.kids(n.id).map(at.node).filter(k => k && !k.hid && !k.abs);
-  const fit = (n, w) => { const key = n.id + '|' + w; let t = memo.get(key); if (!t) memo.set(key, t = w === DZ_HUG ? dzTextFit({ ...n, aw: true, al: '' }) : dzTextFit({ ...n, w: Math.max(1, w), aw: null, al: '' })); return t; };
+  const fit = (n, w) => { if (n.d && (w === DZ_HUG || Math.abs(w - n.w) < .6)) return { w: n.w, h: n.h }; const key = n.id + '|' + w; let t = memo.get(key); if (!t) memo.set(key, t = w === DZ_HUG ? dzTextFit({ ...n, aw: true, al: '' }) : dzTextFit({ ...n, w: Math.max(1, w), aw: null, al: '' })); return t; };
   // how large something is when it is given this width or height (null: as it likes, DZ_HUG: as what is in it)
   const size = (n, w, h) => {
     if (dzAuto(n)) return flow(n, w, h);
@@ -83,7 +83,7 @@ function dzFlowSpot(f, rest, x, y) {
 
 // Before a step ends: what was done by hand means something to the frames around it, then they are laid out again.
 function dzFlowStep(live) {
-  const tx = DZ.tx; if (!tx || !tx.size) return; const hand = tx.hand || new Set(), roots = new Map(), order = new Map(), by = (id, ...ks) => ks.some(k => hand.has(id + '.' + k)), fix = [];
+  const tx = DZ.tx; if (!tx || !tx.size || tx.still) return; const hand = tx.hand || new Set(), roots = new Map(), order = new Map(), by = (id, ...ks) => ks.some(k => hand.has(id + '.' + k)), fix = [];
   const climb = id => { for (let n = dzNode(id), i = 0; n && i < 60; n = dzNode(n.p), i++) if (dzAuto(n) && !dzInAuto(n)) roots.set(n.id, i); };
   for (const [id, old] of tx) {
     const n = dzNode(id); climb(id); if (old?.p) climb(old.p); if (!n) continue; const s = {};

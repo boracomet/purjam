@@ -82,7 +82,7 @@ type dNode struct {
 	R    float64  `json:"r,omitempty"`  // turned, degrees
 	F    string   `json:"f,omitempty"`  // fill
 	F2   string   `json:"f2,omitempty"` // to this colour: a gradient
-	FA   float64  `json:"fa,omitempty"` // the gradient's direction
+	FA   *float64 `json:"fa,omitempty"` // the gradient's direction; 0 is not the same as none
 	S    string   `json:"s,omitempty"`  // stroke
 	SW   float64  `json:"sw,omitempty"`
 	SD   bool     `json:"sd,omitempty"` // dashed
@@ -96,6 +96,7 @@ type dNode struct {
 	FS   float64  `json:"fs,omitempty"`
 	FW   int      `json:"fw,omitempty"`
 	FF   string   `json:"ff,omitempty"`
+	FN   string   `json:"fn,omitempty"` // the font it had where it was made, used by those who have it
 	AL   string   `json:"al,omitempty"`
 	VA   string   `json:"va,omitempty"`
 	LH   float64  `json:"lh,omitempty"`
@@ -107,27 +108,27 @@ type dNode struct {
 	Fit  string   `json:"fit,omitempty"`
 	IC   string   `json:"ic,omitempty"` // icon name
 	A    int      `json:"a,omitempty"`  // arrowheads: 1 at the end, 2 at both
-	D    string   `json:"d,omitempty"`  // a drawing: SVG path data, made for a box of vw x vh
+	D    string   `json:"d,omitempty"`  // a drawing, or a text's letters as they came: SVG path data, made for a box of vw x vh
 	VW   float64  `json:"vw,omitempty"`
 	VH   float64  `json:"vh,omitempty"`
 	EO   bool     `json:"eo,omitempty"` // filled by the even-odd rule
 	RC   bool     `json:"rc,omitempty"` // its line has round ends and corners
 
 	// a frame that lays out what is in it, worked out in the browser (static/designflow.js)
-	Lay string  `json:"lay,omitempty"` // row, col or grid
-	Gap float64 `json:"gap,omitempty"`
-	GR  float64 `json:"gr,omitempty"` // between the lines, where it differs
-	PT  float64 `json:"pt,omitempty"` // room at the edges
-	PR  float64 `json:"pr,omitempty"`
-	PB  float64 `json:"pb,omitempty"`
-	PL  float64 `json:"pl,omitempty"`
-	JC  string  `json:"jc,omitempty"` // along it: center, end, between
-	AI  string  `json:"ai,omitempty"` // across: center, end
-	WR  bool    `json:"wr,omitempty"` // a row that breaks into lines
-	GC  int     `json:"gc,omitempty"` // columns of a grid
-	HW  bool    `json:"hw,omitempty"` // as wide, as high as what is in it
-	HH  bool    `json:"hh,omitempty"`
-	MB  bool    `json:"mb,omitempty"` // one below the other on a phone
+	Lay string   `json:"lay,omitempty"` // row, col or grid
+	Gap float64  `json:"gap,omitempty"`
+	GR  *float64 `json:"gr,omitempty"` // between the lines, where it differs
+	PT  float64  `json:"pt,omitempty"` // room at the edges
+	PR  float64  `json:"pr,omitempty"`
+	PB  float64  `json:"pb,omitempty"`
+	PL  float64  `json:"pl,omitempty"`
+	JC  string   `json:"jc,omitempty"` // along it: center, end, between
+	AI  string   `json:"ai,omitempty"` // across: center, end
+	WR  bool     `json:"wr,omitempty"` // a row that breaks into lines
+	GC  int      `json:"gc,omitempty"` // columns of a grid
+	HW  bool     `json:"hw,omitempty"` // as wide, as high as what is in it
+	HH  bool     `json:"hh,omitempty"`
+	MB  bool     `json:"mb,omitempty"` // one below the other on a phone
 	// and something in such a frame
 	SX  bool `json:"sx,omitempty"` // takes the room there is
 	SY  bool `json:"sy,omitempty"`
@@ -144,6 +145,7 @@ var (
 	designPath  = regexp.MustCompile(`^[MmLlHhVvCcSsQqTtAaZz0-9eE+\-., \n]*$`)
 	designLink  = regexp.MustCompile(`^(https?://|mailto:|tel:|/|#)[^\s"'<>]*$`)
 	designName  = regexp.MustCompile(`^[A-Za-z0-9_-]{1,40}$`)
+	designFont  = regexp.MustCompile(`^[\p{L}\p{N}][\p{L}\p{N} ._+-]{0,59}$`)
 )
 
 func (n *dNode) clean() bool {
@@ -165,7 +167,9 @@ func (n *dNode) clean() bool {
 	between(&n.H, 0, 1e5)
 	n.R = math.Mod(n.R, 360)
 	between(&n.R, -360, 360)
-	between(&n.FA, -360, 360)
+	if n.FA != nil {
+		between(n.FA, -360, 360)
+	}
 	between(&n.SW, 0, 500)
 	between(&n.Rad, 0, 1e5)
 	between(&n.FS, 0, 2000)
@@ -191,6 +195,9 @@ func (n *dNode) clean() bool {
 		}
 	}
 	oneOf(&n.FF, "serif", "mono", "round", "hand")
+	if n.FN != "" && !designFont.MatchString(n.FN) {
+		n.FN = ""
+	}
 	oneOf(&n.AL, "center", "right")
 	oneOf(&n.VA, "middle", "bottom")
 	oneOf(&n.Fit, "contain")
@@ -201,7 +208,9 @@ func (n *dNode) clean() bool {
 		between(v, 0, 1e4)
 	}
 	between(&n.Gap, -1e4, 1e4)
-	between(&n.GR, -1e4, 1e4)
+	if n.GR != nil {
+		between(n.GR, -1e4, 1e4)
+	}
 	n.GC, n.CS = min(24, max(0, n.GC)), min(24, max(0, n.CS))
 	if len(n.Ln) > 500 || !designLink.MatchString(n.Ln) {
 		n.Ln = ""

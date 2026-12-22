@@ -97,8 +97,9 @@ function dzSelBox(ids = [...DZ.sel]) {
 
 /* ---------- texts ---------- */
 
-const dzFont = (n, k = 1) => `${n.it ? 'italic ' : ''}${n.fw || 400} ${(n.fs || 16) * k}px ${DZ_FONTS[n.ff || ''] || DZ_FONTS['']}`;
-const dzLH = n => (n.fs || 16) * (n.lh || 1.3);
+const dzFamily = n => (n.fn ? `"${n.fn}", ` : '') + (DZ_FONTS[n.ff || ''] || DZ_FONTS['']); // a font it came with is used where it is there
+const dzFont = (n, k = 1) => `${n.it ? 'italic ' : ''}${n.fw || 400} ${(n.fs || 16) * k}px ${dzFamily(n)}`;
+const dzLH = n => Math.max(1, Math.round((n.fs || 16) * (n.lh || 1.3))); // whole pixels for each line, as Figma has them: a design is as tall here as there
 const dzLineCache = new WeakMap();
 function dzSetFont(c, n) { c.font = dzFont(n); if ('letterSpacing' in c) c.letterSpacing = (n.ls || 0) + 'px'; }
 function dzLines(n) {
@@ -124,7 +125,7 @@ function dzLines(n) {
 }
 // The size a text wants after a change: its height, and its width while that is free.
 function dzTextFit(n) {
-  const t = dzLines(n), s = { h: Math.ceil(t.lines.length * dzLH(n)) };
+  const t = dzLines(n), s = { h: t.lines.length * dzLH(n) };
   if (n.aw) { s.w = Math.max(4, Math.ceil(t.w)); const d = n.w - s.w; if (d && n.al) s.x = dzR(n.x + (n.al === 'center' ? d / 2 : d)); }
   return s;
 }
@@ -166,6 +167,7 @@ function dzDrawNode(c, n, o) {
       lines.slice(0, 200).forEach((l, i) => l && c.fillRect(0, top + i * lh + lh * .3, Math.min(n.w, l.length * (n.fs || 16) * .5), lh * .4));
       flat(); return;
     }
+    if (n.d) { c.fill(dzPathOf(n)); flat(); return; } // its letters as they came
     dzSetFont(c, n); c.textBaseline = 'alphabetic'; c.textAlign = n.al || 'left';
     const x = n.al === 'center' ? n.w / 2 : n.al === 'right' ? n.w : 0, base = lh / 2 + (n.fs || 16) * .35;
     lines.forEach((l, i) => {
@@ -296,12 +298,15 @@ function dzDo(ops, silent, flow) { // flow: worked out by dzFlowStep, not done b
     if (!n && !op.s.t) continue;
     const s = {}; for (const k in op.s) if (!n || (n[k] ?? null) !== op.s[k]) s[k] = op.s[k];
     if (!Object.keys(s).length) continue;
+    if (n && n.d && n.t === 'text' && !('d' in s) && dzReshaped(n, s)) s.d = s.vw = s.vh = null;
     dzNote(op.id); if (DZ.tx && !flow) { DZ.tx.hand ||= new Set(); for (const k in s) DZ.tx.hand.add(op.id + '.' + k); } const one = { id: op.id, s }; real.push(one); dzMerge([one]);
   }
   for (const op of real) dzQueue(op);
   if (alone) dzEnd();
   dzPaint(); dzPanels();
 }
+// Letters that came as outlines hold until something changes how they would be written.
+const dzReshaped = (n, s) => ['tx', 'fs', 'fw', 'ff', 'fn', 'it', 'ul', 'al', 'va', 'lh', 'ls', 'aw'].some(k => k in s) || (s.w != null && Math.abs(s.w - n.w) > .6) || (s.h != null && n.va && Math.abs(s.h - n.h) > .6);
 const dzSet = (id, s) => dzDo([{ id, s }]);
 const dzNote = id => { if (DZ.tx && !DZ.tx.has(id)) DZ.tx.set(id, dzNode(id) || null); };
 function dzBegin() { if (DZ.tx) dzEnd(); DZ.tx = new Map(); }

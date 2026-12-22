@@ -110,6 +110,9 @@ body.designing.presenting.prStill #prBar:not(:focus-within) { opacity: 0; pointe
 .dzStart button { pointer-events: auto; width: 138px; padding: 16px 8px 14px; display: grid; justify-items: center; gap: 3px; border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); } .dzStart button:hover { background: var(--panel); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
 .dzStart span { height: 84px; display: grid; place-items: center; margin-bottom: 8px; } .dzStart i { display: block; border-radius: 5px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
 .dzStart b { font-weight: 600; font-size: 12.5px; } .dzStart small, .dzStart p { color: var(--dim); } .dzStart p { margin: 20px 0 0; line-height: 1.6; }
+.dzStart button.dzFig { display: inline; width: auto; padding: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dzFigs { display: grid; gap: 2px; max-height: 46vh; overflow: auto; margin: 4px -8px 0; } .dzFigs label { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; } .dzFigs label:hover { background: var(--hover); }
+.dzFigs input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); } .dzFigs b { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dzFigs small { color: var(--dim); }
 
 @media (max-width: 760px) {
   .dzProps { left: 8px; right: 8px; width: auto; top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: 34vh; z-index: 22; } .dzProps.dzNone { display: none; }
