@@ -142,3 +142,28 @@ func TestVoiceChannels(t *testing.T) {
 		t.Fatal("the room is gone, the call too")
 	}
 }
+
+// Everyone on the canvas learns who holds which role; only the owner gets the
+// account ids that change it, and a guest learns nothing of who is away.
+func TestPeopleRoles(t *testing.T) {
+	cv, own, ed, stu, _ := roleSetup(t, "chat", "comment")
+	mu.Lock()
+	defer mu.Unlock()
+	cv.reveal()
+	for name, c := range map[string]*client{"owner": own, "editor": ed, "student": stu} {
+		got := heard(c)
+		if !strings.Contains(got, `"role":"r-1"`) || !strings.Contains(got, "Öğrenci") {
+			t.Errorf("%s does not see the roles: %s", name, got)
+		}
+		if strings.Contains(got, `"id":"stu"`) != (name == "owner") {
+			t.Errorf("%s and the account ids: %s", name, got)
+		}
+	}
+	if p := cv.Board.People; p["o"].Role != roleOwner || p["e"].Role != roleEdit || p["s"].Role != "r-1" {
+		t.Errorf("roles here: %+v %+v %+v", p["o"], p["e"], p["s"])
+	}
+	guest := string(marshal(cv.chatView("", roleView)))
+	if strings.Contains(guest, "Öğrenci") || strings.Contains(guest, "Ece") {
+		t.Errorf("a guest is told of people who are away: %s", guest)
+	}
+}

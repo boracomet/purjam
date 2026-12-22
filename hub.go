@@ -131,6 +131,7 @@ func broadcastBoard(cv *Canvas) {
 // and says whether something is hidden from that role. Called with mu held.
 // While a vote is open each person's own marks go in front of it.
 func (cv *Canvas) boards() func(id, role string) (msg []byte, veiled bool) {
+	cv.markRoles()
 	veils, made := map[string]bool{}, map[string][]byte{}
 	return func(id, role string) ([]byte, bool) {
 		key := role

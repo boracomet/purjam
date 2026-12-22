@@ -299,6 +299,16 @@ func (v *veil) view(b *BoardState) *BoardState {
 	return &out
 }
 
+// markRoles notes beside everyone who is here which role they hold, for the
+// list of people. Called with mu held.
+func (cv *Canvas) markRoles() {
+	for id, p := range cv.Board.People {
+		if _, role := clientOf(id); role != "" {
+			p.Role = role
+		}
+	}
+}
+
 // boardFor is the board as one role gets it: without what is hidden from it,
 // and without activity lines from a time something was.
 func (cv *Canvas) boardFor(role string, v *veil) []byte {

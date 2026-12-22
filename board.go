@@ -120,6 +120,7 @@ type Peer struct {
 	Room     string   `json:"room,omitempty"`     // which one: a voice channel, or "" for the call on the canvas
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
+	Role     string   `json:"role,omitempty"` // what they are here, see markRoles
 	AI       bool     `json:"ai,omitempty"`   // someone's AI at work, see agent.go
 	Say      string   `json:"say,omitempty"`  // cursor chat: what they are typing beside their cursor
 }
