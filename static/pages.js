@@ -9,6 +9,7 @@ const TL_I = {
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   find: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>',
   page: '<svg class="tlKind" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v9l-4.5 4.5H5z"/><path d="M19 14.5h-4.5V19"/></svg>',
+  shared: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 18.5a5.5 5.5 0 0 1 11 0M15.5 6.3a3 3 0 0 1 0 5.4M17.5 14a5.5 5.5 0 0 1 3 4.5"/></svg>',
   deck: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="1.5"/><path d="M12 16.5v3M8.5 19.5h7"/></svg>',
   dots: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
 };
@@ -26,7 +27,10 @@ const DESIGN_I = '<svg class="tlKind" viewBox="0 0 24 24" aria-hidden="true"><pa
   document.body.insertAdjacentHTML('beforeend', '<div id="tlMenu" class="tlMenu" hidden role="menu"></div>');
 })();
 
-const TL = { open: localStorage.tlOpen === '1', shut: false, peek: '', all: false, name: false }; // shut: the open canvas's pages are folded; peek: another one's show; all: also the canvases not used lately
+// The list stands open for someone new, unless there is no room for it, and for whoever had the
+// list of canvases open that it took the place of. After that it stays as it was left.
+const tlFirst = () => !['', 'layers'].includes(localStorage.side) && innerWidth > 700;
+const TL = { open: localStorage.tlOpen === '1' || tlFirst(), shut: false, peek: '', all: false, name: false }; // shut: the open canvas's pages are folded; peek: another one's show; all: also the canvases not used lately
 function tlSetOpen(on) {
   TL.open = on; localStorage.tlOpen = on ? '1' : '0';
   $('#tl').classList.toggle('open', on);
@@ -66,7 +70,7 @@ function tlPaint() { // the list alone
     const here = c.id === S.canvas, open = here ? !TL.shut : TL.peek === c.id, others = c.people - (here ? 1 : 0);
     const cur = here && (S.board ? curPage() : localStorage['page:' + c.id] || '');
     return `<div class="tlPage tlCv${here ? ' here' : ''}" role="treeitem" aria-level="1" aria-expanded="${open}" data-cv="${esc(c.id)}" data-row="${esc(c.id)}" tabindex="0"${here ? ' title="Çift tıkla: yeniden adlandır"' : ''}>
-      <button class="tlFold" data-fold="${esc(c.id)}" tabindex="-1" aria-hidden="true">${TL_I.chev}</button><span>${esc(c.name)}</span>${c.locked ? `<i class="tlMark" title="Şifreli">${I.lock}</i>` : ''}${others > 0 ? `<i class="tlLive">● ${others}</i>` : ''}${here ? `<button class="icon tlAct tlMore" data-cvm aria-label="Canvas menüsü" title="Canvas menüsü">${TL_I.dots}</button>` : ''}</div>`
+      <button class="tlFold" data-fold="${esc(c.id)}" tabindex="-1" aria-hidden="true">${TL_I.chev}</button><span>${esc(c.name)}</span>${c.locked ? `<i class="tlMark" title="Şifreli">${I.lock}</i>` : ''}${!c.mine && S.user ? `<i class="tlMark" title="${esc(`${c.owner || 'Biri'} paylaştı · ${roleTxt(c.role, c.roleName)}`)}">${TL_I.shared}</i>` : ''}${others > 0 ? `<i class="tlLive">● ${others}</i>` : ''}${here ? `<button class="icon tlAct tlMore" data-cvm aria-label="Canvas menüsü" title="Canvas menüsü">${TL_I.dots}</button>` : ''}</div>`
       + (!open ? '' : c.locked && !here && !c.pages?.length ? '<div class="tlNote">Sayfaları görmek için canvası aç</div>'
         : pagesIn(c).map(p => `<div class="tlPage tlPg${here && p.id === cur ? ' on' : ''}" role="treeitem" aria-level="2"${here && p.id === cur ? ' aria-selected="true"' : ''} data-pg="${esc(p.id)}" data-in="${esc(c.id)}" data-row="${esc(c.id + '/' + p.id)}" tabindex="0"${here ? ' title="Çift tıkla: yeniden adlandır"' : ''}>
       ${pageIcon(p)}<span>${esc(p.name)}</span>${p.noSee?.length ? NOSEE_I : ''}${here ? `<button class="icon tlAct" data-pgm="${esc(p.id)}" aria-label="${esc(p.name)} menüsü">${TL_I.dots}</button>` : ''}</div>`).join('')
@@ -218,9 +222,10 @@ $('#tlBody').addEventListener('keydown', e => {
   else return;
   e.preventDefault(); e.stopPropagation();
 });
-// opening the canvas list closes the pages panel
-const _openSidePg = openSide;
-openSide = function (tab) { if (TL.open) tlSetOpen(false); _openSidePg(tab); };
+// One left panel at a time: this list, or the layers.
+const _openSidePg = openSide, _setSidePg = setSide;
+openSide = function (tab) { if (tab === 'canvases') return tlSetOpen(true); if (TL.open) tlSetOpen(false); _openSidePg(tab); };
+setSide = function (tab) { if (tab === 'canvases') return tlSetOpen(!TL.open); _setSidePg(tab); };
 
 // a page switch keeps its place in history-free navigation: Page Up / Page Down move between pages
 addEventListener('keydown', e => {
@@ -229,4 +234,4 @@ addEventListener('keydown', e => {
   if (ps[j]) { e.preventDefault(); setPage(ps[j].id); }
 });
 
-tlSetOpen(TL.open);
+tlSetOpen(TL.open); localStorage.side = S.side;

@@ -6,7 +6,8 @@
 
 const MENU = () => [
   ['Canvas', [
-    ['Canvaslar ve katmanlar', 'C', () => openSide('canvases')],
+    ['Canvaslar', 'C', () => openSide('canvases')],
+    ['Katmanlar', '', () => openSide('layers')],
     ['Bileşenler', 'K', () => openComponents()],
     ['Canvası yeniden adlandır', '', () => renameCanvas()],
     ['Canvas ayarları', '', () => canvasMenu()],

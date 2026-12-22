@@ -139,17 +139,6 @@ renameCanvas = function () { if (can('pages') && S.user) _renameCanvasAcc(); }; 
 const _newCanvasAcc = newCanvas;
 newCanvas = function (anchor) { if (!S.user) { deniedToast('canvasCreate'); accountModal(); return; } _newCanvasAcc(anchor); };
 
-/* --- the sidebar marks canvases shared with you --- */
-const _renderSideAcc = renderSide;
-renderSide = function () {
-  _renderSideAcc();
-  if (S.side !== 'canvases') return;
-  $$('#sideBody [data-go]').forEach(row => {
-    const c = S.canvases.find(x => x.id === row.dataset.go);
-    if (c && !c.mine && S.user) { row.title = `${c.owner || 'Biri'} paylaştı · ${roleTxt(c.role, c.roleName)}`; row.querySelector('.name')?.insertAdjacentHTML('afterend', '<span class="sharedTag">paylaşılan</span>'); }
-  });
-};
-
 /* --- Share, like FigJam: who has access and what they may do --- */
 const SH_I = {
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>',

@@ -103,7 +103,7 @@ function dzFrameNew(name) {
 /* ---------- the panel on the right ---------- */
 
 const dzSelNodes = () => [...DZ.sel].map(dzNode).filter(Boolean);
-const dzHex = (v, a) => (v || '#000000').slice(0, 7) + (a == null || a >= 100 ? '' : Math.round(Math.max(0, a) * 2.55).toString(16).padStart(2, '0'));
+const dzHex = (v, a) => (v || '#000000').slice(0, 7) + (a == null || a >= 100 ? '' : Math.round(Math.max(0, a) * 255 / 100).toString(16).padStart(2, '0'));
 const dzAlpha = v => v && v.length === 9 ? Math.round(parseInt(v.slice(7), 16) / 2.55) : 100;
 const DZ_ALIGN = { l: ['Sola hizala', '<path d="M4 4v16M8 8h10M8 15h6"/>'], c: ['Yatay ortala', '<path d="M12 4v4M12 11v2M12 16v4M6 9.5h12M8 14.5h8"/>'], r: ['Sağa hizala', '<path d="M20 4v16M6 8h10M10 15h6"/>'], t: ['Üste hizala', '<path d="M4 4h16M8 8v10M15 8v6"/>'], m: ['Dikey ortala', '<path d="M4 12h4M11 12h2M16 12h4M9.5 6v12M14.5 8v8"/>'], b: ['Alta hizala', '<path d="M4 20h16M8 6v10M15 10v6"/>'], dx: ['Yatay eşit aralık', '<path d="M4 4v16M20 4v16M10 8h4v8h-4z"/>'], dy: ['Dikey eşit aralık', '<path d="M4 4h16M4 20h16M8 10v4h8v-4z"/>'] };
 const dzNum = (k, label, title, o = '') => `<label class="dzF" title="${title}"><i>${label}</i><input type="text" inputmode="decimal" data-n="${k}" aria-label="${title}" ${o}></label>`;

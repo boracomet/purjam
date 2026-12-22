@@ -1932,7 +1932,6 @@ body.viewOnly #toolbar > *:not([data-tool="select"]):not([data-tool="hand"]):not
 body.viewOnly #toolbar [data-tool="hand"] + .sep { display: inline-block !important; }
 body.viewOnly #ctx, body.viewOnly .card .resizeH, body.viewOnly .card .ttBrush, body.no-player .plShelf, body.viewOnly .card [class*="add"] { display: none !important; }
 body.viewOnly .card { cursor: default; }
-.sharedTag { font-size: 10.5px; color: var(--dim); background: var(--hover); border-radius: 4px; padding: 1px 5px; margin-left: 4px; flex: none; }
 .sharePop .shRow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 4px; text-align: left; }
 .sharePop .shRow .shName { flex: 1; min-width: 0; display: grid; }
 .sharePop .shRow .shName small { font-size: 11.5px; color: var(--dim); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

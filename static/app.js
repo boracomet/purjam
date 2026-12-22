@@ -59,7 +59,7 @@ const S = {
   drag: null, pan: null, link: null, resize: null,
   focus: null,
   calm: localStorage.calm === '1',
-  side: (localStorage.side === 'components' ? 'canvases' : localStorage.side) ?? 'canvases', drawer: (localStorage.drawer === 'route' && localStorage.focusMode !== '1') ? 'notes' : (localStorage.drawer || ''),
+  side: localStorage.side === 'layers' ? 'layers' : '', drawer: (localStorage.drawer === 'route' && localStorage.focusMode !== '1') ? 'notes' : (localStorage.drawer || ''),
   search: '', name: localStorage.name || '',
   color: localStorage.color != null ? +localStorage.color : Math.floor(Math.random() * PEER_COLORS.length),
   space: false, ctxPop: '', lastColor: 0,
@@ -122,7 +122,7 @@ function connect() {
 addEventListener('pagehide', () => { const ws = S.ws; if (ws) { ws.onclose = null; ws.close(); S.live = false; } });
 addEventListener('pageshow', e => { if (e.persisted) connect(); });
 function onMessage(m) {
-  if (m.canvases) { S.canvases = m.canvases; renderSide(); renderTitle(); if (typeof tlPaint === 'function') tlPaint(); }
+  if (m.canvases) { S.canvases = m.canvases; renderTitle(); if (typeof tlPaint === 'function') tlPaint(); }
   if (m.components) { S.components = m.components; if (S.side === 'components') renderSide(); }
   if (typeof m.locked === 'string' && !m.board) { // this canvas needs a password
     S.locked = m.locked; S.canvas = m.locked; S.board = null; clearCards();
@@ -343,12 +343,13 @@ function rectOf(c) {
   return d ? { x: d.x, y: d.y, ...s } : { x: c.x, y: c.y, ...s };
 }
 const visible = () => (S.board?.cards || []).filter(c => !c.hidden);
+const leftPanel = () => S.side || $('#tl').classList.contains('open') ? 296 : 0; // what stands over the canvas there
 function fit(animate = true) {
   const cards = visible();
   if (!cards.length) { const to = { x: innerWidth / 2, y: innerHeight / 2, z: 1 }; animate ? animateView(to) : (S.view = to, applyView()); return; }
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
   for (const c of cards) { const s = sizeOf(c); x1 = Math.min(x1, c.x); y1 = Math.min(y1, c.y); x2 = Math.max(x2, c.x + s.w); y2 = Math.max(y2, c.y + s.h); }
-  const left = S.side ? 296 : 0, right = S.drawer ? 344 : 0;
+  const left = leftPanel(), right = S.drawer ? 344 : 0;
   const W = innerWidth - left - right, H = innerHeight - 140, pad = 60;
   const z = Math.min(1.2, Math.max(0.1, Math.min((W - pad * 2) / (x2 - x1), (H - pad * 2) / (y2 - y1))));
   const to = { z, x: left + W / 2 - ((x1 + x2) / 2) * z, y: 70 + H / 2 - ((y1 + y2) / 2) * z };
@@ -391,7 +392,7 @@ function roomFor(w, h, near = viewCenter(), solid = false) {
 }
 // moves the view just enough, and zooms out only when it would not fit
 function seeSpot(r) {
-  const v = S.view, L = (S.side ? 296 : 0) + 24, R = innerWidth - (S.drawer ? 344 : 0) - 24, T = 84, B = innerHeight - 84;
+  const v = S.view, L = leftPanel() + 24, R = innerWidth - (S.drawer ? 344 : 0) - 24, T = 84, B = innerHeight - 84;
   const z = Math.max(0.1, Math.min(v.z, (R - L) / r.w, (B - T) / r.h));
   if (z < v.z) { animateView({ z, x: (L + R) / 2 - (r.x + r.w / 2) * z, y: (T + B) / 2 - (r.y + r.h / 2) * z }); return; }
   const x = r.x * z + v.x, y = r.y * z + v.y, w = r.w * z, h = r.h * z;
@@ -486,7 +487,7 @@ function scheduleRender() { if (!renderRaf) renderRaf = requestAnimationFrame(()
 let panelsT = 0;
 function schedulePanels() {
   if (panelsT) return;
-  panelsT = setTimeout(() => { panelsT = 0; renderDrawer(); if (S.side === 'layers' || S.side === 'canvases') renderSide(); }, 250);
+  panelsT = setTimeout(() => { panelsT = 0; renderDrawer(); if (S.side === 'layers') renderSide(); }, 250);
 }
 function render() {
   cancelAnimationFrame(renderRaf); renderRaf = 0;
@@ -934,7 +935,7 @@ $('#peoplePop').addEventListener('click', e => {
 });
 addEventListener('pointerdown', e => { if (!$('#peoplePop').hidden && !e.target.closest('#peoplePop, #peopleBtn')) togglePeople(false); }, true);
 
-/* ---------- left panel: canvases, layers, components ---------- */
+/* ---------- left panel: layers, components (the canvases and their pages: pages.js) ---------- */
 
 function renderSide() {
   const d = $('#side');
@@ -943,13 +944,7 @@ function renderSide() {
   if (!S.side) return;
   $$('[data-stab]', d).forEach(b => b.classList.toggle('on', b.dataset.stab === S.side));
   const box = $('#sideBody');
-  if (S.side === 'canvases') {
-    box.innerHTML = `<div class="secHead"><span>Canvaslar</span><button class="icon" data-s="new" title="Yeni canvas" aria-label="Yeni canvas">${I.plus}</button></div>`
-      + S.canvases.map(c => `<div class="row${c.id === S.canvas ? ' on' : ''}" data-go="${c.id}" role="button" tabindex="0">
-        <span class="ico">${c.locked ? I.lock : I.grid}</span><span class="name">${esc(c.name)}</span>
-        <span class="meta">${c.people ? `● ${c.people}` : c.cards || ''}</span>
-        ${c.id === S.canvas ? `<button class="act keep" data-s="menu" title="Canvas ayarları" aria-label="Canvas ayarları">${I.dots}</button>` : ''}</div>`).join('');
-  } else if (S.side === 'layers') {
+  if (S.side === 'layers') {
     const cards = S.board ? [...S.board.cards].reverse() : []; // top layer first, as in Figma
     box.innerHTML = `<div class="secHead"><span>Katmanlar · ${cards.length}</span></div>` + (cards.length ? cards.map(c => `<div class="row${S.sel === c.id ? ' on' : ''}${c.hidden ? ' hiddenL' : ''}" data-layer="${c.id}" draggable="true">
         <span class="ico">${c.image ? I.image : c.cols ? I.kanban : c.kind === 'section' ? I.sec : c.kind === 'doc' ? I.doc : c.kind === 'shape' ? SHAPE_ICONS[c.shape] || SHAPE_ICONS.rect : c.kind ? I.cal : c.comp ? I.comp : c.tasks ? I.tasks : I.note}</span>
@@ -971,12 +966,9 @@ function renderSide() {
 function setSide(tab) { S.side = S.side === tab ? '' : tab; localStorage.side = S.side; renderSide(); }
 $('#sideBtn').onclick = () => setSide(S.side || 'canvases');
 $('#side').addEventListener('click', e => {
-  const t = e.target.closest('[data-stab]'); if (t) { S.side = t.dataset.stab; localStorage.side = S.side; renderSide(); return; }
+  const t = e.target.closest('[data-stab]'); if (t) { openSide(t.dataset.stab); return; }
   const s = e.target.closest('[data-s]')?.dataset.s;
-  if (s === 'new') { newCanvas(e.target.closest('[data-s]')); return; }
-  if (s === 'menu') { const b = e.target.closest('[data-s]'); if ($('#tlMenu').hidden || $('#tlMenu').dataset.for !== 'canvas') canvasMenu(b); else $('#tlMenu').hidden = true; return; }
   if (s === 'mk') { makeComponent(card(S.sel)); return; }
-  const go = e.target.closest('[data-go]'); if (go) { switchCanvas(go.dataset.go); return; }
   const l = e.target.closest('[data-l]'), row = e.target.closest('[data-layer]');
   if (l && row) { send({ type: l.dataset.l, id: row.dataset.layer }); return; }
   if (row) { const c = card(row.dataset.layer); if (c && !c.hidden) { S.sel = c.id; flyTo(c.id, S.view.z); render(); } return; }
@@ -1077,7 +1069,7 @@ function askPassword(id, name) {
   modal(`<h2>🔒 ${esc(name || 'Canvas')}</h2><p>Bu canvas şifreli. Açmak için şifreyi gir.</p>
     <input type="password" id="pwIn" placeholder="Şifre" autocomplete="current-password"><div class="err" id="pwErr"></div>
     <div class="mFoot"><button data-act="other">Başka canvas</button><span class="grow"></span><button class="primary" data-act="open" data-keep>Aç</button></div>`, async act => {
-    if (act === 'other') { S.side = 'canvases'; localStorage.side = 'canvases'; renderSide(); return; }
+    if (act === 'other') { openSide('canvases'); return; }
     const r = await fetch(`/api/canvas/${encodeURIComponent(id)}/unlock`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#pwIn').value }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { $('#pwErr').textContent = j.error || 'Açılamadı'; $('#pwIn').select(); return false; }
