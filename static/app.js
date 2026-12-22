@@ -1071,7 +1071,7 @@ function renderDrawer() {
         ${steps.length ? '<button id="routeClear">Temizle</button>' : ''}
         ${steps.some(c => c.energy) ? '<button id="routeEnergy" title="Yüksek enerjili işleri başa al">⚡ Enerjiye göre</button>' : ''}</span></div>`;
   } else {
-    box.innerHTML = b.events.length ? b.events.map(e => `<div class="logItem"><b>${esc(e.who || 'Biri')}</b> ${esc(e.verb)}: <b>${esc(e.title)}</b><small>${ago(e.time)}</small></div>`).join('') : '<div class="empty">Henüz hareket yok.</div>';
+    box.innerHTML = b.events.length ? b.events.map(e => `<div class="logItem"><b>${esc(e.who || 'Biri')}</b> ${esc(tr(e.verb))}: <b>${esc(LOG_COUNT.test(e.title) ? tr(e.title) : e.title)}</b><small>${ago(e.time)}</small></div>`).join('') : '<div class="empty">Henüz hareket yok.</div>';
   }
 }
 function setDrawer(tab) { S.drawer = S.drawer === tab ? '' : tab; localStorage.drawer = S.drawer; renderDrawer(); }
@@ -1858,6 +1858,7 @@ function stampPuff(x, y) {
   const s = document.createElement('div'); s.className = 'stampPuff'; s.textContent = S.stamp;
   Object.assign(s.style, { left: x + 'px', top: y + 'px' }); document.body.append(s); setTimeout(() => s.remove(), 700);
 }
+const LOG_COUNT = /^(\d+ öğe|Oylama|Şekil)$/; // titles the server wrote, not a person
 function renderVote() {
   const v = S.board?.vote, sec = $('#voteSec'), bar = $('#voteBar');
   const used = v ? v.marks.filter(m => m.who === S.name).length : 0;

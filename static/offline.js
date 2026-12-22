@@ -115,7 +115,7 @@ function flushLocal(b) {
   }
   if (made.size) off.links = [];
   setTimeout(offSave, 0); // after the outbox went out too
-  if (sent && offBar.shown) toast(copies ? 'Bir kart bu arada değişmişti; senin yazdığın yanına kopya olarak eklendi' : tr('Bağlandı · {n} değişiklik gönderildi').replace('{n}', sent));
+  if (sent && offBar.shown) toast(copies ? 'Bir kart bu arada değişmişti; senin yazdığın yanına kopya olarak eklendi' : `Bağlandı · ${sent} değişiklik gönderildi`);
 }
 
 /* ---------- the last state of each canvas ---------- */
@@ -183,8 +183,8 @@ function offBar() {
   const n = S.user ? offCount(S.canvas) : 0, on = offline() && !S.locked && S.auth && !(S.auth.requireLogin && !S.user) && Date.now() - offSince > 3000 && !!offSince;
   offBar.shown = on || (offBar.shown && n > 0);
   const other = !offline() && S.user && Object.values(off.cards).concat(off.out).find(e => e.canvas !== S.canvas), name = other && S.canvases.find(c => c.id === other.canvas)?.name;
-  const text = on ? (!S.board ? 'İnternet yok. Bu canvas bu cihazda henüz kayıtlı değil.' : !S.user ? 'İnternet yok, yeniden bağlanılıyor…' : n ? tr('İnternet yok · {n} değişiklik bağlanınca gönderilecek').replace('{n}', n) : 'İnternet yok · yazmaya devam et, bağlanınca gönderilir')
-    : name ? tr('“{}” canvasında gönderilmeyi bekleyen değişikliklerin var').replace('{}', name) : '';
+  const text = on ? (!S.board ? 'İnternet yok. Bu canvas bu cihazda henüz kayıtlı değil.' : !S.user ? 'İnternet yok, yeniden bağlanılıyor…' : n ? `İnternet yok · ${n} değişiklik bağlanınca gönderilecek` : 'İnternet yok · yazmaya devam et, bağlanınca gönderilir')
+    : name ? `“${name}” canvasında gönderilmeyi bekleyen değişikliklerin var` : '';
   offEl.hidden = !text;
   offEl.innerHTML = text ? `<span data-user>${esc(tr(text))}</span>${name && !on ? `<button data-off="${esc(other.canvas)}">${esc(tr('Aç'))}</button>` : ''}` : '';
 }
@@ -226,6 +226,7 @@ api = async function (url, ...a) { if (url === '/api/logout') await pushStop(); 
 /* ---------- reminders while the app is closed (push.go) ---------- */
 
 const canPush = () => S.user && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const hole = t => tr(t.replace('{n}', '777')).replace('777', '{n}'); // the server puts the number in
 async function pushStart(test) {
   if (!canPush() || Notification.permission !== 'granted') return;
   try {
@@ -236,7 +237,7 @@ async function pushStart(test) {
     sub ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
     const j = sub.toJSON();
     await _apiO('/api/push', { endpoint: j.endpoint, key: j.keys.p256dh, auth: j.keys.auth, zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', test: !!test,
-      words: { soon: tr('{n} dk sonra'), now: tr('Şimdi'), today: tr('Bugün {n} işin var'), test: tr('Hatırlatmalar açık 🔔'), testBody: tr('Kendi canvaslarındaki işleri uygulama kapalıyken de haber vereceğim.') } });
+      words: { soon: hole('{n} dk sonra'), now: tr('Şimdi'), today: hole('Bugün {n} işin var'), test: tr('Hatırlatmalar açık 🔔'), testBody: tr('Kendi canvaslarındaki işleri uygulama kapalıyken de haber vereceğim.') } });
     localStorage.push = '1';
   } catch { delete localStorage.push; }
 }

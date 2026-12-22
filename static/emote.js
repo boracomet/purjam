@@ -45,7 +45,7 @@ function handUp(who, name, x, y) {
     if (who === S.me || other === S.me) {
       if (flingAt) flingEnd();
       const el = document.createElement('div'); el.className = 'emo emoFive'; el.dataset.user = ''; el.setAttribute('role', 'status');
-      el.textContent = tr('{} ile çak!').replace('{}', who === S.me ? o.name : name);
+      el.textContent = tr(`${who === S.me ? o.name : name} ile çak!`);
       el.style.transform = `translate(${Math.min(innerWidth - 90, Math.max(90, sx))}px, ${Math.min(innerHeight - 40, sy + 46)}px) translate(-50%, -50%)`;
       document.body.append(el); setTimeout(() => el.remove(), 2200);
     }

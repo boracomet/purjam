@@ -148,11 +148,11 @@ function aiTypeStep(now) {
 const aiBars = document.createElement('div'); aiBars.id = 'aiBars'; aiBars.setAttribute('role', 'status'); aiBars.setAttribute('aria-live', 'polite'); document.body.append(aiBars);
 function aiDid(d) {
   const out = [];
-  if (d.add) out.push(tr('{n} öğe ekledi').replace('{n}', d.add));
-  if (d.edit) out.push(tr('{n} yeri değiştirdi').replace('{n}', d.edit));
-  if (d.move) out.push(tr('{n} öğeyi taşıdı').replace('{n}', d.move));
-  if (d.link) out.push(tr('{n} bağlantı kurdu').replace('{n}', d.link));
-  if (d.delete) out.push(tr('{n} öğe sildi').replace('{n}', d.delete));
+  if (d.add) out.push(tr(`${d.add} öğe ekledi`));
+  if (d.edit) out.push(tr(`${d.edit} yeri değiştirdi`));
+  if (d.move) out.push(tr(`${d.move} öğeyi taşıdı`));
+  if (d.link) out.push(tr(`${d.link} bağlantı kurdu`));
+  if (d.delete) out.push(tr(`${d.delete} öğe sildi`));
   if (d.comment) out.push(tr('Yorum yazdı'));
   return out.join(' · ') || tr('Bitti');
 }

@@ -15,6 +15,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 [**purjam.com**](https://purjam.com) ·
 [Download](https://github.com/boracomet/purjam/releases/latest) ·
 [Run with Docker](#docker-and-hosting) ·
+[Connect your AI](#connect-your-ai) ·
 [Benchmark](#benchmark)
 
 [![Release](https://img.shields.io/github/v/release/boracomet/purjam?color=0d99ff&label=release)](https://github.com/boracomet/purjam/releases/latest)
@@ -49,10 +50,12 @@ a focus timer, "What now?", comments and voice chat, together, live.
 | | |
 |---|---|
 | 🧠 **Brain dump to steps** | Sticky notes, task cards with time estimates, "What now?" picks the next thing, big tasks split into small steps |
+| ✨ **Connect your AI** | Claude, ChatGPT, Claude Code, Codex, Cursor or any MCP app plans, tidies and keeps a live board of your GitHub repo on the canvas, while you watch it work |
 | ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
 | 👥 **Live together** | Live cursors, chat channels with files and voice messages, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
 | 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, full-screen docs, auto layout, Mermaid diagrams with templates, images and files, components |
 | 🎬 **Media and documents** | YouTube, Spotify, Vimeo, Loom, Google Docs and Figma players, uploaded videos and PDFs, Word and Excel files opened as documents and tables, a small image editor |
+| 📱 **Anywhere** | Works without internet, sits on your phone's home screen, a one-tap quick note, reminders while the app is closed |
 | 🎤 **Presenting** | Every section is a slide; the others follow along, or call everyone over to where you are |
 | 🔗 **Sharing** | Link access (off / view / edit), your own roles, hiding cards, pages and channels from some of them, guests, invites, password-locked canvases, published read-only sections |
 | 🔐 **Accounts** | Email + password or Google, admin panel, an account page with export and delete, first-run `/setup` with a token |
@@ -115,6 +118,13 @@ sends every move to everyone else on the canvas.
 | Empty data folder after first start | 0.2 MB |
 | After the load test (≈300 cards, backups) | 4.6 MB |
 
+Drawing in the browser (Chrome, same machine), one full redraw of the canvas:
+
+| Cards on the canvas | 0.4.0 | Now |
+|---|---|---|
+| 2,000 | 67 ms | **5.5 ms** |
+| 4,500 | 150 ms | **15 ms** |
+
 So 512 MB RAM and a single vCPU are plenty for small teams; uploads and
 backups are what grow the disk over time (put them in S3/R2 if the disk is small).
 
@@ -153,7 +163,7 @@ Open `http://localhost:8080` in the browser. Settings (environment variables, al
 | `DATABASE_URL` | Empty: SQLite in `data/purjam.db` (no setup). `postgres://user:pass@host/db`: Postgres instead |
 | `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Keep uploaded images and files in an S3-compatible bucket (Cloudflare R2, AWS S3, MinIO, B2). Without `S3_BUCKET` they go to the data folder on disk |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turn on "Continue with Google" |
-| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect, where it defaults to the request's host, and required for password reset mails) |
+| `PUBLIC_URL` | The site's public address, e.g. `https://purjam.example.com` (used for the Google redirect and the AI connection, where it defaults to the request's host, and required for password reset mails) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Mail server for invites and password resets. Also in the admin panel, with a test mail button |
 | `ADMIN_EMAILS` | Comma-separated emails that are always admins |
 | `GIPHY_API_KEY` | GIF search through GIPHY |
@@ -198,6 +208,26 @@ What lives in the data folder (`data/`):
 | `uploads/`, `files/` | Uploaded images and file-card files (not used with `S3_BUCKET`) |
 | `secret.key` | Key that signs canvas tokens and sessions |
 
+## Connect your AI
+
+Bring the AI you already use. It reads your canvas, plans on it, tidies your notes and keeps boards up to date, with its own cursor: cards pop in one by one, text is typed, links are drawn. A small bar shows what it is doing, with **Follow**, **Stop** and, when it is done, **Undo**.
+
+Open **⌘K → Connect your AI** (you need an account) and pick your app:
+
+| App | How |
+|---|---|
+| Claude, ChatGPT | Add a custom connector with the address `https://your-server/mcp`, press Connect, choose what you allow (OAuth) |
+| Codex | `codex mcp add purjam --url https://your-server/mcp`, then `codex mcp login purjam` |
+| Claude Code, Cursor, VS Code | Make an **app password** in the window; it gives you the command or the settings to paste |
+| Anything else | MCP over Streamable HTTP at `/mcp`, with OAuth or `Authorization: Bearer <app password>` |
+
+Then say something like *"Plan my week on my PurJam canvas"* or *"Show the state of my GitHub repo as a live board on my PurJam canvas"*. For the second one your AI fetches the data with its own tools (`gh`, git, its GitHub connector); PurJam never sees your GitHub account.
+
+- **What you allow**: read only, or read and change; all your canvases, or only the ones you pick. Your role on a canvas still counts, and hidden things stay hidden. Remove a connection in the same window at any time. Up to 20 per person.
+- **App passwords** are shown once and only a hash of them is kept. Signing out everywhere or turning an account off ends them.
+- **Tools**: `list_canvases`, `read_canvas`, `search`, `add_cards`, `update_cards`, `arrange`, `connect_cards`, `delete_cards`, `set_board` (live boards), `edit_calendar`, `edit_kanban`, `comment`, `say`, `undo`, `create_canvas`. Ready prompts: `plan`, `plan_week`, `tidy_notes`, `repo_status`.
+- **Your own server**: set `PUBLIC_URL` (or fill it in under `/admin`) so the addresses are right. Claude and ChatGPT need it to be reachable over https; the apps on your computer also work with `http://localhost`.
+
 ## Canvas and collaboration
 
 - **Infinite canvas.** Pan with the hand tool, Space or two fingers. Zoom with ⌘/Ctrl + wheel or a pinch. `F` fits everything.
@@ -214,6 +244,10 @@ What lives in the data folder (`data/`):
 - **Right-click** on empty canvas: paste, unlock all, cursor chat, hide the interface (`⌘\`) or comments (`⇧C`), tools and templates.
 - **Multi-select**: drag a box on empty space, or Shift+click. Move, color, mark done or delete several cards at once. `⌘A` selects all.
 - **Comments**: the 💬 button on a card opens a thread. Mention people with `@`; the mentioned person gets a notification.
+- **Resolve a comment** when it is settled; the main menu shows the resolved ones again.
+- **Voting** is hidden until the vote ends: everyone sees how many people have voted, not for what.
+- **Toss an emoji** (`⇧E`, or hold one in the stamp panel): it flies from your cursor and leaves nothing behind. Two people holding ✋ next to each other make a high five.
+- **Quick hands**: `⌘D` or `⌥`+drag copies, arrow keys nudge, `⌘Enter` opens the next note beside this one, the dots around a shape grow a linked one, a pasted list can become separate notes, `⇧M` is an eraser for drawings.
 - **Search and jump** (⌘K): searches every canvas you can open (including comments, kanban and calendar items) and flies to the result. Doubles as a command palette.
 - **Export**: from the canvas settings or ⌘K:
   - PNG download;
@@ -253,7 +287,7 @@ These tools stay hidden until someone turns on **focus mode** (main menu → Foc
 - **Today panel** (`J`): notes due today or overdue, today's calendar plans and the route steps in one list, with checkboxes.
 - **Body-doubling room**: when you start the timer, others see what you are working on and how many minutes are left (🎧 on your avatar). "Ben de" (Me too) starts a session together. You can turn sharing off in the Today panel.
 - **Streaks and small rewards**: days with something finished show as ✓ on the calendar, and the Today panel shows the streak and weekly count. A weekly "you finished X things" summary appears. No penalties, only celebration.
-- **Gentle reminders**: a browser notification for notes due today and calendar plans in the next 10 minutes. After a long stretch with no activity (25 min), or after 1.5 hours of nonstop work, the app asks "Mola ister misin?" (Want a break?).
+- **Gentle reminders**: a notification for notes due today and calendar plans in the next 10 minutes, also **while the app is closed** (Web Push, once you turn reminders on in the Today panel; it covers your own canvases, with one list at 9:00). On an iPhone, add PurJam to the home screen first. After a long stretch with no activity (25 min), or after 1.5 hours of nonstop work, the app asks "Mola ister misin?" (Want a break?).
 - **Focus route** (`O`), **focus timer** with calm music (loops, YouTube), **brain dump** (`B`), **calm mode**, confetti.
 
 ## Accounts, sign-in and admin
@@ -276,6 +310,12 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 - Press and hold empty space for the menu (paste, cursor chat, tools, templates).
 - Tablets get the full toolbar, with larger targets for fingers.
 
+**On the home screen.** ⌘K → "Use on your phone, quick note" shows the addresses. It opens like an app.
+
+**Quick note** (`/note`): one yellow page, one text field. Write, press Add, and it lands on the canvas you chose, beside the last one. On Android, sharing text from another app to PurJam opens it here.
+
+**Without internet** (signed in, over https or localhost): canvases you opened on this device open again, and you can add, write, move, tick and delete. The changes wait on the device and go out when the connection is back. If someone changed the same card meanwhile, yours is added beside it as a copy; nothing is overwritten. Signing out removes everything kept on the device.
+
 ## Files
 
 | File | Job |
@@ -286,6 +326,9 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `roles.go` | Roles, permissions, hiding things from roles |
 | `media.go` | Players, videos, PDFs, chat files, presenting |
 | `extras.go` | Undo/redo, batch changes, comments, breakdown, focus room, finished-today counts |
+| `mcp.go`, `aitools.go`, `agent.go` | The MCP server at `/mcp`, its tools, and the AI's cursor and steps on the canvas |
+| `aikeys.go` | App passwords and OAuth for connected AIs |
+| `notes.go`, `push.go` | Quick notes, reminders while the app is closed (Web Push) |
 | `hub.go` | WebSocket hub (`/ws`) |
 | `canvases.go`, `components.go` | Canvases, passwords, components |
 | `gifs.go` | GIF search proxy (GIPHY / KLIPY), library |
@@ -295,13 +338,13 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
 
 ## Languages
 
 The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; `node scripts/check-lang.cjs <code>` checks a translation file.
 
-Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 200 of these sentences in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
+Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 360 of these sentences and newer texts in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
 
 Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
 
@@ -498,6 +541,9 @@ Press `?` to see them all. Click a key there, press another, and it is yours: ac
 | `⇧A` / `⇧D` / `/` | Auto layout / chat / cursor chat |
 | `⌥⇧P` | Present |
 | `⌘\` / `⇧C` | Hide interface / hide comments |
+| `⌘D` / `⌥`+drag / arrows | Duplicate / drag a copy / nudge (10 with `⇧`) |
+| `⌘Enter` | Next note beside this one; on a shape, a linked shape |
+| `⇧M` / `⇧E` | Eraser / toss an emoji |
 | `Enter` / `Delete` / `Esc` | Edit / delete / close |
 
 ## Publishing and files

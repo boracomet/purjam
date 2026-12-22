@@ -3,7 +3,6 @@
 // device and goes out when the connection is back (here or in the app).
 (async () => {
   const $ = s => document.querySelector(s), text = $('#text'), pick = $('#canvas'), say = (t, bad) => { $('#state').textContent = t; $('#state').className = bad ? 'bad' : ''; };
-  const say2 = (t, n) => say(tr(t).replace('{n}', n));
   text.value = localStorage.noteDraft || '';
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   // shared from another app (sw.js keeps it for a moment)
@@ -39,8 +38,8 @@
       }
     } finally { busy = false; }
     const left = waiting().length;
-    if (left) say2('İnternet yok · {n} not bekliyor', left);
-    else if (sent) { say(sent > 1 ? tr('{n} not canvasına eklendi ✓').replace('{n}', sent) : 'Canvasına eklendi ✓'); $('#open').href = `/app#c=${last.canvas}&card=${last.id}`; }
+    if (left) say(`İnternet yok · ${left} not bekliyor`);
+    else if (sent) { say(sent > 1 ? `${sent} not canvasına eklendi ✓` : 'Canvasına eklendi ✓'); $('#open').href = `/app#c=${last.canvas}&card=${last.id}`; }
   }
   $('#form').addEventListener('submit', e => {
     e.preventDefault(); const v = text.value.trim(); if (!v || !pick.value) return;
