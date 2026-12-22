@@ -31,6 +31,7 @@ const MENU = () => [
     ...((S.full?.cards || []).some(c => c.kind === 'pin' && c.comments?.length && !openCms(c)) ? [['Çözülen yorumları göster', document.body.classList.contains('showDone') ? '✓' : '', () => document.body.classList.toggle('showDone')]] : []),
     ['Plak çalar', '', () => { $('#timerChip').click(); }],
     ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
+    ['Harita', mapPop.hidden ? '' : '✓', () => toggleMap()],
   ]],
   ['', [['Dil', (typeof langMeta === 'function' ? langMeta(LANG).native : ''), () => openLangPicker($('#appMenuBtn'))]]],
   ['Dışa aktar', [
@@ -146,7 +147,7 @@ const _renderDocEditor = renderDocEditor;
 renderDocEditor = function (c) {
   const fresh = edState?.id !== c.id;
   _renderDocEditor(c);
-  if (!fresh) return;
+  if (!fresh) { placeInlineDoc(); return; } // a new color, or moved by someone
   const ov = $('#editor');
   ov.classList.add('inline');
   const t = $('.eTitle', ov);
@@ -178,7 +179,7 @@ applyView = function () { _applyView();
 document.addEventListener('pointerdown', e => {
   const ov = $('#editor');
   if (ov.hidden || !ov.classList.contains('inline')) return;
-  if (e.target.closest('#editor .editDoc, .panel, .gifPop, .slashMenu, .ctxBar, .toast')) return;
+  if (e.target.closest('#editor .editDoc, .panel, .gifPop, .slashMenu, .ctxBar, .toast, .zoom, .bottom-map')) return;
   stopEditing();
 }, true);
 
@@ -254,15 +255,18 @@ function placeDoc(wx, wy) {
 // Like FigJam: zoom in so the spec reads comfortably (about 100–125 %), but
 // never so far that it no longer fits the window; its top sits under the bar.
 // Like FigJam: zoom until the document inside reads at full size (or the
-// spec fills the window's width), with its header just under the top bar.
+// spec fills the window's width), with its header under the top bar and its toolbar.
 function zoomToSpec(c) {
   const w = c.w || SPEC_DEF.w, k = (w - 12) / 760;
   const z = Math.min(4, 1 / k, (innerWidth - 80) / w);
-  animateView({ z, x: innerWidth / 2 - (c.x + w / 2) * z, y: 72 - c.y * z });
+  renderCtx();
+  const top = 72 + ($('#ctx').offsetHeight || 46) + 10; // its toolbar goes between the top bar and the document
+  animateView({ z, x: innerWidth / 2 - (c.x + w / 2) * z, y: top - c.y * z });
 }
 const _renderDocEditor2 = renderDocEditor;
 renderDocEditor = function (c) {
   const fresh = edState?.id !== c.id;
+  if (fresh) { S.sel = c.id; S.selLink = null; S.multi.clear(); } // a new document opens picked, with its toolbar
   _renderDocEditor2(c);
   if (fresh) { S.docZoom = false; if (S.docFull !== c.id) zoomToSpec(c); }
 };
@@ -280,7 +284,7 @@ async function addFiles(files, at) {
   const all = [...files], imgs = all.filter(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type)), rest = all.filter(f => !imgs.includes(f));
   if (imgs.length) uploadImages(imgs, at);
   if (!rest.length || S.locked || !S.board) return;
-  let { x, y } = at || viewCenter();
+  let { x, y } = at || {};
   for (const f of rest) {
     if (f.size > 25 * 1024 * 1024) { toast(`${f.name}: en çok 25 MB`); continue; }
     const fd = new FormData(); fd.append('file', f);
@@ -289,7 +293,8 @@ async function addFiles(files, at) {
       const r = await fetch(`/api/canvas/${encodeURIComponent(S.canvas)}/file?token=${encodeURIComponent(token(S.canvas))}`, { method: 'POST', body: fd });
       const j = await r.json();
       if (!r.ok) { toast(j.error || 'Yüklenemedi'); continue; }
-      send({ type: 'file', image: j.url, name: j.name, size: j.size, x: Math.round(x - 130), y: Math.round(y - 36) });
+      const p = at ? { x, y } : roomFor(260, 72);
+      send({ type: 'file', image: j.url, name: j.name, size: j.size, x: Math.round(p.x - 130), y: Math.round(p.y - 36) });
       x += 30; y += 90;
     } catch { toast('Yüklenemedi'); }
   }

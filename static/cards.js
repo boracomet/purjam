@@ -25,7 +25,7 @@ function whenAdded(kind, cb) {
   return function pick() { const c = S.board?.cards.find(c => c.kind === kind && !before.has(c.id)); if (c) { cb(c); return; } if (++n < 60) setTimeout(pick, 50); };
 }
 function addCode(body = '') {
-  const v = viewCenter(), s = codeSize(body), wait = whenAdded('code', c => { S.multi.clear(); S.sel = c.id; render(); if (!body) editCode(c); });
+  const s = codeSize(body), v = roomFor(s.w, s.h), wait = whenAdded('code', c => { S.multi.clear(); S.sel = c.id; render(); if (!body) editCode(c); });
   send({ type: 'code', name: tr('Kod'), x: Math.round(v.x - s.w / 2), y: Math.round(v.y - s.h / 2), w: s.w, h: s.h, data: { body } }); wait();
 }
 // Type right on the block: a see-through text box over the coloured code
@@ -77,12 +77,13 @@ startEditing = function (id) {
   return _startEditingC(id);
 };
 
-async function sendLink(url, at = viewCenter()) {
+async function sendLink(url, at) {
   const u = webURL(/^[a-z][\w+.-]*:/i.test(url) ? url : 'https://' + url);
   if (!u || !u.host.includes('.') && u.hostname !== 'localhost') { toast('Geçerli bir web adresi yaz'); return false; }
   const href = u.href.replace(/'/g, '%27');
   if (href.length > 900) { toast('Bu bağlantı çok uzun'); return false; }
   const yt = /(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname) ? await ytTitle(href) : '';
+  at ||= roomFor(300, 76);
   send({ type: 'linkCard', name: (yt || u.hostname.replace(/^www\./, '')).slice(0, 48), x: Math.round(at.x - 150), y: Math.round(at.y - 38), data: { body: href } });
   return true;
 }

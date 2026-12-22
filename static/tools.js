@@ -221,7 +221,7 @@ const WIDGETS = () => [
   ['YouTube', 'yt', () => askEmbed('yt')], ['Spotify', 'spotify', () => askEmbed('spotify')], ['Video', 'video', () => vidIn.click()],
   ['Sesli sohbet', 'headset', () => $('#voiceBtn').click()], ['GIF', 'gif', () => $('#gifBtn').click()],
   ['Resim', 'image', () => $('#imageBtn').click()], ['Diyagram', 'diagram', () => openDiagram()], ['Dosya', 'file', () => $('#fileIn').click()],
-  ['Plak çalar', 'vinyl', () => { if (S.board?.cards.some(c => c.kind === 'player')) { toast('Plak çalar zaten canvasta'); return; } const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 125) }); }],
+  ['Plak çalar', 'vinyl', () => { if (S.board?.cards.some(c => c.kind === 'player')) { toast('Plak çalar zaten canvasta'); return; } const v = roomFor(300, 290); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 145) }); }],
 ];
 /* ---------- wiring ---------- */
 const _setToolT = setTool;
@@ -292,10 +292,11 @@ function pasteTarget() {
   return inside ? toWorld(lastPt.x, lastPt.y) : viewCenter();
 }
 
-function pasteCards(cards, links = []) {
+// near: nobody pointed at a place, so find room around that point
+function pasteCards(cards, links = [], near) {
   if (!cards.length || !S.board) return;
   const box = cards.reduce((b, c) => { const s = sizeOf(c); return { x0: Math.min(b.x0, c.x), y0: Math.min(b.y0, c.y), x1: Math.max(b.x1, c.x + s.w), y1: Math.max(b.y1, c.y + s.h) }; }, { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
-  const t = pasteTarget(), dx = Math.round(t.x - (box.x0 + box.x1) / 2), dy = Math.round(t.y - (box.y0 + box.y1) / 2);
+  const t = near ? roomFor(box.x1 - box.x0, box.y1 - box.y0, near) : pasteTarget(), dx = Math.round(t.x - (box.x0 + box.x1) / 2), dy = Math.round(t.y - (box.y0 + box.y1) / 2);
   const before = new Set(S.board.cards.map(c => c.id));
   send({ type: 'paste', cards: cards.map(c => ({ ...c, x: Math.round(c.x + dx), y: Math.round(c.y + dy) })), links });
   // select what arrived, like FigJam
@@ -542,8 +543,8 @@ stage.addEventListener('pointerdown', e => {
   if (e.target.closest('.tc') && (S.sel === el.dataset.id)) e.stopPropagation();
 }, true);
 function addTable() {
-  const v = viewCenter();
-  send({ type: 'table', x: Math.round(v.x - 180), y: Math.round(v.y - 60) });
+  const v = roomFor(TABLE_NEW.w, TABLE_NEW.h);
+  send({ type: 'table', x: Math.round(v.x - TABLE_NEW.w / 2), y: Math.round(v.y - TABLE_NEW.h / 2) });
   const before = new Set(S.board.cards.map(c => c.id));
   let n = 0; (function pick() { const c = S.board?.cards.find(c => c.kind === 'table' && !before.has(c.id)); if (c) { S.sel = c.id; S.multi.clear(); render(); return; } if (++n < 40) setTimeout(pick, 50); })();
 }

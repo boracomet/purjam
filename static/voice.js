@@ -160,7 +160,8 @@ function closePc(id) {
 
 const voicers = room => Object.entries(S.board?.people || {}).filter(([, p]) => p.voice && (p.room || '') === room);
 const roomName = room => room ? roomById(room)?.name || '' : tr('Canvas');
-function sendJoin() { const at = viewCenter(); send({ type: 'voiceJoin', col: V.room, x: Math.round(at.x - 130), y: Math.round(at.y - 120) }); }
+// The bubble opens beside what is there; a call that is already on, or a room of a channel, needs no place.
+function sendJoin() { const at = V.room || S.board.call ? viewCenter() : roomFor(270, 160); send({ type: 'voiceJoin', col: V.room, x: Math.round(at.x - 135), y: Math.round(at.y - 80) }); }
 async function joinVoice(room = '') {
   if (V.joining || !S.board || S.locked || V.on && V.room === room) return;
   if (!can('voice')) { deniedToast('voiceJoin'); return; }

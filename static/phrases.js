@@ -464,6 +464,8 @@ Object.assign(PHRASES_EN, {
   "Şu an izliyorsun: {}": "You are following {1}",
   "{} seni izliyor": "{1} is following you",
   "{} canvastan ayrıldı": "{1} left the canvas",
+  // the small map at the bottom right
+  "Harita": "Map",
   // the picture beside the sign-in form
   "Bu haftam": "My week",
   "Cuma günü sunum var ve nereden başlayacağımı bilmiyorum…": "A talk on Friday and I don’t know where to start…",

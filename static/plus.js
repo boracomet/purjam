@@ -152,14 +152,10 @@ function renderPlus() {
 }
 
 /* ---------- putting things on the canvas ---------- */
-// Everything at once, in the middle of the view: one step to undo.
+// Everything at once, where there is room for it: one step to undo.
 function putCards(cards, links = []) {
-  const v = viewCenter(), b = cards.reduce((b, c) => ({ x0: Math.min(b.x0, c.x), y0: Math.min(b.y0, c.y), x1: Math.max(b.x1, c.x + (c.w || CARD_W)), y1: Math.max(b.y1, c.y + (c.h || CARD_H)) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
-  let dx = Math.round(v.x - (b.x0 + b.x1) / 2); const dy = Math.round(v.y - (b.y0 + b.y1) / 2), x0 = dx;
-  // never on top of what is there: step to the right until there is room
-  const all = S.board.cards.map(rectOf).sort((p, q) => p.x - q.x);
-  for (const r of [...all, ...all]) if (r.x < b.x1 + dx + 20 && r.x + r.w > b.x0 + dx - 20 && r.y < b.y1 + dy + 20 && r.y + r.h > b.y0 + dy - 20) dx = Math.round(r.x + r.w + 60 - b.x0);
-  if (dx !== x0) animateView({ ...S.view, x: S.view.x - (dx - x0) * S.view.z });
+  const b = cards.reduce((b, c) => ({ x0: Math.min(b.x0, c.x), y0: Math.min(b.y0, c.y), x1: Math.max(b.x1, c.x + (c.w || CARD_W)), y1: Math.max(b.y1, c.y + (c.h || CARD_H)) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
+  const v = roomFor(b.x1 - b.x0, b.y1 - b.y0, viewCenter(), cards.some(c => c.kind === 'section')), dx = Math.round(v.x - (b.x0 + b.x1) / 2), dy = Math.round(v.y - (b.y0 + b.y1) / 2);
   send({ type: 'paste', cards: cards.map(c => ({ ...c, x: c.x + dx, y: c.y + dy })), links });
 }
 // a template is written on the board in the reader's language
@@ -177,7 +173,7 @@ function addMindMap() {
     ['a', 'b', 'c', 'd'].map(to => ({ id: to, from: 'm', to, style: 'curve' })));
 }
 function useSticker(key) {
-  const c = viewCenter(), [k, col] = key.split(':');
+  const [k, col] = key.split(':'), c = isTag(k) ? roomFor(190, 56) : isSticker(k) ? roomFor(120, 120) : roomFor(100, 100);
   if (isTag(k)) send({ type: 'shape', item: k, name: tr('Açıklama'), x: Math.round(c.x - 95), y: Math.round(c.y - 28), w: 190, h: 56, color: +col });
   else if (isSticker(k)) send({ type: 'shape', item: k, name: '', x: Math.round(c.x - 60), y: Math.round(c.y - 60), w: 120, h: 120, color: 0 });
   else send({ type: 'shape', item: 'text', name: k, x: Math.round(c.x - 50), y: Math.round(c.y - 50), w: 100, h: 100, color: 0 });
@@ -191,8 +187,8 @@ function usePlus(kind, k) {
   if (kind === 'stk') useSticker(k);
   if (kind === 'wd') WIDGETS().find(w => w[0] === k)?.[2]();
   if (kind === 'more') PLUS_MORE().find(m => m[0] === k)?.[4]();
-  if (kind === 'comp') { const c = viewCenter(); send({ type: 'instance', comp: k, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) }); }
-  if (kind === 'media') { const c = card(k), v = viewCenter(); if (c) send({ type: 'image', image: c.image, name: c.title, credit: c.credit || '', x: Math.round(v.x - c.w / 2), y: Math.round(v.y - c.h / 2), w: c.w, h: c.h }); }
+  if (kind === 'comp') { const c = roomFor(CARD_W, CARD_H); send({ type: 'instance', comp: k, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) }); }
+  if (kind === 'media') { const c = card(k), v = c && roomFor(c.w, c.h); if (c) send({ type: 'image', image: c.image, name: c.title, credit: c.credit || '', x: Math.round(v.x - c.w / 2), y: Math.round(v.y - c.h / 2), w: c.w, h: c.h }); }
 }
 $('#plusPop').addEventListener('pointerdown', e => e.stopPropagation());
 $('#plusPop').addEventListener('input', e => { if (e.target.matches('.ppSearch input')) { plusQ = e.target.value; renderPlus(); $('#plusPop .ppBody').scrollTop = 0; } });

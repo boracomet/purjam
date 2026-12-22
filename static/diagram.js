@@ -230,7 +230,7 @@ const dgStart = /^(?:\s*(?:%%[^\n]*|---[\s\S]*?\n---)\s*\n)*\s*(?:(?:flowchart|g
 const isMermaid = s => /^\s*```mermaid\b/.test(s) || dgStart.test(s);
 const dgWhy = e => String(e?.message || e).split('\n').slice(0, 4).join('\n').slice(0, 300);
 
-function sendDiagram(code, name, size, at = viewCenter()) {
+function sendDiagram(code, name, size, at = roomFor(size.w, size.h)) {
   send({ type: 'mermaid', name, x: Math.round(at.x - size.w / 2), y: Math.round(at.y - size.h / 2), w: size.w, h: size.h, data: { body: code } });
 }
 

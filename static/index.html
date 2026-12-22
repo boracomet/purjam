@@ -135,6 +135,8 @@
   <button class="icon" id="zoomIn" title="Yakınlaştır (+)" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
   <button class="icon" id="zoomMag" title="Yakınlaştırma" aria-label="Yakınlaştırma" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/></svg></button>
 </div>
+<button class="pill bottom-map icon" id="mapBtn" title="Harita" aria-label="Harita" aria-expanded="false" aria-controls="mapPop"><svg viewBox="0 0 24 24"><path d="M9 5L3.500 7.500v12L9 17l6 2.500 5.500-2.500V5L15 7.500zM9 5v12M15 7.500v12"/></svg></button>
+<div id="mapPop" class="panel mapPop" hidden><canvas role="img" aria-label="Harita"></canvas></div>
 <button class="pill bottom-help icon" id="helpBtn" title="Kısayollar (?)" aria-label="Kısayollar">?</button>
 
 <aside id="drawer" class="panel drawer" hidden>
@@ -212,6 +214,7 @@
 <script src="/static/ai.js"></script>
 <script src="/static/emote.js"></script>
 <script src="/static/follow.js"></script>
+<script src="/static/minimap.js"></script>
 <script src="/static/offline.js"></script>
 </body>
 </html>

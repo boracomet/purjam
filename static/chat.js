@@ -251,7 +251,7 @@ addEventListener('resize', () => CH.wins.forEach(putWin));
 /* ---------- a channel on the canvas ---------- */
 function chatCard(id = CH.view || CH.list[0]?.id, at) {
   const c = chById(id); if (!c || !canEditHere()) return;
-  const v = at || viewCenter(), wait = whenAdded('chat', k => { S.multi.clear(); S.sel = k.id; render(); });
+  const v = at || roomFor(340, 420), wait = whenAdded('chat', k => { S.multi.clear(); S.sel = k.id; render(); });
   send({ type: 'chatCard', item: id, name: c.name, x: Math.round(v.x - 170), y: Math.round(v.y - 210), w: 340, h: 420 }); wait(); closeChat();
 }
 const _paintCardCh = paintCard;
