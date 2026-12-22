@@ -561,7 +561,7 @@ let tipT = 0;
 document.addEventListener('pointerover', e => {
   const b = e.target.closest?.('[data-tip]');
   clearTimeout(tipT);
-  if (!b || e.pointerType === 'touch') { tip.hidden = true; return; }
+  if (!b || e.pointerType === 'touch' || b.matches('.toolbar .on')) { tip.hidden = true; return; } // a tool in use has its own window there
   tipT = setTimeout(() => {
     tip.innerHTML = `<span>${esc(b.dataset.tip)}</span>${keyFor(b.dataset.key, b.dataset.tip) ? `<kbd>${esc(keyFor(b.dataset.key, b.dataset.tip))}</kbd>` : ''}`;
     tip.hidden = false;

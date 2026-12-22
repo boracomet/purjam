@@ -1419,7 +1419,7 @@ body.tool-text #stage { cursor: text; }
 
 /* ---------- bottom bar, as FigJam ---------- */
 .toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool) { width: 44px; height: 44px; border-radius: 10px; }
-.toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool):hover { background: var(--hover); }
+.toolbar > button:not(.penTool):not(.stickyTool):not(.shapeTool):not(.on):hover { background: var(--hover); }
 .toolbar > button svg { width: 26px; height: 26px; stroke-width: 1.5; }
 .toolbar .stickyTool { width: 64px; height: 52px; padding: 0; background: none !important; overflow: visible; }
 .stickyArt { width: 60px !important; height: 52px !important; overflow: visible; transform: translateY(8px); transition: transform .18s cubic-bezier(.2,.9,.25,1); }

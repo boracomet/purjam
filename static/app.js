@@ -1104,7 +1104,7 @@ function setTool(t) {
   $('#stampPop').hidden = t !== 'stamp';
   if (t === 'stamp') openStampPop();
 }
-$('#toolbar').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool); });
+$('#toolbar').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool === S.tool ? 'select' : b.dataset.tool); }); // pressed again: put away
 
 function createAt(wx, wy, tasks) {
   send({ type: 'create', x: Math.round(wx - CARD_W / 2), y: Math.round(wy - CARD_H / 2), tasks, color: tasks ? 2 : S.lastColor });
@@ -2200,7 +2200,7 @@ addEventListener('keydown', e => {
   else if (k === 'p') newCalendar();
   else if (k === 'u') setTool('section');
   else if (k === 'y') newDoc();
-  else if (k === 'e') setTool('stamp');
+  else if (k === 'e') setTool(S.tool === 'stamp' ? 'select' : 'stamp');
   else if (k === 'k') $('#compBtn').click();
   else if (k === 'c') setSide(S.side || 'canvases');
   else if (k === 'o') S.focus ? exitFocus() : startFocus();
