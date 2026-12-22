@@ -4,8 +4,8 @@
   <script>/* a canvas or invite link goes straight to the app */ if (/[#&](c|invite)=/.test(location.hash)) location.replace('/app' + location.hash);</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">PurJam — DEHB için sakin, ortak bir tuval</title>
-  <meta name="description" data-i18n-content="meta.desc" content="PurJam: DEHB'si olanlar için ortak tuval. Notlar, odak rotası, 'Şimdi ne?', adım adım iş bölme, birlikte çalışma odası ve sesli sohbet.">
+  <title data-i18n="meta.title">PurJam — konuştuğun yer, çalıştığın yer</title>
+  <meta name="description" data-i18n-content="meta.desc" content="PurJam: sohbet, ses, notlar ve görevler aynı tuvalde. Birlikte konuş, birlikte yap, sonra tek bir işe odaklan. Kolay dağılan dikkat için yapıldı.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PurJam">
   <meta property="og:title" content="PurJam — Everything in your head, on one calm canvas">
@@ -44,7 +44,6 @@
         <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
         <a href="#yeni" data-i18n="new.eyebrow">Yeni</a>
         <a href="#sablonlar" data-i18n="tpl.eyebrow">Şablonlar</a>
-        <a href="#kimler" data-i18n="nav.who">Kimler için</a>
         <a href="#kiyas" data-i18n="nav.compare">Kıyas</a>
         <a href="#fiyat" data-i18n="nav.pricing">Fiyat</a>
         <a href="#sss" data-i18n="nav.faq">SSS</a>
@@ -62,29 +61,56 @@
   </header>
 
   <main>
-    <section class="hero">
-      <svg class="hs hs1" viewBox="0 0 90 90" aria-hidden="true"><path fill="#ffd43b" d="M45 4l11 24 26 3-19 18 5 26-23-13-23 13 5-26L8 31l26-3z"/></svg>
-      <svg class="hs hs2" viewBox="0 0 90 90" aria-hidden="true"><path fill="none" stroke="#ff5a1f" stroke-width="9" stroke-linecap="round" d="M8 62c10-30 22-30 26-8s14 18 20-8 14-26 28-14"/></svg>
-      <svg class="hs hs3" viewBox="0 0 90 90" aria-hidden="true"><path fill="#8ce0b8" d="M20 6h50a19 19 0 0 1 0 39 19 19 0 0 1 0 39H20a19 19 0 0 1 0-39 19 19 0 0 1 0-39z"/></svg>
-      <svg class="hs hs4" viewBox="0 0 90 90" aria-hidden="true"><path fill="#9fd2ff" d="M45 5l40 40-40 40L5 45z"/></svg>
-      <div class="hero-copy">
-        <a class="badge-pill" href="#fiyat"><span class="dot-live"></span><span data-i18n="hero.badge">Yeni · Herkese tamamen ücretsiz</span><span aria-hidden="true">→</span></a>
-        <h1 data-i18n="hero.title">Kafandaki her şey, <em>tek bir sakin</em> tuvalde.</h1>
-        <p class="lead" data-i18n="hero.lead">PurJam, dağılan düşünceleri notlara, notları küçük adımlara, adımları da bir odak rotasına çevirir. Tek başına ya da arkadaşlarınla.</p>
-        <div class="hero-cta">
-          <a class="btn btn-big" href="/try" data-i18n="cta.free">Ücretsiz başla</a>
-          <a class="btn btn-ghost btn-big" href="#ozellikler" data-i18n="cta.how">Nasıl çalışır?</a>
-        </div>
-        <a class="try-link" href="/signup" data-i18n="cta.try">ya da hemen hesap aç →</a>
-        <div class="hero-proof">
-          <span class="stack" aria-hidden="true">
-            <img class="face" data-face="Ece" data-bg="ffd43b" alt=""><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><img class="face" data-face="Selin" data-bg="9fd2ff" alt=""><img class="face" data-face="Arda" data-bg="ffb3c4" alt=""><img class="face" data-face="Mert" data-bg="ffc98f" alt="">
-          </span>
-          <span data-i18n="hero.tiny">Kredi kartı yok · Kurulum yok · Tarayıcıda çalışır</span>
+    <!-- One story in five screens: the scene behind it is landing3d.js -->
+    <section class="story" id="hikaye">
+      <div class="stage3d" id="stage3d">
+        <div class="st-bar">
+          <ol class="st-rail" aria-label="Hikâyenin adımları" data-i18n-aria="st.label">
+            <li><a href="#topla" data-i18n="st.1">Topla</a></li>
+            <li><a href="#konus" data-i18n="st.2">Konuş</a></li>
+            <li><a href="#birlikte-yap" data-i18n="st.3">Birlikte yap</a></li>
+            <li><a href="#odaklan" data-i18n="st.4">Odaklan</a></li>
+          </ol>
+          <button type="button" class="st-still" id="st-still" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3v10M11 3v10"/><path class="pl" d="M5 3l8 5-8 5z"/></svg><span data-i18n="st.stop">Hareketi durdur</span></button>
         </div>
       </div>
+      <div class="beats">
+        <div class="beat hero">
+          <div class="hero-copy">
+            <a class="badge-pill" href="#yeni"><span class="dot-live"></span><span data-i18n="hero.badge2">Yeni · Yapay zekânı bağla, tasarım ve slayt sayfaları</span><span aria-hidden="true">→</span></a>
+            <h1 data-i18n="hero.title">Konuştuğun yer, <em>çalıştığın yer.</em></h1>
+            <p class="lead" data-i18n="hero.lead">Sohbet, ses, notlar ve görevler aynı tuvalde. Birlikte konuşur, birlikte yapar, sonra tek bir işe odaklanırsın.</p>
+            <div class="hero-cta">
+              <a class="btn btn-big" href="/try" data-i18n="cta.free">Ücretsiz başla</a>
+              <a class="btn btn-ghost btn-big" href="#topla" data-i18n="cta.how">Nasıl çalışır?</a>
+            </div>
+            <p class="hero-tiny"><span data-i18n="hero.tiny">Kredi kartı yok · Kurulum yok · Tarayıcıda çalışır</span></p>
+          </div>
+        </div>
+        <div class="beat" id="topla"><div class="beat-copy">
+          <h2 data-i18n="st.1t">Dağınık ne varsa tek yere iner.</h2>
+          <p class="body" data-i18n="st.1b">Notlar, görevler, takvim, dosyalar ve tasarımlar aynı tuvalde, gözünün önünde. Hangi uygulamadaydı diye aramazsın.</p>
+        </div></div>
+        <div class="beat" id="konus"><div class="beat-copy">
+          <h2 data-i18n="st.2t">Konuşma, işin üstünde geçer.</h2>
+          <p class="body" data-i18n="st.2b">Yazı ve ses kanalları, sesli mesajlar, kartın üstünde yorumlar. Kanaldaki bir dosyayı tuvale sürükle, kart olsun.</p>
+        </div></div>
+        <div class="beat" id="birlikte-yap"><div class="beat-copy">
+          <h2 data-i18n="st.3t">Herkes aynı anda, aynı yerde.</h2>
+          <p class="body" data-i18n="st.3b">Birinin yüzüne bas, ekranın onunla gezsin. Slaytlarını göster, herkes seninle gelsin. Yapay zekânı bağla, o da kendi imleciyle yanınızda çalışsın.</p>
+        </div></div>
+        <div class="beat night" id="odaklan"><div class="beat-copy">
+          <h2 data-i18n="st.4t">Sonra ışıklar kısılır, tek iş kalır.</h2>
+          <p class="body" data-i18n="st.4b">"Şimdi ne?" sıradaki işi seçer, küçük adımlara böler, süreyi başlatır. Arkadaşın da yanında kendi işine bakar.</p>
+          <a class="btn btn-big btn-light" href="/try" data-i18n="cta.free">Ücretsiz başla</a>
+        </div></div>
+      </div>
+    </section>
 
+    <!-- The app itself, in one minute -->
+    <section class="minute" id="bir-dakika">
       <div class="demo-head">
+        <h2 data-i18n="demo.title">Gerçekte böyle görünüyor.</h2>
         <ol class="demo-steps" aria-label="Bir dakikada PurJam: bir adıma tıkla, oradan izle" data-i18n-aria="demo.label">
           <li><button type="button" data-i18n="demo.s1">Not al</button></li>
           <li><button type="button" data-i18n="demo.s2">Resim</button></li>
@@ -101,43 +127,20 @@
       </div>
     </section>
 
-    <!-- What people do with it: a list, and a canvas that changes with it -->
-    <section class="uses" id="neler">
+    <!-- The same work, the usual way and here -->
+    <section class="way" id="baska-bir-yol">
       <div class="wrap">
         <div class="sec-head">
-          <p class="eyebrow" data-i18n="use.eyebrow">Neler yapabilirsin?</p>
-          <h2 data-i18n="use.title">Tek tuval, her türlü iş.</h2>
+          <h2 data-i18n="way.title">Aynı iş, başka bir yol.</h2>
+          <p class="body" data-i18n="way.lead">Sohbet bir uygulamada, toplantı ötekinde, liste bir başkasında. Her geçişte aklın biraz daha dağılır. PurJam'de geçiş yok.</p>
         </div>
-        <div class="pickable">
-          <div class="pk-list" role="tablist" aria-orientation="vertical" aria-label="Neler yapabilirsin?" data-i18n-aria="use.eyebrow">
-            <button type="button" role="tab" id="use-t1" aria-controls="use-p1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd43b" d="M12 2c4 0 9 3 9.5 8S18 22 12 22 2 17 2.500 11 8 2 12 2z"/></svg><span data-i18n="use.1">Beyin fırtınası</span></button>
-            <button type="button" role="tab" id="use-t2" aria-controls="use-p2" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9fd2ff" d="M12 1.500L22.500 12 12 22.500 1.500 12z"/></svg><span data-i18n="use.2">Diyagram</span></button>
-            <button type="button" role="tab" id="use-t3" aria-controls="use-p3" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8f66" d="M12 1.500l3 6 6.700 1-4.800 4.700 1.100 6.600L12 16.700l-6 3.100 1.100-6.600L2.300 8.500l6.700-1z"/></svg><span data-i18n="use.3">Toplantı ve sunum</span></button>
-            <button type="button" role="tab" id="use-t4" aria-controls="use-p4" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8ce0b8" d="M3 3h18v11a8 8 0 0 1-8 8H3z"/></svg><span data-i18n="use.4">Ders ve sınav</span></button>
-            <button type="button" role="tab" id="use-t5" aria-controls="use-p5" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb3c4" d="M7 2h10a5 5 0 0 1 0 10 5 5 0 0 1 0 10H7a5 5 0 0 1 0-10A5 5 0 0 1 7 2z"/></svg><span data-i18n="use.5">Ekip planı</span></button>
-          </div>
-          <div class="pk-panels">
-            <div role="tabpanel" id="use-p1" aria-labelledby="use-t1">
-              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bq" data-i18n="use.q">Neyi çözmek istiyoruz?</div><div class="bn y" style="left:5em;top:10em;rotate:-3deg"><b data-i18n="tools.idea">Fikir</b><i style="width:80%"></i><i style="width:55%"></i></div><div class="bn p" style="left:19.5em;top:9em;rotate:2deg"><i style="width:85%"></i><i style="width:70%"></i><i style="width:40%"></i></div><div class="bn b" style="left:34em;top:10.5em;rotate:-1deg"><b data-i18n="tools.idea">Fikir</b><i style="width:70%"></i><i style="width:50%"></i><em class="bs">❤️ 5</em></div><div class="bn g" style="left:9em;top:24.5em;rotate:2deg"><i style="width:80%"></i><i style="width:60%"></i><i style="width:75%"></i></div><div class="bn o" style="left:24em;top:25em;rotate:-2deg"><b data-i18n="tools.idea">Fikir</b><i style="width:60%"></i><i style="width:80%"></i><em class="bs">👍 3</em></div><div class="bn y" style="left:39em;top:25.5em;rotate:3deg"><i style="width:75%"></i><i style="width:45%"></i></div><div class="bc" style="left:47em;top:20em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div><div class="bc" style="left:15em;top:35em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Deniz</span></div><div class="bv"><img class="face" data-face="Ece" data-bg="ffd43b" alt=""><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><img class="face" data-face="Selin" data-bg="9fd2ff" alt=""></div></div></div>
-              <div class="pk-foot"><p data-i18n="use.1b">Herkes aynı anda not ekler, oy verir, tepki bırakır. Hiçbir fikir kaybolmaz, en iyisi öne çıkar.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
-            </div>
-            <div role="tabpanel" id="use-p2" aria-labelledby="use-t2" hidden>
-              <div class="bd " aria-hidden="true"><div class="bd-in"><svg class="bl" viewBox="0 0 64 40"><path d="M15 20h5M36 20h7M28 27v4.5"/><path class="h" d="M20 20l-1.6-1v2zM43 20l-1.6-1v2zM28 31.5l-1-1.6h2z"/></svg><div class="bx pill" style="left:3em;top:16.5em;width:12em;height:7em;--f:#bfe2ff"><span data-i18n="m.start">Başla</span></div><div class="bx dia" style="left:20em;top:12em;width:16em;height:16em;--f:#ffe58f"><span data-i18n="m.check">Hazır mı?</span></div><div class="bx" style="left:43em;top:16.5em;width:15em;height:7em;--f:#b8ecc8"><span data-i18n="m.done">Bitti</span></div><div class="bx" style="left:20.5em;top:31.5em;width:15em;height:6em;--f:#ffd1dc"><span data-i18n="m.fix">Düzelt</span></div><div class="bcode"><u>flowchart LR</u><u>A --&gt; B{?}</u><u>B --&gt; C</u></div><div class="bc" style="left:52em;top:27em;--c:#0d99ff"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Arda</span></div></div></div>
-              <div class="pk-foot"><p data-i18n="use.2b">Şekilleri oklarla bağla ya da Mermaid koduyla çiz. Otomatik düzen, hizalamayı senin yerine yapar.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
-            </div>
-            <div role="tabpanel" id="use-p3" aria-labelledby="use-t3" hidden>
-              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bslide"><b data-i18n="m.plan">Yol haritası</b><span class="bch"><i style="height:35%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:80%"></i></span><i style="width:70%"></i><i style="width:85%"></i><i style="width:50%"></i></div><div class="btag"><img class="face" data-face="Emma" data-bg="ffffff" alt=""><span data-i18n="m.present">Emma sunuyor</span></div><div class="bside"><div class="btime">04:32</div><div class="bvote"><span>👍 8</span><span>🤔 2</span></div><div class="bcall"><img class="face" data-face="Kaan" data-bg="ffd43b" alt=""><img class="face" data-face="Lina" data-bg="ffb3c4" alt=""><img class="face" data-face="Mert" data-bg="9fd2ff" alt=""><img class="face" data-face="Nil" data-bg="8ce0b8" alt=""></div></div><div class="bnav"><span>‹</span><span>2 / 5</span><span>›</span></div><div class="bc" style="left:30em;top:27em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div></div></div>
-              <div class="pk-foot"><p data-i18n="use.3b">Herkesi baktığın yere getir, bölüm bölüm anlat. Zamanlayıcı, oylama ve sesli sohbet elinin altında.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
-            </div>
-            <div role="tabpanel" id="use-p4" aria-labelledby="use-t4" hidden>
-              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bpdf"><em>PDF</em><i style="width:60%"></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:40%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="bvid"><span></span></div><div class="bcor"><div class="y"><b data-i18n="tpl.3a">Anahtar kelimeler</b><i style="width:70%"></i><i style="width:50%"></i></div><div class="b"><b data-i18n="tpl.3b">Ders notları</b><i style="width:90%"></i><i style="width:75%"></i><i style="width:82%"></i></div></div><svg class="bl" viewBox="0 0 64 40"><path d="M20.5 20c3 0 3 7 6 7"/><path class="h" d="M26.5 27l-1.8-.6.3 1.9z"/></svg><div class="bc" style="left:54em;top:33em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Zeynep</span></div></div></div>
-              <div class="pk-foot"><p data-i18n="use.4b">Ders notun, PDF ve video aynı tuvalde. Cornell notu ve sınav planı şablon olarak hazır.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
-            </div>
-            <div role="tabpanel" id="use-p5" aria-labelledby="use-t5" hidden>
-              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bkan"><div><b data-i18n="tools.todo">Yapılacak</b><div class="bk"><i style="width:80%"></i><i style="width:50%"></i><img class="face" data-face="Kaan" data-bg="ffd43b" alt=""></div><div class="bk"><i style="width:65%"></i></div><div class="bk"><i style="width:75%"></i><i style="width:40%"></i></div></div><div><b data-i18n="m.doing">Yapılıyor</b><div class="bk"><i style="width:85%"></i><i style="width:60%"></i><img class="face" data-face="Lina" data-bg="ffb3c4" alt=""></div><div class="bk"><i style="width:70%"></i><img class="face" data-face="Nil" data-bg="8ce0b8" alt=""></div></div><div><b data-i18n="m.done">Bitti</b><div class="bk ok"><i style="width:60%"></i></div><div class="bk ok"><i style="width:80%"></i></div><div class="bk ok"><i style="width:50%"></i></div></div></div><div class="bcal"><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></div><div class="bc" style="left:35em;top:24em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Lina</span></div></div></div>
-              <div class="pk-foot"><p data-i18n="use.5b">Kanban, takvim ve tablolar tek yerde. Herkes sıradaki işi ve kimin yaptığını görür.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
-            </div>
-          </div>
+        <div class="way-list">
+          <div class="way-row way-head" aria-hidden="true"><span></span><span data-i18n="way.was">Alıştığın yol</span><span data-i18n="way.now">PurJam'de</span></div>
+          <div class="way-row"><h3 data-i18n="way.1">Konuşmak</h3><p data-i18n="way.1a">Mesaj bir uygulamada, konuştuğunuz dosya başka birinde.</p><p data-i18n="way.1b">Kanal tuvalin içinde. Mesaj, dosya ve kart yan yana durur.</p></div>
+          <div class="way-row"><h3 data-i18n="way.2">Toplanmak</h3><p data-i18n="way.2a">Biri ekranını paylaşır, kalanlar izler.</p><p data-i18n="way.2b">Herkes tuvalin üstünde. Anlatanı izle, istediğin an ayrılıp kendi işine dön.</p></div>
+          <div class="way-row"><h3 data-i18n="way.3">Karar vermek</h3><p data-i18n="way.3a">Toplantı biter, karar birinin notunda kalır.</p><p data-i18n="way.3b">Kararı kartın üstüne yazarsınız, görev orada başlar.</p></div>
+          <div class="way-row"><h3 data-i18n="way.4">Başlamak</h3><p data-i18n="way.4a">Uzun bir liste. Hangisinden?</p><p data-i18n="way.4b">"Şimdi ne?" enerjine ve vaktine göre tek bir iş seçer.</p></div>
+          <div class="way-row"><h3 data-i18n="way.5">Sürdürmek</h3><p data-i18n="way.5a">Tek başınasın, kolay koparsın.</p><p data-i18n="way.5b">Başkaları da yanında kendi işinde. İstersen ses de açık.</p></div>
         </div>
       </div>
     </section>
@@ -146,9 +149,8 @@
     <section class="features" id="ozellikler">
       <div class="wrap">
         <div class="sec-head">
-          <p class="eyebrow" data-i18n="what.eyebrow">Nedir?</p>
-          <h2 data-i18n="what.title">DEHB'si olanlar için ortak bir tuval</h2>
-          <p class="body" data-i18n="what.body">Listeler sıkıcı, uygulamalar kalabalık. PurJam'de her şeyi önüne açık bir tuvale dökersin: notlar, görevler, bağlantılar. Gözünün önünde durduğu için unutulmaz; yumuşak renkler ve sade arayüz sayesinde de seni yormaz.</p>
+          <h2 data-i18n="foc.title">Başlamak zor geldiğinde.</h2>
+          <p class="body" data-i18n="foc.body">Bu araçlar dikkati kolay dağılanlar için yapıldı. Ana menüden odak modunu açınca gelirler; açmazsan sade bir tuval görürsün.</p>
         </div>
 
         <div class="bento">
@@ -218,34 +220,6 @@
               </div>
             </div>
           </article>
-
-          <article class="card c-tools">
-            <div class="copy">
-              <p class="eyebrow" data-i18n="tools.eyebrow">Tanıdık tuval araçları</p>
-              <h3 data-i18n="tools.title">Notlar, şekiller, bölümler, belgeler, GIF'ler.</h3>
-              <p class="body" data-i18n="tools.body">Yapışkan notlar, bağlantı okları, şekiller, bölümler, kanban, takvim ve "/" menüsüyle belgeler. Moral için çıkartmalar, oylar ve GIF kütüphanesi. Alıştığın serbest tuval rahatlığı, DEHB'ye göre sadeleştirilmiş.</p>
-            </div>
-            <div class="mock mock-tools" aria-hidden="true">
-              <div class="t-note y" data-i18n="tools.idea">Fikir</div>
-              <div class="t-note b" data-i18n="tools.todo">Yapılacak</div>
-              <div class="t-shape circle"></div>
-              <div class="t-doc"><b>/</b> <span data-i18n="tools.doc">Başlık · Liste · Görev</span></div>
-              <div class="t-gif">GIF</div>
-            </div>
-          </article>
-
-          <article class="card c-live">
-            <div class="copy">
-              <p class="eyebrow" data-i18n="live.eyebrow">Canlı ve güvenli</p>
-              <h3 data-i18n="live.title">Birlikte düzenle, istediğini kilitle.</h3>
-              <p class="body" data-i18n="live.body">Herkesin imleci canlı görünür, değişiklikler anında herkeste. Kişisel tuvallerini şifreyle koru, davetle paylaş. Saatlik yedekler sayesinde hiçbir şey kaybolmaz.</p>
-            </div>
-            <div class="mock mock-live" aria-hidden="true">
-              <div class="cursor c1"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span><img class="face" data-face="Deniz" data-bg="ffffff" alt="">Deniz</span></div>
-              <div class="cursor c2"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span><img class="face" data-face="Emma" data-bg="ffffff" alt="">Emma</span></div>
-              <div class="lock" data-i18n="live.lock">🔒 Özel tuval · şifreli</div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -255,50 +229,68 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow" data-i18n="new.eyebrow">Yeni</p>
-          <h2 data-i18n="new.title">Dosyan, videon, sohbetin: hepsi tuvalde.</h2>
-          <p class="body" data-i18n="new.lead">Her sekme değişikliği dikkatini biraz daha dağıtır. İhtiyacın olan şeyler artık tuvalin içinde.</p>
+          <h2 data-i18n="new.title2">Tuvale yeni katılanlar.</h2>
         </div>
         <article class="nrow">
-          <div><h3 data-i18n="new.media">Linki yapıştır, kart olsun.</h3><p class="body" data-i18n="new.mediab">YouTube, Spotify, Vimeo, Loom, Google Docs ve Figma linkleri tuvalin içinde açılır. Video, PDF, Word ve Excel dosyalarını sürükleyip bırak: tablo tablo olarak, yazı yazı olarak gelir.</p></div>
-          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="byt"><span></span><small>YouTube</small></div><div class="bsp"><i></i><div><b>Lo-fi</b><u></u></div><small>Spotify</small></div><div class="bf" style="left:5em;top:28em;--c:#2b6cd4"><em>W</em><span>plan.docx</span></div><div class="bf" style="left:23.5em;top:31.5em;--c:#1d8a52"><em>X</em><span>2027.xlsx</span></div><div class="bf" style="left:42em;top:28em;--c:#d8412f"><em>P</em><span>slides.pdf</span></div><div class="bc" style="left:50em;top:22em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div></div></div>
+          <div><h3 data-i18n="new.ai">Kendi yapay zekânı bağla.</h3><p class="body" data-i18n="new.aib">Claude, ChatGPT, Codex, Cursor ya da MCP destekleyen başka bir uygulama tuvalini okur, haftanı planlar, notlarını toplar. Kendi imleciyle, gözünün önünde çalışır: durdurabilir, yaptığını geri alabilirsin. Neyi göreceğini sen seçersin.</p></div>
+          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bweek"><b data-i18n="m.week">Bu haftam</b><div><u class="y"><i style="width:80%"></i><i style="width:55%"></i></u><u class="b"><i style="width:70%"></i><i style="width:45%"></i></u><u class="g"><i style="width:85%"></i><i style="width:60%"></i></u><u class="p"><i style="width:75%"></i></u><u class="slot"></u></div></div><div class="bc" style="left:43em;top:20.5em;--c:#111318"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span data-i18n="m.ai">Yapay zekân</span></div><div class="baibar"><em>✦</em><span data-i18n="m.aido">Haftanı planlıyor</span><b data-i18n="m.stop">Durdur</b><b data-i18n="m.undo">Geri al</b></div></div></div>
         </article>
         <article class="nrow">
-          <div><h3 data-i18n="new.chat">Sohbet, işin tam yanında.</h3><p class="body" data-i18n="new.chatb">Yazı kanalları aç; resim, video ve belge gönder. Mesajdaki bir dosyayı tuvale sürükle, kart olsun. Uzun konuşmalar için sohbeti tam ekran yap.</p></div>
-          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bchat"><h6><span>#</span> <span data-i18n="m.channel">genel</span></h6><div class="bm"><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><p><b>Deniz</b><span data-i18n="m.msg1">Taslak hazır, bakar mısın?</span></p></div><div class="bm"><img class="face" data-face="Emma" data-bg="9fd2ff" alt=""><p><b>Emma</b><span data-i18n="m.msg2">Harika, tuvale koyuyorum.</span></p></div><div class="bimg"></div></div><svg class="bl" viewBox="0 0 64 40"><path class="dash" d="M27 31c6 4 9-3 14-7"/></svg><div class="bimg drop"></div><div class="bc" style="left:54em;top:29em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div></div></div>
+          <div><h3 data-i18n="new.des">Tasarım da aynı yerde.</h3><p class="body" data-i18n="new.desb">Site, telefon ekranı, gönderi ya da slayt için çerçeve aç, birlikte çizin. Figma dosyası (.fig) aç ya da kaydet. Slaytlarını tek bir PDF, siteni tek bir web sayfası olarak indir.</p></div>
+          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bfr site"><small>1440</small><i class="hd"></i><i class="t1"></i><i class="t2"></i><i class="bt"></i><s></s><u></u><u></u><u></u></div><div class="bfr phone"><small>390</small><i class="hd"></i><s></s><i class="t1"></i><i class="t2"></i><i class="bt"></i></div><div class="bext"><b>.fig</b><b>PDF</b><b>SVG</b><b>PNG</b></div><div class="bc" style="left:33em;top:17em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div><div class="bc" style="left:52em;top:30em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Deniz</span></div></div></div>
         </article>
         <article class="nrow">
-          <div><h3 data-i18n="new.roles">Kim neyi görsün, sen seç.</h3><p class="body" data-i18n="new.rolesb">Kendi rollerini oluştur: biri sadece yorum yazar, biri görevleri işaretler. Bir kartı, bölümü, sayfayı ya da kanalı istediğin rolden gizle; o kişilere hiç gönderilmez.</p></div>
-          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="brole"><div class="brt"><b class="on" data-i18n="m.role1">Öğrenci</b><b data-i18n="m.role2">Müşteri</b></div><ul><li class="on"><span data-i18n="m.can1">Yorum yazma</span><i></i></li><li class="on"><span data-i18n="m.can2">Görevleri işaretleme</span><i></i></li><li class=""><span data-i18n="m.can3">Kart düzenleme</span><i></i></li><li class=""><span data-i18n="m.can4">Kart silme</span><i></i></li></ul></div><div class="bn b" style="left:38em;top:5em;rotate:0deg"><i style="width:85%"></i><i style="width:60%"></i><i style="width:70%"></i></div><div class="bn y" style="left:52em;top:5em;rotate:0deg"><i style="width:70%"></i><i style="width:50%"></i></div><div class="bhid"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.500A9 9 0 0 1 21.500 12a15 15 0 0 1-2.700 3.400M6.500 7A15 15 0 0 0 2.500 12 10 10 0 0 0 15.500 17.500M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg><span data-i18n="m.hidden">Öğrenciden gizli</span></div></div></div>
+          <div><h3 data-i18n="new.voice">Yazılı ve sesli kanallar.</h3><p class="body" data-i18n="new.voiceb">Tuvalin kendi kanalları var: dosya ve sesli mesaj gönder, en çok altı kişi sesli konuşun. Mesajdaki bir dosyayı tuvale sürükle, kart olsun. Uzun konuşmalarda sohbeti tam ekran yap.</p></div>
+          <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bchat"><h6><span>#</span> <span data-i18n="m.channel">genel</span></h6><div class="bm"><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><p><b>Deniz</b><span data-i18n="m.msg1">Taslak hazır, bakar mısın?</span></p></div><div class="bm"><img class="face" data-face="Emma" data-bg="9fd2ff" alt=""><p><b>Emma</b><span data-i18n="m.msg2">Harika, tuvale koyuyorum.</span></p></div><div class="bimg"></div></div><svg class="bl" viewBox="0 0 64 40"><path class="dash" d="M23 21c5 6 11 5 15-1"/></svg><div class="bimg drop"></div><div class="bcall2"><img class="face" data-face="Kaan" data-bg="ffd43b" alt=""><img class="face" data-face="Lina" data-bg="ffb3c4" alt=""><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><em><i></i><i></i><i></i><i></i></em></div><div class="bc" style="left:54em;top:22em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div></div></div>
         </article>
         <div class="mini">
-          <article><span class="mi y"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20.500h8M10.500 7.500v5l4-2.500z"/></svg></span><h3 data-i18n="more.1">Sunum modu</h3><p data-i18n="more.1b">Bölümlerini slayt gibi göster ya da herkesi tek tıkla yanına getir.</p></article>
-          <article><span class="mi p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v13a2 2 0 0 0 2 2h13M2 7h13a2 2 0 0 1 2 2v13"/></svg></span><h3 data-i18n="more.2">Resim düzenleme</h3><p data-i18n="more.2b">Kırp, döndür, çevir. Başka bir programa gerek yok.</p></article>
-          <article><span class="mi b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1.500"/><rect x="14" y="15" width="7" height="6" rx="1.500"/><path d="M6.500 9v6.500a2.500 2.500 0 0 0 2.500 2.500h5"/></svg></span><h3 data-i18n="more.3">Mermaid diyagramları</h3><p data-i18n="more.3b">Kodu yaz ya da hazır bir örnekten başla; diyagram anında çizilir.</p></article>
-          <article><span class="mi g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></svg></span><h3 data-i18n="more.4">Otomatik düzen</h3><p data-i18n="more.4b">Kartları satır, sütun ya da ızgara yap; aralıklar kendiliğinden eşitlenir.</p></article>
-          <article><span class="mi o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.500h18M3 14.700h18M9 4v16M15 4v16"/></svg></span><h3 data-i18n="more.5">Excel gibi tablolar</h3><p data-i18n="more.5b">Excel'den kopyala, tabloya yapıştır. İstersen CSV olarak indir.</p></article>
-          <article><span class="mi b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="13" height="16" rx="2"/><path d="M18 8h1.500A2 2 0 0 1 21.500 10v8a2 2 0 0 1-2 2H18M8 17h2"/></svg></span><h3 data-i18n="more.6">Telefon ve tablet</h3><p data-i18n="more.6b">Parmağınla gez, yakınlaştır, not al. Tuvalin her cihazda aynı.</p></article>
+          <article><span class="mi y"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20.500h8M10.500 7.500v5l4-2.500z"/></svg></span><h3 data-i18n="add.1">Birini izle, sunum yap</h3><p data-i18n="add.1b">Yüzüne bas, ekranın onunla gezsin. Sunumda herkes seninle gelir.</p></article>
+          <article><span class="mi p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1-1"/></svg></span><h3 data-i18n="add.2">Linkler ve dosyalar</h3><p data-i18n="add.2b">YouTube, Spotify, Google Docs, PDF, Word, Excel: yapıştır ya da bırak, kart olur.</p></article>
+          <article><span class="mi b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10 5.500A9 9 0 0 1 21.500 12a15 15 0 0 1-2.700 3.400M6.500 7A15 15 0 0 0 2.500 12 10 10 0 0 0 15.500 17.500M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg></span><h3 data-i18n="add.3">Kim neyi görsün</h3><p data-i18n="add.3b">Kendi rollerini oluştur; bir kartı, sayfayı ya da kanalı istediğinden gizle.</p></article>
+          <article><span class="mi g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500a14 14 0 0 1 4-2.600M21 9.500A14 14 0 0 0 10.500 6M6.500 13.500a8.500 8.500 0 0 1 3-1.700M17.500 13.500a8.500 8.500 0 0 0-2.500-1.500M12 18.500h.01M3.500 3.500l17 17"/></svg></span><h3 data-i18n="add.4">İnternet gidince</h3><p data-i18n="add.4b">Bu cihazda açtığın tuvaller yine açılır. Yazdıkların bağlantı gelince gönderilir.</p></article>
+          <article><span class="mi o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4M12 5V3"/></svg></span><h3 data-i18n="add.5">Nazik hatırlatmalar</h3><p data-i18n="add.5b">İstersen günü gelen işleri uygulama kapalıyken de haber verir.</p></article>
+          <article><span class="mi b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></svg></span><h3 data-i18n="add.6">Telefonda hızlı not</h3><p data-i18n="add.6b">Ana ekrana ekle, yaz, bırak. Not seçtiğin tuvale düşer.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Who it's for: personas, not reviews -->
-    <section class="who" id="kimler">
+    <!-- What people do with it: a list, and a canvas that changes with it -->
+    <section class="uses" id="neler">
       <div class="wrap">
         <div class="sec-head">
-          <p class="eyebrow" data-i18n="who.eyebrow">Kimler için?</p>
-          <h2 data-i18n="who.title">Dikkati dağılan herkes için.</h2>
-          <p class="body" data-i18n="who.lead">Tanı şart değil. Kafası aynı anda on yerde olan herkes PurJam'de bir yer bulur.</p>
+          <p class="eyebrow" data-i18n="use.eyebrow">Neler yapabilirsin?</p>
+          <h2 data-i18n="use.title">Tek tuval, her türlü iş.</h2>
         </div>
-        <div class="people">
-          <article class="person"><img class="face" data-face="ogrenci-zeynep" data-bg="ffd43b" alt=""><h3 data-i18n="who.p1">Öğrenciler</h3><p data-i18n="who.p1b">Ödevler, sınavlar, projeler tek tuvalde. "Şimdi ne?" hangisinden başlayacağını söyler.</p></article>
-          <article class="person"><img class="face" data-face="dev-kaan" data-bg="9fd2ff" alt=""><h3 data-i18n="who.p2">Yazılımcılar</h3><p data-i18n="who.p2b">Kırk açık sekme yerine bir rota: hatayı düzelt, PR'ı aç, mola ver.</p></article>
-          <article class="person"><img class="face" data-face="tasarimci-ela" data-bg="ffb3c4" alt=""><h3 data-i18n="who.p3">Tasarımcılar</h3><p data-i18n="who.p3b">Referans görseller, fikirler ve yapılacaklar aynı yerde, göz önünde.</p></article>
-          <article class="person"><img class="face" data-face="serbest-mert" data-bg="8ce0b8" alt=""><h3 data-i18n="who.p4">Serbest çalışanlar</h3><p data-i18n="who.p4b">Müşteri işlerini küçük adımlara böl, gününü Bugün panelinde gör.</p></article>
-          <article class="person"><img class="face" data-face="ebeveyn-ayse" data-bg="ffc98f" alt=""><h3 data-i18n="who.p5">Ebeveynler</h3><p data-i18n="who.p5b">Okul formları, faturalar, alışveriş: evin zihinsel yükü tek bir yerde.</p></article>
-          <article class="person"><img class="face" data-face="arkadas-can" data-bg="d6e4ff" alt=""><h3 data-i18n="who.p6">Arkadaş grupları</h3><p data-i18n="who.p6b">Birlikte çalışma odasında buluşun, sesli sohbette beraber odaklanın.</p></article>
-          <article class="person"><img class="face" data-face="ofis-lina" data-bg="c3f0e0" alt=""><h3 data-i18n="who.p7">Ofis çalışanları</h3><p data-i18n="who.p7b">Word, Excel ve PDF dosyalarını tuvale bırak; gün içindeki işler dağılmasın.</p></article>
-          <article class="person"><img class="face" data-face="ekip-kaan" data-bg="ffe3a3" alt=""><h3 data-i18n="who.p8">Şirketler ve ekipler</h3><p data-i18n="who.p8b">Toplantı notu, hedefler ve kanban tek yerde. Roller sayesinde herkes kendine gerekeni görür.</p></article>
-          <article class="person"><img class="face" data-face="ogretmen-nil" data-bg="ffb3c4" alt=""><h3 data-i18n="who.p9">Öğretmenler</h3><p data-i18n="who.p9b">Dersini tuvalde anlat; cevapları öğrencilerden gizle, zamanı gelince göster.</p></article>
+        <div class="pickable">
+          <div class="pk-list" role="tablist" aria-orientation="vertical" aria-label="Neler yapabilirsin?" data-i18n-aria="use.eyebrow">
+            <button type="button" role="tab" id="use-t1" aria-controls="use-p1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd43b" d="M12 2c4 0 9 3 9.5 8S18 22 12 22 2 17 2.500 11 8 2 12 2z"/></svg><span data-i18n="use.1">Beyin fırtınası</span></button>
+            <button type="button" role="tab" id="use-t2" aria-controls="use-p2" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9fd2ff" d="M12 1.500L22.500 12 12 22.500 1.500 12z"/></svg><span data-i18n="use.2">Diyagram</span></button>
+            <button type="button" role="tab" id="use-t3" aria-controls="use-p3" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8f66" d="M12 1.500l3 6 6.700 1-4.800 4.700 1.100 6.600L12 16.700l-6 3.100 1.100-6.600L2.300 8.500l6.700-1z"/></svg><span data-i18n="use.3">Toplantı ve sunum</span></button>
+            <button type="button" role="tab" id="use-t4" aria-controls="use-p4" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8ce0b8" d="M3 3h18v11a8 8 0 0 1-8 8H3z"/></svg><span data-i18n="use.4">Ders ve sınav</span></button>
+            <button type="button" role="tab" id="use-t5" aria-controls="use-p5" aria-selected="false" tabindex=-1><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb3c4" d="M7 2h10a5 5 0 0 1 0 10 5 5 0 0 1 0 10H7a5 5 0 0 1 0-10A5 5 0 0 1 7 2z"/></svg><span data-i18n="use.5">Ekip planı</span></button>
+          </div>
+          <div class="pk-panels">
+            <div role="tabpanel" id="use-p1" aria-labelledby="use-t1">
+              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bq" data-i18n="use.q">Neyi çözmek istiyoruz?</div><div class="bn y" style="left:5em;top:10em;rotate:-3deg"><b data-i18n="tools.idea">Fikir</b><i style="width:80%"></i><i style="width:55%"></i></div><div class="bn p" style="left:19.5em;top:9em;rotate:2deg"><i style="width:85%"></i><i style="width:70%"></i><i style="width:40%"></i></div><div class="bn b" style="left:34em;top:10.5em;rotate:-1deg"><b data-i18n="tools.idea">Fikir</b><i style="width:70%"></i><i style="width:50%"></i><em class="bs">❤️ 5</em></div><div class="bn g" style="left:9em;top:24.5em;rotate:2deg"><i style="width:80%"></i><i style="width:60%"></i><i style="width:75%"></i></div><div class="bn o" style="left:24em;top:25em;rotate:-2deg"><b data-i18n="tools.idea">Fikir</b><i style="width:60%"></i><i style="width:80%"></i><em class="bs">👍 3</em></div><div class="bn y" style="left:39em;top:25.5em;rotate:3deg"><i style="width:75%"></i><i style="width:45%"></i></div><div class="bc" style="left:47em;top:20em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div><div class="bc" style="left:15em;top:35em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Deniz</span></div><div class="bv"><img class="face" data-face="Ece" data-bg="ffd43b" alt=""><img class="face" data-face="Deniz" data-bg="8ce0b8" alt=""><img class="face" data-face="Selin" data-bg="9fd2ff" alt=""></div></div></div>
+              <div class="pk-foot"><p data-i18n="use.1b">Herkes aynı anda not ekler, oy verir, tepki bırakır. Hiçbir fikir kaybolmaz, en iyisi öne çıkar.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
+            </div>
+            <div role="tabpanel" id="use-p2" aria-labelledby="use-t2" hidden>
+              <div class="bd " aria-hidden="true"><div class="bd-in"><svg class="bl" viewBox="0 0 64 40"><path d="M15 20h5M36 20h7M28 27v4.5"/><path class="h" d="M20 20l-1.6-1v2zM43 20l-1.6-1v2zM28 31.5l-1-1.6h2z"/></svg><div class="bx pill" style="left:3em;top:16.5em;width:12em;height:7em;--f:#bfe2ff"><span data-i18n="m.start">Başla</span></div><div class="bx dia" style="left:20em;top:12em;width:16em;height:16em;--f:#ffe58f"><span data-i18n="m.check">Hazır mı?</span></div><div class="bx" style="left:43em;top:16.5em;width:15em;height:7em;--f:#b8ecc8"><span data-i18n="m.done">Bitti</span></div><div class="bx" style="left:20.5em;top:31.5em;width:15em;height:6em;--f:#ffd1dc"><span data-i18n="m.fix">Düzelt</span></div><div class="bcode"><u>flowchart LR</u><u>A --&gt; B{?}</u><u>B --&gt; C</u></div><div class="bc" style="left:52em;top:27em;--c:#0d99ff"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Arda</span></div></div></div>
+              <div class="pk-foot"><p data-i18n="use.2b">Şekilleri oklarla bağla ya da Mermaid koduyla çiz. Otomatik düzen, hizalamayı senin yerine yapar.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
+            </div>
+            <div role="tabpanel" id="use-p3" aria-labelledby="use-t3" hidden>
+              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bslide"><b data-i18n="m.plan">Yol haritası</b><span class="bch"><i style="height:35%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:80%"></i></span><i style="width:70%"></i><i style="width:85%"></i><i style="width:50%"></i></div><div class="btag"><img class="face" data-face="Emma" data-bg="ffffff" alt=""><span data-i18n="m.present">Emma sunuyor</span></div><div class="bside"><div class="btime">04:32</div><div class="bvote"><span>👍 8</span><span>🤔 2</span></div><div class="bcall"><img class="face" data-face="Kaan" data-bg="ffd43b" alt=""><img class="face" data-face="Lina" data-bg="ffb3c4" alt=""><img class="face" data-face="Mert" data-bg="9fd2ff" alt=""><img class="face" data-face="Nil" data-bg="8ce0b8" alt=""></div></div><div class="bnav"><span>‹</span><span>2 / 5</span><span>›</span></div><div class="bc" style="left:30em;top:27em;--c:#2fa866"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Emma</span></div></div></div>
+              <div class="pk-foot"><p data-i18n="use.3b">Herkesi baktığın yere getir, bölüm bölüm anlat. Zamanlayıcı, oylama ve sesli sohbet elinin altında.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
+            </div>
+            <div role="tabpanel" id="use-p4" aria-labelledby="use-t4" hidden>
+              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bpdf"><em>PDF</em><i style="width:60%"></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:40%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="bvid"><span></span></div><div class="bcor"><div class="y"><b data-i18n="tpl.3a">Anahtar kelimeler</b><i style="width:70%"></i><i style="width:50%"></i></div><div class="b"><b data-i18n="tpl.3b">Ders notları</b><i style="width:90%"></i><i style="width:75%"></i><i style="width:82%"></i></div></div><svg class="bl" viewBox="0 0 64 40"><path d="M20.5 20c3 0 3 7 6 7"/><path class="h" d="M26.5 27l-1.8-.6.3 1.9z"/></svg><div class="bc" style="left:54em;top:33em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Zeynep</span></div></div></div>
+              <div class="pk-foot"><p data-i18n="use.4b">Ders notun, PDF ve video aynı tuvalde. Cornell notu ve sınav planı şablon olarak hazır.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
+            </div>
+            <div role="tabpanel" id="use-p5" aria-labelledby="use-t5" hidden>
+              <div class="bd " aria-hidden="true"><div class="bd-in"><div class="bkan"><div><b data-i18n="tools.todo">Yapılacak</b><div class="bk"><i style="width:80%"></i><i style="width:50%"></i><img class="face" data-face="Kaan" data-bg="ffd43b" alt=""></div><div class="bk"><i style="width:65%"></i></div><div class="bk"><i style="width:75%"></i><i style="width:40%"></i></div></div><div><b data-i18n="m.doing">Yapılıyor</b><div class="bk"><i style="width:85%"></i><i style="width:60%"></i><img class="face" data-face="Lina" data-bg="ffb3c4" alt=""></div><div class="bk"><i style="width:70%"></i><img class="face" data-face="Nil" data-bg="8ce0b8" alt=""></div></div><div><b data-i18n="m.done">Bitti</b><div class="bk ok"><i style="width:60%"></i></div><div class="bk ok"><i style="width:80%"></i></div><div class="bk ok"><i style="width:50%"></i></div></div></div><div class="bcal"><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></div><div class="bc" style="left:35em;top:24em;--c:#ff5a1f"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>Lina</span></div></div></div>
+              <div class="pk-foot"><p data-i18n="use.5b">Kanban, takvim ve tablolar tek yerde. Herkes sıradaki işi ve kimin yaptığını görür.</p><a class="btn" href="/try" data-i18n="use.cta">Tuvali aç</a></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -378,7 +370,7 @@
         <div class="sec-head center">
           <p class="eyebrow" data-i18n="price.eyebrow">Fiyat</p>
           <h2 data-i18n="price.title">Tamamen ücretsiz. Gerçekten.</h2>
-          <p class="body" data-i18n="price.lead">Planı yok, sınırı yok, kartı yok. Her özellik herkese açık.</p>
+          <p class="body" data-i18n="price.lead">Plan yok, kart yok. Her özellik herkese açık, dosyaların için kişi başına 1 GB yer var.</p>
         </div>
         <article class="plan">
           <div class="plan-side">
@@ -400,6 +392,8 @@
             <li data-i18n="price.f10">Sohbet kanalları ve dosya paylaşımı</li>
             <li data-i18n="price.f11">Kendi rollerin, gizli kart ve sayfalar</li>
             <li data-i18n="price.f12">Sunum modu, şablonlar ve diyagramlar</li>
+            <li data-i18n="price.f13">Kendi yapay zekânı bağlama</li>
+            <li data-i18n="price.f14">Tasarım ve slayt sayfaları, .fig dosyaları</li>
           </ul>
         </article>
       </div>
@@ -417,10 +411,11 @@
           <details><summary data-i18n="faq.q2">Bir şey kurmam gerekiyor mu?</summary><p data-i18n="faq.a2">Hayır. PurJam tarayıcıda çalışır: aç ve başla. Bilgisayarda, tablette ve telefonda kullanabilirsin.</p></details>
           <details><summary data-i18n="faq.q3">Notlarım güvende mi?</summary><p data-i18n="faq.a3">Özel tuvallerini şifreyle kilitleyebilirsin. Tuvaller saatte bir yedeklenir ve istediğin zaman dışa aktarabilirsin.</p></details>
           <details><summary data-i18n="faq.q4">Arkadaşlarımla birlikte kullanabilir miyim?</summary><p data-i18n="faq.a4">Evet. Davet linkiyle çağır; imleçler canlı görünür, birlikte çalışma odasında 6 kişiye kadar sesli konuşabilirsiniz.</p></details>
-          <details><summary data-i18n="faq.q5">FigJam'den taşınabilir miyim?</summary><p data-i18n="faq.a5">Metinlerini taşıyabilirsin: FigJam'de notları metin olarak kopyala, PurJam'e yapıştır; her biri not olur. Şekiller ve oklar gelmez.</p></details>
+          <details><summary data-i18n="faq.q5">FigJam'den taşınabilir miyim?</summary><p data-i18n="faq.a5">Metinlerini taşıyabilirsin: FigJam'de notları metin olarak kopyala, PurJam'e yapıştır; her biri not olur. Şekiller ve oklar gelmez. Figma tasarım dosyalarını (.fig) ise bir tasarım sayfasında açabilirsin; çoğu şey düzenlenebilir kalır, bazı efektler sadeleşir.</p></details>
           <details><summary data-i18n="faq.q6">Gerçekten ücretsiz mi?</summary><p data-i18n="faq.a6">Evet, $0. Ücretli plan yok, kart bilgisi istemiyoruz ve hiçbir özellik kilitli değil.</p></details>
           <details><summary data-i18n="faq.q7">Hangi dosyaları ekleyebilirim?</summary><p data-i18n="faq.a7">Resim, video, ses, PDF, Word (.docx), Excel (.xlsx), CSV ve Markdown. Dosyayı tuvale sürükleyip bırakman yeterli.</p></details>
           <details><summary data-i18n="faq.q8">Bazı şeyleri herkesten saklayabilir miyim?</summary><p data-i18n="faq.a8">Evet. Kendi rollerini oluştur ve bir kartı, bölümü, sayfayı ya da kanalı seçtiğin rollerden gizle. Gizlenen şey o kişilerin tarayıcısına hiç gönderilmez.</p></details>
+          <details><summary data-i18n="faq.q9">Bağladığım yapay zekâ neyi görebilir?</summary><p data-i18n="faq.a9">Senin seçtiğin kadarını: bütün tuvallerini ya da sadece bazılarını, sadece okuyarak ya da değiştirerek. Bağlantıyı istediğin an kaldırabilirsin. Yapay zekâ PurJam'in içinde gelmez, kendi kullandığını bağlarsın.</p></details>
         </div>
       </div>
     </section>
@@ -439,7 +434,7 @@
   <footer class="foot">
     <div class="foot-in">
       <span class="foot-brand"><img src="/static/purjam-logo.svg?v=2" alt="" width="19" height="22"> PurJam</span>
-      <span data-i18n="foot.tag">DEHB'li beyinler için sakin bir tuval.</span>
+      <span data-i18n="foot.tag">Konuşmak, birlikte yapmak ve odaklanmak için sakin bir yer.</span>
       <span class="credit"><span data-i18n="foot.free">PurJam ücretsiz bir projedir.</span> <span data-i18n="foot.support">Herhangi bir konuda destek için <a href="mailto:support@purjam.com">support@purjam.com</a> adresine yaz.</span></span>
     </div>
   </footer>

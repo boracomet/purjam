@@ -347,7 +347,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `design*.js` (design pages, slides, export), `figread.js` and `figwrite.js` (Figma files), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `design*.js` (design pages, slides, export), `figread.js` and `figwrite.js` (Figma files), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form), `landing.*` (the landing page) and `landing3d.js` (its 3D scene, on the part of three.js in `vendor/three.min.js`; `scripts/three.entry.js` says how to rebuild it) |
 
 ## Languages
 
@@ -356,6 +356,8 @@ The canvas and the landing page come in **136 languages**. Pick one from the lan
 Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 390 of these sentences and newer texts in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
 
 Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
+
+The landing page's newest texts (the story at the top, the new way of working, what is new) are in Turkish, English and 15 more languages with their regional variants; the other languages show them in English. `static/landing-i18n/en.js` has them together at its end, ready to copy.
 
 <details>
 <summary>All 136 supported languages</summary>

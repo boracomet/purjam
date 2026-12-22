@@ -37,26 +37,21 @@ const langInfo = window.langMeta ? window.langMeta(lang) : { code: lang, dir: 'l
 document.documentElement.lang = window.langToHtmlTag ? window.langToHtmlTag(lang) : lang;
 document.documentElement.dir = langInfo.dir || 'ltr';
 
+const AI_ROW = 12;
 let LSTR = STRINGS_TR;
 let D = DEMO_TR;
 let C = COMPARE_TR;
 
+// English stands in for what a language does not say yet.
 if (lang !== 'tr') {
-  try {
-    const mod = await import(`/static/landing-i18n/${encodeURIComponent(lang)}.js${_ver}`);
-    if (mod.STRINGS) LSTR = mod.STRINGS;
-    if (mod.DEMO) D = mod.DEMO;
-    if (mod.COMPARE) C = mod.COMPARE;
-  } catch (err) {
-    console.warn('Could not load landing language', lang, err);
-    if (lang !== 'en') {
-      try {
-        const mod = await import(`/static/landing-i18n/en.js${_ver}`);
-        if (mod.STRINGS) LSTR = mod.STRINGS;
-        if (mod.DEMO) D = mod.DEMO;
-        if (mod.COMPARE) C = mod.COMPARE;
-      } catch (_) {}
-    }
+  const load = (code) => import(`/static/landing-i18n/${encodeURIComponent(code)}.js${_ver}`).catch((err) => { console.warn('Could not load landing language', code, err); return {}; });
+  const [en, own] = await Promise.all([load('en'), lang === 'en' ? {} : load(lang)]);
+  LSTR = { ...STRINGS_TR, ...en.STRINGS, ...own.STRINGS };
+  D = own.DEMO || en.DEMO || D;
+  C = own.COMPARE || en.COMPARE || C;
+  if (own.STRINGS && !own.STRINGS['new.ai'] && en.STRINGS) { // a language still waiting for the 0.6 texts: its old lines on AI and on space are no longer true
+    if (own.COMPARE && en.COMPARE) C.rows[AI_ROW] = en.COMPARE.rows[AI_ROW];
+    LSTR['price.lead'] = en.STRINGS['price.lead'];
   }
 }
 
@@ -551,6 +546,62 @@ fillRoom(false);
 paintFaces();
 requestAnimationFrame(tick);
 run();
+story();
+
+// ---- the story: five screens over one 3D scene (landing3d.js) ----------------
+// The words are ordinary text on the page. With WebGL the scene stands behind
+// them and follows the scroll; without it, or with data saving on, they are
+// simply read one after another.
+function story() {
+  const root = document.documentElement, box = document.getElementById('hikaye'), host = document.getElementById('stage3d');
+  const beats = [...box.querySelectorAll('.beat')], bar = host.querySelector('.st-bar'), links = [...host.querySelectorAll('.st-rail a')];
+  const top = document.querySelector('.top'), btn = document.getElementById('st-still');
+  const can = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (_) { return false; } };
+  if (navigator.connection?.saveData || !can()) return;
+  root.classList.add('is3d');
+  if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' }); // the page just got longer
+
+  // where the middle of the window is between the middles of the screens
+  let mids = [], vh = innerHeight, scene = null;
+  const measure = () => { vh = innerHeight; const y = box.getBoundingClientRect().top; mids = beats.map((b) => { const r = b.getBoundingClientRect(); return r.top - y + r.height / 2; }); };
+  const where = () => {
+    const mid = vh / 2 - box.getBoundingClientRect().top, n = mids.length - 1;
+    if (mid <= mids[0]) return 0;
+    for (let i = 0; i < n; i++) if (mid < mids[i + 1]) return i + (mid - mids[i]) / (mids[i + 1] - mids[i]);
+    return n;
+  };
+  const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function show(p) {
+    beats.forEach((b, i) => { const o = 1 - smooth(.24, .44, Math.abs(p - i)); b.style.setProperty('--o', o.toFixed(3)); b.classList.toggle('away', o < .01); });
+    const now = Math.round(p), dark = p > 3.52, below = box.getBoundingClientRect().bottom;
+    bar.classList.toggle('in', p > .5); bar.classList.toggle('night', dark); top.classList.toggle('night', dark && below > 40);
+    links.forEach((a, i) => { a.style.setProperty('--f', Math.min(1, Math.max(0, p - i - .5)).toFixed(3)); if (i + 1 === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+  }
+  const onScroll = () => { const p = where(); if (scene) scene.go(p); else show(p); if (box.getBoundingClientRect().bottom < 60) top.classList.remove('night'); else if (p > 3.52) top.classList.add('night'); };
+  const again = () => { measure(); onScroll(); };
+  new ResizeObserver(again).observe(box); addEventListener('resize', again); addEventListener('scroll', onScroll, { passive: true });
+  measure(); show(where());
+
+  // the cards in the scene say what the page already says in this language
+  const said = (key) => document.querySelector(`[data-i18n="${key}"]`)?.textContent.trim() || '';
+  const words = () => ({
+    task: D.n1[0], steps: D.steps, min: D.pickMeta.split('·')[0].trim(), n1: D.n2, n2: D.n3, n3: D.n4,
+    kan: ['tools.todo', 'm.doing', 'm.done'].map(said), slide: said('m.plan'), msg1: said('m.msg1'), msg2: said('m.msg2'), ai: said('m.ai'),
+    month: new Intl.DateTimeFormat(root.lang, { month: 'long' }).format(new Date()), chips: [D.roomTasks[0], D.roomTasks[5], D.roomTasks[3]],
+  });
+
+  // hold it still: for anyone the movement distracts, remembered on this device
+  let held = reduce.matches; try { held = held || localStorage.landingStill === '1'; } catch (_) {}
+  const label = () => { btn.setAttribute('aria-pressed', String(held)); btn.querySelector('span').textContent = LSTR[held ? 'st.start' : 'st.stop']; };
+  btn.hidden = reduce.matches; label();
+  btn.addEventListener('click', () => { held = !held; try { localStorage.landingStill = held ? '1' : ''; } catch (_) {} label(); scene?.setMoving(!held); });
+
+  import(`/static/landing3d.js${_ver}`).then(async ({ mountScene }) => {
+    const s = mountScene(host, { text: words(), face: (n) => face(n), still: reduce.matches });
+    s.setMoving(!held); s.jump(where()); await s.ready;
+    scene = s; s.onStep(show); s.go(where());
+  }).catch((err) => { console.warn('The 3D scene did not start', err); root.classList.remove('is3d'); top.classList.remove('night'); removeEventListener('scroll', onScroll); });
+}
 
 // GitHub star count next to the repo link; stays hidden when it is unknown.
 fetch('/api/github-stars').then(r => r.ok ? r.json() : null).then(j => {

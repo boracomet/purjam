@@ -5,6 +5,8 @@ export const STRINGS_TR = {
   'lang.title': 'Dil',
   'lang.search': 'Dil ara…',
   'lang.empty': 'Sonuç yok',
+  'st.stop': 'Hareketi durdur',
+  'st.start': 'Hareketi başlat',
 };
 
 export const DEMO_TR = {
@@ -47,7 +49,7 @@ export const COMPARE_MARKS = [
   ['yes', 'partial'],
   ['yes', 'partial'],
   ['partial', 'yes'],
-  ['no', 'yes'],
+  ['yes', 'yes'],
   ['no', 'yes'],
   ['yes', 'partial'],
   ['yes', 'partial'],
@@ -67,7 +69,7 @@ export const COMPARE_TR = {
     ['Kendi rollerin ve gizleme', 'Rol başına izin, gizli kart ve sayfa', 'Görüntüleme ve düzenleme rolleri'],
     ['Yazı kanalları', 'Dosya da gönderilen kanallar', 'Yorumlar ve imleç sohbeti'],
     ['Şablonlar', 'Hazır şablon ve diyagramlar', '300+ şablon'],
-    ['Yapay zekâ', 'Henüz yok', 'Diyagram üreten ajan'],
+    ['Yapay zekâ', 'Kendi kullandığını bağlarsın', 'Diyagram üreten ajan'],
     ['Eklenti ve entegrasyonlar', 'Sade, kapalı set', 'Jira, GitHub, Slack…'],
     ['Şifreli tuval ve yedek', 'Şifre, saatlik yedek', 'Özel klasör ücretli'],
     ['Fiyat', 'Her şey $0', 'Ücretsiz katman, fazlası ücretli'],

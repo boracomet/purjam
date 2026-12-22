@@ -9,6 +9,17 @@
         "ADDR": ":8090"
       },
       "port": 8090
+    },
+    {
+      "name": "landing",
+      "runtimeExecutable": "./bin/purjam-landing",
+      "runtimeArgs": [],
+      "env": {
+        "ADDR": ":8098",
+        "DATA": "data/landing"
+      },
+      "port": 8098,
+      "url": "http://landing.localhost:8098"
     }
   ]
 }
