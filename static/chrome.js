@@ -64,7 +64,7 @@ function toggleAppMenu(open = $('#appMenu').hidden) {
   if (!open) return;
   // FigJam's main menu: dark, groups open a submenu on hover, items light up blue
   let n = 0;
-  const item = it => { const i = n++; if (it === '-') return '<div class="amSep"></div>'; const [label, key] = it; return `<button role="menuitem" data-am="${i}"><span>${esc(label)}</span>${key ? `<kbd>${esc(key)}</kbd>` : ''}</button>`; };
+  const item = it => { const i = n++; if (it === '-') return '<div class="amSep"></div>'; const label = it[0], key = keyFor(it[1], label); return `<button role="menuitem" data-am="${i}"><span>${esc(label)}</span>${key ? `<kbd>${esc(key)}</kbd>` : ''}</button>`; };
   m.innerHTML = MENU().map(([group, items]) => group
     ? `<div class="amSub"><button role="menuitem" aria-haspopup="true" class="amHead"><span>${esc(group)}</span><svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg></button><div class="amPanel" role="menu">${items.map(item).join('')}</div></div>`
     : items.length ? `<div class="amSep"></div>${items.map(item).join('')}` : '').join('');

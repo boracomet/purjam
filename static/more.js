@@ -544,7 +544,7 @@ function openSearch() {
   };
   const local = q => {
     const ql = q.toLocaleLowerCase('tr');
-    const acts = ACTIONS.filter(([t]) => !q || (t + ' ' + tr(t)).toLocaleLowerCase('tr').includes(ql)).map(([t, k, fn]) => ({ icon: '⌘', title: t, key: k, fn }));
+    const acts = ACTIONS.filter(([t]) => !q || (t + ' ' + tr(t)).toLocaleLowerCase('tr').includes(ql)).map(([t, k, fn]) => ({ icon: '⌘', title: t, key: esc(keyFor(k, t)), fn }));
     const cards = !q ? [] : (S.board?.cards || []).filter(c => [c.title, c.body].join(' ').toLocaleLowerCase('tr').includes(ql)).slice(0, 8).map(c => ({ icon: c.kind === 'doc' ? '📄' : c.cols ? '▥' : c.kind === 'calendar' ? '📅' : c.kind === 'section' ? '⬚' : c.image ? '🖼' : c.tasks ? '☑' : '▪', title: c.title, sub: 'Bu canvas', fn: () => goCard(c.id), id: c.id }));
     return [...cards, ...acts.slice(0, q ? 5 : ACTIONS.length)];
   };
@@ -882,6 +882,7 @@ async function boot() {
     if (!S.auth) await new Promise(res => setTimeout(res, Math.min(10000, 1000 * 2 ** i)));
   }
   S.user = S.auth.user || null;
+  loadKeys();
   if (S.user) { S.name = S.user.name; localStorage.name = S.name; }
   else if (!localStorage.nameMine) { S.name = ''; localStorage.removeItem('name'); } // signed out: keep only a name the guest typed, not an old account's
   S.invite = (location.hash.match(/invite=(\w+)/) || [])[1] || '';

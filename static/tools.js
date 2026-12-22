@@ -553,7 +553,7 @@ document.addEventListener('pointerover', e => {
   clearTimeout(tipT);
   if (!b || e.pointerType === 'touch') { tip.hidden = true; return; }
   tipT = setTimeout(() => {
-    tip.innerHTML = `<span>${esc(b.dataset.tip)}</span>${b.dataset.key ? `<kbd>${esc(b.dataset.key)}</kbd>` : ''}`;
+    tip.innerHTML = `<span>${esc(b.dataset.tip)}</span>${keyFor(b.dataset.key, b.dataset.tip) ? `<kbd>${esc(keyFor(b.dataset.key, b.dataset.tip))}</kbd>` : ''}`;
     tip.hidden = false;
     const r = b.getBoundingClientRect();
     tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';

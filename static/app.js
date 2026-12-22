@@ -87,7 +87,7 @@ const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = localStorage.theme || 'auto';
   document.documentElement.dataset.theme = t === 'auto' ? (darkMQ.matches ? 'dark' : 'light') : t;
-  $('#themeBtn').innerHTML = THEME_ICONS[t]; $('#themeBtn').title = `Tema: ${THEME_NAMES[t]} (M)`;
+  $('#themeBtn').innerHTML = THEME_ICONS[t]; $('#themeBtn').title = `Tema: ${THEME_NAMES[t]}`;
 }
 function cycleTheme() { // the button only flips light and dark; "auto" is picked from the menu
   localStorage.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -478,7 +478,7 @@ function render() {
   renderLinks(); syncCursors(); renderPeers(); renderFocus(); renderEditor(); renderCtx(); renderVote(); renderMore(); status();
   schedulePanels();
   $('.hint')?.remove();
-  if (!visible().length) stage.insertAdjacentHTML('beforeend', matchMedia('(pointer: coarse)').matches ? '<div class="hint">Boş alana iki kez dokun ya da alttan bir araç seç.</div>' : '<div class="hint">Boş alana çift tıkla ya da <kbd>N</kbd> ile not ekle.<br>Resmi sürükleyip bırak, <kbd>B</kbd> ile kafanı boşalt.</div>');
+  if (!visible().length) stage.insertAdjacentHTML('beforeend', matchMedia('(pointer: coarse)').matches ? '<div class="hint">Boş alana iki kez dokun ya da alttan bir araç seç.</div>' : '<div class="hint">Boş alana çift tıkla ya da <kbd>' + esc(keyFor('N')) + '</kbd> ile not ekle.<br>Resmi sürükleyip bırak, <kbd>' + esc(keyFor('B')) + '</kbd> ile kafanı boşalt.</div>');
 }
 
 function swing(id, v) {
@@ -2114,11 +2114,6 @@ function askName(first) {
   inp.addEventListener('input', () => { $('[data-act="save"]').disabled = !inp.value.trim(); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') $('[data-act="save"]').click(); });
   $('.colors').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (!b) return; S.color = +b.dataset.pc; localStorage.color = S.color; $$('.colors .peer').forEach(x => x.classList.toggle('me', x === b)); });
-}
-
-function showHelp() {
-  const k = [['Çift tık', 'Boş alanda: yeni not · Kartta: düzenle'], ['N / T', 'Not / görev listesi'], ['G', 'Kanban panosu'], ['P', 'Takvim planlayıcı'], ['U', 'Bölüm çiz'], ['Y', 'Belge (“/” menüsü)'], ['E', 'Damga'], ['W', 'Şimdi ne yapayım?'], ['J', 'Bugün paneli'], ['X', 'Seçili kartı küçük adımlara böl'], ['⌘K', 'Ara ve atla (tüm canvaslar)'], ['⌘Z / ⌘⇧Z', 'Geri al / yinele'], ['Shift+tık · sürükle', 'Çoklu seçim'], ['⌘A', 'Hepsini seç'], ['I', 'Resim ekle (sürükle-bırak ve yapıştır da olur)'], ['V / H / Boşluk', 'Seç / kaydır'], ['L', 'Kartları bağla'], ['R / O', 'Odak rotası çiz / başlat'], ['B', 'Beyin boşaltma'], ['K', 'Bileşenler'], ['C', 'Canvaslar ve katmanlar'], ['D', 'Not defteri'], ['S / M', 'Sakin mod / tema'], ['F / 0 / + −', 'Sığdır / %100 / yakınlaştır'], ['⇧A', 'Bölüme otomatik düzen ver, seçileni bölüme al'], ['⌥A / ⌥D / ⌥W / ⌥S', 'Seçilenleri sola, sağa, üste, alta hizala'], ['⇧D', 'Sohbet kanalları'], ['/', 'İmleçle sohbet'], ['⌘\\', 'Arayüzü gizle ya da göster'], ['⇧C', 'Yorumları gizle ya da göster'], ['Enter', 'Seçili kartı düzenle'], ['Delete', 'Seçili öğeyi sil'], ['Esc', 'Kapat / vazgeç']];
-  modal(`<h2>Kısayollar</h2><div class="keys">${k.map(([a, b]) => `<span><kbd>${a}</kbd></span><span>${b}</span>`).join('')}</div><div class="mFoot"><span class="grow"></span><button class="primary" data-close>Tamam</button></div>`);
 }
 
 /* ---------- modal, toast, confetti ---------- */

@@ -172,6 +172,7 @@ func main() {
 	acc.POST("/password", limit(limitAuth), accountPassword)
 	acc.POST("/avatar", limit(limitUpload), accountAvatar)
 	acc.POST("/canvas", accountCanvas)
+	acc.POST("/keys", accountKeys)
 	acc.GET("/export", accountExport)
 	acc.POST("/delete", limit(limitAuth), accountDelete)
 	r.GET("/auth/google", limit(limitAuth), googleStart)

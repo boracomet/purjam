@@ -193,6 +193,36 @@ func accountProfile(c *gin.Context) {
 	c.JSON(200, gin.H{"user": userJSON(live)})
 }
 
+// accountKeys keeps someone's own keyboard shortcuts: an action's id and its
+// key ("" for none). The page decides what they mean; here only the size counts.
+func accountKeys(c *gin.Context) {
+	u := signedIn(c)
+	if u == nil {
+		return
+	}
+	var req struct{ Keys map[string]string }
+	if c.ShouldBindJSON(&req) != nil || len(req.Keys) > 100 {
+		c.JSON(400, gin.H{"error": "Geçersiz istek"})
+		return
+	}
+	for id, k := range req.Keys {
+		if id == "" || len(id) > 120 || len(k) > 24 {
+			c.JSON(400, gin.H{"error": "Geçersiz istek"})
+			return
+		}
+	}
+	authMu.Lock()
+	defer authMu.Unlock()
+	live := findUser(u.ID)
+	if live == nil {
+		c.JSON(401, gin.H{"error": "Önce giriş yap"})
+		return
+	}
+	live.Keys = req.Keys // a new map each time, never changed in place
+	saveAccounts()
+	c.JSON(200, gin.H{"ok": true})
+}
+
 func accountPassword(c *gin.Context) {
 	u := signedIn(c)
 	if u == nil {
@@ -385,7 +415,7 @@ func accountExport(c *gin.Context) {
 	comps := componentsOf(u.ID)
 	mu.Unlock()
 	authMu.Lock()
-	prof := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "time": u.Time}
+	prof := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "time": u.Time, "keys": u.Keys}
 	authMu.Unlock()
 	body, _ := json.MarshalIndent(gin.H{"app": "PurJam", "exported": time.Now().UTC().Format(time.RFC3339),
 		"account": prof, "canvases": out, "components": comps}, "", "  ")

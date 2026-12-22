@@ -32,7 +32,7 @@ function openCtxMenu(x, y) {
     if (it === '-') return '<hr>';
     if (typeof it[1] === 'string' && subs[it[1]]) return `<div class="cmSub"><button role="menuitem" aria-haspopup="true"><span>${esc(it[0])}</span><svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg></button><div class="darkMenu" role="menu">${subs[it[1]].map(row).join('')}</div></div>`;
     ctxActs.push(it[2]);
-    return `<button role="menuitem" data-cx="${ctxActs.length - 1}"${it[3] ? ' disabled' : ''}><span>${esc(it[0])}</span>${it[1] ? `<kbd>${esc(it[1])}</kbd>` : ''}</button>`;
+    return `<button role="menuitem" data-cx="${ctxActs.length - 1}"${it[3] ? ' disabled' : ''}><span>${esc(it[0])}</span>${keyFor(it[1], it[0]) ? `<kbd>${esc(keyFor(it[1], it[0]))}</kbd>` : ''}</button>`;
   };
   ctxMenu.innerHTML = ctxItems().map(row).join(''); ctxMenu.hidden = false;
   queueMicrotask(() => { // after i18n.js has put in the translation: it changes the width
@@ -81,7 +81,7 @@ function unlockAll() {
 }
 function toggleUI() {
   const off = document.body.classList.toggle('noUI');
-  if (off) toast(`${tr('Arayüz gizlendi. Geri getirmek için:')} ${MOD}\\`);
+  if (off) toast(`${tr('Arayüz gizlendi. Geri getirmek için:')} ${keyFor(MOD + '\\')}`);
 }
 function toggleComments() { const off = document.body.classList.toggle('noComments'); toast(off ? 'Yorumlar gizlendi' : 'Yorumlar görünüyor'); }
 

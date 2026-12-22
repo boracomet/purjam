@@ -295,7 +295,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
 
 ## Languages
 
@@ -483,14 +483,16 @@ Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait
 
 ## Keyboard shortcuts
 
+Press `?` to see them all. Click a key there, press another, and it is yours: actions without a key can get one too. Your own shortcuts follow your account; a guest's stay in the browser. These are the defaults:
+
 | Key | What it does |
 |---|---|
 | `V` / `H` / Space | Select / pan |
-| `N` / `T` | Note / task list |
+| `N` / `T` / `S` / `M` | Note / task list / shape / marker |
 | `G` / `P` / `U` / `Y` / `E` | Kanban / calendar / section / document / stamp |
 | `L` / `R` / `O` | Link / draw route / start route |
 | `W` / `J` / `X` | What now? / Today / break down |
-| `B` / `S` / `M` / `D` / `C` / `K` | Brain dump / calm / theme / notebook / canvases / components |
+| `B` / `D` / `C` / `K` | Brain dump / notebook / canvases / components |
 | `⌘K` / `⌘Z` / `⌘⇧Z` / `⌘A` | Search / undo / redo / select all |
 | `F` / `0` / `+` `−` | Fit / 100% / zoom |
 | `⇧A` / `⇧D` / `/` | Auto layout / chat / cursor chat |

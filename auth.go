@@ -38,6 +38,8 @@ type User struct {
 	Time     int64  `json:"time"`
 	Seen     int64  `json:"seen,omitempty"`
 	Epoch    int    `json:"epoch,omitempty"` // bumped to sign out every browser (password change, disable)
+
+	Keys map[string]string `json:"keys,omitempty"` // their own keyboard shortcuts, where they differ from the defaults
 }
 
 type Invite struct {
@@ -306,7 +308,11 @@ func me(c *gin.Context) {
 	u := currentUser(c)
 	authMu.Lock()
 	defer authMu.Unlock()
-	c.JSON(200, gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0, "google": googleEnabled(), "reset": resetReady(c)})
+	out := gin.H{"user": userJSON(u), "requireLogin": accounts.RequireLogin, "hasUsers": len(accounts.Users) > 0, "google": googleEnabled(), "reset": resetReady(c)}
+	if u != nil {
+		out["keys"] = u.Keys
+	}
+	c.JSON(200, out)
 }
 
 func findInvite(code string) *Invite {
