@@ -5,16 +5,24 @@
 
 const PR = { on: false, i: 0, list: [], beat: 0, follow: null, left: new Set(), back: null, seen: 0 };
 const secIn = (a, b) => a !== b && a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
-function slidesNow() {
-  const all = S.board.cards.filter(c => c.kind === 'section' && !c.hidden), top = all.filter(a => !all.some(b => secIn(a, b))).sort((a, b) => a.y - b.y), rows = [];
-  for (const s of top) { const row = rows.find(r => s.y < r[0].y + r[0].h / 2); row ? row.push(s) : rows.push([s]); }
-  return rows.flatMap(r => r.sort((a, b) => a.x - b.x)).map(s => s.id);
+function inRows(list) { // in reading order: row by row, each from the left
+  const rows = [];
+  for (const s of [...list].sort((a, b) => a.y - b.y)) { const row = rows.find(r => s.y < r[0].y + r[0].h / 2); row ? row.push(s) : rows.push([s]); }
+  return rows.flatMap(r => r.sort((a, b) => a.x - b.x));
 }
+function slidesNow() {
+  const all = S.board.cards.filter(c => c.kind === 'section' && !c.hidden);
+  return inRows(all.filter(a => !all.some(b => secIn(a, b)))).map(s => s.id);
+}
+// Where a slide is and its name, nothing once it is gone. On a design page slides are frames: designshow.js.
+function slideOf(id) { const c = card(id); return c && { ...rectOf(c), name: c.title }; }
 const prMask = document.createElement('div'); prMask.id = 'prMask'; prMask.hidden = true;
 const prBar = document.createElement('div'); prBar.id = 'prBar'; prBar.hidden = true; prBar.setAttribute('role', 'toolbar');
 const lookBar = document.createElement('div'); lookBar.id = 'lookBar'; lookBar.hidden = true; lookBar.setAttribute('role', 'status');
 document.body.append(prMask, prBar, lookBar);
 const viewOf = (r, pad, foot) => { const z = Math.max(.05, Math.min(4, (innerWidth - pad * 2) / r.w, (innerHeight - pad - foot) / r.h)); return { z, x: (innerWidth - r.w * z) / 2 - r.x * z, y: pad + (innerHeight - pad - foot - r.h * z) / 2 - r.y * z }; };
+
+function slideView(r) { const small = innerWidth < 700; return viewOf(r, small ? 16 : 40, small ? 84 : 76); }
 
 function startPresent() {
   if (!S.board || PR.on) return;
@@ -34,13 +42,12 @@ function stopPresent() {
   if (can('present')) send({ type: 'look', item: 'stop' });
   animateView(PR.back);
 }
-const slideRect = () => { const c = card(PR.list[PR.i]); return c && rectOf(c); };
+const slideRect = () => slideOf(PR.list[PR.i]);
 function showSlide(step = 0) {
-  PR.list = PR.list.filter(id => card(id)); if (!PR.list.length) { stopPresent(); return; }
+  PR.list = PR.list.filter(id => slideOf(id)); if (!PR.list.length) { stopPresent(); return; }
   PR.i = Math.max(0, Math.min(PR.list.length - 1, PR.i + step));
-  animateView(viewOf(slideRect(), innerWidth < 700 ? 16 : 40, innerWidth < 700 ? 84 : 76), 380); tellSlide();
-  const c = card(PR.list[PR.i]);
-  prBar.innerHTML = `<button data-pr="-1" ${PR.i ? '' : 'disabled'} title="Önceki" aria-label="Önceki">${emSVG('<path d="M14.5 6l-6 6 6 6"/>')}</button><span><b data-user>${esc(c.title)}</b><small>${PR.i + 1} / ${PR.list.length}</small></span><button data-pr="1" ${PR.i < PR.list.length - 1 ? '' : 'disabled'} title="Sonraki" aria-label="Sonraki">${emSVG('<path d="M9.5 6l6 6-6 6"/>')}</button><button data-pr="x" title="Sunumu bitir (Esc)" aria-label="Sunumu bitir (Esc)">${I.x}</button>`;
+  const c = slideRect(); animateView(slideView(c), 380); tellSlide();
+  prBar.innerHTML = `<button data-pr="-1" ${PR.i ? '' : 'disabled'} title="Önceki" aria-label="Önceki">${emSVG('<path d="M14.5 6l-6 6 6 6"/>')}</button><span><b data-user>${esc(c.name)}</b><small>${PR.i + 1} / ${PR.list.length}</small></span><button data-pr="1" ${PR.i < PR.list.length - 1 ? '' : 'disabled'} title="Sonraki" aria-label="Sonraki">${emSVG('<path d="M9.5 6l6 6-6 6"/>')}</button><button data-pr="x" title="Sunumu bitir (Esc)" aria-label="Sunumu bitir (Esc)">${I.x}</button>`;
 }
 function tellSlide() { const r = slideRect(); if (PR.on && r && can('present')) send({ type: 'look', item: 'present', x: r.x, y: r.y, w: r.w, h: r.h }); }
 prBar.addEventListener('click', e => { const a = e.target.closest('[data-pr]')?.dataset.pr; if (a === 'x') stopPresent(); else if (a) showSlide(+a); });

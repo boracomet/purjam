@@ -68,6 +68,10 @@ body:not(.designing) :is(.dzBar, .dzProps, .dzPop, .dzStart) { display: none !im
 .dzViewIn { flex: 1; min-height: 0; background: #ececef; display: flex; justify-content: center; } [data-theme="dark"] .dzViewIn { background: #1b1b1d; }
 .dzViewIn iframe { border: 0; width: 100%; max-width: 100%; height: 100%; background: #fff; }
 
+/* presenting: the slide alone on the screen */
+body.designing.presenting .dz { background: #fff; } body.designing.presenting #dzO { visibility: hidden; } body.designing.presenting #dzC { cursor: default; } body.designing #prMask { border-radius: 0 !important; }
+body.designing #prBar { transition: opacity .25s; } body.designing.presenting.prStill #prBar:not(:focus-within) { opacity: 0; pointer-events: none; } body.designing.presenting.prStill #dzC { cursor: none; }
+
 /* layers */
 .side .dzRow { padding-left: calc(4px + var(--d) * 14px); gap: 5px; }
 .dzRow .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -567,6 +567,7 @@ dzEarly = e => {
   if ($('#dzView')) return; // a site is being looked at, it has the keys
   if (!DZ.on) return;
   const own = e.target.closest?.('input, textarea, select, [contenteditable]'), stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if (PR.on) { if (e.type !== 'keydown') stop(); return; } // presenting: the keys go through the slides (present.js), nothing is changed
   const other = !$('#modal').hidden || document.body.classList.contains('chatFull') || !!e.target.closest?.('#modal, .chatBox, #drawer, #plusPop');
   if (e.type === 'drop') {
     if (!e.target.closest?.('#dz')) return; stop(); dragDepth = 0; $('#dropHint').hidden = true;
@@ -592,6 +593,7 @@ dzEarly = e => {
   if (e.target.closest?.('button, a, [role="button"], .dzRow') && (k === 'enter')) return;
   if (['?', '/'].includes(k) || (k === 'd' && e.shiftKey) || (k === 'c' && !e.altKey)) return; // the app's own
   if (k === 'pageup' || k === 'pagedown') return;
+  if (e.altKey && e.shiftKey && e.code === 'KeyP') return; // presents
   stop(); // N would make a note no one sees
   if (e.altKey) { const a = { KeyA: 'l', KeyD: 'r', KeyW: 't', KeyS: 'b', KeyH: 'c', KeyV: 'm' }[e.code]; if (a) dzAlign(a); if (a || !['[', ']'].includes(k)) return; } // on a Turkish keyboard the brackets need Alt
   if (e.shiftKey && (e.code === 'Digit1' || e.code === 'Digit2')) { dzFit(true, e.code === 'Digit2' && has ? [...DZ.sel] : undefined); return; }

@@ -1,8 +1,8 @@
 // Saving a design as a file, all of it made here in the browser: PNG, JPG, WebP and AVIF from the
 // drawing, SVG as real shapes. AVIF is one AV1 picture from the browser's own encoder in a small
 // box of its own, so no library has to be loaded for it.
-const DZ_SAVE = { png: ['PNG', 'image/png'], jpg: ['JPG', 'image/jpeg'], webp: ['WebP', 'image/webp'], avif: ['AVIF', 'image/avif'], svg: ['SVG', 'image/svg+xml'], html: ['HTML', 'text/html'] };
-const dzSaves = { png: true, jpg: true, svg: true, html: true, webp: document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'), avif: false }; // what this browser can write
+const DZ_SAVE = { png: ['PNG', 'image/png'], jpg: ['JPG', 'image/jpeg'], pdf: ['PDF', 'application/pdf'], webp: ['WebP', 'image/webp'], avif: ['AVIF', 'image/avif'], svg: ['SVG', 'image/svg+xml'], html: ['HTML', 'text/html'] };
+const dzSaves = { png: true, jpg: true, pdf: true, svg: true, html: true, webp: document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'), avif: false }; // what this browser can write
 const dzAv1 = (w, h) => ({ codec: `av01.1.${w * h > 8912896 ? 16 : 13}M.08`, width: w, height: h, bitrateMode: 'quantizer', latencyMode: 'quality', framerate: 1 }); // profile 1: every pixel keeps its own colour
 const dzCanAvif = (w, h) => 'VideoEncoder' in window ? VideoEncoder.isConfigSupported(dzAv1(w, h)).then(r => !!r.supported, () => false) : Promise.resolve(false);
 dzCanAvif(1080, 1080).then(ok => { dzSaves.avif = ok; if (ok && typeof dzPanels === 'function') dzPanels(true); });
