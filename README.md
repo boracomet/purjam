@@ -158,7 +158,7 @@ Open `http://localhost:8080` in the browser. Settings (environment variables, al
 | `ADMIN_EMAILS` | Comma-separated emails that are always admins |
 | `GIPHY_API_KEY` | GIF search through GIPHY |
 | `PLAN_QUOTA_MB` | Storage for the canvases one person owns, in MB (default 1024). Uploads beyond it are refused, nothing is deleted; admins have no limit |
-| `UNSPLASH_ACCESS_KEY` | Photo search through Unsplash; without it photos come from Openverse. Also in the admin panel |
+| `UNSPLASH_ACCESS_KEY` | Your own Unsplash key for photo search; without it a built-in one is used, and when Unsplash refuses photos come from Openverse. Also in the admin panel |
 
 ### Database
 

@@ -14,10 +14,10 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Photo search. With an Unsplash access key (the admin panel, UNSPLASH_ACCESS_KEY
-// or data/unsplash.key) it asks Unsplash, through this server so the key never
-// reaches the browser; without one, or when the hour's requests are used up, it
-// asks Openverse, which needs no key. As Unsplash asks, photos are shown from
+// Photo search. It asks Unsplash with the key from the admin panel,
+// UNSPLASH_ACCESS_KEY or data/unsplash.key, else with the built-in one, through
+// this server so the key never reaches the browser. When Unsplash refuses, or the
+// hour's requests are used up, it asks Openverse, which needs no key. As Unsplash asks, photos are shown from
 // its own addresses, with the photographer's name, and it is told when one is used.
 
 type Photo struct {
@@ -38,6 +38,9 @@ type photoPage struct {
 	at       time.Time
 }
 
+// builtinUnsplashKey makes photo search work out of the box.
+const builtinUnsplashKey = "8672af113b0a8573edae3aa3713886265d9bb741d707f6c01a486cde8c278980"
+
 const photoKeep = time.Hour // a demo key has 50 requests an hour, so answers are kept
 
 var (
@@ -53,7 +56,10 @@ func unsplashKey() string {
 		return k
 	}
 	raw, _ := os.ReadFile(filepath.Join(dataDir, "unsplash.key"))
-	return strings.TrimSpace(string(raw))
+	if k := strings.TrimSpace(string(raw)); k != "" {
+		return k
+	}
+	return builtinUnsplashKey
 }
 
 func searchPhotos(c *gin.Context) {

@@ -70,3 +70,24 @@ func TestPhotos(t *testing.T) {
 		t.Error("Unsplash was asked while it was refusing", asked)
 	}
 }
+
+// An own key goes before the built-in one.
+func TestUnsplashKey(t *testing.T) {
+	old := dataDir
+	dataDir = t.TempDir()
+	defer func() { dataDir = old }()
+	if unsplashKey() != builtinUnsplashKey {
+		t.Error("the built-in key is not used")
+	}
+	cfgMu.Lock()
+	cfg.UnsplashKey = "own"
+	cfgMu.Unlock()
+	defer func() {
+		cfgMu.Lock()
+		cfg.UnsplashKey = ""
+		cfgMu.Unlock()
+	}()
+	if unsplashKey() != "own" {
+		t.Error("the own key is not used")
+	}
+}
