@@ -390,7 +390,7 @@ function dzNewEnd(d) {
 function dzNewText(p) {
   const f = dzFrameAt(p), id = dzId(); dzBegin();
   const o = f ? { x: dzOff(f).x + dzNode(f).x, y: dzOff(f).y + dzNode(f).y } : { x: 0, y: 0 }, fs = f ? 20 : 24;
-  dzDo([{ id, s: { t: 'text', ...(f ? { p: f } : {}), z: dzNextZ(f), x: dzR(Math.round(p.x) - o.x), y: dzR(Math.round(p.y - fs * .65) - o.y), w: 4, h: Math.ceil(fs * 1.3), fs, f: '#1e1e1e', tx: '', aw: true } }]);
+  dzDo([{ id, s: { t: 'text', ...(f ? { p: f } : {}), z: dzNextZ(f), x: dzR(Math.round(p.x) - o.x), y: dzR(Math.round(p.y - fs * .65) - o.y), w: 4, h: Math.round(fs * 1.3), fs, f: '#1e1e1e', tx: '', aw: true } }]);
   dzTool('select'); dzSelect([id]); dzEditText(id, true);
 }
 function dzEditText(id, fresh) {
@@ -541,7 +541,8 @@ async function dzUpload(files, at, into) {
   let p = at || dzMiddle(); const page = DZ.page;
   for (const f of files) {
     if (/\.svg$/i.test(f.name) || f.type === 'image/svg+xml') { if (f.size > 20 << 20) toast('Bu dosya çok büyük'); else if (!into) await dzOpenSvg(await f.text(), f.name.replace(/\.svg$/i, ''), at); continue; }
-    if (!f.type.startsWith('image/')) { toast('Yalnızca PNG, JPEG, GIF, WebP ya da SVG'); continue; }
+    if (/\.fig$/i.test(f.name)) { if (!into) await dzOpenFig(f); return; }
+    if (!f.type.startsWith('image/')) { toast('Yalnızca PNG, JPEG, GIF, WebP, SVG ya da .fig'); continue; }
     const j = { url: await dzSendPic(f, true) }; if (!j.url) continue;
     if (DZ.page !== page) return;
     if (into && dzNode(into)) { dzSet(into, { src: j.url }); return; }
@@ -557,8 +558,8 @@ async function dzSendPic(f, say) {
   try { const r = await fetch(`/api/canvas/${encodeURIComponent(S.canvas)}/upload?token=${encodeURIComponent(token(S.canvas))}`, { method: 'POST', body: fd }), j = await r.json(); if (r.ok) return j.url; if (say) toast(j.error || 'Yüklenemedi'); } catch { if (say) toast('Yüklenemedi'); }
   return '';
 }
-const dzFile = document.createElement('input'); dzFile.type = 'file'; dzFile.accept = 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml,.svg'; dzFile.multiple = true;
-function dzPickFile(into) { dzFile.onchange = () => { dzUpload([...dzFile.files], null, into); dzFile.value = ''; }; dzFile.multiple = !into; dzFile.click(); }
+const dzFile = document.createElement('input'); dzFile.type = 'file'; const DZ_ACCEPT = 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml,.svg'; dzFile.multiple = true;
+function dzPickFile(into, only) { dzFile.accept = only || (into ? DZ_ACCEPT : DZ_ACCEPT + ',.fig'); dzFile.onchange = () => { dzUpload([...dzFile.files], null, into); dzFile.value = ''; }; dzFile.multiple = !into; dzFile.click(); }
 
 /* ---------- keys, and what the rest of the app would do with them ---------- */
 

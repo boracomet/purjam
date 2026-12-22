@@ -1,8 +1,8 @@
 // Saving a design as a file, all of it made here in the browser: PNG, JPG, WebP and AVIF from the
 // drawing, SVG as real shapes. AVIF is one AV1 picture from the browser's own encoder in a small
 // box of its own, so no library has to be loaded for it.
-const DZ_SAVE = { png: ['PNG', 'image/png'], jpg: ['JPG', 'image/jpeg'], webp: ['WebP', 'image/webp'], avif: ['AVIF', 'image/avif'], svg: ['SVG', 'image/svg+xml'], html: ['HTML', 'text/html'] };
-const dzSaves = { png: true, jpg: true, svg: true, html: true, webp: document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'), avif: false }; // what this browser can write
+const DZ_SAVE = { png: ['PNG', 'image/png'], jpg: ['JPG', 'image/jpeg'], webp: ['WebP', 'image/webp'], avif: ['AVIF', 'image/avif'], svg: ['SVG', 'image/svg+xml'], html: ['HTML', 'text/html'], fig: ['Figma (.fig)', 'application/octet-stream'] };
+const dzSaves = { png: true, jpg: true, svg: true, html: true, fig: 'CompressionStream' in window && !!window.crypto?.subtle, webp: document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'), avif: false }; // what this browser can write
 const dzAv1 = (w, h) => ({ codec: `av01.1.${w * h > 8912896 ? 16 : 13}M.08`, width: w, height: h, bitrateMode: 'quantizer', latencyMode: 'quality', framerate: 1 }); // profile 1: every pixel keeps its own colour
 const dzCanAvif = (w, h) => 'VideoEncoder' in window ? VideoEncoder.isConfigSupported(dzAv1(w, h)).then(r => !!r.supported, () => false) : Promise.resolve(false);
 dzCanAvif(1080, 1080).then(ok => { dzSaves.avif = ok; if (ok && typeof dzPanels === 'function') dzPanels(true); });
@@ -112,12 +112,13 @@ async function dzSvg(ids, inPage) { // inPage: a piece of a web page, marks its 
       el('feGaussianBlur', { in: 'SourceAlpha', stdDeviation: s[2] / 2 }) + el('feOffset', { dx: s[0], dy: s[1] }) + el('feColorMatrix', { values: `0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${s[3]} 0` }) + el('feMerge', {}, '<feMergeNode/><feMergeNode in="SourceGraphic"/>')) }, inner);
   };
   const body = (n, alpha) => {
+    if (n.t === 'text' && n.d) { const [kx, ky] = dzPathK(n); return el('path', { d: kx === 1 && ky === 1 ? n.d : dzPathTo(n.d, [kx, 0, 0, ky, 0, 0]), 'aria-label': n.tx, ...ink('fill', n.f || '#1e1e1e', alpha) }); }
     if (n.t === 'text') {
       const { lines } = dzLines(n), fs = n.fs || 16, lh = dzLH(n), top = n.va === 'bottom' ? n.h - lines.length * lh : n.va === 'middle' ? (n.h - lines.length * lh) / 2 : 0;
       const x = n.al === 'center' ? n.w / 2 : n.al === 'right' ? n.w : 0, y = i => top + i * lh + lh / 2 + fs * .35, col = ink('fill', n.f || '#1e1e1e', alpha); dzSetFont(dzMeasure, n);
       const wide = l => dzMeasure.measureText(l).width, under = n.ul ? lines.map((l, i) => { const w = wide(l); return l && el('rect', { x: x - (n.al === 'center' ? w / 2 : n.al === 'right' ? w : 0), y: y(i) + fs * .12, width: w, height: Math.max(1, fs * .06), ...col }); }).join('') : '';
       // the width is written down too: with another font on another computer the lines still end where they should
-      return el('text', { 'font-family': DZ_FONTS[n.ff || ''] || DZ_FONTS[''], 'font-size': fs, 'font-weight': n.fw || 400, 'font-style': n.it ? 'italic' : null, 'letter-spacing': n.ls || null, 'text-anchor': { center: 'middle', right: 'end' }[n.al], 'xml:space': 'preserve', ...col },
+      return el('text', { 'font-family': dzFamily(n), 'font-size': fs, 'font-weight': n.fw || 400, 'font-style': n.it ? 'italic' : null, 'letter-spacing': n.ls || null, 'text-anchor': { center: 'middle', right: 'end' }[n.al], 'xml:space': 'preserve', ...col },
         lines.map((l, i) => l && el('tspan', { x, y: y(i), textLength: l.trim().length > 1 && !n.ls ? wide(l) : null, lengthAdjust: l.trim().length > 1 && !n.ls ? 'spacingAndGlyphs' : null }, esc(l.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')))).join('')) + under;
     }
     if (n.t === 'line') {

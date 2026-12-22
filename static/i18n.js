@@ -63,7 +63,7 @@ const plural = n => PLURAL && !LANG.startsWith('en') ? PLURAL.select(n) : n === 
 
 if (LANG !== 'tr') {
   // Where people's own words (and language picker names) live: never translated.
-  const USER = '.noteContent, .dgBox img, #dgCode, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, .specName, .specTitle:not(.ph), #fTitle, .logItem b, .vRes b, .compArt, .pgInner, .pgHead h1, .person b, [data-user], .lpList, textarea, input, [contenteditable], script, style, code, kbd';
+  const USER = '.noteContent, .dzFigs b, .dzFigName, .dgBox img, #dgCode, .secTitle, .kbItem, .kbTitle, .kbIn, .calItem, .dBlocks, .docBody, .shapeText, .pkText, .pkHead b, .tdText, .ckText, .tText, .fileTxt b, .cmText, .cmBody, #canvasTitle, .tlPage span, #sideBody .name, .rName, .nt b, .who, .plcTxt, .plRow b, .imgCredit, .specName, .specTitle:not(.ph), #fTitle, .logItem b, .vRes b, .compArt, .pgInner, .pgHead h1, .person b, [data-user], .lpList, textarea, input, [contenteditable], script, style, code, kbd';
   const ATTRS = ['title', 'aria-label', 'placeholder', 'data-tip'];
   // What was put on the page already: some translations are Turkish words of
   // their own ("Dil" is "Leave" in Albanian), so output is never translated again.

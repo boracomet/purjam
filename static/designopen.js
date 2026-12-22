@@ -175,7 +175,7 @@ function dzSvgText(el, m, { r, k }, paint) {
   return blocks.map(b => {
     const l = b[0], lh = b.length > 1 ? dzR((b[1].y - b[0].y) * k / l.fs) : 1.3, n = { t: 'text', tx: b.map(q => q.tx).join('\n'), fs: l.fs, fw: l.fw, it: l.it, ul: l.ul, ls: l.ls, al: l.al, f: l.f, ff: l.ff, lh: lh === 1.3 ? undefined : lh, aw: true, x: 0, y: 0, w: 0, h: 0 }, fit = dzTextFit({ ...n, al: '' }); n.w = fit.w; n.h = fit.h;
     // where its corner has to be for the first line to sit on its place, turned or not
-    const base = l.fs * (lh / 2 + .35), ex = edge(l), px = m[0] * ex + m[2] * l.y + m[4], py = m[1] * ex + m[3] * l.y + m[5], ax = l.al === 'center' ? n.w / 2 : l.al === 'right' ? n.w : 0, v = dzRot(ax - n.w / 2, base - n.h / 2, r);
+    const base = dzLH(n) / 2 + l.fs * .35, ex = edge(l), px = m[0] * ex + m[2] * l.y + m[4], py = m[1] * ex + m[3] * l.y + m[5], ax = l.al === 'center' ? n.w / 2 : l.al === 'right' ? n.w : 0, v = dzRot(ax - n.w / 2, base - n.h / 2, r);
     n.x = dzR(px - v.x - n.w / 2); n.y = dzR(py - v.y - n.h / 2); if (Math.abs(r) > .01) n.r = dzTurn(dzR(r)); return n;
   });
 }
@@ -209,4 +209,35 @@ function dzPlace(nodes, w, h, at) { // into the frame there if it fits, otherwis
   const m = at || dzMiddle(), f = dzFrameAt(m), into = f && w <= dzNode(f).w && h <= dzNode(f).h ? f : '', all = !into && !at && dzBounds(dzKids(''));
   const to = all ? { x: Math.round(all.x + all.w + 80), y: Math.round(all.y) } : { x: Math.round(m.x - w / 2), y: Math.round(m.y - h / 2) };
   dzBegin(); const got = dzAdd(nodes, to, into); dzEnd(); dzSelect(got); if (all) dzFit(true, got);
+}
+
+/* ---------- .fig files ---------- */
+
+const dzLibs = {}; // fetched the first time they are needed
+const dzLib = f => dzLibs[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/static/' + f; s.onload = ok; s.onerror = () => { s.remove(); delete dzLibs[f]; no(Error('net')); }; document.head.append(s); });
+const dzFigLoad = () => dzLib('figread.js').then(() => dzLib('designfig.js'));
+
+async function dzOpenFig(file) {
+  if (!dzCan()) return; if (file.size > 150 << 20) { toast('Bu dosya çok büyük'); return; } const canvas = S.canvas; toast('Dosya okunuyor…');
+  let fig; try { await dzFigLoad(); fig = fgDesign(await fgFile(await file.arrayBuffer())); } catch (e) { console.warn('fig', e); toast(e.message === 'net' ? 'İnternet gerekiyor' : e.message === 'big' ? 'Bu dosya çok büyük' : 'Bu .fig dosyası açılamadı'); return; }
+  if (!DZ.on || S.canvas !== canvas) return; if (!fig.pages.length) { toast('Bu dosyada çizim yok'); return; } const name = fig.name || file.name.replace(/\.fig$/i, '');
+  if (fig.pages.length === 1) { dzFigPut(fig, fig.pages, name); return; }
+  modal(`<h2 class="dzFigName">${esc(name)}</h2><p>Hangi sayfalar açılsın? Her biri yeni bir tasarım sayfası olur.</p><div class="dzFigs">${fig.pages.map((p, i) => `<label><input type="checkbox" value="${i}" checked><b>${esc(p.name)}</b><small>${esc(tr(`${p.count} parça`))}</small></label>`).join('')}</div><div class="mFoot"><span class="grow"></span><button data-close>Vazgeç</button><button class="primary" data-act="ok">Aç</button></div>`,
+    () => { const got = $$('.dzFigs input:checked').map(x => fig.pages[+x.value]); if (got.length) dzFigPut(fig, got, name); });
+}
+const dzUntil = async (ok, most) => { for (const t = performance.now(); performance.now() - t < most;) { if (ok()) return true; await new Promise(r => setTimeout(r, 60)); } return false; };
+// Every page of the file on a design page of its own; an empty one that is open takes the first.
+async function dzFigPut(fig, pages, name) {
+  const canvas = S.canvas, here = () => DZ.on && S.canvas === canvas; let plain = 0, done = 0, first = '';
+  for (const p of pages) {
+    let made, big = false; try { made = fig.make(p.id); } catch (e) { console.warn('fig', e); big = e.message === 'many'; } if (!made || made.nodes.length > 7900) { toast(`${p.name}: ${made || big ? 'bu sayfa çok büyük' : 'bu sayfa açılamadı'}`); continue; }
+    if (!here()) return; const label = (fig.pages.length > 1 || !name ? p.name : name) || 'Figma';
+    if (DZ.ready && !DZ.nodes.size && !done) { if (can('pages') && /^(Tasarım|Design)( \d+)?$/.test(pagesOf().find(x => x.id === DZ.page)?.name || '')) send({ type: 'pageRename', id: DZ.page, name: label }); }
+    else if (!can('pages')) { toast('Bunun için iznin yok'); break; }
+    else { const was = DZ.page; S.wantNewPage = true; send({ type: 'pageAdd', name: label, item: 'design' }); if (!await dzUntil(() => here() && DZ.page !== was && DZ.ready, 12000)) { S.wantNewPage = false; toast('Yeni sayfa açılamadı'); return; } }
+    first ||= DZ.page; const page = DZ.page, lost = made.want.length ? await fgPictures(fig, made, (n, all) => toast(`Görseller yükleniyor: ${n} / ${all}`)) : 0; if (DZ.page !== page) return; plain += made.plain + lost;
+    dzBegin(); DZ.tx.still = true; dzAdd(made.nodes, { x: 0, y: 0 }, ''); dzEnd(); dzSelect([]); dzFit(false); dzFlush(); done++; // it stands exactly as it did there
+    await dzUntil(() => !here() || DZ.page !== page || (!DZ.out.length && !DZ.wait.length), 60000);
+  }
+  if (!done || !here()) return; if (done > 1) setPage(first); toast(plain ? 'Açıldı. Bazı efektler sadeleşti.' : 'Açıldı');
 }

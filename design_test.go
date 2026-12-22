@@ -297,3 +297,27 @@ func TestDesignLayoutFields(t *testing.T) {
 		t.Fatalf("%+v", m)
 	}
 }
+
+// What a file from elsewhere brings along: the name of its font, and noughts that mean something.
+func TestDesignFontAndNoughts(t *testing.T) {
+	for name, ok := range map[string]bool{"Mona Sans": true, "Çağrı 2.0": true, `a"b`: false, "a;b": false, "url(x)": false, " x": false, "a\nb": false} {
+		if m := (dNode{ID: "a", T: "text", FN: name}); !m.clean() || (m.FN == name) != ok {
+			t.Errorf("%q becomes %q", name, m.FN)
+		}
+	}
+	var n dNode
+	if err := json.Unmarshal([]byte(`{"id":"a","t":"frame","fa":0,"gr":0}`), &n); err != nil || !n.clean() {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(n)
+	var m map[string]any
+	json.Unmarshal(raw, &m)
+	if m["fa"] != 0.0 || m["gr"] != 0.0 {
+		t.Fatalf("%s", raw)
+	}
+	raw, _ = json.Marshal(dNode{ID: "a", T: "frame"})
+	m = map[string]any{}
+	if json.Unmarshal(raw, &m); m["fa"] != nil || m["gr"] != nil {
+		t.Fatalf("%s", raw)
+	}
+}
