@@ -52,7 +52,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 | 🧠 **Brain dump to steps** | Sticky notes, task cards with time estimates, "What now?" picks the next thing, big tasks split into small steps |
 | ✨ **Connect your AI** | Claude, ChatGPT, Claude Code, Codex, Cursor or any MCP app plans, tidies and keeps a live board of your GitHub repo on the canvas, while you watch it work |
 | ⏱ **Focus** | A focus route and timer, a calm focus mode, ambient music loops |
-| 👥 **Live together** | Live cursors, chat channels with files and voice messages, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
+| 👥 **Live together** | Live cursors, following someone's screen, chat channels with files and voice messages, comments, reactions and stamps, voting, a co-working room, voice chat (WebRTC) |
 | 🗂 **A real canvas** | Sections, pages, layers, arrows and shapes, kanban, calendar, tables, full-screen docs, auto layout, Mermaid diagrams with templates, images and files, components |
 | 🎬 **Media and documents** | YouTube, Spotify, Vimeo, Loom, Google Docs and Figma players, uploaded videos and PDFs, Word and Excel files opened as documents and tables, a small image editor |
 | 📱 **Anywhere** | Works without internet, sits on your phone's home screen, a one-tap quick note, reminders while the app is closed |
@@ -234,6 +234,7 @@ Then say something like *"Plan my week on my PurJam canvas"* or *"Show the state
 - **Canvases** (left panel, `C`): multiple canvases, each can have its own password (bcrypt). Layers and components.
 - **Live**: every tab sees the same canvas over WebSocket. Edit lock, smooth cursors.
 - **People menu**: FigJam-style overlapping avatars, "+N" and the list of names. Click a name to jump to that person's cursor.
+- **Follow someone**: click a face at the top right and your screen goes where theirs goes, page changes too, with a frame in their colour. They are told. Moving the canvas yourself, `Esc` or **Stop following** ends it.
 - **Roles**: besides "can view" and "can edit", the owner can create roles (Share → Manage roles) and choose what each may do: edit cards, delete, tick tasks, upload, comment, chat, manage channels, voice, record player, votes, present, manage pages, invite and publish, restore history, hide things. Give a role to a person, to an invite or to the canvas link. The server checks every action.
 - **Who can see this?** Hide a card, a section with everything in it, a page or a chat channel from the roles you choose. Hidden things are never sent to those people, and never appear on a published page. The address of a picture or file someone saw before it was hidden keeps working for them.
 - **Presenting** (`⌥⇧P`): every section is a slide, in reading order. Arrow keys, Space or a tap move on. Everyone else on the canvas is taken along and can step out at any time. **Bring everyone to me** moves the others to what you are looking at, once.
@@ -338,7 +339,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages, people list), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding) |
 
 ## Languages
 

@@ -441,4 +441,11 @@ Object.assign(PHRASES_EN, {
   "Bu sesli sohbetten çıkarıldın": "You were removed from this voice chat",
   "Canvas": "Canvas",
   "Tam ekrandan çık": "Exit full screen",
+  // watching someone's screen
+  "İzle": "Follow",
+  "İzlemeyi bırak": "Stop following",
+  "{} adlı kişiyi izle": "Follow {1}",
+  "Şu an izliyorsun: {}": "You are following {1}",
+  "{} seni izliyor": "{1} is following you",
+  "{} canvastan ayrıldı": "{1} left the canvas",
 });

@@ -336,6 +336,16 @@ func publish(id, canvas string, m Command) {
 		}
 		return
 	}
+	switch m.Type { // watching someone's screen changes nothing on the board
+	case "follow":
+		if cv.follow(id, m.To) {
+			broadcastBoard(cv)
+		}
+		return
+	case "view":
+		cv.showView(id, m)
+		return
+	}
 	if m.Type != "leave" && m.Type != "pointer" && m.Type != "rtc" {
 		if v := cv.veilFor(role); v != nil {
 			if v.refuses(cv.Board, m) {

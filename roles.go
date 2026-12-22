@@ -75,7 +75,7 @@ func allowed(c *Canvas, token, uid, perm string) bool {
 
 // Commands anyone on the canvas may send, and the permission the others need.
 // A command in neither list changes cards.
-var freeCmd = map[string]bool{"join": true, "leave": true, "pointer": true, "page": true, "rtc": true, "voiceLeave": true,
+var freeCmd = map[string]bool{"join": true, "leave": true, "pointer": true, "page": true, "follow": true, "view": true, "rtc": true, "voiceLeave": true,
 	"focusShare": true, "focusStop": true, "vote": true, "unvote": true, "chatMore": true, "canvasCreate": true, "canvasLeave": true, "aiStop": true, "aiUndo": true}
 
 var cmdPerm = map[string]string{

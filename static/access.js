@@ -186,7 +186,7 @@ renderPeople = function () {
   }
   // people here now, once each (two tabs of one person are one row)
   const here = persons().filter(([id]) => id !== S.me);
-  const hereRows = here.map(([id, p]) => `<div class="sxRow sxPeer" data-pid="${id}"><span class="sxIco"><span class="sxAv${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span></span><span class="sxName"><span class="who">${esc(p.name)}</span>${p.verified ? '' : ' <i>(misafir)</i>'}</span></div>`).join('');
+  const hereRows = here.map(([id, p]) => `<div class="sxRow sxPeer" data-pid="${id}"><span class="sxIco"><span class="sxAv${typeof V_SPEAK !== 'undefined' && V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}</span></span><span class="sxName"><span class="who">${esc(p.name)}</span>${p.verified ? '' : ' <i>(misafir)</i>'}</span>${p.ai ? '' : `<button class="sxWatch" data-watch="${id}">${watching(id, p) ? 'İzlemeyi bırak' : 'İzle'}</button>`}</div>`).join('');
   const opt = (pp, ico, title, sub = '') => `<button class="sxOpt" data-pp="${pp}"><span class="sxIco">${ico}</span><span class="sxName">${title}${sub ? `<small>${sub}</small>` : ''}</span>${SH_I.chev}</button>`;
   pop.innerHTML = `<div class="sxCard">
     <div class="sxHead"><b>Bu canvası paylaş</b><button class="sxLink" data-pp="link">${SH_I.link}Bağlantıyı kopyala</button><button class="sxX" data-pp="close" aria-label="Kapat">${I.x}</button></div>

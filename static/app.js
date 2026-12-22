@@ -834,10 +834,12 @@ const MAX_FACES = 3;
 const AI_BOT = '<svg viewBox="0 0 20 20" class="aiBot" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.3a1.3 1.3 0 0 1 .7 2.4V5H14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3.3V3.7A1.3 1.3 0 0 1 10 1.3ZM7.4 9a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm5.2 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM7.3 13.3v1.3h5.4v-1.3ZM.8 9.3h1.4v4.2H.8Zm17 0h1.4v4.2h-1.4Z"/></svg>'; // someone's AI, see ai.js; the robot Pursae uses for "Connect AI"
 const peerFace = p => p.ai ? AI_BOT : p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
 document.addEventListener('error', e => { const f = e.target; if (f.tagName === 'IMG' && f.dataset.ini) f.replaceWith(f.dataset.ini); }, true);
+// watching their screen, in whichever tab of theirs (follow.js)
+const watching = (id, p) => !!S.follow && (id === S.follow || !!p.key && p.key === S.board.people[S.follow]?.key);
 function renderPeers() {
   const ppl = persons();
   const extra = ppl.length - MAX_FACES;
-  const face = ([id, p]) => `<span data-pid="${id}" class="peer${id === S.me ? ' me' : ''}${p.focus ? ' focusing' : ''}${p.voice ? ' inVoice' : ''}${p.muted ? ' muted' : ''}${V_SPEAK.has(id) ? ' speaking' : ''}" style="background:${PEER_COLORS[p.color % 8]}" title="${esc(p.name)}${id === S.me ? ' (sen)' : ''}">${peerFace(p)}</span>`;
+  const face = ([id, p]) => `<span data-pid="${id}" class="peer${id === S.me ? ' me' : ''}${p.focus ? ' focusing' : ''}${p.voice ? ' inVoice' : ''}${p.muted ? ' muted' : ''}${V_SPEAK.has(id) ? ' speaking' : ''}${watching(id, p) ? ' watched' : ''}" style="background:${PEER_COLORS[p.color % 8]}" title="${id === S.me ? `${esc(p.name)} (sen)` : watching(id, p) ? 'İzlemeyi bırak' : `${esc(p.name)} adlı kişiyi izle`}">${peerFace(p)}</span>`;
   const html = `<button class="faces" id="peopleBtn" aria-haspopup="true" aria-expanded="${!$('#peoplePop').hidden}" title="Bu canvastaki kişiler (${ppl.length})">
       ${ppl.slice(0, extra > 0 ? MAX_FACES - 1 : MAX_FACES).map(face).join('')}${extra > 0 ? `<span class="peer more">+${extra + 1}</span>` : ''}
       <span class="chev"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span></button>`;
@@ -1942,7 +1944,10 @@ $('#zoomMag').onclick = e => { e.stopPropagation(); const z = $('.zoom'), open =
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.zoom')) { $('.zoom').classList.remove('open'); $('#zoomMag').setAttribute('aria-expanded', 'false'); } });
 $('#calmBtn').onclick = () => toggleCalm();
 $('#helpBtn').onclick = () => showHelp();
-$('#peers').addEventListener('click', e => { if (e.target.closest('#peopleBtn')) togglePeople(); });
+$('#peers').addEventListener('click', e => {
+  const id = e.target.closest('.peer[data-pid]')?.dataset.pid;
+  if (id && id !== S.me) followPerson(id); else if (e.target.closest('#peopleBtn')) togglePeople();
+});
 function toggleCalm() { S.calm = !S.calm; localStorage.calm = S.calm ? '1' : '0'; render(); toast(S.calm ? 'Sakin mod açık: ızgara, imleçler ve ayrıntılar gizlendi' : 'Sakin mod kapalı'); }
 
 /* ---------- focus route ---------- */
