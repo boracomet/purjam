@@ -76,7 +76,7 @@ func allowed(c *Canvas, token, uid, perm string) bool {
 // Commands anyone on the canvas may send, and the permission the others need.
 // A command in neither list changes cards.
 var freeCmd = map[string]bool{"join": true, "leave": true, "pointer": true, "page": true, "rtc": true, "voiceLeave": true,
-	"focusShare": true, "focusStop": true, "vote": true, "unvote": true, "chatMore": true, "canvasCreate": true, "canvasLeave": true}
+	"focusShare": true, "focusStop": true, "vote": true, "unvote": true, "chatMore": true, "canvasCreate": true, "canvasLeave": true, "aiStop": true, "aiUndo": true}
 
 var cmdPerm = map[string]string{
 	"delete": "delete", "tick": "tick", "finish": "tick", "calDone": "tick",
@@ -240,11 +240,16 @@ func (v *veil) settlePage(b *BoardState, p *Peer) {
 // peer is a person as this role may see them: not the name of the card they
 // are focusing on, which may be a hidden one.
 func (v *veil) peer(p *Peer) *Peer {
-	if v == nil || p == nil || p.Focus == "" {
+	if v == nil || p == nil || (p.Focus == "" && !p.AI) {
 		return p
 	}
 	cp := *p
-	cp.Focus = "Odakta"
+	if p.Focus != "" {
+		cp.Focus = "Odakta"
+	}
+	if p.AI { // it says what it is working on
+		cp.Say = ""
+	}
 	return &cp
 }
 

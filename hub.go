@@ -444,6 +444,9 @@ func publish(id, canvas string, m Command) {
 		return
 	}
 
+	if aiCommand(uid, role, cv, m) {
+		return
+	}
 	if m.Type == "look" {
 		cv.look(id, m)
 		return

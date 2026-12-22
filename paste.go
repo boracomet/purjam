@@ -63,6 +63,13 @@ func (b *BoardState) paste(who string, m Command) bool {
 		return true
 	}
 	n := len(front) + len(back)
+	if m.Group != "" { // an AI, card by card: one line at the end
+		if n == 1 && m.NewID != "" && b.card(m.NewID) == nil {
+			c := append(front, back...)[0]
+			c.ID, c.Ref = m.NewID, cut(m.Cards[0].Ref, 200)
+		}
+		return true
+	}
 	b.Events = append([]Activity{{now, who, plural(n), "yapıştırdı"}}, b.Events...)
 	return true
 }
@@ -113,7 +120,9 @@ func cleanPasted(in *Card, who string, now int64) *Card {
 				k := &KCol{ID: randomID(), Name: cut(col.Name, 80), Items: []*KItem{}}
 				for _, it := range col.Items {
 					if it != nil && len(k.Items) < 200 {
-						k.Items = append(k.Items, &KItem{ID: randomID(), Text: cut(it.Text, 500)})
+						x := &KItem{ID: randomID(), Text: it.Text, Note: it.Note, URL: it.URL, Tone: it.Tone}
+						x.clean()
+						k.Items = append(k.Items, x)
 					}
 				}
 				c.Cols = append(c.Cols, k)

@@ -42,6 +42,7 @@ type cardChange struct {
 
 type undoEntry struct {
 	kind, card   string
+	group        string // steps of one tool call of an AI
 	at           time.Time
 	changes      []cardChange
 	order        [2][]string
@@ -97,7 +98,7 @@ func sameOrder(a, b []string) bool {
 // record keeps what a command changed on its tab's undo stack. A drag or a
 // burst of typing on one card becomes one step.
 func (cv *Canvas) record(client string, m Command, pre, post *snapshot) {
-	e := &undoEntry{kind: m.Type, card: m.ID, at: time.Now()}
+	e := &undoEntry{kind: m.Type, card: m.ID, group: m.Group, at: time.Now()}
 	for id, before := range pre.cards {
 		if after, ok := post.cards[id]; !ok {
 			e.changes = append(e.changes, cardChange{id, before, nil})
@@ -138,6 +139,21 @@ func (cv *Canvas) record(client string, m Command, pre, post *snapshot) {
 		if m.Type == "batch" && m.Col == "flow" && e.at.Sub(last.at) < 3*time.Second && e.order[0] == nil {
 			mergeable = true // tidying up after a step is part of that step
 		}
+		if e.group != "" || last.group != "" {
+			mergeable = e.group == last.group
+			if mergeable {
+				if last.order[0] == nil {
+					last.order = e.order
+				} else if e.order[0] != nil {
+					last.order[1] = e.order[1]
+				}
+				if last.route[0] == nil {
+					last.route = e.route
+				} else if e.route[0] != nil {
+					last.route[1] = e.route[1]
+				}
+			}
+		}
 		if mergeable {
 			for _, ch := range e.changes {
 				found := false
@@ -167,10 +183,20 @@ func (cv *Canvas) record(client string, m Command, pre, post *snapshot) {
 	}
 }
 
-func (cv *Canvas) forget(client string) { delete(cv.undo, client) }
+func (cv *Canvas) forget(client string) {
+	if !isAgent(client) { // an AI comes and goes; what it did can still be undone
+		delete(cv.undo, client)
+	}
+}
 
 // undoRedo puts the cards of this tab's last step back (or forward again).
 func (cv *Canvas) undoRedo(client string, redo bool) bool {
+	_, role := clientOf(client)
+	return cv.undoAs(client, role, redo)
+}
+
+// undoAs does it with the sight of a role: an AI may have left by then.
+func (cv *Canvas) undoAs(client, role string, redo bool) bool {
 	h := cv.undo[client]
 	if h == nil {
 		return false
@@ -188,7 +214,6 @@ func (cv *Canvas) undoRedo(client string, redo bool) bool {
 	*to = append(*to, e)
 
 	b := cv.Board
-	_, role := clientOf(client)
 	v, was := cv.veilFor(role), cv.hiddenNow()
 	oldLinks, oldRoute := b.Links, b.Route
 	back := []*Card{}
@@ -313,6 +338,11 @@ func (b *BoardState) sortLike(e *undoEntry) {
 func (b *BoardState) win(who string) {
 	if who == "" {
 		return
+	}
+	for _, p := range b.People { // an AI ticking things off is nobody's streak
+		if p.AI && p.Name == who {
+			return
+		}
 	}
 	if b.Wins == nil {
 		b.Wins = map[string]map[string]int{}

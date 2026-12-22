@@ -163,7 +163,7 @@ func limit(l *limiter) gin.HandlerFunc {
 
 // limitAll is the general limit; static files are cheap and not counted.
 func limitAll(c *gin.Context) {
-	if strings.HasPrefix(c.Request.URL.Path, "/static/") {
+	if strings.HasPrefix(c.Request.URL.Path, "/static/") || c.Request.URL.Path == "/mcp" { // /mcp counts per connection: one address may be a whole AI service
 		c.Next()
 		return
 	}

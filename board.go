@@ -57,6 +57,8 @@ type Card struct {
 	Size     int64      `json:"size,omitempty"`   // a file card's size in bytes
 	Layout   string     `json:"layout,omitempty"` // a section that lines up what is in it: row, col or grid
 	Gap      int        `json:"gap,omitempty"`    // and the space it leaves between two things
+	Ref      string     `json:"ref,omitempty"`    // a live board's key, see live.go
+	Live     int64      `json:"live,omitempty"`   // and when an AI last brought it up to date
 	Style    string     `json:"style,omitempty"`  // a text's look: "font size [b] [s] [l] align", see textStyle
 }
 
@@ -89,6 +91,11 @@ type KCol struct {
 type KItem struct {
 	ID   string `json:"id"`
 	Text string `json:"text"`
+	// on a live board, see live.go
+	Ref  string `json:"ref,omitempty"`
+	Note string `json:"note,omitempty"`
+	URL  string `json:"url,omitempty"`
+	Tone string `json:"tone,omitempty"`
 }
 
 type Link struct {
@@ -112,6 +119,7 @@ type Peer struct {
 	Voice    bool     `json:"voice,omitempty"`    // in the voice call
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
+	AI       bool     `json:"ai,omitempty"`   // someone's AI at work, see agent.go
 	Say      string   `json:"say,omitempty"`  // cursor chat: what they are typing beside their cursor
 }
 
@@ -119,6 +127,9 @@ type Peer struct {
 func (b *BoardState) heads() int {
 	seen := map[string]bool{}
 	for id, p := range b.People {
+		if p.AI {
+			continue
+		}
 		if p.Key != "" {
 			id = "key:" + p.Key
 		}
@@ -178,6 +189,10 @@ type Command struct {
 	Verified bool            `json:"-"`     // set by the server for a signed-in account
 	Key      string          `json:"-"`     // set by the server: who this is, see Peer.Key
 	Avatar   string          `json:"-"`     // likewise: the account's photo
+	AI       bool            `json:"-"`     // likewise: someone's AI, see agent.go
+	Group    string          `json:"-"`     // likewise: commands undone as one step
+	NewID    string          `json:"-"`     // likewise: the id of the one card pasted
+	Put      *KItem          `json:"-"`     // likewise: "kbPut", an item of a live board
 	Data     struct {
 		Title   *string  `json:"title"`
 		Body    *string  `json:"body"`
@@ -352,7 +367,7 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 			if name == "" {
 				name = "Misafir"
 			}
-			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified, Avatar: m.Avatar, Key: m.Key}
+			b.People[client] = &Peer{Name: name, Color: clampInt(m.Color, 0, 7), Verified: m.Verified, Avatar: m.Avatar, Key: m.Key, AI: m.AI}
 		}
 		return true
 	}
@@ -670,6 +685,9 @@ func (b *BoardState) applyCmd(client string, m Command) bool {
 		if m.Data.Body != nil && c.Kind != "chat" && c.Kind != "embed" && (c.Kind != "link" || linkURL.MatchString(*m.Data.Body)) {
 			c.Body = cut(*m.Data.Body, 20000) // the same limits as paste
 		}
+		if m.Group != "" && m.Tasks && c.Kind == "" && c.Cols == nil && c.Image == "" { // an AI turns a note into a task list
+			c.Tasks = true
+		}
 		if m.Data.Done != nil {
 			if len(m.Data.Done) > 1000 {
 				m.Data.Done = m.Data.Done[:1000]
@@ -816,6 +834,14 @@ func (b *BoardState) kanban(c *Card, m Command, who string) bool {
 		return nil, -1
 	}
 	switch m.Type {
+	case "kbLive", "kbPut": // only from an AI: a browser cannot send Group
+		if m.Group == "" {
+			return false
+		}
+		if m.Type == "kbPut" {
+			return c.livePut(m.Col, m.Index, m.Put)
+		}
+		return len(m.Cards) == 1 && c.liveCols(m.Cards[0])
 	case "kbTitle":
 		if t := text(80); t != "" {
 			c.Title = t
