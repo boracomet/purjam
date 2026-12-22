@@ -42,7 +42,13 @@ function handUp(who, name, x, y) {
     const mx = (o.x + x) / 2, my = (o.y + y) / 2, [sx, sy] = emoScreen(mx, my);
     handDown(who); handDown(other);
     if (sx > 0 && sy > 0 && sx < innerWidth && sy < innerHeight) { if (!aiStill.matches) burst(sx, sy); emoFly('🙌', mx, my, 5); }
-    if (who === S.me || other === S.me) { if (flingAt) flingEnd(); toast(tr('{} ile çak!').replace('{}', who === S.me ? o.name : name)); }
+    if (who === S.me || other === S.me) {
+      if (flingAt) flingEnd();
+      const el = document.createElement('div'); el.className = 'emo emoFive'; el.dataset.user = ''; el.setAttribute('role', 'status');
+      el.textContent = tr('{} ile çak!').replace('{}', who === S.me ? o.name : name);
+      el.style.transform = `translate(${Math.min(innerWidth - 90, Math.max(90, sx))}px, ${Math.min(innerHeight - 40, sy + 46)}px) translate(-50%, -50%)`;
+      document.body.append(el); setTimeout(() => el.remove(), 2200);
+    }
     break;
   }
 }

@@ -2524,3 +2524,4 @@ body.flinging #stage:active { cursor: grabbing; }
 #offBar { position: fixed; z-index: 23; left: 50%; top: 70px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 7px 14px; border-radius: 12px; background: #1e1e1e; color: #fff; font-size: 12.5px; box-shadow: var(--shadow); }
 #offBar[hidden] { display: none; }
 #offBar button { height: 24px; padding: 0 10px; border-radius: 7px; background: rgba(255, 255, 255, .2); color: #fff; font-weight: 500; }
+.emoFive { padding: 7px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #fff; background: #0d99ff; box-shadow: var(--shadow); }

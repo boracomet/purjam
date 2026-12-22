@@ -17,6 +17,15 @@ async function post(url, body) {
   if (!r.ok) { const e = new Error(j.error || 'Olmadı'); e.data = j; throw e; }
   return j;
 }
+// Signing out leaves nothing of the account on this device: no reminders, no
+// canvases kept for offline
+async function forgetDevice() {
+  try {
+    const sub = await (await navigator.serviceWorker?.getRegistration('/'))?.pushManager?.getSubscription();
+    if (sub) { await post('/api/push/off', { endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); }
+    delete localStorage.push; await caches.delete('purjam-data'); await caches.delete('purjam-shell');
+  } catch {}
+}
 const avatar = (u, cls = '') => u.avatar ? `<img class="${cls}" src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<i class="${cls}" style="background:hsl(${hue(u.name)} 65% 52%)">${esc(initials(u.name))}</i>`;
 
 async function load() {
@@ -164,12 +173,15 @@ $('#body').addEventListener('click', async e => {
       await post('/api/account/password', { current: $('#wOld')?.value || '', new: $('#wNew').value });
       data.user.password = true; render(); toast('Şifren değişti');
     }
-    if (id === 'logout') { await post('/api/logout', {}); localStorage.removeItem('nameMine'); location.href = '/'; }
+    if (id === 'logout') {
+      await forgetDevice();
+      await post('/api/logout', {}); localStorage.removeItem('nameMine'); location.href = '/';
+    }
     if (t.dataset.unlock !== undefined && confirm(`“${c.name}” canvasının şifresi kaldırılsın mı?`)) { await post('/api/account/canvas', { id: c.id, unlock: true }); toast('Şifre kaldırıldı'); load(); }
     if (t.dataset.delcv !== undefined && confirm(`“${c.name}” silinsin mi? İçindeki ${c.cards} kart da silinir.`)) { await post('/api/account/canvas', { id: c.id, delete: true }); toast('Canvas silindi'); load(); }
     if (t.dataset.leave !== undefined && confirm(`“${c.name}” listenden çıkarılsın mı? Tekrar girmek için yeni bir davet gerekebilir.`)) { await post('/api/account/canvas', { id: c.id, leave: true }); toast('Listenden çıkarıldı'); load(); }
     if (id === 'dGo' && confirm('Hesabın ve bütün canvasların kalıcı olarak silinsin mi? Bu geri alınamaz.')) {
-      await post('/api/account/delete', { password: $('#dPass')?.value || '', confirm: v('dName') });
+      await forgetDevice(); await post('/api/account/delete', { password: $('#dPass')?.value || '', confirm: v('dName') });
       localStorage.removeItem('nameMine'); localStorage.removeItem('name'); location.href = '/';
     }
   } catch (x) {

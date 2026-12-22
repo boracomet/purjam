@@ -74,6 +74,8 @@ func main() {
 	loadGifs()
 	loadPublishes()
 	loadAIKeys()
+	loadPush()
+	go pushLoop()
 	startBackups()
 	go sweepTrials()
 
@@ -172,6 +174,9 @@ func main() {
 	r.GET("/note", page("note.html"))
 	r.POST("/note", func(c *gin.Context) { c.Redirect(http.StatusSeeOther, "/note") }) // shared from a phone's share menu: sw.js takes it before it gets here
 	r.GET("/api/note", noteInfo)
+	r.GET("/api/push", pushInfo)
+	r.POST("/api/push", limit(limitAuth), pushOn)
+	r.POST("/api/push/off", limit(limitAuth), pushOff)
 	r.POST("/api/note", limit(limitNote), noteNew)
 	root := func(name, ctype string) gin.HandlerFunc {
 		raw, _ := fs.ReadFile(static, name)

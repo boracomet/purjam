@@ -159,7 +159,7 @@ $('#todayPop').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.td === 'close') return toggleToday(false);
   if (b.dataset.td === 'now') { toggleToday(false); return whatNow(); }
-  if (b.dataset.td === 'remind') { Notification.requestPermission().then(p => { localStorage.remind = p === 'granted' ? '1' : '0'; toast(p === 'granted' ? 'Hatırlatmalar açık 🔔' : 'Bildirim izni verilmedi; hatırlatmalar sayfada görünür'); renderToday(); }); return; }
+  if (b.dataset.td === 'remind') { Notification.requestPermission().then(p => { localStorage.remind = p === 'granted' ? '1' : '0'; if (p === 'granted' && S.user) pushStart(true); toast(p === 'granted' ? 'Hatırlatmalar açık 🔔' : 'Bildirim izni verilmedi; hatırlatmalar sayfada görünür'); renderToday(); }); return; }
   if (b.dataset.join) { const p = focusers().find(x => x.id === b.dataset.join); if (p) joinFocus(p); return; }
   if (b.dataset.go) { goCard(b.dataset.go); return; }
   if (b.dataset.td && b.dataset.id) {
@@ -757,7 +757,7 @@ let lastInput = Date.now(), activeSince = Date.now(), nudged = false;
 }, { passive: true, capture: true }));
 function remindTick() {
   if (!S.board) return;
-  const t = today(), now = new Date(), on = localStorage.remind !== '0';
+  const t = today(), now = new Date(), on = localStorage.remind !== '0' && !(document.hidden && localStorage.push === '1'); // hidden: the push tells it, not both
   if (on) {
     for (const c of S.board.cards) {
       if (c.due && plainCard(c) && !c.finished && c.due <= t) {

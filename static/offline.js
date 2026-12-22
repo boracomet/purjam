@@ -211,6 +211,7 @@ loadKeys = function (...a) { const r = _loadKeysO(...a); if (S.user) offReady();
 function offReady() {
   offLoad();
   if (!('serviceWorker' in navigator)) return;
+  if (localStorage.remind === '1') setTimeout(pushStart, 9000); // the browser may have given it a new address
   navigator.serviceWorker.register('/sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data?.go) location.href = e.data.go; });
   setTimeout(async () => { // all that is needed to open it again
@@ -220,7 +221,30 @@ function offReady() {
 }
 // Signing out leaves nothing of the account on this device
 const _apiO = api;
-api = async function (url, ...a) { const r = await _apiO(url, ...a); if (url === '/api/logout') { hello = null; try { await caches.delete(OFF_DATA); await caches.delete('purjam-shell'); } catch {} } return r; };
+api = async function (url, ...a) { if (url === '/api/logout') await pushStop(); const r = await _apiO(url, ...a); if (url === '/api/logout') { hello = null; try { await caches.delete(OFF_DATA); await caches.delete('purjam-shell'); } catch {} } return r; };
+
+/* ---------- reminders while the app is closed (push.go) ---------- */
+
+const canPush = () => S.user && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function pushStart(test) {
+  if (!canPush() || Notification.permission !== 'granted') return;
+  try {
+    const r = await navigator.serviceWorker.ready, { key } = await fetch('/api/push').then(x => x.json());
+    const raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    let sub = await r.pushManager.getSubscription();
+    if (sub && String(new Uint8Array(sub.options.applicationServerKey || [])) !== String(raw)) { await sub.unsubscribe(); sub = null; } // the server's key changed
+    sub ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+    const j = sub.toJSON();
+    await _apiO('/api/push', { endpoint: j.endpoint, key: j.keys.p256dh, auth: j.keys.auth, zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', test: !!test,
+      words: { soon: tr('{n} dk sonra'), now: tr('Şimdi'), today: tr('Bugün {n} işin var'), test: tr('Hatırlatmalar açık 🔔'), testBody: tr('Kendi canvaslarındaki işleri uygulama kapalıyken de haber vereceğim.') } });
+    localStorage.push = '1';
+  } catch { delete localStorage.push; }
+}
+async function pushStop() {
+  delete localStorage.push;
+  try { const sub = await (await navigator.serviceWorker?.getRegistration('/'))?.pushManager?.getSubscription(); if (sub) { await _apiO('/api/push/off', { endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } } catch {}
+}
+$('#todayPop').addEventListener('change', e => { if (e.target.id === 'remindIn') e.target.checked ? pushStart() : pushStop(); });
 
 /* ---------- on the phone ---------- */
 
