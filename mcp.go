@@ -191,6 +191,7 @@ func mcp(c *gin.Context) {
 		if len(p.Arguments) == 0 || string(p.Arguments) == "null" {
 			p.Arguments = json.RawMessage("{}")
 		}
+		statCount(k.User, "ai", 1)
 		out, err := any(nil), error(nil)
 		if tool.write && !k.Write {
 			err = errReadOnly

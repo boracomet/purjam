@@ -166,7 +166,7 @@ func (d diskBlobs) Usage() (int64, int) { return usageOf(d) }
 func usageOf(b blobStore) (int64, int) {
 	var n int64
 	files := 0
-	for _, f := range []string{"uploads", "files"} {
+	for _, f := range []string{"uploads", "files", "support"} {
 		for _, x := range b.List(f) {
 			n += x.Size
 			files++

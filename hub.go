@@ -546,6 +546,9 @@ func publish(id, canvas string, m Command) {
 	}
 	if changed && before != nil {
 		cv.record(id, m, before, takeSnapshot(b))
+		if !isAgent(id) { // what an AI does is counted as calls (mcp.go)
+			statCount(uid, feature(m), 1)
+		}
 	}
 	if m.Type == "leave" {
 		cv.forget(id)
@@ -658,6 +661,11 @@ func boardSocket(c *gin.Context) {
 	if role == roleOwner {
 		extra += `,"access":` + string(marshal(accessInfo(cv)))
 	}
+	if user != nil {
+		if mine, team := supportNews(uid, user.Admin); mine+team > 0 {
+			extra += `,"supportNews":[` + strconv.Itoa(mine) + `,` + strconv.Itoa(team) + `]`
+		}
+	}
 	extra += `,"chat":` + string(marshal(cv.chatView(uid, role)))
 	info := map[string]any{}
 	cv.roleInfo(info, role)
@@ -724,6 +732,7 @@ func boardSocket(c *gin.Context) {
 		}
 	}()
 
+	who, from, minute := guestCode(c, uid, time.Now()), country(c), int64(0)
 	for {
 		rctx, done := context.WithTimeout(ctx, 150*time.Second) // idle limit; clients ping every 30 s
 		_, data, err := conn.Read(rctx)
@@ -763,6 +772,13 @@ func boardSocket(c *gin.Context) {
 			hub.Lock()
 			cl.used = nowMs()
 			hub.Unlock()
+			if at := time.Now(); at.Unix()/60 != minute {
+				if minute != 0 && at.Unix()/86400 != minute/1440 { // a new day, a new code
+					who = guestCode(c, uid, at)
+				}
+				minute = at.Unix() / 60
+				statActive(uid, who, from, at)
+			}
 			if m.Type == "join" {
 				m.Key = chatKey(cv, uid)
 			}

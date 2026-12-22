@@ -225,6 +225,9 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 			ch.Msgs = append([]*ChatMsg{}, ch.Msgs[over:]...)
 		}
 		cv.chatCast(ch, map[string]any{"chatMsg": msg, "ch": ch.ID, "canvas": cv.ID})
+		if !isAgent(id) {
+			statCount(uid, "chat", 1)
+		}
 	case "chatDel": // your own; the owner may delete any
 		if ch == nil {
 			return true

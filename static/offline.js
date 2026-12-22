@@ -237,7 +237,8 @@ async function pushStart(test) {
     sub ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
     const j = sub.toJSON();
     await _apiO('/api/push', { endpoint: j.endpoint, key: j.keys.p256dh, auth: j.keys.auth, zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', test: !!test,
-      words: { soon: hole('{n} dk sonra'), now: tr('Şimdi'), today: hole('Bugün {n} işin var'), test: tr('Hatırlatmalar açık 🔔'), testBody: tr('Kendi canvaslarındaki işleri uygulama kapalıyken de haber vereceğim.') } });
+      words: { soon: hole('{n} dk sonra'), now: tr('Şimdi'), today: hole('Bugün {n} işin var'), test: tr('Hatırlatmalar açık 🔔'), testBody: tr('Kendi canvaslarındaki işleri uygulama kapalıyken de haber vereceğim.'),
+        supTitle: tr('PurJam destek'), supGot: tr('Talebin alındı'), supAnswer: tr('Talebin yanıtlandı'), supNew: tr('Yeni destek talebi'), supMore: tr('Talebe yeni mesaj') } });
     localStorage.push = '1';
   } catch { delete localStorage.push; }
 }

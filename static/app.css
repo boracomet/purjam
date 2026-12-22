@@ -797,7 +797,8 @@ button.tdText:hover { background: var(--hover); }
 .cbActions .join { flex: 1; background: var(--talk); color: #fff; font-weight: 600; font-size: 13.5px; }
 .cbActions .join:hover { background: #1e914f; }
 
-.voiceDock { position: fixed; left: 16px; bottom: 16px; z-index: 30; padding: 6px 8px 6px 12px; border-radius: 14px; font-size: 13px; }
+/* beside the chat bubble; above it where the toolbar leaves no room for both */
+.voiceDock { position: fixed; left: 66px; bottom: 11px; z-index: 30; padding: 6px 8px 6px 12px; border-radius: 14px; font-size: 13px; }
 .voiceDock b { font-weight: 600; margin-right: 4px; white-space: nowrap; }
 .voiceDock .vdDot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); opacity: .5; transition: .1s; }
 .voiceDock.live .vdDot { background: var(--talk); opacity: 1; box-shadow: 0 0 0 4px rgba(35,165,90,.18); }
@@ -824,7 +825,8 @@ button.tdText:hover { background: var(--hover); }
 .vpCheck input { accent-color: var(--talk); }
 .vpErr { color: #e5534b !important; }
 @media (max-width: 700px) { .voiceDock b, .voiceDock .vdMode { display: none; } .voicePanel { left: 8px; right: 8px; width: auto; } }
-@media (max-width: 1180px) { .voiceDock { bottom: 76px; } }
+@media (max-width: 1480px) { .voiceDock { left: 12px; bottom: 66px; } }
+@media (max-width: 720px) { .voiceDock { left: 8px; bottom: 122px; } }
 
 /* ---------- FigJam-quiet frame ---------- */
 .top-left { padding: 4px; gap: 0; height: 48px; }
@@ -2064,7 +2066,8 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 [dir="rtl"] .timerPop, [dir="rtl"] .voicePanel { right: auto; left: 12px; }
 [dir="rtl"] .bottom-right { right: auto; left: 60px; }
 [dir="rtl"] .bottom-help { right: auto; left: 12px; }
-[dir="rtl"] .voiceDock { left: auto; right: 16px; }
+[dir="rtl"] .voiceDock { left: auto; right: 66px; }
+@media (max-width: 1480px) { [dir="rtl"] .voiceDock { right: 12px; } }
 [dir="rtl"] .plPick { text-align: right; }
 @media (max-width: 720px) {
   [dir="rtl"] .top-left { left: auto; right: 8px; }
