@@ -2414,3 +2414,18 @@ body.viewOnly .pEdit { display: none; }
 
 /* photo search, in the GIF window */
 .gifWrap { position: relative; display: block; } .phBy { position: absolute; left: 4px; bottom: 4px; max-width: calc(100% - 8px); padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 10.5px; line-height: 1.5; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; opacity: 0; } .gifWrap:hover .phBy, .phBy:focus-visible { opacity: 1; } @media (pointer: coarse) { .phBy { opacity: 1; } } #gifBy a { color: inherit; }
+
+/* ---------- hands.js: copies in hand, "+" beside a shape, the eraser ---------- */
+.card.copyGhost { opacity: .75; pointer-events: none; box-shadow: 0 14px 30px rgba(0,0,0,.2); }
+body.copying #stage { cursor: copy; }
+.shPlus { position: absolute; z-index: 3; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; opacity: .55; cursor: pointer; scale: calc(1 / max(var(--z, 1), .35)); transition: opacity .12s; }
+.shPlus:hover, .shPlus:focus-visible { opacity: 1; background: var(--accent); }
+.shPlus svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.shPlus::after { content: ''; position: absolute; inset: -6px; }
+.shPlus.t { left: calc(50% - 11px); top: calc(-11px - 20px / max(var(--z, 1), .35)); } .shPlus.b { left: calc(50% - 11px); bottom: calc(-11px - 20px / max(var(--z, 1), .35)); }
+.shPlus.l { top: calc(50% - 11px); left: calc(-11px - 20px / max(var(--z, 1), .35)); } .shPlus.r { top: calc(50% - 11px); right: calc(-11px - 20px / max(var(--z, 1), .35)); }
+.card.typing .shPlus, .card.lifted .shPlus { display: none; }
+body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='8.5' fill='%23ffffffaa' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E") 11 11, crosshair !important; }
+.card.drawCard.rubbed { opacity: .12; }
+.penPop .pe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+@media (pointer: coarse) { .shPlus { width: 26px; height: 26px; opacity: .9; } .shPlus::after { inset: -10px; } }

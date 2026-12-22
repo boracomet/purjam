@@ -52,6 +52,16 @@ func (b *BoardState) paste(who string, m Command) bool {
 		}
 		b.Links = append(b.Links, &Link{ID: randomID(), From: from, To: to, Style: st})
 	}
+	// the "+" beside a shape: what is pasted hangs on that card
+	if from := b.card(m.ID); from != nil && len(front) == 1 && len(b.Links) < maxLinks {
+		st := m.Item
+		if !linkStyles[st] {
+			st = ""
+		}
+		b.Links = append(b.Links, &Link{ID: randomID(), From: from.ID, To: front[0].ID, Style: st})
+		b.note(who, from.Title, "bağlı bir şekil ekledi")
+		return true
+	}
 	n := len(front) + len(back)
 	b.Events = append([]Activity{{now, who, plural(n), "yapıştırdı"}}, b.Events...)
 	return true

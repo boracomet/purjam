@@ -683,7 +683,7 @@ function renderCtx() {
   if (!c || S.editing || S.focus || S.drag?.moved || S.resize || !S.board) { bar.hidden = true; return; }
   if (!cardEls.get(c.id)) { bar.hidden = true; return; }
   const r = rectOf(c);
-  const sx = S.view.x + (r.x + r.w / 2) * S.view.z, sy = S.view.y + r.y * S.view.z - 16;
+  const sx = S.view.x + (r.x + r.w / 2) * S.view.z, sy = S.view.y + r.y * S.view.z - (growsShape(c) ? 40 : 16); // over the "+" above a shape
   const key = JSON.stringify([c.layout, c.comments?.length, c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
   if (bar.dataset.key !== key) {
     bar.dataset.key = key;

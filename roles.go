@@ -183,8 +183,11 @@ func (v *veil) hides(id string) bool { return v != nil && v.ids[id] }
 
 // refuses reports a command that touches something its sender should not know of.
 func (v *veil) refuses(b *BoardState, m Command) bool {
-	if v == nil || m.Type == "paste" { // the ids in a paste are only names for its own connectors
+	if v == nil {
 		return false
+	}
+	if m.Type == "paste" { // the ids of its cards are only names for its own connectors
+		return v.ids[m.ID]
 	}
 	if m.ID == "" && len(b.Pages) > 0 && (strings.HasPrefix(m.Type, "page") || (m.Type == "hideFrom" && m.Item == "page")) && v.ids[b.Pages[0].ID] {
 		return true // no id means the first page

@@ -7,7 +7,7 @@
 // [id, default key, name]; keys are written "alt+shift+p", "mod" is ⌘ or Ctrl
 const KEYS = [
   ['Araçlar', [['select', 'v', 'Seç'], ['hand', 'h', 'Kaydır'], ['note', 'n', 'Not'], ['tasks', 't', 'Görev listesi'], ['doc', 'y', 'Belge'], ['shape', 's', 'Şekil ekle'], ['pen', 'm', 'Kalem'], ['section', 'u', 'Bölüm çiz'],
-    ['table', 'shift+t', 'Tablo'], ['kanban', 'g', 'Kanban'], ['calendar', 'p', 'Takvim planlayıcı'], ['stamp', 'e', 'Damga'], ['image', 'i', 'Resim ekle'], ['gif', 'q', 'GIF kütüphanesi'], ['link', 'l', 'Kartları bağla'], ['comps', 'k', 'Bileşenler']]],
+    ['table', 'shift+t', 'Tablo'], ['kanban', 'g', 'Kanban'], ['calendar', 'p', 'Takvim planlayıcı'], ['stamp', 'e', 'Damga'], ['image', 'i', 'Resim ekle'], ['gif', 'q', 'GIF kütüphanesi'], ['eraser', 'shift+m', 'Silgi'], ['dup', 'mod+d', 'Çoğalt'], ['link', 'l', 'Kartları bağla'], ['comps', 'k', 'Bileşenler']]],
   ['Görünüm', [['search', 'mod+k', 'Ara ve atla'], ['side', 'c', 'Canvaslar ve katmanlar'], ['drawer', 'd', 'Not defteri'], ['fit', 'f', 'Ekrana sığdır'], ['full', '0', '%100 yakınlık'], ['in', '+', 'Yakınlaştır'], ['out', '-', 'Uzaklaştır'],
     ['present', 'alt+shift+p', 'Sunumu başlat'], ['ui', 'mod+\\', 'Arayüzü gizle ya da göster'], ['notes', 'shift+c', 'Yorumları gizle ya da göster'], ['help', '?', 'Kısayollar']]],
   ['Sohbet', [['chat', 'shift+d', 'Sohbet kanalları'], ['say', '/', 'İmleçle sohbet']]],
@@ -16,7 +16,7 @@ const KEYS = [
   ['Odak', [['focus', 'shift+f', 'Odak modu'], ['what', 'w', 'Şimdi ne yapayım?'], ['today', 'j', 'Bugün paneli'], ['split', 'x', 'Seçili kartı küçük adımlara böl'], ['dump', 'b', 'Beyin boşaltma'], ['route', 'r', 'Odak rotası çiz'], ['start', 'o', 'Odak rotasını başlat']]],
 ];
 // Not to be changed: people's hands and the browser rely on these.
-const FIXED_KEYS = [['Çift tık', 'Boş alanda: yeni not · Kartta: düzenle'], ['Boşluk', 'Kaydır'], ['⌘Z / ⌘⇧Z', 'Geri al / yinele'], ['⌘A', 'Hepsini seç'], ['Shift+tık · sürükle', 'Çoklu seçim'], ['Enter', 'Seçili kartı düzenle'], ['Delete', 'Seçili öğeyi sil'], ['Esc', 'Kapat / vazgeç']];
+const FIXED_KEYS = [['Çift tık', 'Boş alanda: yeni not · Kartta: düzenle'], ['Boşluk', 'Kaydır'], ['⌘Z / ⌘⇧Z', 'Geri al / yinele'], ['⌘A', 'Hepsini seç'], ['Shift+tık · sürükle', 'Çoklu seçim'], ['Enter', 'Seçili kartı düzenle'], ['⌘Enter', 'Yanına yeni not, şekilde bağlı yeni şekil'], ['Oklar · Shift+ok', 'Seçileni 1 ya da 10 birim kaydır'], ['Alt+sürükle', 'Kopyasını çıkar'], ['Delete', 'Seçili öğeyi sil'], ['Esc', 'Kapat / vazgeç']];
 const DEFAULT_KEYS = KEYS.flatMap(([, list]) => list.map(([id, def, name]) => ({ id, def, name })));
 const MUST_KEYS = new Set(['ui', 'help']); // with the interface hidden, a key is the only way back
 

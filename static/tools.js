@@ -64,10 +64,12 @@ stage.addEventListener('pointerdown', penDown, true);
 
 function renderPenPop() {
   const pop = $('#penPop');
-  pop.hidden = S.tool !== 'pen';
+  const rubbing = S.tool === 'eraser'; $('#penTool').classList.toggle('on', S.tool === 'pen' || rubbing);
+  pop.hidden = S.tool !== 'pen' && !rubbing;
   if (pop.hidden) return;
-  pop.innerHTML = PEN_COLORS.map(([n, c], i) => `<button class="pc${i === S.pen.color ? ' on' : ''}" data-pc="${i}" title="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('') +
-    '<span class="sep"></span>' + [1, 2, 3].map(s => `<button class="ps${s === S.pen.size ? ' on' : ''}" data-ps="${s}" title="${['İnce', 'Orta', 'Fosforlu'][s - 1]}"><i style="width:${[4, 7, 14][s - 1]}px;height:${[4, 7, 14][s - 1]}px;background:${PEN_COLORS[S.pen.color][1]};opacity:${s === 3 ? .45 : 1}"></i></button>`).join('');
+  pop.innerHTML = PEN_COLORS.map(([n, c], i) => `<button class="pc${i === S.pen.color && !rubbing ? ' on' : ''}" data-pc="${i}" title="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('') +
+    '<span class="sep"></span>' + [1, 2, 3].map(s => `<button class="ps${s === S.pen.size && !rubbing ? ' on' : ''}" data-ps="${s}" title="${['İnce', 'Orta', 'Fosforlu'][s - 1]}"><i style="width:${[4, 7, 14][s - 1]}px;height:${[4, 7, 14][s - 1]}px;background:${PEN_COLORS[S.pen.color][1]};opacity:${s === 3 ? .45 : 1}"></i></button>`).join('') +
+    `<span class="sep"></span><button class="pe${rubbing ? ' on' : ''}" data-pe title="Silgi" aria-label="Silgi" aria-pressed="${rubbing}"><svg viewBox="0 0 24 24"><path d="M8.5 19.5L3.8 14.8a1.8 1.8 0 0 1 0-2.6l8.4-8.4a1.8 1.8 0 0 1 2.6 0l5.4 5.4a1.8 1.8 0 0 1 0 2.6l-7.7 7.7zM8.5 19.5H20M8 8l8 8"/></svg></button>`;
   const b = $('#penTool').getBoundingClientRect();
   pop.style.left = Math.max(8, b.left + b.width / 2 - pop.offsetWidth / 2) + 'px';
   pop.style.top = b.top - pop.offsetHeight - 12 + 'px';
@@ -75,6 +77,8 @@ function renderPenPop() {
 $('#penPop').addEventListener('pointerdown', e => e.stopPropagation());
 $('#penPop').addEventListener('click', e => {
   const c = e.target.closest('[data-pc]'), s = e.target.closest('[data-ps]');
+  if (e.target.closest('[data-pe]')) { setTool(S.tool === 'eraser' ? 'pen' : 'eraser'); return; }
+  if ((c || s) && S.tool === 'eraser') setTool('pen');
   if (c) { S.pen.color = localStorage.penColor = +c.dataset.pc; $('#penTool').style.setProperty('--pen', PEN_COLORS[S.pen.color][1]); }
   if (s) S.pen.size = localStorage.penSize = +s.dataset.ps;
   renderPenPop();
@@ -232,8 +236,8 @@ setTool = function (t) {
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]') || !$('#modal').hidden) return;
   const k = e.key.toLowerCase();
-  if (k === 'm') { e.preventDefault(); e.stopImmediatePropagation(); setTool(S.tool === 'pen' ? 'select' : 'pen'); }
-  if (e.key === 'Escape' && ['pen', 'text', 'comment'].includes(S.tool)) setTool('select');
+  if (k === 'm') { e.preventDefault(); e.stopImmediatePropagation(); const t = e.shiftKey ? 'eraser' : 'pen'; setTool(S.tool === t ? 'select' : t); }
+  if (e.key === 'Escape' && ['pen', 'eraser', 'text', 'comment'].includes(S.tool)) setTool('select');
 }, true);
 addEventListener('resize', renderPenPop);
 
@@ -304,9 +308,16 @@ function pasteCards(cards, links = []) {
   })();
 }
 
-// FigJam / plain text → stickies: one per paragraph, laid out in a grid
+// FigJam / plain text → stickies, laid out in a grid: one per paragraph, or one
+// per line when it is a list (short lines with nothing between them). A line and
+// ticked or bulleted lines under it stay together: that is a task list.
+const BULLET = /^\s*([-*•–]|\d{1,3}[.)]|\[[ x]\]|☐|☑)\s+/;
 function textToNotes(text) {
-  const parts = text.replace(/\r/g, '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).slice(0, 120);
+  let parts = text.replace(/\r/g, '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).slice(0, 120);
+  if (parts.length === 1) {
+    const ls = parts[0].split('\n').map(l => l.trim()).filter(Boolean), titled = !BULLET.test(ls[0]) && ls.slice(1).every(l => BULLET.test(l));
+    if (ls.length > 1 && !titled && ls.every(l => l.length <= 140)) parts = ls.slice(0, 120).map(l => l.replace(BULLET, '').replace(/^\[[ x]\]\s+/i, ''));
+  }
   const cols = Math.min(4, Math.ceil(Math.sqrt(parts.length)));
   return parts.map((p, i) => {
     const lines = p.split('\n'), short = lines.length === 1 && p.length <= 80;
