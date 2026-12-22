@@ -81,7 +81,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const open = await self.clients.matchAll({ type: 'window' });
     if (d.kind === 'soon' && open.some(c => c.visibilityState === 'visible' && new URL(c.url).pathname !== '/note')) return; // the open app says it itself
-    await self.registration.showNotification(d.title || 'PurJam', { body: d.body || '', tag: d.tag || undefined, icon: '/static/favicon-180.png', badge: '/static/favicon-180.png', data: { url: d.url || '/app' } });
+    await self.registration.showNotification(d.title || 'PurJam', { body: d.body || '', tag: d.tag || undefined, icon: '/static/favicon-180.png?v=2', badge: '/static/badge-96.png', data: { url: d.url || '/app' } });
   })());
 });
 self.addEventListener('notificationclick', e => {

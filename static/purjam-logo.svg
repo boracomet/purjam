@@ -1,7 +1,9 @@
-<svg width="171" height="257" viewBox="0 0 171 256.5" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 42.75C0 19.14 19.14 0 42.75 0H85.5V85.5H42.75C19.14 85.5 0 66.36 0 42.75Z" fill="#E95429"/>
-<path d="M85.5 0C132.72 0 171 38.28 171 85.5H85.5V0Z" fill="#FF7EC7"/>
-<path d="M0 128.25C0 104.64 19.14 85.5 42.75 85.5H85.5V171H42.75C19.14 171 0 151.86 0 128.25Z" fill="#AD70FB"/>
-<path d="M85.5 85.5H171C171 132.72 132.72 171 85.5 171V85.5Z" fill="#3FC7FF"/>
-<path d="M0 213.75C0 190.14 19.14 171 42.75 171H85.5V213.75C85.5 237.36 66.36 256.5 42.75 256.5C19.14 256.5 0 237.36 0 213.75Z" fill="#2CE09A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="228" viewBox="8.5 4.5 49 57" fill="none" role="img" aria-label="PurJam">
+  <title>PurJam</title>
+  <!-- a sticky note that is also a little ghost: a folded corner, the tail of a speech bubble, the shape of a P -->
+  <g stroke="#16171A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 59C12 50 11 38 11 27V15a8 8 0 0 1 8-8H47a8 8 0 0 1 8 8V33L41 47H27.5C22.5 47 18 50.6 13 59Z" fill="#FFD43B"/>
+    <path d="M55 33H46a5 5 0 0 0-5 5V47Z" fill="#fff"/>
+  </g>
+  <g fill="#16171A"><ellipse cx="27" cy="24" rx="3.1" ry="4.1"/><ellipse cx="38.5" cy="24" rx="3.1" ry="4.1"/></g>
 </svg>

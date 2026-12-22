@@ -140,7 +140,7 @@ function hitRow(k, sw, [a, b], kind) {
 
 function template(L) {
   return `
-  <div class="d-bar d-left"><img src="/static/purjam-logo.svg" alt=""><b>${D.board}</b><span class="d-sep wide-only"></span><span class="wide-only">${D.canvases}</span></div>
+  <div class="d-bar d-left"><img src="/static/purjam-logo.svg?v=2" alt=""><b>${D.board}</b><span class="d-sep wide-only"></span><span class="wide-only">${D.canvases}</span></div>
   <div class="d-bar d-right">
     <span class="d-faces wide-only"><img class="face" data-face="Emma" data-bg="bfe8c8" alt="" style="--c:#bfe8c8"><img class="face" data-face="Selin" data-bg="fde79a" alt="" style="--c:#fde79a"></span>
     <button class="d-next" data-k="next" tabindex="-1">${D.next}</button>
