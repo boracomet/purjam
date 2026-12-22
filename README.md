@@ -344,7 +344,7 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 
 The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; `node scripts/check-lang.cjs <code>` checks a translation file.
 
-Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 360 of these sentences and newer texts in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
+Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 390 of these sentences and newer texts in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
 
 Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
 
