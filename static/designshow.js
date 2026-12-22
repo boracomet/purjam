@@ -65,6 +65,7 @@ stopPresent = function () {
   for (const p of dzPics.values()) { p.cv.width = 0; p.cv.remove(); } dzPics.clear(); dzPaint();
 };
 dzDraw = function () { // while presenting, a change of the design goes into the pictures
+  mapSoon(); // the small map, when it is open
   if (!PR.on) { _dzDrawD(); dzHelp(); return; }
   const what = dzWhat; dzRaf = dzWhat = 0; if (!(what & 2)) return;
   for (const p of dzPics.values()) p.old = true;

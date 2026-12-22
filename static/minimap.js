@@ -25,7 +25,7 @@ function drawMap() {
   if (!S.board || mapPop.hidden) return;
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim(), dark = document.documentElement.dataset.theme === 'dark';
   const css = { c: [0, 1, 2, 3, 4, 5].map(i => v('--c' + i)), dim: v('--dim'), accent: v('--accent'), doc: dark ? '#8a8a8a' : '#c9c9c9', other: dark ? '#6d6d6d' : '#b4b4b4' };
-  const items = visible().map(c => ({ c, ...rectOf(c) })), see = viewBox();
+  const items = DZ.on ? dzKids('').filter(id => !dzNode(id).hid).map(id => ({ c: { kind: 'design' }, ...dzRect(id) })) : visible().map(c => ({ c, ...rectOf(c) })), see = viewBox();
   if (!mapDrag) { // while it is dragged the map holds still under the finger
     const x0 = Math.min(see.x, ...items.map(r => r.x)), y0 = Math.min(see.y, ...items.map(r => r.y)), x1 = Math.max(see.x + see.w, ...items.map(r => r.x + r.w)), y1 = Math.max(see.y + see.h, ...items.map(r => r.y + r.h));
     const k = Math.min((MAP_W - 2 * MAP_PAD) / (x1 - x0), (MAP_H - 2 * MAP_PAD) / (y1 - y0));
