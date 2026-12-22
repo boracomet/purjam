@@ -3,7 +3,7 @@
    Messages arrive one by one, apart from the board (see chat.go). */
 'use strict';
 
-const CH = { list: [], rooms: [], room: null, people: [], me: '', view: '', typing: {}, wins: [], open: false };
+const CH = { list: [], rooms: [], room: null, people: [], roles: [], me: '', view: '', typing: {}, wins: [], open: false };
 // list: text channels, rooms: voice channels; room: the voice channel in view, null while a text channel is ('' is the call on the canvas)
 const chById = id => CH.list.find(c => c.id === id), roomById = id => CH.rooms.find(c => c.id === id), chAny = id => chById(id) || roomById(id);
 const chSplit = all => { CH.list = all.filter(c => c.kind !== 'voice').map(chNamed); CH.rooms = all.filter(c => c.kind === 'voice'); };
@@ -76,7 +76,7 @@ function paintSide() {
     return `<div draggable="true" class="chName${CH.room == null && c.id === CH.view ? ' on' : ''}${n ? ' new' : ''}"><button data-chan="${c.id}"><i>#</i><span data-user>${esc(c.name)}</span>${c.noSee?.length ? NOSEE_I : ''}${n ? `<em class="${hot ? 'hot' : ''}">${n > 9 ? '9+' : n}</em>` : ''}</button>${more(c)}</div>`; }).join('');
   const talk = [{ id: '', name: tr('Canvas') }, ...CH.rooms].map(c => { const ppl = voicers(c.id);
     return `<div class="chName chRoom${CH.room === c.id ? ' on' : ''}${V.on && V.room === c.id ? ' in' : ''}"><button data-room="${c.id}">${CH_I.vol}<span data-user>${esc(c.name)}</span>${c.noSee?.length ? NOSEE_I : ''}${ppl.length ? `<small>${ppl.length}/${MAX_VOICE}</small>` : ''}</button>${c.id && (can('channels') || can('hide')) ? more(c) : ''}</div>${
-      ppl.length ? `<div class="chIn">${ppl.map(e => `<div data-user>${chFace(e)}<span>${esc(e[1].name)}</span>${e[1].muted ? I_MICOFF : ''}</div>`).join('')}</div>` : ''}`; }).join('');
+      ppl.length ? `<div class="chIn">${ppl.map(e => `<div data-user data-who="${esc(e[1].name)}" data-whoid="${e[0]}">${chFace(e)}<span>${esc(e[1].name)}</span>${e[1].muted ? I_MICOFF : ''}</div>`).join('')}</div>` : ''}`; }).join('');
   putHTML($('.chNames', chatPanel), group('', 'Metin kanalları', 'Metin kanalı ekle', text) + group('voice', 'Ses kanalları', 'Ses kanalı ekle', talk));
   const me = meWho();
   putHTML($('.chMe', chatPanel), `${V.on ? `<div class="meCall"><button data-room="${V.room}" title="Sesli kanalı göster"><b>Ses bağlı</b><small data-user>${esc(roomName(V.room))}</small></button><button class="icon" data-v="leave" title="Ayrıl" aria-label="Sohbetten ayrıl">${I_HANG}</button></div>` : ''}${me ? `<div class="meRow">${chFace([S.me, me])}<span class="nm"><b data-user>${esc(me.name)}</b><small>${V.on ? V.muted ? 'Mikrofon kapalı' : 'Sesli sohbette' : 'Çevrimiçi'}</small></span>${
@@ -160,7 +160,7 @@ function paintMsgs(el, end = false) {
     const day = new Date(m.time).toDateString();
     if (!last || new Date(last.time).toDateString() !== day) { html += `<div class="chDay">${esc(new Date(m.time).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' }))}</div>`; last = null; }
     const same = last && last.by === m.by && last.who === m.who && m.time - last.time < 3e5, may = chMine(m) || S.role === 'owner';
-    html += `<div class="chMsg${same ? ' same' : ''}${chMention(m) && !chMine(m) ? ' hot' : ''}">${same ? '' : `<span class="peer" style="background:${PEER_COLORS[(m.color || 0) % 8]}">${peerFace({ name: m.who, avatar: m.avatar })}</span><p class="chWho"><b>${esc(m.who)}</b>${m.verified ? '<span class="vf">✓</span>' : ''}<time>${esc(new Date(m.time).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }))}</time></p>`}${m.text ? `<div class="chTxt">${chText(m.text)}</div>` : ''}${m.files ? `<div class="chFiles">${m.files.map((f, i) => chFileHTML(f, m.id, i)).join('')}</div>` : ''}${may ? `<button class="chDel" data-chdel="${m.id}" title="${esc(tr('Mesajı sil'))}" aria-label="${esc(tr('Mesajı sil'))}">${I.trash}</button>` : ''}</div>`;
+    html += `<div class="chMsg${same ? ' same' : ''}${chMention(m) && !chMine(m) ? ' hot' : ''}">${same ? '' : `<span class="peer" data-who="${esc(m.who)}" style="background:${PEER_COLORS[(m.color || 0) % 8]}">${peerFace({ name: m.who, avatar: m.avatar })}</span><p class="chWho"><b data-who="${esc(m.who)}">${esc(m.who)}</b>${m.verified ? '<span class="vf">✓</span>' : ''}<time>${esc(new Date(m.time).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }))}</time></p>`}${m.text ? `<div class="chTxt">${chText(m.text)}</div>` : ''}${m.files ? `<div class="chFiles">${m.files.map((f, i) => chFileHTML(f, m.id, i)).join('')}</div>` : ''}${may ? `<button class="chDel" data-chdel="${m.id}" title="${esc(tr('Mesajı sil'))}" aria-label="${esc(tr('Mesajı sil'))}">${I.trash}</button>` : ''}</div>`;
     last = m;
   }
   l.innerHTML = html; if (html.includes('chVoice')) voicePaint();
@@ -277,7 +277,7 @@ const _onMessageCh = onMessage;
 onMessage = function (m) {
   if (m.chatFresh) { // someone's view of the channels changed: keep what is on screen, take the rest over
     if (m.canvas !== S.canvas) return;
-    CH.me = m.chatFresh.me; CH.people = m.chatFresh.people || []; chSplit(m.chatFresh.channels.map(n => { const had = chById(n.id); return had && had.msgs.length > n.msgs.length ? { ...had, name: n.name, noSee: n.noSee } : n; })); roomGone();
+    CH.me = m.chatFresh.me; CH.people = m.chatFresh.people || []; CH.roles = m.chatFresh.roles || []; chSplit(m.chatFresh.channels.map(n => { const had = chById(n.id); return had && had.msgs.length > n.msgs.length ? { ...had, name: n.name, noSee: n.noSee } : n; })); roomGone();
     CH.wins.filter(w => !chById(w.ch)).forEach(w => closeWin(w.ch));
     if (CH.open && CH.room == null && !chById(CH.view)) CH.list[0] ? showChannel(CH.list[0].id) : closeChat();
     boxesOf().forEach(el => { if (chById(el.dataset.ch)) paintMsgs(el); else if (el.dataset.where === 'card') { const k = el.closest('.card'); el.remove(); if (k) k.dataset.key = ''; } });
@@ -286,7 +286,7 @@ onMessage = function (m) {
   }
   if (m.chat) {
     const moved = CH.canvas !== m.canvas;
-    CH.canvas = m.canvas; CH.me = m.chat.me; CH.people = m.chat.people || []; chSplit(m.chat.channels); CH.typing = {};
+    CH.canvas = m.canvas; CH.me = m.chat.me; CH.people = m.chat.people || []; CH.roles = m.chat.roles || []; chSplit(m.chat.channels); CH.typing = {};
     if (moved) { CH.wins.forEach(w => w.el.remove()); CH.wins = []; CH.room = null; if (!chById(CH.view)) CH.view = CH.list[0]?.id || ''; }
   }
   _onMessageCh(m);
@@ -376,4 +376,4 @@ document.addEventListener('paste', e => {
   const files = [...(e.clipboardData?.files || [])]; if (files.length && !e.clipboardData.getData('text/plain')) { e.preventDefault(); attach(box, files); }
   e.stopPropagation(); // the canvas takes nothing pasted here
 }, true);
-addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chatFull') && lightBox.hidden && $('#modal').hidden) { e.preventDefault(); e.stopImmediatePropagation(); chFull(false); } }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chatFull') && lightBox.hidden && $('#modal').hidden && pCard.hidden && !$('#chMenu')) { e.preventDefault(); e.stopImmediatePropagation(); chFull(false); } }, true);

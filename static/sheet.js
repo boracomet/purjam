@@ -19,7 +19,7 @@ function parseSheet(text, sep) {
   return rows.map(r => Array.from({ length: w }, (_, i) => (r[i] || '').trim()));
 }
 // Tabs also indent code: only an even grid with something in its first column is a table
-function gridOf(text, html = '') {
+function cellsOf(text, html = '') {
   if (!text.includes('\t') || text.length > 4e5) return null;
   const rows = parseSheet(text, '\t'); if (!rows.length || rows[0].length < 2) return null;
   if (/<table[\s>]/i.test(html)) return rows;
@@ -37,7 +37,7 @@ addEventListener('paste', e => {
   const html = e.clipboardData.getData('text/html') || '', text = e.clipboardData.getData('text/plain') || '';
   const cell = e.target.closest?.('.tableCard .tc');
   if (!cell && (editingText(e) || /data-purjam=/.test(html))) return;
-  const rows = gridOf(text, html); if (!rows) return;
+  const rows = cellsOf(text, html); if (!rows) return;
   e.preventDefault(); e.stopImmediatePropagation();
   if (cell) fillTable(cell, rows); else pasteTable(rows);
 }, true);

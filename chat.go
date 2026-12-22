@@ -113,7 +113,11 @@ func (cv *Canvas) chatView(uid, role string) map[string]any {
 			list = append(list, ch.recent())
 		}
 	}
-	return map[string]any{"me": chatKey(cv, uid), "channels": list, "people": cv.chatPeople(uid, role)}
+	view := map[string]any{"me": chatKey(cv, uid), "channels": list, "people": cv.chatPeople(uid, role)}
+	if !isGuest(uid) { // what the roles are called and may do, for the cards of people
+		view["roles"] = append([]*Role{{ID: roleEdit, Can: cv.permsOf(roleEdit)}, {ID: roleView, Can: cv.permsOf(roleView)}}, cv.Roles...)
+	}
+	return view
 }
 
 // chatPeople are the accounts that can be named with @, here or not: the owner
@@ -129,7 +133,10 @@ func (cv *Canvas) chatPeople(uid, role string) []map[string]any {
 		if isGuest(id) || u.Name == "" || u.Name == "Silinmiş hesap" {
 			return
 		}
-		p := map[string]any{"name": u.Name}
+		p := map[string]any{"name": u.Name, "role": r}
+		if role == roleOwner && r != roleOwner {
+			p["id"] = id // to change their role
+		}
 		if u.Avatar != "" {
 			p["avatar"] = u.Avatar
 		}

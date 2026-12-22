@@ -82,26 +82,3 @@ document.addEventListener('click', e => {
   if (a === 'recSend') recStop(false);
   if (a === 'people') { document.body.classList.toggle('chNoPpl'); localStorage.chPpl = document.body.classList.contains('chNoPpl') ? '0' : '1'; paintPeople(); }
 });
-
-/* ---------- who is here, beside a full-screen chat ---------- */
-const pplBox = document.createElement('aside'); pplBox.className = 'chPpl'; pplBox.setAttribute('aria-label', 'Kişiler'); chatPanel.append(pplBox);
-document.body.classList.toggle('chNoPpl', localStorage.chPpl ? localStorage.chPpl === '0' : innerWidth < 900);
-function paintPeople() {
-  // an account that shows up can be named from now on, also after it leaves
-  for (const p of Object.values(S.board?.people || {})) if (p.verified && !CH.people.some(x => x.name === p.name)) CH.people.push({ name: p.name, avatar: p.avatar });
-  $$('[data-ch="people"]').forEach(b => b.setAttribute('aria-pressed', !document.body.classList.contains('chNoPpl')));
-  if (!document.body.classList.contains('chatFull') || document.body.classList.contains('chNoPpl')) return;
-  const here = persons().map(([id, p]) => ({ ...p, me: id === S.me })), names = new Set(here.map(p => p.name));
-  const by = (a, b) => (b.me || 0) - (a.me || 0) || a.name.localeCompare(b.name, LOCALE), on = here.sort(by), off = CH.people.filter(p => !names.has(p.name) && !p.skip?.includes(CH.view)).sort(by);
-  const row = (p, live) => `<button class="${live ? 'on' : ''}" ${p.me ? 'disabled' : `data-pname="${esc(p.name)}"`} title="${esc(p.me ? '' : '@' + p.name)}"><span class="peer" style="background:${live ? PEER_COLORS[(p.color || 0) % 8] : nameColor(p.name)}">${peerFace(p)}</span><span class="nm"><b data-user>${esc(p.name)}</b>${p.me ? ` <em>${esc(tr('(sen)'))}</em>` : ''}${p.voice ? '<small>🎙 <span>Sesli sohbette</span></small>' : p.focus ? `<small data-user>🎧 ${esc(p.focus)}</small>` : ''}</span></button>`;
-  const html = `<h4><span>Çevrimiçi</span> · ${on.length}</h4>${on.map(p => row(p, true)).join('')}${off.length ? `<h4><span>Çevrimdışı</span> · ${off.length}</h4>${off.map(p => row(p, false)).join('')}` : ''}`;
-  if (pplBox._html !== html) { pplBox._html = html; pplBox.innerHTML = html; }
-}
-pplBox.addEventListener('click', e => { // name them in the message
-  const n = e.target.closest('[data-pname]')?.dataset.pname, ta = n && $('.chMain textarea', chatPanel); if (!ta) return;
-  const at = ta.selectionStart, gap = at && !/\s$/.test(ta.value.slice(0, at)) ? ' ' : ''; ta.setRangeText(`${gap}@${n} `, at, ta.selectionEnd, 'end'); ta.focus(); ta.dispatchEvent(new Event('input', { bubbles: true }));
-  if (innerWidth < 900) { document.body.classList.add('chNoPpl'); paintPeople(); }
-});
-const _onMessagePpl = onMessage;
-onMessage = function (m) { _onMessagePpl(m); if (S.board && (m.board || m.chat || m.chatFresh || m.people || m.chatList)) paintPeople(); };
-new MutationObserver(paintPeople).observe(document.body, { attributes: true, attributeFilter: ['class'] });

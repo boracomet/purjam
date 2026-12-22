@@ -67,7 +67,7 @@ function noAccessScreen(known, home) {
   const next = encodeURIComponent('/' + location.hash);
   modal(`<h2>${known ? 'Bu canvas için giriş yapman gerekiyor' : 'Canvas bulunamadı'}</h2>
     <p>${known ? 'Canvasın sahibi misafirlere kapattı. Hesabınla giriş yap ya da hesap aç; sahibi seni ekleyince canvas listende görünür.' : 'Bağlantı yanlış olabilir ya da canvas silinmiş.'}</p>
-    <div class="mFoot"><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><a class="mBtn plain" href="/try">Hesapsız dene</a><span class="grow"></span><a class="mBtn" href="/login?next=${next}">Giriş yap</a><a class="mBtn primary" href="/signup?next=${next}">Hesap aç</a></div>`, null, { required: true });
+    <div class="mFoot mGate"><span><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><a class="mBtn plain" href="/try">Hesapsız dene</a></span><span><a class="mBtn" href="/login?next=${next}">Giriş yap</a><a class="mBtn primary" href="/signup?next=${next}">Hesap aç</a></span></div>`, null, { required: true });
 }
 
 /* --- a template picked on the landing page goes on the canvas it opened --- */
@@ -98,7 +98,7 @@ function trialGone() {
   S.ws?.close();
   modal(`<h2>Deneme canvası silindi</h2>
     <p>Üye olmadan açılan canvaslar çıktıktan 1 saat sonra silinir. Yeniden deneyebilir ya da üye olup canvaslarını saklayabilirsin.</p>
-    <div class="mFoot"><a class="mBtn plain" href="/welcome">PurJam'i tanı</a><span class="grow"></span><a class="mBtn" href="/try">Yeniden dene</a><a class="mBtn primary" href="/signup">Üye ol</a></div>`, null, { required: true });
+    <div class="mFoot mGate"><span><a class="mBtn plain" href="/welcome">PurJam'i tanı</a></span><span><a class="mBtn" href="/try">Yeniden dene</a><a class="mBtn primary" href="/signup">Üye ol</a></span></div>`, null, { required: true });
 }
 
 // Signing in from inside the app reconnects, so the role and the list are the account's.
