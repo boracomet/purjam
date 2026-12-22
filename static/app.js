@@ -321,7 +321,7 @@ const docSwatch = i => i ? `var(--c${i - 1})` : '#e4e4e4'; // spec colors: 0 pla
 const BOXED = new Set(['section', 'shape', 'mermaid', 'code', 'chat', 'embed', 'video', 'pdf']); // kinds drawn exactly w × h
 function sizeOf(c) {
   if (c.kind === 'file') return { w: 260, h: 72 };
-  if (c.kind === 'player') return { w: 300, h: 250 };
+  if (c.kind === 'player') return { w: 300, h: 290 };
   if (c.kind === 'pin') return { w: 32, h: 32 };
   if (c.kind === 'draw') return { w: c.w, h: c.h };
   if (c.kind === 'doc') return { w: c.w || SPEC_DEF.w, h: c.h || SPEC_DEF.h };
@@ -831,8 +831,8 @@ const spareCursor = (id, p) => !!p.key && id !== S.me && (p.key === S.board.peop
 // chevron that opens the full list with names.
 const MAX_FACES = 3;
 // an account's photo when it has one (Google photos need no-referrer), else initials
-const AI_STAR = '<svg viewBox="0 0 24 24" class="aiStar" aria-hidden="true"><path d="M12 2.2c.9 6 3.8 8.9 9.8 9.8-6 .9-8.9 3.8-9.8 9.8-.9-6-3.8-8.9-9.8-9.8 6-.9 8.9-3.8 9.8-9.8z"/></svg>'; // someone's AI, see ai.js
-const peerFace = p => p.ai ? AI_STAR : p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
+const AI_BOT = '<svg viewBox="0 0 20 20" class="aiBot" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.3a1.3 1.3 0 0 1 .7 2.4V5H14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3.3V3.7A1.3 1.3 0 0 1 10 1.3ZM7.4 9a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm5.2 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM7.3 13.3v1.3h5.4v-1.3ZM.8 9.3h1.4v4.2H.8Zm17 0h1.4v4.2h-1.4Z"/></svg>'; // someone's AI, see ai.js; the robot Pursae uses for "Connect AI"
+const peerFace = p => p.ai ? AI_BOT : p.avatar ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" data-ini="${esc(initials(p.name))}">` : esc(initials(p.name));
 document.addEventListener('error', e => { const f = e.target; if (f.tagName === 'IMG' && f.dataset.ini) f.replaceWith(f.dataset.ini); }, true);
 function renderPeers() {
   const ppl = persons();

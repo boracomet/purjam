@@ -415,4 +415,6 @@ Object.assign(PHRASES_EN, {
   "hızlı not ekledi": "added a quick note",
   "bağlı bir şekil ekledi": "added a linked shape to",
   "canvası düzenledi": "worked on the canvas",
+  // record shelf
+  "Plak ekle": "Add a record",
 });

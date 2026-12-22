@@ -1648,22 +1648,46 @@ body.tool-text #stage { cursor: text; }
 
 /* the record shelf under the deck on the canvas (while it's selected) */
 .playerCard { position: relative; overflow: visible; }
-.plShelf { position: absolute; left: 0; right: 0; top: calc(100% + 10px); display: flex; gap: 6px; padding: 12px 12px 10px; overflow-x: auto;
+.plShelf { position: absolute; left: 0; right: 0; top: calc(100% + 10px); padding: 6px; cursor: default;
   background: var(--panel); border-radius: 14px; box-shadow: var(--shadow-lg, 0 6px 24px rgba(0,0,0,.14)); animation: plShelfIn .25s cubic-bezier(.2,.9,.3,1.2); }
+.plShelf.still { animation: none; }
 @keyframes plShelfIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
-.plSleeve { position: relative; flex: none; width: 84px; padding: 0 0 2px; background: none; display: grid; gap: 6px; justify-items: start; text-align: left; }
-.plsCover { position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 4px; background: hsl(var(--lh) 60% 62%) center/cover;
-  box-shadow: 0 2px 5px rgba(0,0,0,.22); display: grid; place-items: center; color: #fff; font-style: normal; transition: transform .25s; }
-.plsCover b { font-size: 22px; font-weight: 700; }
-.plsDisc { position: absolute; left: 10px; top: 3px; width: 56px; height: 56px; border-radius: 50%; font-style: normal;
-  background: var(--grooves), radial-gradient(circle, #2a2a2a, #121212); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
-.plsLabel { position: absolute; inset: 30%; border-radius: 50%; background: hsl(var(--lh) 70% 60%) center/cover; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
-.plSleeve:hover .plsDisc, .plSleeve.cur .plsDisc { transform: translateX(18px); }
-.plSleeve:hover .plsCover { transform: translateY(-2px); }
+/* five and a half rows: the half one says there is more */
+.plsList { position: relative; display: grid; gap: 2px; max-height: 262px; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+.plSleeve { position: relative; display: flex; align-items: center; border-radius: 9px; }
+.plSleeve:hover { background: var(--hover); }
+.plSleeve.cur { background: var(--accent-soft); }
+.plsPick { flex: 1; min-width: 0; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 6px; background: none; border-radius: 9px; text-align: start; color: var(--txt); }
+.plsPick:hover { background: none; }
+.plsPick > span { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.plsPick > span > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plsPick > span b { font-size: 13px; font-weight: 500; }
+.plsPick small { font-size: 11px; color: var(--dim); }
+.plSleeve.cur .plsPick > span b { color: var(--accent); font-weight: 600; }
+.plsArt { position: relative; flex: none; width: 46px; height: 34px; }
+.plsCover { position: absolute; left: 0; top: 0; z-index: 1; width: 34px; height: 34px; border-radius: 5px; background: hsl(var(--lh) 60% 62%) center/cover;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; place-items: center; color: #fff; font-style: normal; }
+.plsCover.yt { background-size: auto 134%; }
+.plsCover b { font-size: 15px; font-weight: 700; }
+.plsDisc { position: absolute; left: 3px; top: 2px; width: 30px; height: 30px; border-radius: 50%; font-style: normal;
+  background: var(--grooves), radial-gradient(circle, #2a2a2a, #121212); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+.plsLabel { position: absolute; inset: 30%; border-radius: 50%; background: hsl(var(--lh) 70% 60%) center/cover; }
+.plSleeve:hover .plsDisc, .plSleeve.cur .plsDisc { transform: translateX(12px); }
 .plSleeve.live .plsDisc { animation: plsSpin 2.4s linear infinite; }
-@keyframes plsSpin { from { transform: translateX(18px) rotate(0); } to { transform: translateX(18px) rotate(360deg); } }
-.plSleeve span { font-size: 11.5px; font-weight: 500; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
-.plSleeve.cur span { color: var(--accent); }
+@keyframes plsSpin { from { transform: translateX(12px) rotate(0); } to { transform: translateX(12px) rotate(360deg); } }
+.plsDel { width: 28px; height: 28px; margin-inline-end: 6px; opacity: 0; }
+.plSleeve:hover .plsDel, .plsDel:focus-visible { opacity: 1; }
+@media (hover: none) { .plsDel { opacity: 1; } }
+.plsAdd { width: 100%; height: 36px; margin-top: 4px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 9px; background: none; font-size: 12.5px; color: var(--dim); }
+.plsAdd:hover { background: var(--hover); color: var(--txt); }
+.plsAdd svg { width: 16px; height: 16px; margin: 0 15px 0 5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* the deck's foot: the title has the whole line, the buttons sit in the middle under it */
+.playerCard .plcFoot { display: grid; gap: 8px; }
+.plcTxt { min-width: 0; text-align: center; }
+.plcTxt > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playerCard .plCtl { position: relative; justify-content: center; gap: 10px; }
+.playerCard .plCtl .grow { display: none; }
+.playerCard .plCtl [data-pl="mute"] { position: absolute; inset-inline-end: 0; }
 @media (prefers-reduced-motion: reduce) { .tt.pop, .plSleeve.live .plsDisc, .plShelf { animation: none; } }
 
 /* the deck card grows with its text instead of letting it spill over the controls */
@@ -2431,8 +2455,8 @@ body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg
 @media (pointer: coarse) { .shPlus { width: 26px; height: 26px; opacity: .9; } .shPlus::after { inset: -10px; } }
 
 /* ---------- someone's AI at work (ai.js) ---------- */
-.aiStar { width: 14px; height: 14px; fill: currentColor; display: block; }
-.peer .aiStar { width: 15px; height: 15px; }
+.aiBot { width: 18px; height: 18px; fill: currentColor; stroke: none; display: block; }
+.peer .aiBot { width: 18px; height: 18px; }
 ::highlight(ai-hide) { color: transparent; }
 .aiRing { position: absolute; z-index: 8500; pointer-events: none; border-radius: 14px; opacity: 0; box-shadow: 0 0 0 calc(3px / var(--z, 1)) #0d99ff, 0 0 calc(34px / var(--z, 1)) calc(4px / var(--z, 1)) rgba(13, 153, 255, .45); }
 .aiGone { pointer-events: none; }
@@ -2442,8 +2466,9 @@ body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg
 .aiBar { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 6px; max-width: min(620px, calc(100vw - 24px)); padding: 6px 8px 6px 6px; border-radius: 14px; background: var(--panel); color: var(--txt); box-shadow: var(--shadow-lg, var(--shadow)); overflow: hidden; }
 .aiBar.new { animation: pop .25s ease-out; }
 .aiFace { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #0d99ff, #14b8a6); }
-.aiBar.on .aiFace .aiStar { animation: aiTurn 2.4s ease-in-out infinite; }
-@keyframes aiTurn { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(90deg) scale(.72); } }
+.aiBar.on .aiFace .aiBot { animation: aiNod 1.6s ease-in-out infinite; }
+/* a small nod while it works */
+@keyframes aiNod { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-1px) rotate(7deg); } }
 .aiText { min-width: 0; display: flex; align-items: baseline; gap: 7px; padding: 0 6px 0 4px; white-space: nowrap; }
 .aiText b { font-weight: 600; }
 .aiText span { overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
@@ -2471,7 +2496,7 @@ body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg
 .aiWin b { font-weight: 600; }
 .aiHead { display: flex; gap: 12px; align-items: flex-start; }
 .aiHead .aiFace { width: 40px; height: 40px; border-radius: 12px; }
-.aiHead .aiStar { width: 21px; height: 21px; }
+.aiHead .aiBot { width: 26px; height: 26px; }
 .aiHead > div { flex: 1; } .aiHead h2 { margin: 0 0 3px; } .aiHead p { margin: 0; color: var(--dim); line-height: 1.45; }
 .aiTabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 11px; background: var(--hover); }
 .aiTabs button { flex: 1 0 auto; height: 30px; padding: 0 10px; border-radius: 8px; font-weight: 500; color: var(--dim); }
@@ -2501,7 +2526,7 @@ body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg
 .aiKey small { color: var(--dim); } .aiKey small + small::before { content: ' · '; } .aiKey b { display: block; }
 .aiKey button { height: 28px; padding: 0 10px; border-radius: 8px; color: var(--dim); } .aiKey button.danger { background: #e5484d; color: #fff; }
 @media (max-width: 640px) { #aiBars { bottom: 92px; } .aiText { flex-wrap: wrap; white-space: normal; gap: 0 6px; } .aiBar { width: calc(100vw - 24px); } .aiText { flex: 1; } }
-@media (prefers-reduced-motion: reduce) { .aiBar.on .aiStar, .kbLive i, .aiBar.new { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .aiBar.on .aiBot, .kbLive i, .aiBar.new { animation: none !important; } }
 .aiBody > .aiNote:first-child { margin-top: 0; }
 
 /* ---------- resolved comments, emotes ---------- */

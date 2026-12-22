@@ -597,7 +597,7 @@ func aiSize(c *Card) (w, h float64) {
 	case c.Kind == "file":
 		return 260, 72
 	case c.Kind == "player":
-		return 300, 250
+		return 300, 290
 	case c.Kind == "pin":
 		return 32, 32
 	case c.Kind == "link":

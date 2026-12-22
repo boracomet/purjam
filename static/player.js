@@ -251,16 +251,28 @@ function plPanelHTML() {
     <input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.flac" hidden>
     <div class="plCredit">Müzik: Lukrembo · freetouse.com</div>`;
 }
-// the record shelf: each record in its sleeve, the disc peeking out; click one to put it on
+// the record shelf under the deck: one small row per record, its disc peeking
+// out of the sleeve; click one to put it on
 function plShelfHTML() {
   const p = plState();
-  return `<div class="plShelf" role="list" aria-label="Plaklar">${plAll().map(x => {
-    const cur = x.id === p.cur, live = cur && p.playing;
-    return `<button class="plSleeve${cur ? ' cur' : ''}${live ? ' live' : ''}" role="listitem" data-pl="pick" data-id="${esc(x.id)}" title="${esc(x.title)}${live ? ' · çalıyor' : ''}" style="--lh:${plHue(x.id)}">
-      <i class="plsDisc" data-v="${esc(p.vinyl || 'black')}"><i class="plsLabel"${plCover(x) ? ` style="background-image:url('${esc(plCover(x))}')"` : ''}></i></i>
-      <i class="plsCover"${plCover(x) ? ` style="background-image:url('${esc(plCover(x))}')"` : ''}>${plCover(x) ? '' : `<b>${esc(x.title.slice(0, 1))}</b>`}</i>
-      <span>${esc(x.title)}</span></button>`;
-  }).join('')}</div>`;
+  return `<div class="plShelf"><div class="plsList" role="list" aria-label="Plaklar">${plAll().map(x => {
+    const cur = x.id === p.cur, live = cur && p.playing, art = plCover(x) ? ` style="background-image:url('${esc(plCover(x))}')"` : '';
+    return `<div class="plSleeve${cur ? ' cur' : ''}${live ? ' live' : ''}" role="listitem" style="--lh:${plHue(x.id)}">
+      <button class="plsPick" data-pl="${cur ? 'toggle' : 'pick'}" data-id="${esc(x.id)}">
+        <i class="plsArt"><i class="plsDisc" data-v="${esc(p.vinyl || 'black')}"><i class="plsLabel"${art}></i></i><i class="plsCover${x.kind === 'yt' ? ' yt' : ''}"${art}>${art ? '' : `<b>${esc(x.title.slice(0, 1))}</b>`}</i></i>
+        <span><b data-user>${esc(x.title)}</b><small>${esc(x.artist || (x.kind === 'yt' ? 'YouTube' : x.kind === 'spotify' ? 'Spotify' : 'Yüklenen dosya'))}</small></span>
+        ${live ? '<i class="plEq"><b></b><b></b><b></b></i>' : ''}</button>
+      ${p.records.includes(x) ? `<button class="icon plsDel" data-pl="del" data-id="${esc(x.id)}" aria-label="Kaldır" title="Kaldır">${I.x}</button>` : ''}</div>`;
+  }).join('')}</div><button class="plsAdd" data-pl="more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Plak ekle</span></button></div>`;
+}
+// the list stays where it was scrolled to; the record on the deck is always in sight
+function plsShow(el, top) {
+  const l = el.querySelector('.plsList'), c = l?.querySelector('.cur'); if (!l) return;
+  if (top != null) l.scrollTop = top;
+  if (!c || (top != null && P.shelfCur === plState().cur)) return;
+  P.shelfCur = plState().cur;
+  const y = c.offsetTop - l.offsetTop;
+  if (y < l.scrollTop) l.scrollTop = y - 6; else if (y + c.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = y + c.offsetHeight - l.clientHeight + 6;
 }
 function plCardHTML(c) {
   const p = plState(), r = plRec(p.cur);
@@ -271,7 +283,10 @@ function plCardHTML(c) {
 // first groove (and buttons vanish under the pointer) each time.
 function plDraw(el, html) {
   if (el._pl === html && el.querySelector('.tt')) return false;
+  const list = el.querySelector('.plsList'), top = list?.offsetParent ? list.scrollTop : null;
   el._pl = html; el.innerHTML = html;
+  if (top != null) { el.querySelector('.plShelf')?.classList.add('still'); plsShow(el, top); }
+  else if (el.querySelector('.plsList')) requestAnimationFrame(() => plsShow(el));
   const t = el.querySelector('.tt'), disc = t?.querySelector('.ttDisc'), swapping = Date.now() - (P.swapAt || 0);
   if (disc && swapping > 900) disc.style.animationDelay = `-${(performance.now() / 1000 % 1.8).toFixed(3)}s`; // go on turning from where it was
   if (t && swapping < 900) { t.classList.add('swap'); setTimeout(() => t.classList.remove('swap'), 900 - swapping); }
@@ -308,6 +323,7 @@ document.addEventListener('click', e => {
   else if (a === 'pick') plPlay(b.dataset.id, 0);
   else if (a === 'del') send({ type: 'playerDel', id: b.dataset.id });
   else if (a === 'upload') $('#plFile').click();
+  else if (a === 'more') { if ($('#timerPop').hidden) $('#timerChip').click(); setTimeout(() => $('#plYtUrl')?.focus(), 60); }
   else if (a === 'recent') plAddUrl(b.dataset.src, b.dataset.title);
   else if (a === 'dress') { P.dress = !P.dress; plPaint(); }
   else if (a === 'vinyl' || a === 'deck') plStyle(a, b.dataset.k);
@@ -318,7 +334,9 @@ document.addEventListener('click', e => {
   }
   else if (a === 'card') { const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 120) }); toast('Plak çalar canvasta'); }
 });
-document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard [data-pl]')) e.stopPropagation(); }, true);
+document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard :is([data-pl], .plShelf)')) e.stopPropagation(); }, true);
+// over a shelf that is longer than its window the wheel moves the records, not the canvas
+stage.addEventListener('wheel', e => { const l = e.target.closest('.plShelf')?.querySelector('.plsList'); if (l && !e.ctrlKey && !e.metaKey && l.scrollHeight > l.clientHeight) e.stopPropagation(); }, true);
 document.addEventListener('submit', async e => {
   if (e.target.dataset?.plform !== 'yt') return;
   e.preventDefault();

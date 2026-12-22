@@ -161,7 +161,7 @@ function paintAI() {
     const here = r.canvas === S.canvas, boss = r.mine || S.role === 'owner', on = r.state === 'on';
     const text = r.undone ? tr('Geri alındı') : on ? (r.say || tr('Çalışıyor…')) : aiDid(r.did);
     const where = here ? '' : `<small data-user>${esc(r.canvasName || '')}</small>`;
-    return `<div class="aiBar${on ? ' on' : ''}${aiBars.querySelector(`[data-ai="${CSS.escape(r.id)}"]`) ? '' : ' new'}" data-ai="${esc(r.id)}"><span class="aiFace">${AI_STAR}</span><span class="aiText" data-user><b>${esc(r.name)}</b><span>${esc(text)}</span>${where}</span>${
+    return `<div class="aiBar${on ? ' on' : ''}${aiBars.querySelector(`[data-ai="${CSS.escape(r.id)}"]`) ? '' : ' new'}" data-ai="${esc(r.id)}"><span class="aiFace">${AI_BOT}</span><span class="aiText" data-user><b>${esc(r.name)}</b><span>${esc(text)}</span>${where}</span>${
       !here ? `<button data-aib="open">${esc(tr('Aç'))}</button>`
       : on ? `<button data-aib="follow" class="${r.follow ? 'sel' : ''}" aria-pressed="${!!r.follow}">${esc(tr('Takip et'))}</button>${boss ? `<button data-aib="stop" class="stop">${esc(tr('Durdur'))}</button>` : ''}`
       : r.undone ? '' : `${r.box?.w ? `<button data-aib="show">${esc(tr('Göster'))}</button>` : ''}${boss && (r.did.add || r.did.edit || r.did.move || r.did.link || r.did.delete) ? `<button data-aib="undo">${esc(tr('Geri al'))}</button>` : ''}`
@@ -238,11 +238,11 @@ function aiRights() {
 function paintAIWin() {
   const box = $('.aiWin'); if (!box) return;
   const w = aiWin, keys = w.data.keys, names = new Map(w.data.canvases.map(c => [c.id, c.name]));
-  const html = `<div class="aiHead"><span class="aiFace">${AI_STAR}</span><div><h2>Yapay zekanı bağla</h2><p>Kendi yapay zekan canvasında plan yapsın, notlarını düzenlesin, işlerini takip etsin. Çalışırken onu canlı izlersin.</p></div><button class="icon" data-close title="Kapat" aria-label="Kapat">${I.x}</button></div>
+  const html = `<div class="aiHead"><span class="aiFace">${AI_BOT}</span><div><h2>Yapay zekanı bağla</h2><p>Kendi yapay zekan canvasında plan yapsın, notlarını düzenlesin, işlerini takip etsin. Çalışırken onu canlı izlersin.</p></div><button class="icon" data-close title="Kapat" aria-label="Kapat">${I.x}</button></div>
     <div class="aiTabs" role="tablist">${AI_APPS.map(([k, n]) => `<button role="tab" aria-selected="${w.app === k}" class="${w.app === k ? 'on' : ''}" data-aiapp="${k}">${n}</button>`).join('')}</div>
     <div class="aiBody">${aiHow()}</div>
     <div class="aiAsk"><b>Sonra ona şunu söyle</b>${AI_ASKS.map((t, i) => `<button data-aiask="${i}" title="Kopyala">${t}</button>`).join('')}</div>
-    ${keys.length ? `<div class="aiKeys"><b>Bağlı olanlar</b>${keys.map(k => `<div class="aiKey"><span class="aiFace">${AI_STAR}</span><span><b data-user>${esc(k.name)}</b><small>${k.write ? 'Okur ve değiştirir' : 'Yalnızca okur'}</small><small>${k.canvases ? `<span data-user>${esc(k.canvases.map(id => names.get(id) || '…').join(', '))}</span>` : 'Bütün canvaslar'}</small><small>${k.used ? ago(k.used) : 'Henüz kullanılmadı'}</small></span><button data-aidrop="${k.id}">Kaldır</button></div>`).join('')}</div>` : ''}`;
+    ${keys.length ? `<div class="aiKeys"><b>Bağlı olanlar</b>${keys.map(k => `<div class="aiKey"><span class="aiFace">${AI_BOT}</span><span><b data-user>${esc(k.name)}</b><small>${k.write ? 'Okur ve değiştirir' : 'Yalnızca okur'}</small><small>${k.canvases ? `<span data-user>${esc(k.canvases.map(id => names.get(id) || '…').join(', '))}</span>` : 'Bütün canvaslar'}</small><small>${k.used ? ago(k.used) : 'Henüz kullanılmadı'}</small></span><button data-aidrop="${k.id}">Kaldır</button></div>`).join('')}</div>` : ''}`;
   if (box.dataset.html === html) return;
   const top = $('#modalBox').scrollTop; box.innerHTML = html; box.dataset.html = html; $('#modalBox').scrollTop = top;
 }
