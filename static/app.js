@@ -273,6 +273,9 @@ function applyView() {
   const { x, y, z } = S.view;
   if (!viewRaf) viewRaf = requestAnimationFrame(() => { viewRaf = 0; placeCursors(); renderCtx(); });
   world.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  // However it is moved (wheel, trackpad, a jump): as one picture, drawn sharp again once it rests
+  if (!applyView.on) { applyView.on = true; stage.classList.add('moving'); }
+  clearTimeout(applyView.rest); applyView.rest = setTimeout(() => { applyView.on = false; stage.classList.remove('moving'); }, 160);
   // FigJam-style grid: dots keep one screen size and colour; the spacing
   // doubles or halves as you zoom so the density stays calm.
   let s = 24 * z;
@@ -418,10 +421,11 @@ function syncCursors() {
 
 function hhmm(t) {
   t = Math.abs(t); if (!t) return '';
-  const d = new Date(t), today = new Date();
-  return d.toDateString() === today.toDateString()
-    ? d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })
-    : d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
+  const day = new Date().setHours(0, 0, 0, 0), next = day + 86400000; // every card asks at every drawing: remembered
+  if (hhmm.day !== day) { hhmm.day = day; hhmm.was = new Map(); hhmm.time = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' }); hhmm.date = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short' }); }
+  let s = hhmm.was.get(t);
+  if (!s) { if (hhmm.was.size > 20000) hhmm.was.clear(); hhmm.was.set(t, s = (t >= day && t < next ? hhmm.time : hhmm.date).format(t)); }
+  return s;
 }
 function ago(t) {
   t = Math.abs(t); if (!t) return '';
@@ -497,18 +501,22 @@ function applyTilt(id) {
   el.style.transform = `rotate(${a.toFixed(2)}deg)${lifted ? ' scale(1.03)' : ''}`;
 }
 
+const put = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; };
 function updateCard(el, c, i) {
-  const r = rectOf(c);
-  el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
+  // Only what is given: measuring a card here, between writing one and the
+  // next, would have the browser lay out the whole canvas for each of them.
+  const boxed = c.image || BOXED.has(c.kind) || c.kind === 'doc', d = disp[c.id], r = boxed ? rectOf(c) : S.drag?.id === c.id && S.drag.moved ? S.drag : d || c;
+  put(el, 'left', r.x + 'px'); put(el, 'top', r.y + 'px');
   if (c.kind === 'draw') { el.style.width = c.w + 'px'; el.style.height = c.h + 'px'; } else if (c.image || BOXED.has(c.kind)) { el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; } else if (c.kind === 'doc') { const rz = S.resize?.id === c.id; el.style.setProperty('--w', rz ? r.w : c.w || SPEC_DEF.w); el.style.setProperty('--h', rz ? r.h : c.h || SPEC_DEF.h); el.style.width = el.style.height = el.style.minHeight = ''; } else { el.style.width = ''; el.style.height = ''; }
   el.style.zIndex = i + 1;
   el.hidden = !!c.hidden;
   const editing = S.editing === c.id;
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
-  el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : ['embed', 'video', 'pdf'].includes(c.kind) ? 'mediaCard ' + c.kind : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
+  const cls = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : ['embed', 'video', 'pdf'].includes(c.kind) ? 'mediaCard ' + c.kind : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
     c.locked && 'pinned', c.kind === 'pin' && c.comments?.length && !openCms(c) && 'pinDone', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
+  if (el.className !== cls) el.className = cls;
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
 
   const handles = S.sel === c.id && (c.image || c.kind === 'doc' || BOXED.has(c.kind)) && !c.locked && S.editing !== c.id ? 'sel' : '';

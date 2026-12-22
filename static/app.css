@@ -59,7 +59,7 @@ body.tool-note #stage, body.tool-tasks #stage { cursor: crosshair; }
 body.tool-link .card, body.tool-route .card { cursor: pointer; }
 #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* Only while moving: a will-change layer is drawn once and stretched, so zoomed text would blur. */
-#stage.panning #world, #stage.zooming #world { will-change: transform; }
+#stage.panning #world, #stage.zooming #world, #stage.moving #world { will-change: transform; }
 #links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
 #links path { fill: none; }
 .link { stroke: var(--dim); stroke-width: 2; marker-end: url(#arrow); }
