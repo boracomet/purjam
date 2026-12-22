@@ -2465,7 +2465,9 @@ body.tool-eraser #stage, body.tool-eraser #stage * { cursor: url("data:image/svg
 #aiBars { position: fixed; z-index: 24; left: 50%; bottom: 84px; transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
 .aiBar { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 6px; max-width: min(620px, calc(100vw - 24px)); padding: 6px 8px 6px 6px; border-radius: 14px; background: var(--panel); color: var(--txt); box-shadow: var(--shadow-lg, var(--shadow)); overflow: hidden; }
 .aiBar.new { animation: pop .25s ease-out; }
-.aiFace { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #0d99ff, #14b8a6); }
+.aiFace { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: #111; }
+.peer:has(> .aiBot) { color: #fff; background: #111 !important; }
+[data-theme="dark"] :is(.aiFace, .peer:has(> .aiBot)) { color: #111; background: #fff !important; }
 .aiBar.on .aiFace .aiBot { animation: aiNod 1.6s ease-in-out infinite; }
 /* a small nod while it works */
 @keyframes aiNod { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-1px) rotate(7deg); } }
