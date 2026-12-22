@@ -114,11 +114,11 @@ func broadcastBoard(cv *Canvas) {
 	msgs := cv.boards()
 	hub.Lock()
 	defer hub.Unlock()
-	for _, c := range hub.clients {
+	for id, c := range hub.clients {
 		if c.canvas != cv.ID || c.dead {
 			continue
 		}
-		msg, _ := msgs(c.role)
+		msg, _ := msgs(id, c.role)
 		select {
 		case <-c.board:
 		default:
@@ -129,9 +129,10 @@ func broadcastBoard(cv *Canvas) {
 
 // boards makes the board message for a role once, however many tabs hold it,
 // and says whether something is hidden from that role. Called with mu held.
-func (cv *Canvas) boards() func(role string) (msg []byte, veiled bool) {
+// While a vote is open each person's own marks go in front of it.
+func (cv *Canvas) boards() func(id, role string) (msg []byte, veiled bool) {
 	veils, made := map[string]bool{}, map[string][]byte{}
-	return func(role string) ([]byte, bool) {
+	return func(id, role string) ([]byte, bool) {
 		key := role
 		if role == roleOwner || (cv.Hush[role] == 0 && cv.role(role) == nil && !strings.HasPrefix(role, "r-")) {
 			key = "" // the whole board, the same for all of these
@@ -140,6 +141,9 @@ func (cv *Canvas) boards() func(role string) (msg []byte, veiled bool) {
 			v := cv.veilFor(role)
 			veils[key] = v != nil
 			made[key] = []byte(`{"v":` + strconv.FormatInt(cv.rev, 10) + `,"board":` + string(cv.boardFor(role, v)) + `}`)
+		}
+		if own := cv.Board.votesOf(id); own != "" {
+			return append([]byte("{"+own), made[key][1:]...), veils[key]
 		}
 		return made[key], veils[key]
 	}
@@ -171,7 +175,7 @@ func broadcastCards(cv *Canvas, cards []*Card) {
 	}
 	hub.Lock()
 	defer hub.Unlock()
-	for _, c := range hub.clients {
+	for id, c := range hub.clients {
 		if c.canvas != cv.ID || c.dead {
 			continue
 		}
@@ -179,7 +183,7 @@ func broadcastCards(cv *Canvas, cards []*Card) {
 			c.push(msg)
 			continue
 		}
-		whole, _ := msgs(c.role)
+		whole, _ := msgs(id, c.role)
 		select {
 		case <-c.board:
 		default:
@@ -450,6 +454,10 @@ func publish(id, canvas string, m Command) {
 	}
 	if m.Type == "look" {
 		cv.look(id, m)
+		return
+	}
+	if m.Type == "emote" {
+		cv.emote(id, m)
 		return
 	}
 	if strings.HasPrefix(m.Type, "chat") && chatCommand(id, uid, role, cv, m) {

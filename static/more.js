@@ -334,12 +334,12 @@ function renderComments(focus) {
   const pop = $('#commentPop'), c = card(cmCard);
   if (!c) { closeComments(); return; }
   const list = c.comments || [];
-  const key = JSON.stringify([c.id, list.map(x => x.id)]);
+  const key = JSON.stringify([c.id, list.map(x => [x.id, x.done])]), left = openCms(c), old = left ? list.filter(k => k.done) : [], may = list.length && can('comment');
   if (pop.dataset.key !== key) {
     const draft = $('#cmIn', pop)?.value || '';
     pop.dataset.key = key;
-    pop.innerHTML = `<div class="tpHead"><b>Yorumlar</b><small>${esc(c.title)}</small><button class="icon" data-cm="close" aria-label="Kapat">${I.x}</button></div>
-      <div class="cmList">${list.length ? list.map(cm => `<div class="cmItem"><span class="peer" style="background:${nameColor(cm.who)}">${esc(initials(cm.who))}</span>
+    pop.innerHTML = `<div class="tpHead"><b>Yorumlar</b><small>${esc(c.title)}</small>${may ? `<button class="cmDone" data-cm="${left ? 'done' : 'undone'}">${left ? '✓ Çözüldü' : 'Yeniden aç'}</button>` : ''}<button class="icon" data-cm="close" aria-label="Kapat">${I.x}</button></div>
+      <div class="cmList">${old.length ? `<button class="cmOld" data-cm="old">${old.length} çözülen yorum</button>` : ''}${list.length && !left ? '<div class="cmOld">Bu konuşma çözüldü</div>' : ''}${list.length ? list.map(cm => `<div class="cmItem${cm.done && left ? ' old' : ''}"><span class="peer" style="background:${nameColor(cm.who)}">${esc(initials(cm.who))}</span>
         <div><div class="cmMeta"><b>${esc(cm.who)}</b><small>${esc(ago(cm.time))}</small>${cm.who === S.name ? `<button class="kx" data-cmdel="${cm.id}" title="Sil" aria-label="Yorumu sil">${I.x}</button>` : ''}</div><p>${mentionHTML(cm.text)}</p></div></div>`).join('') : '<div class="tdEmpty">Henüz yorum yok. Bir soru sor ya da @ ile birini an.</div>'}</div>
       <div class="cmSuggest" hidden></div>
       <div class="cmInput"><textarea id="cmIn" rows="2" maxlength="1000" placeholder="Yorum yaz… @ ile birini an" aria-label="Yorum"></textarea><button class="primary" data-cm="send">Gönder</button></div>`;
@@ -400,6 +400,9 @@ $('#commentPop').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.cm === 'close') closeComments();
   if (b.dataset.cm === 'send') sendComment();
+  if (b.dataset.cm === 'old') { b.closest('.cmList').classList.add('all'); b.remove(); }
+  if (b.dataset.cm === 'undone') send({ type: 'resolve', id: cmCard, index: 0 });
+  if (b.dataset.cm === 'done') { send({ type: 'resolve', id: cmCard, index: 1 }); closeComments(); toast('Yorum çözüldü'); }
   if (b.dataset.mention) mentionPut($('#cmIn'), $('#commentPop .cmSuggest'), b.dataset.mention);
   if (b.dataset.cmdel) send({ type: 'uncomment', id: cmCard, item: b.dataset.cmdel });
 });

@@ -7,7 +7,7 @@
 // [id, default key, name]; keys are written "alt+shift+p", "mod" is ⌘ or Ctrl
 const KEYS = [
   ['Araçlar', [['select', 'v', 'Seç'], ['hand', 'h', 'Kaydır'], ['note', 'n', 'Not'], ['tasks', 't', 'Görev listesi'], ['doc', 'y', 'Belge'], ['shape', 's', 'Şekil ekle'], ['pen', 'm', 'Kalem'], ['section', 'u', 'Bölüm çiz'],
-    ['table', 'shift+t', 'Tablo'], ['kanban', 'g', 'Kanban'], ['calendar', 'p', 'Takvim planlayıcı'], ['stamp', 'e', 'Damga'], ['image', 'i', 'Resim ekle'], ['gif', 'q', 'GIF kütüphanesi'], ['eraser', 'shift+m', 'Silgi'], ['dup', 'mod+d', 'Çoğalt'], ['link', 'l', 'Kartları bağla'], ['comps', 'k', 'Bileşenler']]],
+    ['table', 'shift+t', 'Tablo'], ['kanban', 'g', 'Kanban'], ['calendar', 'p', 'Takvim planlayıcı'], ['stamp', 'e', 'Damga'], ['emote', 'shift+e', 'Emoji fırlat'], ['image', 'i', 'Resim ekle'], ['gif', 'q', 'GIF kütüphanesi'], ['eraser', 'shift+m', 'Silgi'], ['dup', 'mod+d', 'Çoğalt'], ['link', 'l', 'Kartları bağla'], ['comps', 'k', 'Bileşenler']]],
   ['Görünüm', [['search', 'mod+k', 'Ara ve atla'], ['side', 'c', 'Canvaslar ve katmanlar'], ['drawer', 'd', 'Not defteri'], ['fit', 'f', 'Ekrana sığdır'], ['full', '0', '%100 yakınlık'], ['in', '+', 'Yakınlaştır'], ['out', '-', 'Uzaklaştır'],
     ['present', 'alt+shift+p', 'Sunumu başlat'], ['ui', 'mod+\\', 'Arayüzü gizle ya da göster'], ['notes', 'shift+c', 'Yorumları gizle ya da göster'], ['help', '?', 'Kısayollar']]],
   ['Sohbet', [['chat', 'shift+d', 'Sohbet kanalları'], ['say', '/', 'İmleçle sohbet']]],

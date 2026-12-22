@@ -167,3 +167,59 @@ func TestS3RangePassedOn(t *testing.T) {
 		}
 	}
 }
+
+func TestHiddenVote(t *testing.T) {
+	cv, own, ed, stu, _ := roleSetup(t, "comment")
+	cv.Board.Cards = []*Card{{ID: "a", Title: "bir", Done: []bool{}}, {ID: "b", Title: "iki", Done: []bool{}}}
+	publish("o", cv.ID, Command{Type: "voteStart", Index: 3})
+	publish("e", cv.ID, Command{Type: "vote", ID: "a"})
+	publish("e", cv.ID, Command{Type: "vote", ID: "a"})
+	heard(own)
+	heard(ed)
+	heard(stu)
+	publish("o", cv.ID, Command{Type: "vote", ID: "b"})
+	boss, voter, other := heard(own), heard(ed), heard(stu)
+	if !strings.Contains(boss, `"votes":["b"]`) || !strings.Contains(voter, `"votes":["a","a"]`) || !strings.Contains(other, `"votes":[]`) {
+		t.Fatalf("each person sees their own votes:\n%.200s\n%.200s\n%.200s", boss, voter, other)
+	}
+	for _, s := range []string{boss, voter, other} {
+		if !strings.Contains(s, `"marks":[]`) || !strings.Contains(s, `"voters":2`) || strings.Contains(s, `"card":`) {
+			t.Fatalf("nobody sees who voted for what: %.900s", s)
+		}
+	}
+	publish("o", cv.ID, Command{Type: "voteEnd"})
+	if s := heard(stu); strings.Contains(s, `"votes":`) || strings.Count(s, `"card":"a"`) != 2 || !strings.Contains(s, `"card":"b"`) {
+		t.Fatalf("the result comes to everyone at the end: %.900s", s)
+	}
+}
+
+func TestResolveAndEmote(t *testing.T) {
+	cv, own, ed, _, _ := roleSetup(t, "comment")
+	c := &Card{ID: "a", Title: "bir", Done: []bool{}}
+	cv.Board.Cards = []*Card{c}
+	publish("e", cv.ID, Command{Type: "comment", ID: "a", Name: "tamam mı?"})
+	publish("s", cv.ID, Command{Type: "resolve", ID: "a", Index: 1})
+	if len(c.Comments) != 1 || !c.Comments[0].Done {
+		t.Fatal("whoever may comment may resolve")
+	}
+	publish("e", cv.ID, Command{Type: "comment", ID: "a", Name: "bir şey daha"})
+	if c.Comments[1].Done {
+		t.Fatal("a new comment is open")
+	}
+	publish("e", cv.ID, Command{Type: "resolve", ID: "a"})
+	if c.Comments[0].Done {
+		t.Fatal("opened again")
+	}
+	heard(own)
+	heard(ed)
+	publish("s", cv.ID, Command{Type: "emote", Name: "🎉", X: 3, Y: 4})
+	if s := heard(ed); !strings.Contains(s, `"emote":"🎉"`) {
+		t.Fatal("the others see it", s)
+	}
+	heard(own)
+	publish("s", cv.ID, Command{Type: "emote", Name: "<img>"})
+	publish("v", cv.ID, Command{Type: "emote", Name: "nope"})
+	if s := heard(own); strings.Contains(s, "emote") {
+		t.Fatal("only the known ones", s)
+	}
+}

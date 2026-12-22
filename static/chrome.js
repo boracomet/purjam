@@ -28,6 +28,7 @@ const MENU = () => [
     ['Açık tema', (localStorage.theme || 'auto') === 'light' ? '✓' : '', () => setTheme('light')],
     ['Koyu tema', localStorage.theme === 'dark' ? '✓' : '', () => setTheme('dark')],
     ['Otomatik (sistem)', (localStorage.theme || 'auto') === 'auto' ? '✓' : '', () => setTheme('auto')],
+    ...((S.full?.cards || []).some(c => c.kind === 'pin' && c.comments?.length && !openCms(c)) ? [['Çözülen yorumları göster', document.body.classList.contains('showDone') ? '✓' : '', () => document.body.classList.toggle('showDone')]] : []),
     ['Plak çalar', '', () => { $('#timerChip').click(); }],
     ['Ekrana sığdır', 'F', () => $('#zoomPct').click()],
   ]],

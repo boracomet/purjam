@@ -22,6 +22,7 @@ type Comment struct {
 	Who  string `json:"who"`
 	Text string `json:"text"`
 	Time int64  `json:"time"`
+	Done bool   `json:"done,omitempty"` // "resolved": out of the way, not deleted
 }
 
 /* ---------- undo / redo ---------- */
@@ -493,6 +494,21 @@ func (b *BoardState) extra(peer *Peer, client string, m Command) (handled, chang
 		c.Comments = append(c.Comments, &Comment{ID: randomID(), Who: peer.Name, Text: text, Time: nowMs()})
 		b.note(peer.Name, c.Title, "yorum yazdı")
 		return true, true
+	case "resolve": // what was talked about is settled (Index 1), or open again
+		c := b.card(m.ID)
+		if c == nil {
+			return true, false
+		}
+		changed := false
+		for _, x := range c.Comments {
+			if x.Done != (m.Index == 1) {
+				x.Done, changed = m.Index == 1, true
+			}
+		}
+		if changed && m.Index == 1 {
+			b.note(peer.Name, c.Title, "yorumu çözdü")
+		}
+		return true, changed
 	case "uncomment":
 		c := b.card(m.ID)
 		if c == nil {

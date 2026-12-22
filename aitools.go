@@ -256,7 +256,7 @@ func describe(c *Card, section string, full bool) outCard {
 	}
 	for _, k := range c.Comments {
 		if full || len(o.Comments) < 5 {
-			o.Comments = append(o.Comments, k.Who+": "+short(k.Text, max))
+			o.Comments = append(o.Comments, k.Who+": "+short(k.Text, max)+map[bool]string{true: " (resolved)"}[k.Done])
 		}
 	}
 	return o

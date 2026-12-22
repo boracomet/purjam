@@ -19,12 +19,15 @@ type Stamp struct {
 	E   string `json:"e"`
 }
 
-// Vote is a voting session: while open, everyone may put up to Max votes on cards.
+// Vote is a voting session: while open, everyone may put up to Max votes on
+// cards and is shown only their own (see sealed); the result comes at the end.
 type Vote struct {
 	Open  bool       `json:"open"`
 	Max   int        `json:"max"`
 	By    string     `json:"by"`
 	Marks []VoteMark `json:"marks"`
+	// Voters is how many have voted so far, all that is told while it is open
+	Voters int `json:"voters,omitempty"`
 }
 
 type VoteMark struct {
@@ -99,6 +102,50 @@ func (b *BoardState) moveSection(s *Card, x, y float64, client string, ids []str
 		}
 	}
 	s.X, s.Y = x, y
+}
+
+// sealed is an open vote as it is sent: without anyone's marks, so nobody
+// votes with the crowd, or reads the others' votes off the wire.
+func (v *Vote) sealed() *Vote {
+	if v == nil || !v.Open {
+		return v
+	}
+	who := map[string]bool{}
+	for _, m := range v.Marks {
+		who[m.Who] = true
+	}
+	return &Vote{Open: true, Max: v.Max, By: v.By, Marks: []VoteMark{}, Voters: len(who)}
+}
+
+// votesOf adds a person's own marks to a message that carries the board while
+// a vote is open. Called with mu held.
+func (b *BoardState) votesOf(id string) string {
+	p := b.People[id]
+	if b.Vote == nil || !b.Vote.Open || p == nil {
+		return ""
+	}
+	out := []string{}
+	for _, m := range b.Vote.Marks {
+		if m.Who == p.Name {
+			out = append(out, m.Card)
+		}
+	}
+	return `"votes":` + string(marshal(out)) + `,`
+}
+
+// emotes are what may be flung over the canvas; two raised hands that meet
+// are a high five (static/emote.js).
+var emotes = map[string]bool{"👏": true, "❤️": true, "😂": true, "🎉": true, "🔥": true, "👀": true, "💯": true, "✋": true}
+
+// emote shows the others an emoji for a moment. Nothing is kept. Called with
+// mu held.
+func (cv *Canvas) emote(id string, m Command) {
+	p := cv.Board.People[id]
+	if p == nil || !emotes[m.Name] {
+		return
+	}
+	broadcast(marshal(map[string]any{"emote": m.Name, "from": id, "name": p.Name, "page": p.Page, "canvas": cv.ID,
+		"x": clampF(m.X, -1e6, 1e6), "y": clampF(m.Y, -1e6, 1e6)}), cv.ID)
 }
 
 // social runs the commands anyone may send on any card, even one being

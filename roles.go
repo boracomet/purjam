@@ -81,7 +81,7 @@ var freeCmd = map[string]bool{"join": true, "leave": true, "pointer": true, "pag
 var cmdPerm = map[string]string{
 	"delete": "delete", "tick": "tick", "finish": "tick", "calDone": "tick",
 	"image": "files", "file": "files", "video": "files", "pdf": "files", "imageEdit": "files",
-	"comment": "comment", "pin": "comment", "stamp": "comment",
+	"comment": "comment", "resolve": "comment", "emote": "comment", "pin": "comment", "stamp": "comment",
 	"chatSend": "chat", "chatDel": "chat", "chatTyping": "chat", "chatAdd": "channels", "chatRename": "channels", "chatDrop": "channels",
 	"voiceJoin": "voice", "voiceMute": "voice", "callMove": "voice",
 	"playerAdd": "player", "playerCard": "player", "playerDel": "player", "playerPlay": "player", "playerStop": "player", "playerStyle": "player",
@@ -303,6 +303,11 @@ func (v *veil) view(b *BoardState) *BoardState {
 // and without activity lines from a time something was.
 func (cv *Canvas) boardFor(role string, v *veil) []byte {
 	out := v.view(cv.Board)
+	if out.Vote != nil && out.Vote.Open {
+		cp := *out
+		cp.Vote = out.Vote.sealed()
+		out = &cp
+	}
 	if till := cv.Hush[role]; till > 0 && v == nil && role != roleOwner {
 		cp := *out
 		cp.Events = []Activity{}

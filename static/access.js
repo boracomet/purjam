@@ -110,7 +110,7 @@ const viewerKeys = new Set(['Escape', ' ', '+', '-', '=', '0', '?', 'Shift', 'Me
 document.addEventListener('keydown', e => {
   if (canEditHere() || e.target.closest('input, textarea, [contenteditable]')) return;
   const k = e.key.toLowerCase();
-  if (viewerKeys.has(e.key) || ((e.metaKey || e.ctrlKey) && ['c', 'k', 'f', '=', '-', '0'].includes(k)) || k === 'c' || k === 'v' || k === 'h' || k === '/' || (e.shiftKey && k === 'd') || ((e.metaKey || e.ctrlKey) && k === '\\')) return;
+  if (viewerKeys.has(e.key) || ((e.metaKey || e.ctrlKey) && ['c', 'k', 'f', '=', '-', '0'].includes(k)) || k === 'c' || k === 'v' || k === 'h' || k === '/' || (e.shiftKey && (k === 'd' || k === 'e')) || ((e.metaKey || e.ctrlKey) && k === '\\')) return;
   e.stopImmediatePropagation(); e.preventDefault();
 }, true);
 document.addEventListener('pointerdown', e => {

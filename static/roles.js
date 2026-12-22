@@ -19,7 +19,7 @@ const FREE_CMD = new Set(['ping', 'join', 'leave', 'pointer', 'page', 'rtc', 'vo
 const CMD_PERM = { delete: 'delete', tick: 'tick', finish: 'tick', calDone: 'tick', image: 'files', file: 'files', video: 'files', pdf: 'files', imageEdit: 'files', comment: 'comment', pin: 'comment', stamp: 'comment',
   chatSend: 'chat', chatDel: 'chat', chatTyping: 'chat', chatAdd: 'channels', chatRename: 'channels', chatDrop: 'channels', voiceJoin: 'voice', voiceMute: 'voice', callMove: 'voice',
   playerAdd: 'player', playerCard: 'player', playerDel: 'player', playerPlay: 'player', playerStop: 'player', playerStyle: 'player', pageAdd: 'pages', pageRename: 'pages', pageDup: 'pages', pageDel: 'pages', pageMove: 'pages', canvasRename: 'pages',
-  voteStart: 'vote', voteEnd: 'vote', voteClear: 'vote', look: 'present', hideFrom: 'hide' };
+  resolve: 'comment', emote: 'comment', voteStart: 'vote', voteEnd: 'vote', voteClear: 'vote', look: 'present', hideFrom: 'hide' };
 const permOf = m => FREE_CMD.has(m.type) ? '' : m.type === 'batch' && m.col === 'delete' ? 'delete' : CMD_PERM[m.type] || 'cards';
 const QUIET = new Set(['chatTyping', 'callMove', 'look', 'playerPlay', 'release']);
 const _sendR = send;

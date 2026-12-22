@@ -145,6 +145,7 @@ function onMessage(m) {
   if (m.board) {
     const first = !S.board || m.id, prev = S.board, prevFull = S.full;
     S.full = m.board; S.v = m.v || 0;
+    if (m.votes && m.board.vote) m.board.vote.marks = m.votes.map(card => ({ card, who: m.board.people[S.me]?.name || S.name })); // while it is open, only your own
     pageArrived(prevFull);
     S.board = pageView(m.board);
     // Empty lists are left out of the JSON: give them back so drawing never trips.
@@ -209,7 +210,7 @@ function pageArrived(prev) {
 }
 // Whole changes made while the connection is down wait here and go out when it
 // is back. (An open editor is taken care of by keepEditing.)
-const KEEP = new Set(['comment', 'uncomment', 'pin', 'dump', 'paste', 'breakdown', 'shape', 'section', 'draw', 'image', 'imageEdit', 'embed', 'video', 'pdf', 'file', 'link', 'unlink', 'route', 'rename', 'move', 'resize', 'batch', 'tick', 'finish',
+const KEEP = new Set(['comment', 'uncomment', 'resolve', 'pin', 'dump', 'paste', 'breakdown', 'shape', 'section', 'draw', 'image', 'imageEdit', 'embed', 'video', 'pdf', 'file', 'link', 'unlink', 'route', 'rename', 'move', 'resize', 'batch', 'tick', 'finish',
   'kbTitle', 'kbAdd', 'kbText', 'kbDel', 'kbMove', 'kbCol', 'kbColDel', 'kbColMove', 'calAdd', 'calText', 'calDel', 'calMove', 'calDone']);
 let outbox = [];
 function send(m) {
@@ -506,7 +507,7 @@ function updateCard(el, c, i) {
   const routeIdx = S.board.route.indexOf(c.id);
   const lockedBy = c.owner && c.owner !== S.me ? c.owner : '';
   el.className = ['card', c.image ? 'imageCard' : c.cols ? 'kanban' : c.kind === 'calendar' ? 'calendar' : c.kind === 'section' ? 'section s' + c.color : c.kind === 'shape' ? 'shape' : c.kind === 'doc' ? 'doc dc' + (c.color || 0) : c.kind === 'file' ? 'fileCard' : c.kind === 'player' ? 'playerCard' : c.kind === 'draw' ? 'drawCard' : c.kind === 'mermaid' ? 'dgCard' : c.kind === 'code' ? 'codeCard' : c.kind === 'link' ? 'linkCard' : c.kind === 'chat' ? 'chatCard' : ['embed', 'video', 'pdf'].includes(c.kind) ? 'mediaCard ' + c.kind : c.kind === 'pin' ? 'pinCard' : 'stickyNote c' + c.color, editing && 'editing', (S.sel === c.id || S.multi.has(c.id)) && 'sel', lockedBy && 'locked',
-    c.locked && 'pinned', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
+    c.locked && 'pinned', c.kind === 'pin' && c.comments?.length && !openCms(c) && 'pinDone', c.finished && 'finished', routeIdx >= 0 && 'inRoute',
     S.focus && S.board.route[S.focus.i] === c.id && 'current', el.classList.contains('lifted') && 'lifted'].filter(Boolean).join(' ');
   if (lockedBy) el.style.setProperty('--lock', peerColor(lockedBy)); else el.style.removeProperty('--lock');
 
@@ -515,8 +516,8 @@ function updateCard(el, c, i) {
   const kbState = c.cols ? [c.live, S.kb.input?.card === c.id && S.kb.input.col, S.kb.edit?.card === c.id && S.kb.edit.item, c.cols] : 0;
   const calState = c.kind === 'calendar' ? [S.cal.month[c.id], S.cal.week[c.id], c.view, c.hours, S.cal.input?.card === c.id && [S.cal.input.date, S.cal.input.time], S.cal.edit?.card === c.id && S.cal.edit.item, c.cal, today(),
     S.board.cards.filter(x => x.due).map(x => [x.id, x.title, x.due, x.color, x.finished]), S.board.wins?.[S.name]] : 0;
-  const vote = S.board.vote, social = [c.stamps, vote && [vote.open, vote.marks.filter(v => v.card === c.id).map(v => v.who), vote.marks.filter(v => v.who === S.name).length]];
-  const key = JSON.stringify([kbState, calState, social, c.comments?.length, c.gif, c.blocks, c.kind, c.due, c.title, c.body, c.tasks, c.done, c.color, c.energy, c.minutes, c.finished, c.author, hhmm(c.time), routeIdx, lockedBy && S.board.people[lockedBy]?.name, c.image, c.comp, c.locked, c.file, c.noSee, handles]);
+  const vote = S.board.vote, social = [c.stamps, vote && [vote.open, vote.marks.filter(v => v.card === c.id).map(v => v.who), vote.marks.filter(v => v.who === S.name).length]], cms = c.comments?.map(k => k.done ? 1 : 0).join('');
+  const key = JSON.stringify([kbState, calState, social, cms, c.gif, c.blocks, c.kind, c.due, c.title, c.body, c.tasks, c.done, c.color, c.energy, c.minutes, c.finished, c.author, hhmm(c.time), routeIdx, lockedBy && S.board.people[lockedBy]?.name, c.image, c.comp, c.locked, c.file, c.noSee, handles]);
   if (el.dataset.key === key) return;
   el.dataset.key = key;
   paintCard(el, c, lockedBy, handles, routeIdx);
@@ -684,7 +685,7 @@ function renderCtx() {
   if (!cardEls.get(c.id)) { bar.hidden = true; return; }
   const r = rectOf(c);
   const sx = S.view.x + (r.x + r.w / 2) * S.view.z, sy = S.view.y + r.y * S.view.z - (growsShape(c) ? 40 : 16); // over the "+" above a shape
-  const key = JSON.stringify([c.layout, c.comments?.length, c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
+  const key = JSON.stringify([c.layout, openCms(c), c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
   if (bar.dataset.key !== key) {
     bar.dataset.key = key;
     const inRoute = S.board.route.includes(c.id);
@@ -694,13 +695,13 @@ function renderCtx() {
       <button data-c="hide" title="Gizle (Katmanlar'dan geri açılır)">${I.eyeOff}</button>
       <span class="sep"></span>`;
     bar.innerHTML = c.image || c.cols || (c.kind && c.kind !== 'doc')
-      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button data-c="flow" class="${c.layout ? 'on' : ''}" title="Otomatik düzen (⇧A)">${FLOW_I[c.layout || 'grid']}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}${c.kind === 'link' ? `<button data-c="openLink" title="Bağlantıyı aç">${I.openLink}</button><button data-c="rename" title="Adını değiştir">${I.pen}</button><span class="sep"></span>` : ''}${c.kind === 'mermaid' || c.kind === 'code' ? `<button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button><span class="sep"></span>` : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
+      ? `${c.kind === 'section' ? `<button class="dotBtn" data-c="colors" title="Renk"><i style="background:var(--c${c.color})"></i></button><button data-c="rename" title="Adını değiştir">${I.pen}</button><button data-c="flow" class="${c.layout ? 'on' : ''}" title="Otomatik düzen (⇧A)">${FLOW_I[c.layout || 'grid']}</button><button class="pubBtn" data-c="publish" title="Web sayfası olarak yayınla">Yayınla</button><span class="sep"></span>` : ''}${c.kind === 'shape' ? shapeCtxHTML(c) : ''}${c.kind === 'link' ? `<button data-c="openLink" title="Bağlantıyı aç">${I.openLink}</button><button data-c="rename" title="Adını değiştir">${I.pen}</button><span class="sep"></span>` : ''}${c.kind === 'mermaid' || c.kind === 'code' ? `<button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button><span class="sep"></span>` : ''}<button data-c="stamp" title="Damga bas">${I.smile}</button><button data-c="comment" title="Yorumlar">${I.bubble}${openCms(c) ? `<b class="cmN">${openCms(c)}</b>` : ''}</button>${common}${c.image ? `<button data-c="alt" title="Resim adı / alternatif metin">Alt metin</button><button data-c="open" title="Resmi yeni sekmede aç">${I.image}</button><span class="sep"></span>` : ''}<button data-c="del" title="Sil" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>`
       : `${c.kind === 'doc' ? `<button data-c="docFull" title="Tam ekran aç">${I.expand}</button><span class="sep"></span>` : ''}<button class="dotBtn" data-c="colors" title="Renk"><i style="background:${c.kind === 'doc' ? docSwatch(c.color) : `var(--c${c.color})`}"></i></button>
         <button data-c="energy" title="Enerji: ${ENERGY[c.energy] || 'yok'} (tıkla: değiştir)"><span class="enIco">${I.bolt}${c.energy ? `<b>${c.energy}</b>` : ''}</span></button>
         <button data-c="finish" class="${c.finished ? 'on' : ''}" title="${c.finished ? 'Yeniden aç' : 'Bitti olarak işaretle'}">${I.check}</button>
         <span class="sep"></span>${common}
         <button data-c="stamp" title="Damga bas">${I.smile}</button>
-        <button data-c="comment" title="Yorumlar (@ ile kişi an)">${I.bubble}${c.comments?.length ? `<b class="cmN">${c.comments.length}</b>` : ''}</button>
+        <button data-c="comment" title="Yorumlar (@ ile kişi an)">${I.bubble}${openCms(c) ? `<b class="cmN">${openCms(c)}</b>` : ''}</button>
         <button data-c="split" title="Küçük adımlara böl (X)">${I.scissors}</button>
         <button data-c="comp" class="${c.comp ? 'on' : ''}" title="${c.comp ? 'Bileşen kopyası' : 'Bileşen yap'}">${I.comp}${c.comp ? ' ▾' : ''}</button>
         <button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button>
@@ -1809,15 +1810,16 @@ $('#editor').addEventListener('click', e => {
 /* ---------- stamps and voting ---------- */
 
 const STAMPS = ['👍', '❤️', '⭐', '🔥', '😂', '🎉', '❓', '✅'];
+const openCms = c => (c.comments || []).filter(k => !k.done).length; // resolved ones are out of the way
 function socialHTML(c) {
   const groups = {};
   for (const st of c.stamps || []) (groups[st.e] ||= []).push(st.who);
   const v = S.board.vote, marks = v ? v.marks.filter(m => m.card === c.id) : [];
   const mine = marks.filter(m => m.who === S.name).length;
   let html = Object.entries(groups).map(([e, who]) => `<button class="stampB${who.includes(S.name) ? ' on' : ''}" data-stamp="${e}" title="${esc(who.join(', '))}">${e}<b>${who.length > 1 ? who.length : ''}</b></button>`).join('');
-  if (v?.open) html += `<button class="voteB${mine ? ' on' : ''}" data-vote title="${mine ? `Bu karta ${mine} oy verdin · sağ tık: geri al` : 'Oy ver'}">🗳️ ${marks.length || '+'}</button>${mine ? '<button class="voteB minus" data-unvote title="Oyunu geri al">−</button>' : ''}`;
-  if (c.comments?.length) html = `<button class="stampB cm" data-comments title="${c.comments.length} yorum">${I.bubble}<b>${c.comments.length}</b></button>` + html;
-  else if (v && marks.length) html += `<span class="voteB res" title="${esc(marks.map(m => m.who).join(', '))}">🗳️ ${marks.length}</span>`;
+  if (v?.open) html += `<button class="voteB${mine ? ' on' : ''}" data-vote title="${mine ? `Bu karta ${mine} oy verdin · sağ tık: geri al` : 'Oy ver'}">🗳️ ${mine || '+'}</button>${mine ? '<button class="voteB minus" data-unvote title="Oyunu geri al">−</button>' : ''}`;
+  if (openCms(c)) html = `<button class="stampB cm" data-comments title="${openCms(c)} yorum">${I.bubble}<b>${openCms(c)}</b></button>` + html;
+  if (v && !v.open && marks.length) html += `<span class="voteB res" title="${esc(marks.map(m => m.who).join(', '))}">🗳️ ${marks.length}</span>`;
   return html ? `<div class="social">${html}</div>` : '';
 }
 world.addEventListener('click', e => {
@@ -1851,7 +1853,7 @@ function renderVote() {
   const v = S.board?.vote, sec = $('#voteSec'), bar = $('#voteBar');
   const used = v ? v.marks.filter(m => m.who === S.name).length : 0;
   if (!v) sec.innerHTML = `<div class="tpRow"><b>Oylama</b><span class="grow"></span><select id="voteMax" aria-label="Kişi başı oy">${[1, 2, 3, 5, 10].map(n => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n} oy</option>`).join('')}</select><button class="primary" id="voteNew">Yeni oylama</button></div><div class="mHint">Herkes kartlara oy verir; en çok oy alanlar öne çıkar. “Önce hangisini yapalım?” için birebir.</div>`;
-  else if (v.open) sec.innerHTML = `<div class="tpRow"><b>Oylama sürüyor</b><span class="grow"></span><button class="primary" id="voteEnd">Bitir</button></div><div class="mHint">${esc(v.by)} başlattı · senin ${v.max - used}/${v.max} oyun kaldı. Kartlardaki 🗳️ düğmesine bas.</div>`;
+  else if (v.open) sec.innerHTML = `<div class="tpRow"><b>Oylama sürüyor</b><span class="grow"></span><button class="primary" id="voteEnd">Bitir</button></div><div class="mHint">${esc(v.by)} başlattı · senin ${v.max - used}/${v.max} oyun kaldı. Kartlardaki 🗳️ düğmesine bas. Oylar bitene kadar gizli.</div>`;
   else {
     const counts = {};
     for (const m of v.marks) counts[m.card] = (counts[m.card] || 0) + 1;
@@ -1860,7 +1862,7 @@ function renderVote() {
       ${top.length ? top.map(([id, n], i) => `<button class="vRes" data-go="${id}"><span>${i + 1}</span><b>${esc(card(id)?.title || '…')}</b><em>${n} oy</em></button>`).join('') : '<div class="mHint">Kimse oy vermedi.</div>'}`;
   }
   bar.hidden = !v?.open;
-  if (v?.open) bar.innerHTML = `🗳️ <b>Oylama açık</b> · ${v.max - used}/${v.max} oyun kaldı · kartlardaki 🗳️ ile oy ver <button id="voteEnd2">Bitir</button>`;
+  if (v?.open) bar.innerHTML = `🗳️ <b>Oylama açık</b> · ${v.max - used}/${v.max} oyun kaldı · ${v.voters ? `${v.voters} kişi oy verdi` : 'oylar bitene kadar gizli'}${can('vote') ? ' <button id="voteEnd2">Bitir</button>' : ''}`;
 }
 $('#voteSec').addEventListener('click', e => {
   if (e.target.id === 'voteNew') send({ type: 'voteStart', index: +$('#voteMax').value });
