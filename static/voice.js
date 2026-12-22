@@ -3,7 +3,9 @@
    relays the short setup messages over the board socket. Joining drops a voice
    bubble on the canvas with everyone in it; it pops when the last one leaves.
    Whoever is talking gets a green ring, as in Discord. Open mic (with a voice
-   gate) or push-to-talk, and a settings panel for devices and levels. */
+   gate) or push-to-talk, and a settings panel for devices and levels.
+   Besides the call on the canvas (room '') there are voice channels, rooms
+   that live in the list of channels (chat.js) and have no bubble. */
 'use strict';
 
 const MAX_VOICE = 6;
@@ -13,7 +15,7 @@ const saveVSet = () => { localStorage.voice = JSON.stringify(VSET); };
 const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 
 const V = {
-  on: false, joining: false, canvas: null, me: null,
+  on: false, joining: false, canvas: null, me: null, room: '', sure: false, // sure: the server has us in the call
   ctx: null, raw: null, src: null, gain: null, gate: null, analyser: null, dest: null, track: null,
   pcs: new Map(), muted: false, pttDown: false, level: 0, gateOpen: false, lastLoud: 0,
   loop: 0, panel: false, capture: false, sig: '',
@@ -156,16 +158,22 @@ function closePc(id) {
 
 /* ---------- joining and leaving ---------- */
 
-const voicers = () => Object.entries(S.board?.people || {}).filter(([, p]) => p.voice);
-async function joinVoice() {
-  if (V.on || V.joining || !S.board || S.locked) return;
-  if (voicers().length >= MAX_VOICE) return toast(`Sesli sohbet dolu (en çok ${MAX_VOICE} kişi)`);
+const voicers = room => Object.entries(S.board?.people || {}).filter(([, p]) => p.voice && (p.room || '') === room);
+const roomName = room => room ? roomById(room)?.name || '' : tr('Canvas');
+function sendJoin() { const at = viewCenter(); send({ type: 'voiceJoin', col: V.room, x: Math.round(at.x - 130), y: Math.round(at.y - 120) }); }
+async function joinVoice(room = '') {
+  if (V.joining || !S.board || S.locked || V.on && V.room === room) return;
+  if (!can('voice')) { deniedToast('voiceJoin'); return; }
+  if (voicers(room).length >= MAX_VOICE) return toast(`Sesli sohbet dolu (en çok ${MAX_VOICE} kişi)`);
+  if (V.on) { // from one room to the other, the microphone stays open
+    [...V.pcs.keys()].forEach(closePc); V.room = room; sendJoin(); if (V.muted) send({ type: 'voiceMute', index: 1 });
+    tone(true); renderCall(true); return;
+  }
   V.joining = true;
   try { await openMic(); }
   catch (err) { V.joining = false; toast(micError(err)); return; }
-  V.joining = false; V.on = true; V.canvas = S.canvas; V.me = S.me; V.muted = false; V.pttDown = false;
-  const at = viewCenter();
-  send({ type: 'voiceJoin', x: Math.round(at.x - 130), y: Math.round(at.y - 120) });
+  V.joining = false; V.on = true; V.canvas = S.canvas; V.me = S.me; V.muted = false; V.pttDown = false; V.room = room; V.sure = false;
+  sendJoin();
   applyGate(); tone(true);
   toast(VSET.mode === 'ptt' ? `Sesli sohbettesin · konuşmak için ${VSET.keyName} tuşunu basılı tut` : 'Sesli sohbettesin · mikrofon açık (⌘⇧M: sessize al)');
   renderCall(true);
@@ -187,13 +195,15 @@ function setMuted(m) {
 function voiceSync() {
   if (V.on && (!S.board || S.canvas !== V.canvas)) leaveVoice(false); // moved to another canvas
   if (V.on && S.me !== V.me) { // the socket reconnected with a new id: join again
-    [...V.pcs.keys()].forEach(closePc); V.me = S.me;
-    const at = viewCenter();
-    send({ type: 'voiceJoin', x: Math.round(at.x - 130), y: Math.round(at.y - 120) });
+    [...V.pcs.keys()].forEach(closePc); V.me = S.me; V.sure = false;
+    sendJoin();
     if (V.muted) send({ type: 'voiceMute', index: 1 });
   }
+  if (V.on && S.board) { // the channel was deleted or hidden, or the role may not talk any more
+    if (S.board.people[S.me]?.voice) V.sure = true; else if (V.sure) { leaveVoice(false); toast('Bu sesli sohbetten çıkarıldın'); }
+  }
   if (V.on && S.board) {
-    const want = new Set(voicers().map(([id]) => id).filter(id => id !== S.me));
+    const want = new Set(voicers(V.room).map(([id]) => id).filter(id => id !== S.me));
     want.forEach(pcFor);
     [...V.pcs.keys()].forEach(id => { if (!want.has(id)) closePc(id); });
   }
@@ -210,7 +220,8 @@ const I_HEAD = '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><r
 
 const since = t => { const s = Math.max(0, Math.floor((Date.now() - t) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function renderCall(force) {
-  const call = S.board?.call, world = $('#world');
+  const call = S.board?.call, world = $('#world'), here = V.on && !V.room;
+  if (typeof paintSide === 'function') paintSide();
   let el = $('#callBubble');
   if (!call) {
     if (el && !el.classList.contains('popping')) popBubble(el);
@@ -223,8 +234,8 @@ function renderCall(force) {
     world.append(el);
   }
   if (!el.dataset.dragging) { el.style.left = call.x + 'px'; el.style.top = call.y + 'px'; }
-  const ppl = voicers();
-  const key = JSON.stringify([ppl.map(([id, p]) => [id, p.name, p.color, p.muted]), V.on, V.muted, VSET.mode, S.me, [...V.pcs.values()].map(e => e.pc.connectionState)]);
+  const ppl = voicers('');
+  const key = JSON.stringify([ppl.map(([id, p]) => [id, p.name, p.color, p.muted]), here, V.muted, VSET.mode, S.me, [...V.pcs.values()].map(e => e.pc.connectionState)]);
   if (force || el.dataset.key !== key) {
     el.dataset.key = key;
     const state = id => { const e = V.pcs.get(id); return !V.on || id === S.me || !e ? '' : e.pc.connectionState === 'connected' ? '' : e.pc.connectionState === 'failed' ? ' · bağlanamadı' : ' · bağlanıyor…'; };
@@ -232,7 +243,7 @@ function renderCall(force) {
       <div class="cbPeople">${ppl.map(([id, p]) => `<div class="cbPerson" title="${esc(p.name)}${state(id)}">
         <span class="peer cbFace${V_SPEAK.has(id) ? ' speaking' : ''}${state(id) ? ' waiting' : ''}" data-pid="${id}" style="background:${PEER_COLORS[p.color % 8]}">${esc(initials(p.name))}${p.muted ? `<i class="cbMuted">${I_MICOFF}</i>` : ''}</span>
         <small>${id === S.me ? 'Sen' : esc(p.name)}</small></div>`).join('')}</div>
-      <div class="cbActions">${V.on
+      <div class="cbActions">${here
         ? `<button data-v="mute" class="${V.muted ? 'off' : ''}" title="${V.muted ? 'Mikrofonu aç' : 'Sessize al'} (⌘⇧M)" aria-label="Mikrofon">${V.muted ? I_MICOFF : I_MIC}</button>
            <button data-v="mode" class="cbMode" title="Modu değiştir">${VSET.mode === 'ptt' ? `Bas-konuş · ${esc(VSET.keyName)}` : 'Açık mikrofon'}</button>
            <button data-v="settings" title="Ses ayarları" aria-label="Ses ayarları">${I_GEAR}</button>
@@ -256,8 +267,8 @@ function popBubble(el) {
 }
 setInterval(() => { const t = $('#callBubble .cbTime'); if (t && S.board?.call) t.textContent = since(S.board.call.since); }, 1000);
 
-function voiceAction(a) {
-  if (a === 'join') joinVoice();
+function voiceAction(a, room) {
+  if (a === 'join') joinVoice(room);
   if (a === 'leave') leaveVoice();
   if (a === 'mute') setMuted(!V.muted);
   if (a === 'settings') openVoicePanel();
@@ -267,7 +278,7 @@ function voiceAction(a) {
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest('#callBubble'); if (!el) return;
   e.stopPropagation();
-  const head = e.target.closest('.cbHead'); if (!head || !V.on) return;
+  const head = e.target.closest('.cbHead'); if (!head || !V.on || V.room) return;
   const z = S.view.z, sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
   el.dataset.dragging = '1'; head.setPointerCapture(e.pointerId);
   const move = ev => { el.style.left = ox + (ev.clientX - sx) / z + 'px'; el.style.top = oy + (ev.clientY - sy) / z + 'px'; };
@@ -279,8 +290,8 @@ document.addEventListener('pointerdown', e => {
   head.addEventListener('pointermove', move); head.addEventListener('pointerup', up);
 }, true);
 document.addEventListener('click', e => {
-  const b = e.target.closest('#callBubble [data-v], #voiceDock [data-v]'); if (!b) return;
-  e.stopPropagation(); voiceAction(b.dataset.v);
+  const b = e.target.closest(':is(#callBubble, #voiceDock, .vRoom, .chMe) [data-v]'); if (!b) return;
+  e.stopPropagation(); voiceAction(b.dataset.v, b.dataset.room);
 });
 document.addEventListener('dblclick', e => { if (e.target.closest('#callBubble')) e.stopPropagation(); }, true);
 
@@ -290,10 +301,10 @@ function paintDock() {
   const d = $('#voiceDock');
   d.hidden = !V.on;
   if (!V.on) return;
-  const key = [V.muted, VSET.mode, VSET.keyName].join();
+  const key = [V.muted, VSET.mode, VSET.keyName, V.room, roomName(V.room)].join();
   if (d.dataset.key !== key) {
     d.dataset.key = key;
-    d.innerHTML = `<span class="vdDot" title="Ses gidiyor"></span><b>Sesli sohbet</b>
+    d.innerHTML = `<span class="vdDot" title="Ses gidiyor"></span><b${V.room ? ` data-user>${esc(roomName(V.room))}` : '>Sesli sohbet'}</b>
       <button data-v="mute" class="${V.muted ? 'off' : ''}" title="${VSET.mode === 'ptt' ? 'Basılı tut: konuş · tıkla: sessize al' : V.muted ? 'Mikrofonu aç' : 'Sessize al'}" aria-label="Mikrofon">${V.muted ? I_MICOFF : I_MIC}</button>
       <button data-v="mode" class="vdMode">${VSET.mode === 'ptt' ? `Bas-konuş · ${esc(VSET.keyName)}` : 'Açık mikrofon'}</button>
       <button data-v="settings" title="Ses ayarları" aria-label="Ses ayarları">${I_GEAR}</button>
@@ -302,7 +313,7 @@ function paintDock() {
   d.classList.toggle('live', transmitting());
 }
 function paintVoiceBtn() {
-  const b = $('#voiceBtn'), n = voicers().length;
+  const b = $('#voiceBtn'), n = voicers('').length;
   b.classList.toggle('on', V.on);
   b.classList.toggle('active', !!S.board?.call && !V.on);
   b.title = V.on ? 'Ses ayarları' : n ? `Sesli sohbete katıl (${n} kişi konuşuyor)` : 'Sesli sohbet başlat';

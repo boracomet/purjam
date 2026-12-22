@@ -368,20 +368,21 @@ func (b *BoardState) extra(peer *Peer, client string, m Command) (handled, chang
 	free := func(c *Card) bool { return c != nil && !c.Locked && (c.Owner == "" || c.Owner == client) }
 	switch m.Type {
 	case "voiceJoin":
-		peer.Voice, peer.Muted = true, false
-		if b.Call == nil {
+		peer.Voice, peer.Muted, peer.Room = true, false, m.Col
+		b.tidyCall()
+		if b.Call == nil && peer.Room == "" {
 			b.Call = &Call{X: m.X, Y: m.Y, Since: nowMs(), By: peer.Name}
 		}
 		return true, true
 	case "voiceLeave":
-		peer.Voice, peer.Muted = false, false
+		peer.Voice, peer.Muted, peer.Room = false, false, ""
 		b.tidyCall()
 		return true, true
 	case "voiceMute":
 		peer.Muted = m.Index == 1
 		return true, true
 	case "callMove":
-		if b.Call == nil || !peer.Voice {
+		if b.Call == nil || !peer.Voice || peer.Room != "" {
 			return true, false
 		}
 		b.Call.X, b.Call.Y = m.X, m.Y
@@ -554,7 +555,8 @@ func (b *BoardState) extra(peer *Peer, client string, m Command) (handled, chang
 }
 
 // Call is the voice bubble on the canvas. It exists while at least one person
-// is in it and goes away (the bubble pops) when the last one leaves.
+// is in it and goes away (the bubble pops) when the last one leaves. A voice
+// channel has no bubble; it lives in the list of channels.
 type Call struct {
 	X     float64 `json:"x"`
 	Y     float64 `json:"y"`
@@ -564,7 +566,7 @@ type Call struct {
 
 func (b *BoardState) tidyCall() {
 	for _, p := range b.People {
-		if p.Voice {
+		if p.Voice && p.Room == "" {
 			return
 		}
 	}

@@ -822,7 +822,7 @@ function persons() {
   for (const e of Object.entries(all)) { const k = e[1].key || e[0]; by.has(k) ? by.get(k).push(e) : by.set(k, [e]); }
   return [...by.values()].map(tabs => {
     const [id, p] = tabs.reduce((a, b) => score(b) > score(a) ? b : a), v = tabs.find(([, q]) => q.voice)?.[1], f = p.focus ? p : tabs.find(([, q]) => q.focus)?.[1];
-    return [id, tabs.length < 2 ? p : { ...p, voice: !!v, muted: !!v?.muted, focus: f?.focus, until: f?.until }];
+    return [id, tabs.length < 2 ? p : { ...p, voice: !!v, room: v?.room, muted: !!v?.muted, focus: f?.focus, until: f?.until }];
   }).sort(([a], [b]) => (b === S.me) - (a === S.me));
 }
 // your own other tab has no cursor here, and nobody has two

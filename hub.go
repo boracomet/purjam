@@ -476,9 +476,12 @@ func publish(id, canvas string, m Command) {
 		return
 	}
 
+	if m.Type == "voiceJoin" && !cv.mayTalkIn(role, m.Col) {
+		return
+	}
 	if m.Type == "rtc" { // voice signalling: only between two people in the call
 		from, to := cv.Board.People[id], cv.Board.People[m.To]
-		if cv.can(role, "voice") && from != nil && to != nil && from.Voice && to.Voice && len(m.Signal) < 64<<10 {
+		if cv.can(role, "voice") && from != nil && to != nil && from.Voice && to.Voice && from.Room == to.Room && len(m.Signal) < 64<<10 {
 			sendTo(m.To, marshal(map[string]any{"rtc": id, "signal": m.Signal}))
 		}
 		return

@@ -116,7 +116,8 @@ type Peer struct {
 	Verified bool     `json:"verified,omitempty"` // the name comes from an account
 	Avatar   string   `json:"avatar,omitempty"`   // the account's photo, set by the server
 	Key      string   `json:"key,omitempty"`      // the same person in another tab or on another device has the same key
-	Voice    bool     `json:"voice,omitempty"`    // in the voice call
+	Voice    bool     `json:"voice,omitempty"`    // in a voice call
+	Room     string   `json:"room,omitempty"`     // which one: a voice channel, or "" for the call on the canvas
 	Muted    bool     `json:"muted,omitempty"`
 	Page     string   `json:"page,omitempty"` // the page they are looking at
 	AI       bool     `json:"ai,omitempty"`   // someone's AI at work, see agent.go

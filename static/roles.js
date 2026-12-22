@@ -83,7 +83,7 @@ $('#peoplePop').addEventListener('click', e => {
 /* ---------- who sees this ---------- */
 // what: {ids} for cards, {page} or {channel}
 function hideDialog(what) {
-  const one = what.page !== undefined ? pagesOf().find(p => p.id === what.page) : what.channel ? chById(what.channel) : what.ids.length === 1 ? card(what.ids[0]) : null;
+  const one = what.page !== undefined ? pagesOf().find(p => p.id === what.page) : what.channel ? chAny(what.channel) : what.ids.length === 1 ? card(what.ids[0]) : null;
   const now = new Set(one ? one.noSee || [] : what.ids.flatMap(id => card(id)?.noSee || []));
   const list = [['view', tr('Görüntüleyenler')], ['edit', tr('Düzenleyenler')], ...S.roles.map(r => [r.id, r.name, true])].filter(x => x[0] !== S.role);
   const sub = what.page !== undefined ? 'Gizlenen sayfa, o rollerin sayfa listesinde de görünmez.' : what.channel ? 'Gizlenen kanalı ve mesajlarını o roller göremez.' : 'Bir bölümü gizlersen içindekiler de gizlenir. Gizlenen kart o kişilere hiç gönderilmez.';

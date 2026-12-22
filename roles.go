@@ -561,12 +561,12 @@ func (cv *Canvas) dropLeases() {
 	}
 }
 
-// quietCall takes people out of the call whose role may no longer talk.
+// quietCall takes people out of the call whose role may no longer talk there.
 func (cv *Canvas) quietCall() {
 	for id, p := range cv.Board.People {
 		if p.Voice {
-			if _, role := clientOf(id); role != "" && !cv.can(role, "voice") {
-				p.Voice = false
+			if _, role := clientOf(id); role != "" && !cv.mayTalkIn(role, p.Room) {
+				p.Voice, p.Room = false, ""
 			}
 		}
 	}

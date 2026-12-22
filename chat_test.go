@@ -93,3 +93,52 @@ func TestSectionLayout(t *testing.T) {
 		t.Fatal("bad flow commands must be refused")
 	}
 }
+
+// A voice channel is a room of its own: no messages, no card, its own call.
+func TestVoiceChannels(t *testing.T) {
+	cv, _, _, _, role := roleSetup(t, "cards", "voice", "chat", "hide")
+	publish("o", cv.ID, Command{Type: "chatAdd", Name: "Ses Odası", Item: "voice"})
+	room := cv.Chat[len(cv.Chat)-1]
+	if room.Kind != "voice" || room.Name != "ses-odası" {
+		t.Fatalf("made %+v", room)
+	}
+	publish("o", cv.ID, Command{Type: "chatSend", Col: room.ID, Name: "x"})
+	publish("o", cv.ID, Command{Type: "chatCard", Item: room.ID, Name: "x", W: 300, H: 300})
+	publish("o", cv.ID, Command{Type: "chatDrop", Col: "genel"}) // the last one to write in
+	if len(room.Msgs) != 0 || cv.channel("genel") == nil {
+		t.Fatal("a voice channel took a message or the last text channel went")
+	}
+	for _, c := range cv.Board.Cards {
+		if c.Kind == "chat" {
+			t.Fatal("a voice channel became a card")
+		}
+	}
+
+	people := cv.Board.People
+	publish("o", cv.ID, Command{Type: "voiceJoin", Col: room.ID})
+	publish("s", cv.ID, Command{Type: "voiceJoin", Col: room.ID})
+	if people["o"].Room != room.ID || !people["s"].Voice || cv.Board.Call != nil {
+		t.Fatal("in the room, without a bubble on the canvas")
+	}
+	publish("o", cv.ID, Command{Type: "voiceJoin"}) // over to the canvas
+	if people["o"].Room != "" || cv.Board.Call == nil {
+		t.Fatal("moved to the call on the canvas")
+	}
+	publish("o", cv.ID, Command{Type: "voiceJoin", Col: room.ID}) // and back: the bubble pops
+	if cv.Board.Call != nil {
+		t.Fatal("an empty bubble")
+	}
+	publish("o", cv.ID, Command{Type: "hideFrom", Item: "channel", ID: room.ID, Lines: []string{role}})
+	if people["s"].Voice {
+		t.Fatal("still in a room it no longer sees")
+	}
+	publish("s", cv.ID, Command{Type: "voiceJoin", Col: room.ID})
+	publish("s", cv.ID, Command{Type: "voiceJoin", Col: "genel"})
+	if people["s"].Voice {
+		t.Fatal("got into a hidden room or a text channel")
+	}
+	publish("o", cv.ID, Command{Type: "chatDrop", Col: room.ID})
+	if people["o"].Voice || cv.channel(room.ID) != nil {
+		t.Fatal("the room is gone, the call too")
+	}
+}

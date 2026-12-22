@@ -15,6 +15,7 @@ import (
 // card shows one channel on the canvas; its Body is the channel's id.
 
 type Channel struct {
+	Kind  string     `json:"kind,omitempty"`  // "voice": a room to talk in, without messages
 	NoSee []string   `json:"noSee,omitempty"` // roles that do not see this channel
 	ID    string     `json:"id"`
 	Name  string     `json:"name"`
@@ -71,6 +72,19 @@ func (cv *Canvas) channel(id string) *Channel {
 	return nil
 }
 
+// mayTalkIn says whether someone may be in a voice room: "" is the call on the
+// canvas itself, anything else a voice channel they can see.
+func (cv *Canvas) mayTalkIn(role, room string) bool {
+	if !cv.can(role, "voice") {
+		return false
+	}
+	if room == "" {
+		return true
+	}
+	ch := cv.channel(room)
+	return ch != nil && ch.Kind == "voice" && (role == roleOwner || !hiddenFrom(ch.NoSee, role))
+}
+
 func (ch *Channel) recent() map[string]any {
 	msgs := ch.Msgs
 	if len(msgs) > chatRecent {
@@ -79,7 +93,16 @@ func (ch *Channel) recent() map[string]any {
 	if msgs == nil {
 		msgs = []*ChatMsg{}
 	}
-	return map[string]any{"id": ch.ID, "name": ch.Name, "noSee": ch.NoSee, "msgs": msgs, "more": len(ch.Msgs) > len(msgs)}
+	return map[string]any{"id": ch.ID, "kind": ch.Kind, "name": ch.Name, "noSee": ch.NoSee, "msgs": msgs, "more": len(ch.Msgs) > len(msgs)}
+}
+
+func (cv *Canvas) textChannels() (n int) {
+	for _, ch := range cv.channels() {
+		if ch.Kind == "" {
+			n++
+		}
+	}
+	return n
 }
 
 // chatView is what someone gets on connect. Called with mu held.
@@ -143,7 +166,7 @@ func (cv *Canvas) chatNames() {
 		list := []map[string]any{}
 		for _, ch := range chans {
 			if c.role == roleOwner || !hiddenFrom(ch.NoSee, c.role) {
-				list = append(list, map[string]any{"id": ch.ID, "name": ch.Name, "noSee": ch.NoSee})
+				list = append(list, map[string]any{"id": ch.ID, "kind": ch.Kind, "name": ch.Name, "noSee": ch.NoSee})
 			}
 		}
 		c.push(marshal(map[string]any{"chatList": list, "canvas": cv.ID}))
@@ -182,7 +205,7 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 		if cv.can(role, "files") { // a viewer may write but not upload
 			files = cleanChatFiles(m.Files)
 		}
-		if ch == nil || (text == "" && len(files) == 0) {
+		if ch == nil || ch.Kind != "" || (text == "" && len(files) == 0) {
 			return true
 		}
 		if ok, _ := chatLimit.allow(id); !ok {
@@ -227,6 +250,9 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 			return true
 		}
 		n := &Channel{ID: randomID(), Name: name, Msgs: []*ChatMsg{}}
+		if m.Item == "voice" {
+			n.Kind = "voice"
+		}
 		cv.Chat = append(cv.Chat, n)
 		cv.chatNames()
 		sendTo(id, marshal(map[string]string{"chatMade": n.ID, "canvas": cv.ID}))
@@ -237,8 +263,8 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 		}
 		ch.Name = name
 		cv.chatNames()
-	case "chatDrop": // its messages go with it, so do its cards; the last one stays
-		if ch == nil || len(cv.Chat) < 2 {
+	case "chatDrop": // its messages go with it, so do its cards; the last text channel stays
+		if ch == nil || (ch.Kind == "" && cv.textChannels() < 2) {
 			return true
 		}
 		list := []*Channel{}
@@ -254,13 +280,22 @@ func chatCommand(id, uid, role string, cv *Canvas, m Command) bool {
 				cards = append(cards, c)
 			}
 		}
-		if len(cards) != len(cv.Board.Cards) {
+		out := false // a voice channel that goes takes its call with it
+		for _, p := range cv.Board.People {
+			if p.Voice && p.Room == ch.ID {
+				p.Voice, p.Muted, p.Room, out = false, false, "", true
+			}
+		}
+		if out || len(cards) != len(cv.Board.Cards) {
 			cv.Board.Cards = cards
 			broadcastBoard(cv)
 		}
 		cv.chatNames()
+	case "chatCard": // a board command, for a text channel only
+		talk := cv.channel(m.Item)
+		return talk != nil && talk.Kind != ""
 	default:
-		return false // "chatCard" is a board command
+		return false
 	}
 	scheduleSave()
 	return true
