@@ -797,7 +797,8 @@ button.tdText:hover { background: var(--hover); }
 .cbActions .join { flex: 1; background: var(--talk); color: #fff; font-weight: 600; font-size: 13.5px; }
 .cbActions .join:hover { background: #1e914f; }
 
-.voiceDock { position: fixed; left: 16px; bottom: 16px; z-index: 30; padding: 6px 8px 6px 12px; border-radius: 14px; font-size: 13px; }
+/* beside the chat bubble; above it where the toolbar leaves no room for both */
+.voiceDock { position: fixed; left: 66px; bottom: 11px; z-index: 30; padding: 6px 8px 6px 12px; border-radius: 14px; font-size: 13px; }
 .voiceDock b { font-weight: 600; margin-right: 4px; white-space: nowrap; }
 .voiceDock .vdDot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); opacity: .5; transition: .1s; }
 .voiceDock.live .vdDot { background: var(--talk); opacity: 1; box-shadow: 0 0 0 4px rgba(35,165,90,.18); }
@@ -824,7 +825,8 @@ button.tdText:hover { background: var(--hover); }
 .vpCheck input { accent-color: var(--talk); }
 .vpErr { color: #e5534b !important; }
 @media (max-width: 700px) { .voiceDock b, .voiceDock .vdMode { display: none; } .voicePanel { left: 8px; right: 8px; width: auto; } }
-@media (max-width: 1180px) { .voiceDock { bottom: 76px; } }
+@media (max-width: 1480px) { .voiceDock { left: 12px; bottom: 66px; } }
+@media (max-width: 720px) { .voiceDock { left: 8px; bottom: 122px; } }
 
 /* ---------- FigJam-quiet frame ---------- */
 .top-left { padding: 4px; gap: 0; height: 48px; }
@@ -2064,7 +2066,8 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 [dir="rtl"] .timerPop, [dir="rtl"] .voicePanel { right: auto; left: 12px; }
 [dir="rtl"] .bottom-right { right: auto; left: 60px; }
 [dir="rtl"] .bottom-help { right: auto; left: 12px; }
-[dir="rtl"] .voiceDock { left: auto; right: 16px; }
+[dir="rtl"] .voiceDock { left: auto; right: 66px; }
+@media (max-width: 1480px) { [dir="rtl"] .voiceDock { right: 12px; } }
 [dir="rtl"] .plPick { text-align: right; }
 @media (max-width: 720px) {
   [dir="rtl"] .top-left { left: auto; right: 8px; }
@@ -2617,3 +2620,43 @@ body.chatFull .chMe { display: block; grid-column: 1; grid-row: 2; min-width: 0;
 #pCard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; } #pCard li { display: flex; align-items: center; gap: 8px; min-height: 25px; font-size: 13px; } #pCard li svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--talk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } #pCard summary { display: flex; align-items: center; gap: 6px; width: max-content; margin-top: 8px; padding: 3px 0; border-radius: 5px; font-size: 12px; font-weight: 500; color: var(--dim); cursor: pointer; list-style: none; } #pCard summary::-webkit-details-marker { display: none; } #pCard summary::after { content: ''; width: 5px; height: 5px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); } #pCard details[open] summary::after { margin-top: 3px; transform: rotate(225deg); } #pCard summary:hover { color: var(--txt); } #pCard li.no { color: var(--dim); opacity: .75; } #pCard li.no svg { stroke: currentColor; }
 #pCard footer { flex: none; display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); } #pCard footer button { flex: 1; min-width: 0; height: 36px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px; background: var(--hover); font-size: 13px; font-weight: 500; white-space: nowrap; } #pCard footer button:hover { background: color-mix(in srgb, var(--txt) 13%, transparent); } #pCard footer svg { flex: none; width: 17px; height: 17px; } #pCard footer .danger { flex: 0 0 36px; margin-inline-start: auto; padding: 0; color: #e0533d; background: none; } #pCard footer .danger:hover { background: color-mix(in srgb, #e0533d 14%, transparent); }
 @media (max-width: 700px) { .chName > button:first-child { padding-inline-end: 12px; } }
+
+/* Bottom right: − +, the map and ?, one small row (a stack on tablets and phones) */
+:root { --br: 34px; }
+@media (pointer: coarse) { :root { --br: 40px; } }
+.bottom-right.zoom { height: var(--br); right: calc(28px + 2 * var(--br)); border-radius: 10px; }
+.zoom :is(#zoomOut, #zoomIn, #zoomMag), .pill.bottom-map, .pill.bottom-help#helpBtn { width: var(--br); height: var(--br); min-width: var(--br); min-height: var(--br); }
+.zoom svg, .bottom-map svg { width: 17px; height: 17px; }
+.pill.bottom-help#helpBtn { border-radius: 10px; font-size: 15px; }
+.pill.bottom-map { right: calc(20px + var(--br)); bottom: 12px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--panel); }
+.bottom-map svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pill.bottom-map:hover { background: var(--hover); color: var(--txt); } .pill.bottom-map.on { color: var(--accent); }
+.mapPop { position: fixed; z-index: 20; right: 12px; bottom: calc(20px + var(--br)); overflow: hidden; background: color-mix(in srgb, var(--panel) 45%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--border); transition: background .2s; animation: mapIn .16s ease-out; }
+.mapPop:hover { background: color-mix(in srgb, var(--panel) 72%, transparent); }
+.mapPop canvas { display: block; width: 168px; height: 108px; cursor: pointer; touch-action: none; }
+@keyframes mapIn { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .mapPop { animation: none; transition: none; } }
+/* a document being written lies over the page: these stay on top of it */
+body:has(#editor.inline:not([hidden])) :is(.bottom-right, .bottom-map, .bottom-help, .mapPop) { z-index: 41; }
+body.mapOpen #spDock { bottom: calc(136px + var(--br)); }
+body.docfull :is(.bottom-map, .mapPop) { visibility: hidden; }
+body.focusing :is(.bottom-map, .mapPop) { opacity: 0; pointer-events: none; }
+@media (max-width: 1180px) {
+  .bottom-right.zoom { right: 12px; bottom: calc(28px + 2 * var(--br)); }
+  .zoom.open #zoomPct { height: var(--br); }
+  .pill.bottom-map { right: 12px; bottom: calc(20px + var(--br)); }
+  .mapPop { right: calc(20px + var(--br)); bottom: 12px; }
+  body.mapOpen #spDock { bottom: 64px; right: calc(208px + var(--br)); }
+}
+@media (max-width: 700px) {
+  .pill.bottom-map { right: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .bottom-right.zoom { right: 8px; bottom: calc(76px + var(--br) + env(safe-area-inset-bottom)); }
+  .mapPop { right: calc(16px + var(--br)); bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body.mapOpen #spDock { right: 12px; bottom: calc(184px + env(safe-area-inset-bottom)); }
+  body.kbOpen :is(.bottom-map, .mapPop), body:has(:is(#side, #timerPop, #todayPop, #plusPop, #peoplePop, #commentPop):not([hidden])) :is(.bottom-map, .mapPop) { visibility: hidden; }
+}
+[dir="rtl"] .bottom-right.zoom { right: auto; left: calc(28px + 2 * var(--br)); }
+[dir="rtl"] .pill.bottom-map { right: auto; left: calc(20px + var(--br)); }
+[dir="rtl"] .mapPop { right: auto; left: 12px; }
+@media (max-width: 1180px) { [dir="rtl"] .bottom-right.zoom, [dir="rtl"] .pill.bottom-map { left: 12px; } [dir="rtl"] .mapPop { left: calc(20px + var(--br)); } }
+@media (max-width: 700px) { [dir="rtl"] .bottom-right.zoom, [dir="rtl"] .pill.bottom-map { left: 8px; } [dir="rtl"] .mapPop { left: calc(16px + var(--br)); } }

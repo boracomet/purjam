@@ -14,6 +14,7 @@ const COLORS = ['Sarı', 'Mavi', 'Yeşil', 'Somon', 'Mor', 'Gri'];
 const PEER_COLORS = ['#0d99ff', '#e0533d', '#14ae5c', '#d48806', '#9747ff', '#e2508e', '#6b7a1f', '#7a4b2a'];
 const ENERGY = ['', 'Düşük', 'Orta', 'Yüksek'];
 const CARD_W = 260, CARD_H = 240;
+const KANBAN_NEW = { w: 900, h: 320 }, CAL_NEW = { w: 880, h: 680 }, TABLE_NEW = { w: 361, h: 124 }; // how large these are when new, with a little room to grow
 const SEND_MS = 33; // pointer and drag updates, ~30 a second
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I = {
@@ -358,6 +359,44 @@ function flyTo(id, z = Math.max(S.view.z, 1.1)) {
   animateView({ z, x: innerWidth / 2 - (c.x + s.w / 2) * z, y: innerHeight / 2 - (c.y + s.h / 2) * z + 10 });
 }
 const viewCenter = () => toWorld(innerWidth / 2, innerHeight / 2);
+// Where something of w × h goes when nobody pointed at a place: the middle of
+// the view if that is empty, else the nearest room beside what is there. Gives
+// the middle of that room and brings it into view. A section is a backdrop:
+// things may lie in it, but not across its edge (solid: not in it either).
+function roomFor(w, h, near = viewCenter(), solid = false) {
+  if (!S.board) return near;
+  const gap = 40, now = Date.now(), x0 = Math.round(near.x - w / 2), y0 = Math.round(near.y - h / 2);
+  roomFor.given = (roomFor.given || []).filter(r => r.until > now && r.on === S.canvas); // asked for a moment ago, still on its way
+  const taken = visible().filter(c => c.kind !== 'pin').map(c => { const r = rectOf(c); return { ...r, h: Math.max(r.h, cardEls.get(c.id)?.offsetHeight || 0), back: !solid && c.kind === 'section' }; }).concat(roomFor.given);
+  const call = $('#callBubble:not(.popping)');
+  if (call) taken.push({ x: call.offsetLeft, y: call.offsetTop, w: call.offsetWidth, h: call.offsetHeight });
+  const hits = (x, y) => taken.some(o => x < o.x + o.w + gap && x + w + gap > o.x && y < o.y + o.h + gap && y + h + gap > o.y
+    && !(o.back && x >= o.x + 16 && y >= o.y + 48 && x + w <= o.x + o.w - 16 && y + h <= o.y + o.h - 16));
+  // the nearest free place touches the middle lines or the edge of something: only those are tried, the nearest first
+  const line = (o, all) => [...new Set([o, ...all])].sort((a, b) => Math.abs(a - o) - Math.abs(b - o));
+  const xs = line(x0, taken.flatMap(o => [Math.floor(o.x - w - gap), Math.ceil(o.x + o.w + gap)])), ys = line(y0, taken.flatMap(o => [Math.floor(o.y - h - gap), Math.ceil(o.y + o.h + gap)]));
+  let at = { x: x0, y: y0 }, best = Infinity;
+  for (const x of xs) {
+    if (Math.abs(x - x0) >= best) break;
+    for (const y of ys) {
+      const d = Math.hypot(x - x0, (y - y0) * 2); // beside rather than above or below
+      if (d >= best) break;
+      if (!hits(x, y)) { best = d; at = { x, y }; break; }
+    }
+  }
+  roomFor.given.push({ ...at, w, h, until: now + 3000, on: S.canvas });
+  if (at.x !== x0 || at.y !== y0) seeSpot({ ...at, w, h });
+  return { x: at.x + w / 2, y: at.y + h / 2 };
+}
+// moves the view just enough, and zooms out only when it would not fit
+function seeSpot(r) {
+  const v = S.view, L = (S.side ? 296 : 0) + 24, R = innerWidth - (S.drawer ? 344 : 0) - 24, T = 84, B = innerHeight - 84;
+  const z = Math.max(0.1, Math.min(v.z, (R - L) / r.w, (B - T) / r.h));
+  if (z < v.z) { animateView({ z, x: (L + R) / 2 - (r.x + r.w / 2) * z, y: (T + B) / 2 - (r.y + r.h / 2) * z }); return; }
+  const x = r.x * z + v.x, y = r.y * z + v.y, w = r.w * z, h = r.h * z;
+  const dx = x < L ? L - x : x + w > R ? R - x - w : 0, dy = y < T ? T - y : y + h > B ? B - y - h : 0;
+  if (dx || dy) animateView({ z, x: v.x + dx, y: v.y + dy });
+}
 
 /* ---------- smooth motion: remote cards and cursors ease to their targets ---------- */
 
@@ -690,11 +729,13 @@ function stopEditing() {
 function renderCtx() {
   const bar = $('#ctx');
   const c = S.sel && card(S.sel);
-  if (!c || S.editing || S.focus || S.drag?.moved || S.resize || !S.board) { bar.hidden = true; return; }
+  const writing = !!c && c.kind === 'doc' && S.editing === c.id; // a document is written in place: its toolbar stays
+  if (!c || (S.editing && !writing) || S.focus || S.drag?.moved || S.resize || !S.board) { bar.hidden = true; return; }
   if (!cardEls.get(c.id)) { bar.hidden = true; return; }
-  const r = rectOf(c);
+  const r = rectOf(c), left = S.view.x + r.x * S.view.z, top = S.view.y + r.y * S.view.z;
+  if (left > innerWidth || top > innerHeight || left + r.w * S.view.z < 0 || top + Math.max(r.h, cardEls.get(c.id).offsetHeight) * S.view.z < 0) { bar.hidden = true; return; } // out of sight
   const sx = S.view.x + (r.x + r.w / 2) * S.view.z, sy = S.view.y + r.y * S.view.z - (growsShape(c) ? 40 : 16); // over the "+" above a shape
-  const key = JSON.stringify([c.layout, openCms(c), c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks]);
+  const key = JSON.stringify([c.layout, openCms(c), c.id, c.color, c.energy, c.locked, c.hidden, c.comp, c.finished, S.board.route.includes(c.id), S.ctxPop, c.owner, c.tasks, writing]);
   if (bar.dataset.key !== key) {
     bar.dataset.key = key;
     const inRoute = S.board.route.includes(c.id);
@@ -713,7 +754,7 @@ function renderCtx() {
         <button data-c="comment" title="Yorumlar (@ ile kişi an)">${I.bubble}${openCms(c) ? `<b class="cmN">${openCms(c)}</b>` : ''}</button>
         <button data-c="split" title="Küçük adımlara böl (X)">${I.scissors}</button>
         <button data-c="comp" class="${c.comp ? 'on' : ''}" title="${c.comp ? 'Bileşen kopyası' : 'Bileşen yap'}">${I.comp}${c.comp ? ' ▾' : ''}</button>
-        <button data-c="edit" title="Düzenle (Enter)" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button>
+        <button data-c="edit" class="${writing ? 'on' : ''}" title="${writing ? 'Bitir (Esc)' : 'Düzenle (Enter)'}" ${c.locked || busy ? 'disabled' : ''}>${I.pen}</button>
         <button data-c="del" title="Sil (Delete)" ${c.locked || busy ? 'disabled' : ''}>${I.trash}</button>
         ${S.ctxPop === 'colorsX' ? `<div class="ctxPop">${COLORS.map((n, i) => `<button data-color="${i}" class="${c.color === i ? 'on' : ''}" style="background:var(--c${i})" title="${n}" aria-label="${n}"></button>`).join('')}</div>` : ''}
         ${S.ctxPop === 'comp' && c.comp ? `<div class="ctxPop" style="flex-direction:column;border-radius:10px;left:auto;right:60px"><button data-c="compApply" style="width:auto;height:auto;border-radius:6px;padding:6px 10px;color:#eee">Bileşene uygula (tüm kopyalar)</button><button data-c="detach" style="width:auto;height:auto;border-radius:6px;padding:6px 10px;color:#eee">Bileşenden ayır</button></div>` : ''}`;
@@ -732,12 +773,15 @@ function renderCtx() {
   bar.style.top = Math.max(bar.offsetHeight + 64, sy) + 'px';
 }
 $('#ctx').addEventListener('pointerdown', e => e.stopPropagation());
+$('#ctx').addEventListener('mousedown', e => { if (S.editing) e.preventDefault(); }); // the caret stays in the document
+const ENDS_WRITING = new Set(['edit', 'lock', 'hide', 'split', 'comp', 'del']); // these need the text saved and the lease given back
 $('#ctx').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const c = card(S.sel); if (!c) return;
   if (b.dataset.color) { if (!c.kind) S.lastColor = +b.dataset.color; quickWrite(c, { color: +b.dataset.color }); S.ctxPop = ''; bar0().dataset.key = ''; renderCtx(); return; }
   if (b.dataset.stampc) { send({ type: 'stamp', id: c.id, name: b.dataset.stampc }); S.ctxPop = ''; bar0().dataset.key = ''; renderCtx(); return; }
   const a = b.dataset.c;
+  if (S.editing === c.id && ENDS_WRITING.has(a)) { stopEditing(); if (a === 'edit') { renderCtx(); return; } }
   if (a === 'publish') { publishModal(c); return; }
   if (a === 'docFull') { openDocFull(c.id); return; }
   if (a === 'openLink') { openLink(c); return; }
@@ -937,7 +981,7 @@ $('#side').addEventListener('click', e => {
   if (row) { const c = card(row.dataset.layer); if (c && !c.hidden) { S.sel = c.id; flyTo(c.id, S.view.z); render(); } return; }
   const cr = e.target.closest('[data-cr]'); if (cr) { const k = S.components.find(x => x.id === cr.dataset.cr); askText('Bileşen adı', k.name, v => send({ type: 'compRename', comp: k.id, name: v })); return; }
   const cd = e.target.closest('[data-cd]'); if (cd) { const k = S.components.find(x => x.id === cd.dataset.cd); confirmBox(`“${k.name}” bileşeni silinsin mi?`, 'Kopyalar canvasta kalır, yalnızca bileşen bağı kopar.', 'Sil', () => send({ type: 'compDelete', comp: k.id })); return; }
-  const comp = e.target.closest('[data-comp]'); if (comp) { const c = viewCenter(); send({ type: 'instance', comp: comp.dataset.comp, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) }); }
+  const comp = e.target.closest('[data-comp]'); if (comp) { const c = roomFor(CARD_W, CARD_H); send({ type: 'instance', comp: comp.dataset.comp, x: Math.round(c.x - CARD_W / 2), y: Math.round(c.y - CARD_H / 2) }); }
 });
 $('#side').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.go) switchCanvas(e.target.dataset.go); });
 // drag: layer reordering and components onto the canvas
@@ -1338,8 +1382,8 @@ stage.addEventListener('wheel', e => {
 /* ---------- kanban ---------- */
 
 function newKanban() {
-  const c = viewCenter();
-  send({ type: 'kanban', x: Math.round(c.x - 380), y: Math.round(c.y - 160) });
+  const c = roomFor(KANBAN_NEW.w, KANBAN_NEW.h);
+  send({ type: 'kanban', x: Math.round(c.x - KANBAN_NEW.w / 2), y: Math.round(c.y - KANBAN_NEW.h / 2) });
   toast('Kanban eklendi: “Kart ekle” ile işleri yaz, sütunlar arasında sürükle');
 }
 function renderKanban(el, c, lockedBy) {
@@ -1477,8 +1521,8 @@ function shortDate(s) {
 const longDate = s => parseDay(s).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 function newCalendar() {
-  const c = viewCenter();
-  send({ type: 'calendar', x: Math.round(c.x - 420), y: Math.round(c.y - 330) });
+  const c = roomFor(CAL_NEW.w, CAL_NEW.h);
+  send({ type: 'calendar', x: Math.round(c.x - CAL_NEW.w / 2), y: Math.round(c.y - CAL_NEW.h / 2) });
   toast('Takvim eklendi: bir güne çift tıkla ya da + ile plan yaz. “14:30 Dişçi” gibi saat de yazabilirsin');
 }
 function renderCalendar(el, c, lockedBy) {
@@ -1896,7 +1940,7 @@ async function uploadImages(files, at) {
   const imgs = [...files].filter(f => /^image\/(png|jpe?g|gif|webp)$/.test(f.type));
   if (!imgs.length) { toast('Yalnızca PNG, JPEG, GIF ya da WebP resim eklenebilir'); return; }
   if (S.locked || !S.board) return;
-  let { x, y } = at || viewCenter();
+  let { x, y } = at || {};
   for (const f of imgs) {
     if (f.size > 15 * 1024 * 1024) { toast(`${f.name}: en çok 15 MB`); continue; }
     const fd = new FormData(); fd.append('file', f);
@@ -1907,7 +1951,8 @@ async function uploadImages(files, at) {
       if (!r.ok) { toast(j.error || 'Yüklenemedi'); continue; }
       const [nw, nh] = await new Promise(res => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([400, 300]); im.src = j.url; });
       const k = Math.min(1, 480 / nw, 480 / nh), w = Math.round(nw * k), h = Math.round(nh * k);
-      send({ type: 'image', image: j.url, name: f.name.replace(/\.[^.]+$/, '') || 'Resim', x: Math.round(x - w / 2), y: Math.round(y - h / 2), w, h });
+      const p = at ? { x, y } : roomFor(w, h);
+      send({ type: 'image', image: j.url, name: f.name.replace(/\.[^.]+$/, '') || 'Resim', x: Math.round(p.x - w / 2), y: Math.round(p.y - h / 2), w, h });
       x += 40; y += 40;
     } catch { toast('Yüklenemedi'); }
   }

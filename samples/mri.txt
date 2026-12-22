@@ -1,0 +1,168 @@
+Tēnei wiki
+Mahi kāinga pāngarau
+Pārōnaki: 12 pātai\nPāwhaitua: 8 pātai\nPātai ki te kaiako mō ngā hapa
+Pūrongo taiwhanga matū
+Tāngia ngā kauwhata\nTuhia te whakakapinga\nNgā tohutoro
+Kupu Ingarihi
+Wae 7, 30 kupu\n2 huringa i Quizlet
+Kei taku hinengaro
+Whakahoungia te kāri whare pukapuka\nĀhea te whare kori tinana tuwhera ai?\nTaonga huritau mō Māmā
+He tuhipoka ki ahau anō
+Kia oti, ehara i te mea kia tino tika.\nKi te mau koe, okioki mō te 5 meneti, kātahi ka tīmata ki te mahi iti rawa.
+Whakamātautau me ngā rā tuku
+Tukua te pūrongo taiwhanga matū
+Whakamātautau pāngarau waenga wāhanga
+Whakaaturanga koiora
+Pātaitai Ingarihi
+Mahi kāinga hītori
+Rōpū ako (whare pukapuka)
+Kaupapa: Whakaaturanga koiora
+Ngā mahi mō te whakaaturanga
+Hei mahi
+Uhi me ngā ihirangi
+Rārangi mātāpuna
+E mahia ana
+Ngā pikitia mitosis (Mert)
+Tūtohi whakataurite meiosis (Ayşe)
+Kua oti
+Kua kōwhiria te kaupapa: te wehenga pūtau
+Te whakaaetanga a te kaiako
+Ka oti i ahau ngā pikitia i mua i te Paraire, māu e whakauru ki ngā kiriata?
+Āe, me whakaharatau tahi tāua i te ata o te Hātarei.
+Tuhipoka akomanga: Te wehenga pūtau
+Te wehenga pūtau
+E rua ngā momo: ko te mitosis mō te tipu me te whakatika, ko te meiosis mō ngā pūtau whakaputa uri.
+Ngā wāhanga o te mitosis
+Prophase: ka kitea ngā pūira
+Metaphase: ka rārangi ngā pūira ki waenganui
+Anaphase: ka wehe ngā chromatid tuahine
+Telophase: ka hua mai ngā karihi hou e rua
+Kupu āwhina: metaphase = kei waenganui (M = middle).
+Hei arotake anō
+Tūtohi o ngā rerekētanga o te mitosis me te meiosis
+He aha te crossing over, kia kotahi te rerenga kōrero
+Whakautua kia 2 ngā pātai o tērā tau
+Te mahinga ako
+Arotahi mō te 25 meneti
+Okiokinga 5 meneti
+Kua 4 ngā huringa?
+Okiokinga roa: 20 meneti
+Sprint 14 · Te ara utu v2
+Papa sprint
+Backlog
+Āpure waehere whakaheke utu
+PDF nama mā te īmēra
+Te kōwhiri momo moni
+PAY-212 Te manatoko puka kāri (Can)
+PAY-215 Te tuku ki 3D Secure (Elif)
+E arotakehia ana
+PAY-209 Wāhanga whakarāpopoto kete
+PAY-201 Te whakahou SDK a te kaiwhakarato utu
+PAY-204 Ngā kupu karere hapa
+Te whāinga o te sprint
+Ka utu te kiritaki mā te kāri, e 3 noa ngā hīpanga.\nKa heke te hunga whakarere mai i te 18% ki te 12%.
+Ka noho kau te kete i muri i te hokinga mai i 3D Secure. Me tirohia te roa o te session?
+Āe, nā te tautuhinga SameSite o te cookie. Māku e titiro āpōpō i te ata.
+Whakatakotoranga: Te ara utu v2
+Te ara utu v2
+Whāinga: kia heke ngā hīpanga utu mai i te 5 ki te 3, kia māmā hoki te mārama ki ngā karere hapa.
+Te whānuitanga
+Kei te whārangi kotahi te wāhitau me ngā taipitopito kāri
+Utu mā te pāwhiri kotahi ki te kāri kua tiakina
+Kia mau tonu te kete i muri i te hokinga mai i 3D Secure
+Ngā paearu whakaae
+Ka takina te tau kāri i a ia e patohia ana
+Ki te puta he hapa, ka whero te āpure, ka kī mai me aha
+I muri i 3D Secure ka hoki te kiritaki ki taua whārangi anō
+I te waea pūkoro ka tuwhera te papa pātuhi tika (tau)
+Pito mutunga
+Tikanga
+Tūnga
+Kua rite
+Hoahoanga
+Tukutuku (pūtirotiro)
+R2 (ngā nama)
+Rārangi tatari: īmēra
+Kaiwhakarato utu
+Retro
+I pai 🙂
+Nā te pair programming i oti ai te puka kāri i roto i ngā rā e 2.\nE 6 meneti noa te CI ināianei.
+I uaua 😮‍💨
+I tōmuri te hoahoa.\nHe pōturi te kaiwhakarato utu i te taiao whakamātau.
+Ka whakamātauria 🧪
+Tīkina te hoahoa i te tīmatanga o te sprint.\nWhakaaturanga 15 meneti ia Paraire.
+Maramataka putanga
+Hui tū o ia rā
+Whakaaturanga sprint
+Te putanga v2.4 (canary 10%)
+v2.4 mā te katoa
+Whakamārama: Kawhe Demlik · Whakatairanga takurua
+Kawhe Demlik · Whakatairanga takurua
+Kiritaki: Kawhe Demlik (12 peka). Hunga whāinga: te hunga 22–35 tau e mahi ana i te tāone, e whāwhai ana i te ata.
+Whāinga
+Te pānui i te rārangi kai takurua (latte hinamona, mocha chestnut)
+Kia piki ngā tono i te taupānga mā te 25% i te Kohitātea
+Ngā hua hei tuku
+Te whakaahua matua me ngā putanga e 3
+Instagram: 6 pānui, 10 story
+Pānui pakitara i te toa (50×70)
+Ataata Reels 15 hēkona
+Kupu a te kiritaki: “Kia mahana, kia whakahoahoa; kaua e rite ki tā te kaporeihana.”
+Tahua me ngā rā
+Tūemi
+Moni
+Te rā
+Hopu whakaahua
+Hoahoa
+Pāpāho
+Ngā whakaaro · pōti
+“Te inu tuatahi”
+He whakaahua tata o te inu tuatahi i te ata.\nKīrehu: “Kei Demlik te inu tuatahi o te takurua.”
+“Te mahere peka”
+He mahere takurua o te tāone, he tūnga mahana ia peka.\nWhakaaturia te peka tata rawa i te taupānga.
+“Ngā kōrero a te barista”
+Ka tohaina e te barista o ia peka tāna ake tohutaka takurua.\nHe raupapa Reels.
+Te kiritaki
+Te whakatau
+Toa: “Ngā kōrero a te barista”.\nKa whakamahia ngā whakaahua o “Te inu tuatahi” ki te pānui pakitara.
+Moodboard me ngā tae
+#5B3A29\nKawhe
+#E8C9A0\nHuka kawhe
+#C2462E\nHinamona
+#F6F1EA\nPepa
+Momotuhi
+Upoko: serif porotaka, mahana.\nKupu: grotesque māmā.\nTuhi ā-ringa mō ngā wāhi iti anake, pērā i te waitohu.
+Mamaoa, poraka whatu, matapihi kohu, te mārama o te ata
+Ariā
+Tuhinga Reels
+Ngā tauira story
+E hoahoatia ana
+Whakaahua matua v2 (İrem)
+Te takotoranga o te pānui pakitara
+Kei te kiritaki
+Kīrehu me ngā kupu
+Kua puta
+Te pānui whakatairanga (teaser)
+Ka taea te whakanui ake te waitohu i te whakaahua matua?
+Āe rā, ka whakanuia e au mā te 15%, ka tukuna ngā kōwhiringa e rua āpōpō.
+Maramataka ihirangi
+Story teaser
+Te rā hopu whakaahua: te peka o Kadıköy
+Pānui 1: Te inu tuatahi
+Reels: Ngā kōrero a te barista #1
+Pānui 2: Rārangi kai takurua
+Reels: Ngā kōrero a te barista #2
+Te haerenga a te kiritaki
+Ka kite i te Reel
+Ka huaki i te kōtaha
+He peka kei te tata?
+Ka tono mā te taupānga
+Whakahekenga mō te tono tuatahi
+Nau mai 👋
+Pāwhiri-rua i te wāhi kau: he tuhipoka hou.\nTōia he kāri hei neke, pāwhiri-rua hei whakatika.\nB: whakawātea hinengaro, O: tīmata i te ara arotahi.
+Ngā mea e 3 mō tēnei rā
+Whakautua ngā īmēra\nWhakaotia te whakaaturanga\nHaere ki te hīkoi
+Whakaotia te whakaaturanga
+Ngā kiriata whakamutunga e rua me te whakarāpopototanga.\nKia oti, ehara i te mea kia tino tika.
+Okiokinga
+Inumia he wai, whātoro i tō tinana, 5 meneti kāore he mata.

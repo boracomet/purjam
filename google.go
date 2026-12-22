@@ -158,7 +158,7 @@ func googleCallback(c *gin.Context) {
 			googleFail(c, "Kayıt için geçerli bir davet bağlantısı gerekiyor")
 			return
 		}
-		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Verified: email, Google: info.Sub, Time: nowMs()}
+		u = &User{ID: randomID(), Name: uniqueName(info.Name, email), Email: email, Verified: email, Google: info.Sub, Time: nowMs(), Country: country(c)}
 		addUser(u)
 		fresh = true
 	}
@@ -177,7 +177,7 @@ func googleCallback(c *gin.Context) {
 	authMu.Unlock()
 	adoptGuest(c, u.ID)
 	if fresh {
-		afterSignup(u)
+		afterSignup(u, pageLang(c))
 	}
 	setSession(c, u)
 	if iv != nil {

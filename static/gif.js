@@ -106,7 +106,7 @@ function remember(g) { if (g.thumb) { photoUsed(g); return; } fetch('/api/gifs/u
 
 function gifToCanvas(g, w) {
   const width = g.thumb ? (g.h > g.w ? 360 : 480) : Math.min(320, Math.max(120, g.w || 240)), height = Math.round(width * (g.w && g.h ? g.h / g.w : 0.75));
-  const at = w || viewCenter();
+  const at = w || roomFor(width, height);
   send({ type: 'image', image: g.url, w: width, h: height, name: (g.title || 'GIF').slice(0, 48), credit: g.credit || '', x: Math.round(at.x - width / 2), y: Math.round(at.y - height / 2) });
   remember(g);
 }

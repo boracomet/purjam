@@ -1,0 +1,168 @@
+Bu hafta
+Matematik ödevi
+Türev: 12 soru\nİntegral: 8 soru\nYanlışları hocaya sor
+Kimya lab raporu
+Grafikleri çiz\nSonuç bölümünü yaz\nKaynakça
+İngilizce kelime
+Ünite 7, 30 kelime\nQuizlet'te 2 tur
+Aklımdakiler
+Kütüphane kartını yenile\nSpor salonu saat kaçta açık?\nAnneme doğum günü hediyesi
+Kendime not
+Mükemmel değil, bitmiş olsun.\nTakılırsan 5 dakika ara ver, sonra en küçük adımla başla.
+Sınav ve teslim takvimi
+Kimya lab raporu teslim
+Matematik ara sınav
+Biyoloji sunumu
+İngilizce quiz
+Tarih ödevi
+Çalışma grubu (kütüphane)
+Proje: Biyoloji sunumu
+Sunum görevleri
+Yapılacak
+Kapak ve içindekiler
+Kaynak listesi
+Yapılıyor
+Mitoz çizimleri (Mert)
+Mayoz karşılaştırma tablosu (Ayşe)
+Bitti
+Konuyu seçtik: hücre bölünmesi
+Hocadan onay
+Çizimleri cumaya kadar bitiririm, slaytlara sen yerleştirir misin?
+Olur, cumartesi sabah birlikte prova yapalım.
+Ders notları: Hücre bölünmesi
+Hücre bölünmesi
+İki tür var: mitoz büyüme ve onarım için, mayoz üreme hücreleri için.
+Mitozun evreleri
+Profaz: kromozomlar görünür hale gelir
+Metafaz: kromozomlar ortada dizilir
+Anafaz: kardeş kromatitler ayrılır
+Telofaz: iki yeni çekirdek oluşur
+Sınav ipucu: metafaz = ortada (M = middle).
+Tekrar listesi
+Mitoz ve mayoz farkları tablosu
+Krossing-over nedir, bir cümleyle
+Geçen yılın 2 sorusunu çöz
+Çalışma rutini
+25 dk odaklan
+5 dk mola
+4 tur oldu mu?
+Uzun mola: 20 dk
+Sprint 14 · Ödeme akışı v2
+Sprint panosu
+Backlog
+Kupon kodu alanı
+Fatura PDF'i e-postayla
+Para birimi seçimi
+PAY-212 Kart formu doğrulama (Can)
+PAY-215 3D Secure yönlendirme (Elif)
+İncelemede
+PAY-209 Sepet özeti bileşeni
+PAY-201 Ödeme sağlayıcı SDK güncellemesi
+PAY-204 Hata mesajları metinleri
+Sprint hedefi
+Kullanıcı kartla ödemeyi 3 adımda bitirsin.\nTerk oranı %18'den %12'ye insin.
+3D Secure dönüşünde sepet boşalıyor, session süresini kontrol edelim mi?
+Evet, cookie SameSite ayarı yüzünden. Yarın sabah bakıyorum.
+Spesifikasyon: Ödeme akışı v2
+Ödeme akışı v2
+Amaç: ödeme adımlarını 5'ten 3'e indirmek ve hata mesajlarını anlaşılır yapmak.
+Kapsam
+Tek sayfada adres ve kart bilgisi
+Kayıtlı kartla tek tık ödeme
+3D Secure dönüşünde sepetin korunması
+Kabul kriterleri
+Kart numarası yazarken anında doğrulanır
+Hata olursa alan kırmızı olur ve ne yapılacağı yazar
+3D Secure sonrası kullanıcı aynı sayfaya döner
+Mobilde klavye doğru tipte açılır (sayısal)
+Uç nokta
+Metot
+Durum
+Hazır
+Mimari
+Web (tarayıcı)
+R2 (faturalar)
+Kuyruk: e-posta
+Ödeme sağlayıcı
+Retro
+İyi gitti 🙂
+Pair programming ile kart formu 2 günde bitti.\nCI artık 6 dakika.
+Zorladı 😮‍💨
+Tasarım geç geldi.\nTest ortamında ödeme sağlayıcı yavaş.
+Deneyeceğiz 🧪
+Tasarım teslimini sprint başına alalım.\nCuma 15 dk demo.
+Sürüm takvimi
+Günlük toplantı
+Sprint demo
+v2.4 sürümü (canary %10)
+v2.4 herkese açık
+Brief: Demlik Kahve · Kış kampanyası
+Demlik Kahve · Kış kampanyası
+Müşteri: Demlik Kahve (12 şube). Hedef kitle: 22–35 yaş, şehirde çalışan, sabahları acelesi olan insanlar.
+Amaç
+Kış menüsünü (tarçınlı latte, kestaneli mocha) duyurmak
+Uygulamadan sipariş sayısını Ocak'ta %25 artırmak
+Teslimler
+Ana görsel ve 3 varyasyon
+Instagram: 6 gönderi, 10 hikâye
+Şube içi afiş (50×70)
+15 sn Reels videosu
+Müşteri notu: "Sıcak ama samimi; kurumsal görünmesin."
+Bütçe ve tarih
+Kalem
+Tutar
+Tarih
+Çekim
+Tasarım
+Medya
+Fikirler · oylama
+“İlk yudum”
+Sabah ilk yudumun yakın plan çekimleri.\nSlogan: "Kışın ilk yudumu Demlik'te."
+“Şube haritası”
+Şehrin kış haritası, her şube bir sıcak durak.\nUygulamada en yakın şubeyi göster.
+“Barista anlatıyor”
+Her şubenin baristası kendi kış tarifini anlatsın.\nReels serisi.
+Müşteri
+Karar
+Kazanan: “Barista anlatıyor”.\n“İlk yudum” görselleri afişte kullanılacak.
+Moodboard ve renkler
+#5B3A29\nKahve
+#E8C9A0\nKöpük
+#C2462E\nTarçın
+#F6F1EA\nKağıt
+Tipografi
+Başlık: yuvarlak serif, sıcak.\nMetin: sade grotesk.\nEl yazısı yalnızca imza gibi küçük yerlerde.
+Buhar, örgü kazak, buğulu cam, sabah ışığı
+Konsept
+Reels senaryosu
+Hikâye şablonları
+Tasarımda
+Ana görsel v2 (İrem)
+Afiş yerleşimi
+Müşteri onayında
+Slogan ve metinler
+Yayında
+Kampanya duyurusu (teaser)
+Ana görselde logo biraz daha büyük olabilir mi?
+Tabii, %15 büyütüp yarın iki seçenek gönderiyorum.
+İçerik takvimi
+Teaser hikâyesi
+Çekim günü: Kadıköy şubesi
+Gönderi 1: İlk yudum
+Reels: Barista anlatıyor #1
+Gönderi 2: Kış menüsü
+Reels: Barista anlatıyor #2
+Kullanıcı yolculuğu
+Reels'i görür
+Profile girer
+Yakında şube var mı?
+Uygulamadan sipariş
+İlk sipariş indirimi
+Hoş geldin 👋
+Boş alana çift tıkla: yeni not.\nKartı sürükle, çift tıkla: düzenle.\nB: beyin boşaltma, O: odak rotasını başlat.
+Bugünün 3 işi
+E-postaları yanıtla\nSunumu bitir\nYürüyüşe çık
+Sunumu bitir
+Son iki slayt ve özet.\nMükemmel değil, bitmiş olsun.
+Mola
+Su iç, esne, 5 dakika ekransız.

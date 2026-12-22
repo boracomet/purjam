@@ -35,8 +35,13 @@ async function load() {
   data = await r.json();
   $('#who').textContent = data.user.name;
   $('#adminLink').hidden = !data.user.admin;
+  supBadge(data.support);
   render();
 }
+
+let sup = null;
+const supBadge = n => { $('#supN').textContent = n; $('#supN').hidden = !n; };
+function showSupport() { if (sup) sup.mount($('#body')); else sup = supPanel($('#body'), { news: supBadge }); }
 
 function render() {
   const p = data.plan, pct = Math.min(100, p.used / p.quota * 100);
@@ -46,6 +51,9 @@ function render() {
     <div class="stat"><small>Canvaslarım</small><b>${data.canvases.length}</b><span>${data.canvases.reduce((a, c) => a + c.cards, 0)} kart</span></div>
     <div class="stat"><small>Benimle paylaşılanlar</small><b>${data.shared.length}</b></div>`;
   document.querySelectorAll('.aTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  if (tab === 'support') { showSupport(); return; }
+  $('#body').onclick = $('#body').oninput = null;
+  $('#body').className = '';
   $('#body').innerHTML = tab === 'canvases' ? canvasesHTML() : tab === 'shared' ? sharedHTML() : tab === 'data' ? dataHTML() : profileHTML();
   if ($('#wNew')) passwordHint($('#wNew'), $('#wHint'), () => [data.user.name, data.user.email]);
   if (tab === 'canvases') { const i = $('#q'); if (i && filter) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }

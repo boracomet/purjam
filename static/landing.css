@@ -38,7 +38,8 @@ img { display: block; }
 .top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 12px clamp(16px, 4vw, 32px); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 21px/1 var(--display); letter-spacing: -.03em; }
 .brand img { width: auto; height: 30px; }
-.top-nav { display: flex; gap: 4px; margin-inline-start: auto; font-size: 15px; }
+.top-nav { display: flex; gap: 2px; font-size: 15px; }
+.top-end { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; flex: none; }
 .top-nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; transition: background .15s, color .15s; }
 .top-nav a:hover { color: var(--ink); background: var(--paper); }
 
@@ -411,7 +412,6 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 /* Responsive */
 @media (max-width: 960px) {
   .top-nav { display: none; }
-  .top-in .lpWrap { margin-inline-start: auto; }
   .bento { grid-template-columns: 1fr 1fr; }
   .c-next, .c-focus, .c-steps, .c-room, .c-tools, .c-live { grid-column: span 1; }
   .room-grid { grid-template-columns: repeat(2, 1fr); }
@@ -453,30 +453,29 @@ h3 { font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0 0 8px; lett
 }
 @media (max-width: 420px) {
   .top-in { gap: 6px; padding-left: 14px; padding-right: 14px; }
+  .top-end { gap: 2px; } .navLogin { padding: 7px 6px; }
   .brand span { display: none; }
   .ghLink { padding: 2px; }
   .ghMark { width: 20px; height: 20px; }
-  .ghSep { display: none; }
   .btn-small { padding: 8px 10px; }
   .mock-tools { grid-template-columns: repeat(2, 1fr); }
   .lang button { padding: 5px 7px; }
 }
-.navLogin { font-size: 14px; color: inherit; text-decoration: none; opacity: .8; margin-inline-end: 4px; }
-.navLogin:hover { opacity: 1; }
+.navLogin { font-size: 14px; color: inherit; text-decoration: none; opacity: .8; padding: 7px 10px; margin-inline-end: 4px; border-radius: 10px; }
+.navLogin:hover { opacity: 1; background: var(--paper); }
 
 .try-link { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
 .try-link:hover { color: var(--ink); text-decoration-color: currentColor; }
 .cta-box .fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* GitHub link with the star count (top right) */
-.ghLink { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; padding: 6px 8px; border-radius: 10px; }
+.ghLink { display: inline-flex; align-items: center; gap: 6px; height: 34px; box-sizing: border-box; color: var(--ink); text-decoration: none; padding: 0 8px; border-radius: 10px; }
 .ghLink:hover { background: var(--paper); }
-.ghMark { width: 22px; height: 22px; }
-.ghStars { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; }
+.ghMark { width: 19px; height: 19px; }
+.ghStars { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ghStars b { font-weight: 500; }
 .ghStars[hidden] { display: none; }
-.ghStars svg { width: 17px; height: 17px; }
-.ghSep { width: 1px; height: 22px; background: var(--line); margin-inline-end: 4px; }
-@media (max-width: 960px) { .ghLink { margin-inline-start: auto; } .ghLink + .lpWrap { margin-inline-start: 0; } }
+.ghStars svg { width: 13px; height: 13px; }
 @media (max-width: 640px) { .ghStars { display: none !important; } .ghLink { padding: 4px; } }
 
 /* RTL adjustments */
@@ -654,9 +653,9 @@ h1 em.wraps::after { content: none; }
 .eyebrow { line-height: 1.35; }
 .eyebrow::before { flex: none; }
 .navLogin, .brand { white-space: nowrap; flex: none; }
-.top-in > .btn { flex: none; }
+.top-end > * { flex: none; }
 /* links that do not fit drop to a second row, which is not shown */
-.top-nav { flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: flex-end; height: 36px; overflow: hidden; }
+.top-nav { flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: flex-start; height: 36px; overflow: hidden; }
 .top-nav a { white-space: nowrap; }
 .btn-big { max-width: 100%; white-space: normal; text-align: center; }
 .bento > *, .people > *, .pickers > *, .plan > *, .faq-grid > * { min-width: 0; }

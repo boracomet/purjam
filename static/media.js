@@ -23,8 +23,9 @@ async function embedInfo(e) {
 }
 
 /* ---------- putting one on the canvas ---------- */
-async function sendEmbed(e, at = viewCenter()) {
+async function sendEmbed(e, at) {
   const { title } = await embedInfo(e), w = Math.min(e.w, innerWidth < 700 ? 340 : e.w), h = w < e.w && e.k !== 'spotify' ? Math.round((e.h - 34) * w / e.w) + 34 : e.h;
+  at ||= roomFor(w, h);
   const picked = whenAdded('embed', c => { S.multi.clear(); S.sel = c.id; render(); });
   send({ type: 'embed', name: title, x: Math.round(at.x - w / 2), y: Math.round(at.y - h / 2), w, h, data: { body: e.url } }); picked();
   return true;
@@ -82,24 +83,25 @@ const upBar = document.createElement('div'); upBar.id = 'upBar'; upBar.hidden = 
 const upShow = (name, p) => { upBar.hidden = false; upBar.innerHTML = `<span><b data-user>${esc(name)}</b><em>%${Math.round(p * 100)}</em></span><i style="width:${p * 100}%"></i>`; };
 
 // An uploaded thing as the card that suits it
-function putFile(f, at = viewCenter()) {
+function putFile(f, at) {
   if (!can('files')) { deniedToast('file'); return; }
   const name = f.name.replace(/\.[^.]+$/, '') || f.name;
   if (f.kind === 'image' || f.kind === 'video') {
     const nw = f.w || 480, nh = f.h || (f.kind === 'video' ? 270 : 360), k = Math.min(1, 480 / nw, 480 / nh), w = Math.max(f.kind === 'video' ? 240 : 40, Math.round(nw * k)), h = Math.max(40, Math.round(w * nh / nw)) + (f.kind === 'video' ? 34 : 0);
+    at ||= roomFor(w, h);
     send({ type: f.kind, image: f.url, name, size: f.size, x: Math.round(at.x - w / 2), y: Math.round(at.y - h / 2), w, h });
-  } else if (f.kind === 'pdf') { const w = Math.min(480, innerWidth - 40), h = Math.round(w * 1.3) + 34; send({ type: 'pdf', image: f.url, name, size: f.size, x: Math.round(at.x - w / 2), y: Math.round(at.y - h / 2), w, h }); }
-  else send({ type: 'file', image: f.url, name: f.name, size: f.size, x: Math.round(at.x - 130), y: Math.round(at.y - 36) });
+  } else if (f.kind === 'pdf') { const w = Math.min(480, innerWidth - 40), h = Math.round(w * 1.3) + 34; at ||= roomFor(w, h); send({ type: 'pdf', image: f.url, name, size: f.size, x: Math.round(at.x - w / 2), y: Math.round(at.y - h / 2), w, h }); }
+  else { at ||= roomFor(260, 72); send({ type: 'file', image: f.url, name: f.name, size: f.size, x: Math.round(at.x - 130), y: Math.round(at.y - 36) }); }
 }
 const _addFilesM = addFiles;
 addFiles = async function (files, at) {
   const all = [...files], vids = all.filter(f => isVideoFile(f) || isPdf(f)), rest = all.filter(f => !vids.includes(f));
   if (rest.length) _addFilesM(rest, at);
   if (!vids.length || S.locked || !S.board) return;
-  let { x, y } = at || viewCenter();
+  let { x, y } = at || {};
   for (const f of vids) {
     upShow(f.name, 0);
-    try { putFile(await upFile(f, p => upShow(f.name, p)), { x, y }); x += isPdf(f) ? 520 : 40; y += isPdf(f) ? 0 : 40; } catch (e) { toast(e.message); }
+    try { putFile(await upFile(f, p => upShow(f.name, p)), at && { x, y }); x += isPdf(f) ? 520 : 40; y += isPdf(f) ? 0 : 40; } catch (e) { toast(e.message); }
   }
   upBar.hidden = true;
 };

@@ -112,7 +112,7 @@ async function readXlsx(buf) {
 
 /* ---------- onto the canvas ---------- */
 // true when it is there, false when it should stay a file
-async function openOffice(f, at) {
+async function openOffice(f, at, near = viewCenter()) {
   const name = f.name.replace(/\.[^.]+$/, '').slice(0, 48); let cards = [], cut = false;
   if (/\.(md|markdown)$/i.test(f.name)) cards = [{ id: 'd', kind: 'doc', title: name, x: 0, y: 0, blocks: parseMD(await f.text()) }];
   else {
@@ -122,7 +122,7 @@ async function openOffice(f, at) {
   }
   if (!cards.length || JSON.stringify(cards).length > 9e5) return false; // more than one message may carry
   if (at) lastPt = { x: S.view.x + at.x * S.view.z, y: S.view.y + at.y * S.view.z };
-  pasteCards(cards);
+  pasteCards(cards, [], at ? undefined : near);
   if (cut) toast('Sığmayan kısımlar ve resimler alınmadı; asıl dosya da eklendi');
   return !cut;
 }
@@ -139,11 +139,11 @@ addFiles = async function (files, at) {
 const canOpenFile = c => c?.kind === 'file' && canEditHere() && (OFFICE_RX.test(c.title) || /\.pdf$/i.test(c.file));
 async function openFileCard(c) {
   const r = rectOf(c);
-  if (/\.pdf$/i.test(c.file)) { send({ type: 'pdf', image: c.file, name: c.title.replace(/\.pdf$/i, ''), size: c.size, x: r.x + r.w + 40, y: r.y, w: 480, h: 654 }); return; }
+  if (/\.pdf$/i.test(c.file)) { const p = roomFor(480, 654, { x: r.x + r.w + 280, y: r.y + 327 }); send({ type: 'pdf', image: c.file, name: c.title.replace(/\.pdf$/i, ''), size: c.size, x: Math.round(p.x - 240), y: Math.round(p.y - 327), w: 480, h: 654 }); return; }
   toast('Dosya açılıyor…');
   try {
     const b = await (await fetch(c.file + '?dl=1')).blob(), before = S.board.cards.length;
-    await openOffice(new File([b], c.title), { x: r.x + r.w + 300, y: r.y + 200 });
+    await openOffice(new File([b], c.title), null, { x: r.x + r.w + 300, y: r.y + 200 });
     setTimeout(() => { if (S.board.cards.length === before) toast('Bu dosya canvasta açılamadı'); }, 3000);
   } catch { toast('Bu dosya canvasta açılamadı'); }
 }

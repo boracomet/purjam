@@ -1,0 +1,168 @@
+An tseachtain seo
+Obair bhaile mhata
+Díorthaigh: 12 cheist\nSuimeálaithe: 8 gceist\nFiafraigh den mhúinteoir faoi na botúin
+Tuairisc saotharlainne ceimice
+Tarraing na graif\nScríobh an chonclúid\nTagairtí
+Stór focal Béarla
+Aonad 7, 30 focal\n2 bhabhta ar Quizlet
+Ar m’intinn
+Athnuaigh mo chárta leabharlainne\nCén uair a osclaíonn an giom?\nBronntanas lá breithe do Mhamaí
+Nóta dom féin
+Is fearr déanta ná foirfe.\nMá théann tú i bhfostú, glac 5 nóiméad, ansin tosaigh leis an gcéim is lú.
+Scrúduithe agus spriocdhátaí
+Cuir isteach an tuairisc cheimice
+Scrúdú lárthéarma mata
+Cur i láthair bitheolaíochta
+Mionscrúdú Béarla
+Obair bhaile staire
+Grúpa staidéir (leabharlann)
+Tionscadal: Cur i láthair bitheolaíochta
+Tascanna don chur i láthair
+Le déanamh
+Clúdach agus clár ábhair
+Liosta foinsí
+Ar siúl
+Líníochtaí den mhiotóis (Mert)
+Tábla comparáide don mhéóis (Ayşe)
+Déanta
+Ábhar roghnaithe: cilldeighilt
+Cead ón múinteoir
+Críochnóidh mé na líníochtaí faoin Aoine, an gcuirfidh tú ar na sleamhnáin iad?
+Cinnte, déanaimis cleachtadh le chéile maidin Shathairn.
+Nótaí ranga: Cilldeighilt
+Cilldeighilt
+Tá dhá chineál ann: miotóis d’fhás agus do dheisiú, méóis do chealla atáirgthe.
+Céimeanna na miotóise
+Prófás: éiríonn na crómasóim infheicthe
+Meiteafás: téann na crómasóim i líne sa lár
+Anafás: scarann na deirfiúrchrómataidí óna chéile
+Teileafás: cruthaítear dhá núicléas nua
+Leid scrúdaithe: meiteafás = meánlíne (M = meánlíne).
+Le hathbhreithniú
+Tábla de na difríochtaí idir miotóis agus méóis
+Cad é an trasnú (crossing over), in aon abairt amháin
+Réitigh 2 cheist ó anuraidh
+Gnáthamh staidéir
+Dírigh ar feadh 25 nóiméad
+Sos 5 nóiméad
+4 bhabhta déanta?
+Sos fada: 20 nóiméad
+Sprint 14 · Sreabhadh íocaíochta v2
+Clár an sprint
+Riaráiste oibre
+Réimse don chód cúpóin
+PDF den sonrasc trí ríomhphost
+Rogha airgeadra
+PAY-212 Bailíochtú na foirme cárta (Can)
+PAY-215 Atreorú 3D Secure (Elif)
+Á athbhreithniú
+PAY-209 Comhpháirt d’achoimre an chiseáin
+PAY-201 Nuashonrú ar SDK an tsoláthraí íocaíochta
+PAY-204 Téacsanna na dteachtaireachtaí earráide
+Sprioc an sprint
+Íocann custaiméirí le cárta i 3 chéim.\nTiteann an ráta tréigthe ó 18% go 12%.
+Bíonn an ciseán folamh tar éis filleadh ó 3D Secure. An seiceálfaimid fad an tseisiúin?
+Seiceálfaimid, socrú SameSite an fhianáin is cúis leis. Féachfaidh mé air maidin amárach.
+Sonraíocht: Sreabhadh íocaíochta v2
+Sreabhadh íocaíochta v2
+Aidhm: na céimeanna íocaíochta a laghdú ó 5 go 3 agus na teachtaireachtaí earráide a dhéanamh sothuigthe.
+Raon feidhme
+Seoladh agus sonraí cárta ar aon leathanach amháin
+Íoc le clic amháin le cárta sábháilte
+Coinnigh an ciseán tar éis filleadh ó 3D Secure
+Critéir ghlactha
+Seiceáiltear uimhir an chárta agus í á clóscríobh
+Má tá earráid ann, éiríonn an réimse dearg agus deir sé cad is ceart a dhéanamh
+Tar éis 3D Secure filleann an custaiméir ar an leathanach céanna
+Ar an bhfón osclaítear an méarchlár ceart (uimhriúil)
+Críochphointe
+Modh
+Stádas
+Réidh
+Ailtireacht
+Gréasán (brabhsálaí)
+R2 (sonraisc)
+Scuaine: ríomhphost
+Soláthraí íocaíochta
+Súil siar
+Chuaigh go maith 🙂
+A bhuí leis an bpéirchlárú, bhí an fhoirm chárta réidh in 2 lá.\nNí thógann CI ach 6 nóiméad anois.
+Bhí sé deacair 😮‍💨
+Tháinig an dearadh go déanach.\nTá an soláthraí íocaíochta mall sa timpeallacht tástála.
+Bainfimid triail as 🧪
+Faigh an dearadh ag tús an sprint.\nTaispeántas 15 nóiméad gach Aoine.
+Féilire na n-eisiúintí
+Cruinniú laethúil
+Taispeántas an sprint
+Eisiúint v2.4 (canary 10%)
+v2.4 do chách
+Treoirnóta: Caifé Demlik · Feachtas an gheimhridh
+Caifé Demlik · Feachtas an gheimhridh
+Cliant: Caifé Demlik (12 bhrainse). Spriocghrúpa: daoine 22–35 bliana d’aois a oibríonn sa chathair agus a mbíonn deifir orthu ar maidin.
+Cuspóir
+Biachlár an gheimhridh a fhógairt (latte cainéil, mocha castáin)
+Orduithe san aip a mhéadú 25% i mí Eanáir
+Le soláthar
+Príomhíomhá agus 3 leagan eile
+Instagram: 6 phostáil, 10 scéal
+Póstaer sa siopa (50×70)
+Físeán Reels 15 soicind
+Nóta ón gcliant: “Te agus cairdiúil; níor cheart cuma chorparáideach a bheith air.”
+Buiséad agus dátaí
+Mír
+Suim
+Dáta
+Scannánú
+Dearadh
+Meáin
+Smaointe · vótáil
+“An chéad bholgam”
+Seatanna gar den chéad bholgam ar maidin.\nMana: “Is in Demlik atá an chéad bholgam den gheimhreadh.”
+“Léarscáil na mbrainsí”
+Léarscáil gheimhridh den chathair, gach brainse ina stad te.\nTaispeáin an brainse is gaire san aip.
+“Scéal an bharista”
+Roinneann baristaí na mbrainsí a n-oidis gheimhridh féin.\nSraith Reels.
+Cliant
+Cinneadh
+Buaiteoir: “Scéal an bharista”.\nRachaidh íomhánna “An chéad bholgam” ar an bpóstaer.
+Moodboard agus dathanna
+#5B3A29\nCaife
+#E8C9A0\nCúr
+#C2462E\nCainéal
+#F6F1EA\nPáipéar
+Clóghrafaíocht
+Ceannteidil: serif cruinn, te.\nTéacs: grotesque simplí.\nLámhscríbhneoireacht in áiteanna beaga amháin, cosúil le síniú.
+Gal, geansaí cniotáilte, fuinneog cheomhar, solas na maidine
+Coincheap
+Script Reels
+Teimpléid scéalta
+Á dhearadh
+Príomhíomhá v2 (İrem)
+Leagan amach an phóstaeir
+Ag an gcliant
+Mana agus téacs
+Beo
+Fógra an fheachtais (réamhbhlaiseadh)
+An bhféadfadh an lógó a bheith beagán níos mó ar an bpríomhíomhá?
+Cinnte, déanfaidh mé 15% níos mó é agus seolfaidh mé dhá rogha amárach.
+Féilire ábhair
+Scéal réamhbhlaiste
+Lá scannánaithe: brainse Kadıköy
+Postáil 1: An chéad bholgam
+Reels: Scéal an bharista #1
+Postáil 2: Biachlár an gheimhridh
+Reels: Scéal an bharista #2
+Turas an chustaiméara
+Feictear an Reel
+Osclaítear an phróifíl
+An bhfuil brainse in aice láimhe?
+Ordaítear san aip
+Lascaine ar an gcéad ordú
+Fáilte 👋
+Déchliceáil ar spás folamh: nóta nua.\nTarraing cárta chun é a bhogadh, déchliceáil chun é a chur in eagar.\nB: folmhú intinne, O: tosaigh an bealach fócais.
+3 thasc an lae inniu
+Freagair ríomhphoist\nCríochnaigh an cur i láthair\nTéigh ag siúl
+Críochnaigh an cur i láthair
+An dá shleamhnán dheireanacha agus an achoimre.\nIs fearr déanta ná foirfe.
+Sos
+Ól uisce, sín tú féin, 5 nóiméad gan scáileán.

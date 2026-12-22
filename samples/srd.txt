@@ -1,0 +1,168 @@
+Custa chida
+Cumpitos de matemàtica
+Derivadas: 12 esertzìtzios\nIntegrales: 8 esertzìtzios\nPregunta sos errores in classe
+Relatzione de su laboratòriu de chìmica
+Disigna sos gràficos\nIscrie sa conclusione\nBibliografia
+Paràulas de inglesu
+Unidade 7, 30 paràulas\n2 giros in Quizlet
+Su chi tèngio in conca
+Rennova sa tèssera de sa biblioteca\nA ite ora aberit sa palestra?\nRegalu de cumpleannos pro mamma
+Nota pro mene
+Fatu, non perfetu.\nSi t’arreas, pasa 5 minutos, a pustis torra a cumintzare dae su passu prus piticu.
+Esàmenes e iscadèntzias
+Intrega sa relatzione de chìmica
+Partziale de matemàtica
+Presentatzione de biologia
+Quiz de inglesu
+Cumpitos de istòria
+Grupu de istùdiu (biblioteca)
+Progetu: presentatzione de biologia
+Tareas de sa presentatzione
+De fàghere
+Cobertina e ìnditze
+Lista de sas fontes
+In cursu
+Disignos de sa mitosi (Mert)
+Tabella de cunfrontu de sa meiosi (Ayşe)
+Fatu
+Tema seberadu: sa divisione tzellulare
+Aprovatzione de su professore
+Acabbo sos disignos in intro de chenàbura, los pones tue in sas diapositivas?
+Andat bene, proamus paris sàbadu mangianu.
+Apuntos de letzione: sa divisione tzellulare
+Sa divisione tzellulare
+Bi nd’at duas castas: sa mitosi, pro crèschere e acontzare, e sa meiosi, pro sas tzèllulas riprodutivas.
+Sas fases de sa mitosi
+Profase: sos cromosomas si faghent visìbiles
+Metafase: sos cromosomas s’allìneant in mesu
+Anafase: sos cromàtides sorres si separant
+Telofase: si formant duos nùcleos noos
+Truchete pro s’esàmene: metafase = mesu (M = mesu).
+De repassare
+Tabella de sas diferèntzias intre mitosi e meiosi
+Ite est su crossing-over, in una frase
+Isorve 2 preguntas de s’annu coladu
+Abitùdine de istùdiu
+25 min de cuntzentratzione
+5 min de pàusa
+Giai 4 giros?
+Pàusa longa: 20 min
+Sprint 14 · Protzessu de pagamentu v2
+Tabella de su sprint
+Backlog
+Campu pro su còdighe de iscontu
+Fatura PDF pro e-mail
+Sèberu de sa valuta
+PAY-212 Validatzione de su mòdulu de sa carta (Can)
+PAY-215 Re-diretzionamentu 3D Secure (Elif)
+In revisione
+PAY-209 Cumponente de resumu de su carrellu
+PAY-201 Agiornamentu de su SDK de su frunidore de pagamentos
+PAY-204 Testos de sos messàgios de errore
+Obietivu de su sprint
+Pagare cun sa carta in 3 passos.\nMinimare s’abbandonu dae su 18% a su 12%.
+Su carrellu est bòidu cando si torrat dae 3D Secure. Controllamus cantu durat sa sessione?
+Eja, est pro s’impostatzione SameSite de su cookie. L’abbàido cras a mangianu.
+Ispetzìfica: protzessu de pagamentu v2
+Protzessu de pagamentu v2
+Punna: colare dae 5 a 3 passos de pagamentu e fàghere craros sos messàgios de errore.
+Àmbitu
+Indiritzu e datos de sa carta in una pàgina ebbia
+Pagamentu cun unu clic cun una carta sarbada
+Mantènnere su carrellu cando si torrat dae 3D Secure
+Critèrios de atzetatzione
+Su nùmeru de sa carta si controllat in s’ìnteri chi s’iscriet
+Si b’at un’errore, su campu si faghet ruju e narat ite fàghere
+A pustis de 3D Secure si torrat a sa matessi pàgina
+In su telefoneddu s’aberit sa tastiera giusta (numèrica)
+Puntu de atzessu
+Mètodu
+Istadu
+Prontu
+Architetura
+Web (navigadore)
+R2 (faturas)
+Coa: e-mail
+Frunidore de pagamentos
+Retro
+Est andadu bene 🙂
+Cun su pair programming, su mòdulu de sa carta est istadu fatu in 2 dies.\nImmoe sa CI durat 6 minutos.
+Est istadu tostu 😮‍💨
+Su disignu est arribadu a tardu.\nSu frunidore de pagamentos est lentu in s’ambiente de proa.
+Amus a proare 🧪
+Tènnere su disignu a cumintzu de su sprint.\nDemo de 15 min cada chenàbura.
+Calendàriu de sas versiones
+Reunione de cada die
+Demo de su sprint
+Versione v2.4 (canary 10%)
+v2.4 pro totus
+Brief: Cafè Demlik · Campagna de ierru
+Cafè Demlik · Campagna de ierru
+Cliente: Cafè Demlik (12 butegas). Pùblicu: gente de 22 a 35 annos chi traballat in tzitade e tenet presse a mangianu.
+Iscopu
+Annuntziare su menù de ierru (latte a sa cannella, mocha a sa castàngia)
+Crèschere de su 25% sos òrdines dae s’aplicatzione in ghennàrgiu
+Cosas de intregare
+Immàgine printzipale e 3 variatziones
+Instagram: 6 post, 10 istòrias
+Manifestu in butega (50×70)
+Vìdeu Reels de 15 s
+Nota de su cliente: «Caente e amigàbile; non depet pàrrere aziendale.»
+Bilantzu e datas
+Boghe
+Importu
+Data
+Filmadura
+Disignu
+Mèdios
+Ideas · votatzione
+«Sa prima surbida»
+Primos pranos de sa prima surbida de su mangianu.\nSlogan: «Sa prima surbida de s’ierru est in Demlik.»
+«Mapa de sas butegas»
+Una mapa de ierru de sa tzitade, cada butega est una firmada caente.\nAmmustra sa butega prus a curtzu in s’aplicatzione.
+«Paràula de barista»
+In cada butega, chie faghet su cafè cumpartzit sa retzeta de ierru sua.\nUna sèrie de Reels.
+Cliente
+Detzisione
+Idea binchidora: «Paràula de barista».\nSas immàgines de «Sa prima surbida» andant in su manifestu.
+Moodboard e colores
+#5B3A29\nCafè
+#E8C9A0\nIspuma
+#C2462E\nCannella
+#F6F1EA\nPabiru
+Tipografia
+Tìtulos: serif arretundada, caente.\nTestu: grotesca sìmpre.\nIscritura a manu petzi in logos piticos, che a una firma.
+Vapore, mallione de lana, ventana apannada, lughe de mangianu
+Cuntzetu
+Copione de sos Reels
+Modellos de istòrias
+In fase de disignu
+Immàgine printzipale v2 (İrem)
+Impaginatzione de su manifestu
+In manos de su cliente
+Slogan e testos
+Publicadu
+Annùntziu de sa campagna (teaser)
+Su logo diat pòdere èssere unu pagu prus mannu in s’immàgine printzipale?
+De seguru, lu fatzo prus mannu de su 15% e cras imbio duas optziones.
+Calendàriu de sos cuntenutos
+Istòria teaser
+Die de filmadura: butega de Kadıköy
+Post 1: Sa prima surbida
+Reels: Paràula de barista #1
+Post 2: Menù de ierru
+Reels: Paràula de barista #2
+Percursu de su cliente
+Bidet su Reel
+Aberit su profilu
+B’at una butega a curtzu?
+Òrdinat in s’aplicatzione
+Iscontu pro su primu òrdine
+Ti damus su bene bènnidu 👋
+Dòpiu clic in un’ispàtziu bòidu: nota noa.\nTraga una carta pro la mòvere, dòpiu clic pro la modificare.\nB: isbuidare sa mente, O: incumentza su percursu de focus.
+Sas 3 cosas de oe
+Risponde a sas e-mail\nAcabba sa presentatzione\nBae a caminare
+Acabba sa presentatzione
+Sas ùrtimas duas diapositivas e su resumu.\nFatu, non perfetu.
+Pàusa
+Bie abba, istira·ti, 5 minutos sena ischermu.

@@ -80,7 +80,11 @@ func startTrial(c *gin.Context) {
 		return
 	}
 	if cv == nil {
-		cv = newCanvas("Deneme canvası", g)
+		lang := pageLang(c)
+		if lang == "" {
+			lang = "tr"
+		}
+		cv = sampleCanvas(sampleTrial, g, lang)
 		cv.Expires = time.Now().Add(trialTTL).UnixMilli()
 		scheduleSave()
 	}
@@ -101,8 +105,9 @@ func adoptGuest(c *gin.Context, uid string) {
 	for _, cv := range canvases {
 		if cv.Owner == g {
 			cv.Owner, cv.Expires, moved = uid, 0, true
-			if cv.Name == "Deneme canvası" {
-				cv.Name = "İlk canvasım"
+			cv.markSample()
+			if cv.Sample == sampleTrial && cv.Name == sampleName(sampleTrial, cv.Lang) {
+				cv.Sample, cv.Name = sampleFirst, sampleName(sampleFirst, cv.Lang)
 			}
 		}
 	}

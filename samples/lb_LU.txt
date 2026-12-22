@@ -1,0 +1,168 @@
+Dës Woch
+Mathés-Hausaufgab
+Ofleedungen: 12 Froen\nIntegralen: 8 Froen\nAm Cours no de Feeler froen
+Laborbericht Chimie
+Grafike zeechnen\nConclusioun schreiwen\nQuellen
+Englesch Vokabelen
+Unit 7, 30 Wierder\n2 Ronnen op Quizlet
+Wat mir am Kapp ronderëmgeet
+Bibliothéikskaart verlängeren\nWéini mécht de Fitness op?\nGebuertsdagskaddo fir d’Mamm
+Notiz u mech
+Fäerdeg ass besser wéi perfekt.\nWann s de hänke bleifs, huel dir 5 Minutten, da fänk mam klengste Schrëtt un.
+Examen an Delaien
+Laborbericht Chimie ofginn
+Zwëschenexamen a Mathé
+Biologie-Presentatioun
+Englesch-Quiz
+Geschichts-Hausaufgab
+Léiergrupp (Bibliothéik)
+Projet: Biologie-Presentatioun
+Aufgabe fir d’Presentatioun
+Ze maachen
+Titelsäit an Inhalt
+Quellelëscht
+Amgaang
+Zeechnunge vun der Mitos (Mert)
+Vergläichstabell zur Meios (Ayşe)
+Fäerdeg
+Theema gewielt: Zelldeelung
+OK vum Proff
+Ech maachen d’Zeechnunge bis e Freideg fäerdeg, setz du se an d’Slides?
+Kloer, looss eis e Samschdeg de Moien zesummen üben.
+Notizen aus dem Cours: Zelldeelung
+Zelldeelung
+Et ginn zwou Zorten: Mitos fir Wuesstem a Reparatur, Meios fir Geschlechtszellen.
+D’Phase vun der Mitos
+Prophas: Chromosome gi siichtbar
+Metaphas: Chromosome stelle sech an der Mëtt op
+Anaphas: Schwësterchromatide trenne sech
+Telophas: zwee nei Zellkären entstinn
+Examenstipp: Metaphas = Mëtt (M = Mëtt).
+Fir ze widderhuelen
+Tabell mat den Ënnerscheeder tëscht Mitos a Meios
+Wat ass Crossing-over, an engem Saz
+2 Froe vum leschte Joer léisen
+Léierroutine
+25 Min. Fokus
+5 Min. Paus
+Scho 4 Ronnen?
+Laang Paus: 20 Min.
+Sprint 14 · Bezuelvirgang v2
+Sprint-Board
+Backlog
+Feld fir de Promo-Code
+Rechnung als PDF per E-Mail
+Auswiel vun der Wärung
+PAY-212 Iwwerpréiwung vum Kaarteformulaire (Can)
+PAY-215 3D-Secure-Weiderleedung (Elif)
+Am Review
+PAY-209 Komponent fir d’Iwwersiicht vum Kuerf
+PAY-201 SDK-Update vum Bezueldéngscht
+PAY-204 Texter vun de Feelermeldungen
+Sprint-Zil
+D’Clientë bezuele mat Kaart an 3 Schrëtt.\nD’Ofbrochquote geet vun 18 % op 12 % erof.
+De Kuerf ass eidel, wann een aus 3D Secure zréckkënnt. Solle mir d’Sessiounsdauer kucken?
+Jo, et läit un der SameSite-Astellung vum Cookie. Ech kucken et mir muer de Moien un.
+Spezifikatioun: Bezuelvirgang v2
+Bezuelvirgang v2
+Zil: d’Schrëtt beim Bezuele vu 5 op 3 reduzéieren a Feelermeldunge verständlech maachen.
+Ëmfang
+Adress a Kaartendaten op enger Säit
+Mat enger gespäicherter Kaart an engem Klick bezuelen
+De Kuerf no 3D Secure behalen
+Akzeptanzkritären
+D’Kaartennummer gëtt scho beim Tippe kontrolléiert
+Bei engem Feeler gëtt d’Feld rout a seet, wat ze maachen ass
+No 3D Secure geet et op der selwechter Säit weider
+Um Handy geet déi richteg Tastatur op (Zifferen)
+Endpunkt
+Method
+Status
+Prett
+Architektur
+Web (Browser)
+R2 (Rechnungen)
+Waardeschlaang: E-Mail
+Bezueldéngscht
+Retro
+Ass gutt gaangen 🙂
+Dank Pair Programming war de Kaarteformulaire an 2 Deeg fäerdeg.\nD’CI brauch elo nëmmen nach 6 Minutten.
+War schwéier 😮‍💨
+Den Design ass spéit komm.\nDe Bezueldéngscht ass am Testëmfeld lues.
+Probéiere mir aus 🧪
+Den Design schonn um Ufank vum Sprint kréien.\nFreides 15 Min. Demo.
+Release-Kalenner
+Deegleche Stand-up
+Sprint-Demo
+Release v2.4 (Canary 10 %)
+v2.4 fir jiddereen
+Briefing: Demlik Kaffi · Wantercampagne
+Demlik Kaffi · Wantercampagne
+Client: Demlik Kaffi (12 Filialen). Zilgrupp: Leit tëscht 22 a 35, déi an der Stad schaffen an et moies presséiert hunn.
+Zil
+De Wantermenu bekannt maachen (Kanéil-Latte, Käschten-Mocha)
+D’Bestellungen an der App am Januar ëm 25 % eropsetzen
+Wat geliwwert gëtt
+Haaptvisuel an 3 Varianten
+Instagram: 6 Posts, 10 Storys
+Affiche fir an d’Filialen (50×70)
+Video vu 15 Sek. fir Reels
+Notiz vum Client: „Waarm a frëndlech; et soll net no Konzern ausgesinn.“
+Budget an Datumen
+Posten
+Montant
+Datum
+Tournage
+Design
+Medien
+Iddien · Ofstëmmung
+„Den éischte Schlupp“
+Den éischte Schlupp moies, ganz no gefilmt.\nSlogan: „Den éischte Schlupp vum Wanter gëtt et beim Demlik.“
+„Filialkaart“
+Eng Wanterkaart vun der Stad, all Filial e waarmen Arrêt.\nAn der App déi nootst Filial weisen.
+„Baristaen erzielen“
+Baristaen aus all Filial deelen hiert eegent Wanterrezept.\nEng Reels-Serie.
+Client
+Entscheedung
+Gewonnen: „Baristaen erzielen“.\nD’Biller vun „Den éischte Schlupp“ kommen op d’Affiche.
+Moodboard a Faarwen
+#5B3A29\nKaffi
+#E8C9A0\nSchaum
+#C2462E\nKanéil
+#F6F1EA\nPabeier
+Typographie
+Titelen: ronn, waarm Serifeschrëft.\nText: einfach Grotesk.\nHandschrëft nëmmen op klenge Plazen, wéi eng Ënnerschrëft.
+Damp, gestréckte Pullover, ugelaffe Fënsteren, Moieliicht
+Konzept
+Reels-Skript
+Story-Virlagen
+Am Design
+Haaptvisuel v2 (İrem)
+Layout vun der Affiche
+Beim Client
+Slogan an Texter
+Online
+Annonce vun der Campagne (Teaser)
+Kéint de Logo um Haaptvisuel e bësse méi grouss sinn?
+Kloer, ech maachen en 15 % méi grouss a schécke muer zwou Optiounen.
+Content-Kalenner
+Teaser-Story
+Tournagedag: Filial Kadıköy
+Post 1: Den éischte Schlupp
+Reels: Baristaen erzielen #1
+Post 2: Wantermenu
+Reels: Baristaen erzielen #2
+Parcours vum Client
+Gesäit de Reel
+Mécht de Profil op
+Gëtt et eng Filial an der Géigend?
+Bestellt an der App
+Rabatt op déi éischt Bestellung
+Wëllkomm 👋
+Duebelklick op eng fräi Plaz: nei Notiz.\nZéi eng Kaart, fir se ze réckelen, Duebelklick, fir se z’änneren.\nB: Kapp fräimaachen, O: Fokusroute starten.
+Meng 3 Aufgabe fir haut
+Maile beäntweren\nPresentatioun fäerdeg maachen\nSpadséiere goen
+Presentatioun fäerdeg maachen
+Déi lescht zwee Slides an de Resumé.\nFäerdeg ass besser wéi perfekt.
+Paus
+Drénk Waasser, streck dech, 5 Minutten ouni Ecran.

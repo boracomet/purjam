@@ -1,0 +1,168 @@
+Toddobaadkan
+Shaqo-guri xisaabta
+Derivative: 12 su'aalood\nIntegral: 8 su'aalood\nMacallinka weydii khaladaadka
+Warbixinta shaybaarka kimisteriga
+Sawir garaafyada\nQor gunaanadka\nTixraacyada
+Erayada Ingiriisiga
+Unit 7, 30 eray\n2 wareeg oo Quizlet ah
+Waxa maskaxdayda ku jira
+Cusboonaysii kaarkayga maktabadda\nGoorma ayuu furmaa jimku?\nHadiyadda dhalashada Hooyo
+Fariin aan isu diray
+Ha dhammaado, ma aha inuu kaamil noqdo.\nHaddii aad ku xannibanto, naso 5 daqiiqo, kaddib ka bilow tallaabada ugu yar.
+Imtixaannada iyo waqtiyada kama dambaysta ah
+Gudbi warbixinta shaybaarka kimisteriga
+Imtixaanka xisaabta ee badhtamaha xilliga
+Bandhigga bayoolojiga
+Imtixaan gaaban oo Ingiriisi ah
+Shaqo-guri taariikhda
+Kooxda waxbarashada (maktabadda)
+Mashruuc: Bandhigga bayoolojiga
+Hawlaha bandhigga
+La qabanayo
+Jaldiga iyo tusmada
+Liiska ilaha
+Socda
+Sawirrada mitosis (Mert)
+Shaxda isbarbardhigga meiosis (Ayşe)
+Waa dhammaaday
+Mawduuca la doortay: qaybsanka unugga
+Oggolaanshaha macallinka
+Sawirrada waxaan dhammaynayaa Jimcaha ka hor, ma ku dari doontaa bogagga bandhigga?
+Hagaag, aan wada tababaranno subaxda Sabtida.
+Qoraallada fasalka: Qaybsanka unugga
+Qaybsanka unugga
+Waa laba nooc: mitosis oo loogu talagalay koritaanka iyo dayactirka, meiosis oo ah unugyada taranka.
+Marxaladaha mitosis
+Prophase: koromosoomyadu way muuqdaan
+Metaphase: koromosoomyadu dhexda ayay safmaan
+Anaphase: kromatiidyada walaalaha ah way kala baxaan
+Telophase: laba bu' oo cusub ayaa samaysma
+Talo imtixaan: metaphase = meesha dhexe (M = meesha dhexe).
+In dib loo eego
+Shaxda farqiga u dhexeeya mitosis iyo meiosis
+Waa maxay crossing over, hal weedh
+Xal 2 ka mid ah su'aalihii sannadkii hore
+Habka waxbarashada
+Diiradda saar 25 daq
+5 daq nasasho
+Ma gaadhay 4 wareeg?
+Nasasho dheer: 20 daq
+Sprint 14 · Habka lacag-bixinta v2
+Looxa sprint-ka
+Backlog
+Goobta koodhka kuubanka
+PDF-ka qaansheegta oo iimayl ah
+Doorashada lacagta
+PAY-212 Xaqiijinta foomka kaarka (Can)
+PAY-215 U-weecinta 3D Secure (Elif)
+Dib-u-eegis ku jira
+PAY-209 Qaybta kooban ee dambiisha
+PAY-201 Cusboonaysiinta SDK-ga bixiyaha lacag-bixinta
+PAY-204 Qoraallada fariimaha khaladka
+Hadafka sprint-ka
+Macaamiishu kaarka ha ku bixiyaan 3 tallaabo.\nInta dhexda kaga tagta ha ka yaraato 18% ilaa 12%.
+Dambiishu way madhan tahay marka laga soo noqdo 3D Secure. Ma eegnaa muddada session-ka?
+Haa, waa dejinta SameSite ee cookie-ga. Berri subax ayaan eegi doonaa.
+Faahfaahinta shaqada: Habka lacag-bixinta v2
+Habka lacag-bixinta v2
+Ujeeddo: in tallaabooyinka lacag-bixinta laga dhimo 5 ilaa 3, fariimaha khaladkana la fududeeyo.
+Baaxadda shaqada
+Cinwaanka iyo xogta kaarka oo hal bog ah
+Lacag-bixin hal guji ah oo kaar kaydsan ah
+Dambiisha ha la hayo marka laga soo noqdo 3D Secure
+Shuruudaha aqbalaadda
+Lambarka kaarka waxaa la hubiyaa marka la qorayo
+Haddii khalad jiro, goobtu way guduudataa oo waxay sheegtaa waxa la samaynayo
+3D Secure kaddib macmiilku wuxuu ku noqdaa isla boggii
+Mobilka waxaa ka furma kiiboodhka saxda ah (tirooyinka)
+Endpoint
+Habka
+Xaaladda
+Diyaar
+Qaab-dhismeedka nidaamka
+Web (biraawsar)
+R2 (qaansheegyada)
+Safka: iimayl
+Bixiyaha lacag-bixinta
+Retro
+Si fiican buu u socday 🙂
+Pair programming ayaa foomka kaarka ku dhammeeyay 2 maalmood.\nCI hadda waxay qaadataa 6 daqiiqo.
+Way adkayd 😮‍💨
+Naqshaddu way soo daahday.\nBixiyaha lacag-bixintu waa ka gaabis deegaanka tijaabada.
+Waan tijaabin doonnaa 🧪
+Naqshadda ha la helo bilowga sprint-ka.\nDemo 15 daq ah Jimcaha.
+Jadwalka sii-daynta
+Stand-up maalinle ah
+Demo-ga sprint-ka
+Sii-daynta v2.4 (canary 10%)
+v2.4 oo dhammaan loo furay
+Warbixin kooban: Demlik Qaxwo · Ololaha jiilaalka
+Demlik Qaxwo · Ololaha jiilaalka
+Macmiil: Demlik Qaxwo (12 laamood). Dadka la beegsanayo: dadka 22–35 jirka ah ee magaalada ka shaqeeya, subaxdiina degdegsan.
+Ujeeddooyinka
+Ku dhawaaq liiska jiilaalka (latte qorfe, mocha chestnut)
+Kordhi dalabaadka app-ka 25% bisha Janaayo
+Waxyaabaha la gudbinayo
+Sawirka weyn iyo 3 nooc oo kale
+Instagram: 6 boosto, 10 sheeko
+Boodhka dukaanka (50×70)
+Fiidiyow Reels ah oo 15 il-biriqsi ah
+Fariinta macmiilka: “Diiran oo saaxiibtinimo leh; yaanay u ekaan shirkad weyn.”
+Miisaaniyadda iyo taariikhaha
+Shayga
+Qaddarka
+Taariikhda
+Duubista
+Naqshad
+Xayaysiiska
+Fikrado · codbixin
+“Kabbashada koowaad”
+Sawirro dhow oo kabbashada koowaad ee subaxda ah.\nHal-ku-dhig: “Kabbashada koowaad ee jiilaalku waa Demlik.”
+“Khariidadda laamaha”
+Khariidadda magaalada ee jiilaalka, laan kastaa waa joogsi diiran.\nApp-ka ku tus laanta ugu dhow.
+“Barista ayaa sheekeeya”
+Baristayaasha laan kasta waxay la wadaagayaan habka ay u diyaariyaan cabitaankooda jiilaalka.\nTaxane Reels ah.
+Macmiil
+Go'aanka
+Guulaystay: “Barista ayaa sheekeeya”.\nSawirrada “Kabbashada koowaad” waxay geli doonaan boodhka.
+Moodboard iyo midabyo
+#5B3A29\nQaxwo
+#E8C9A0\nXumbo
+#C2462E\nQorfe
+#F6F1EA\nWaraaq
+Naqshadda farta
+Cinwaannada: serif goobaaban, diiran.\nQoraalka: grotesque fudud.\nFar gacmeed kaliya meelaha yaryar, sida saxiixa.
+Uumi, funaanad la tidcay, daaqad ceeryaamo leh, iftiinka subaxda
+Fikradda guud
+Qoraalka Reels
+Qaababka sheekooyinka
+Naqshadayn ku jira
+Sawirka weyn v2 (İrem)
+Qaabka boodhka
+Macmiilka ayay la joogtaa
+Hal-ku-dhigga iyo qoraallada
+La daabacay
+Ku-dhawaaqista ololaha (teaser)
+Calaamadda ma ka weynaan karaa wax yar sawirka weyn?
+Dabcan, waxaan ka weynaynayaa 15%, berrina waxaan soo diri doonaa laba doorasho.
+Jadwalka waxyaabaha la daabacayo
+Sheekada teaser-ka
+Maalinta duubista: laanta Kadıköy
+Boosto 1: Kabbashada koowaad
+Reels: Barista ayaa sheekeeya #1
+Boosto 2: Liiska jiilaalka
+Reels: Barista ayaa sheekeeya #2
+Safarka macmiilka
+Arkidda Reel-ka
+Furidda bogga
+Laan dhow ma jirtaa?
+Ka dalbashada app-ka
+Qiimo-dhimista dalabka koowaad
+Soo dhawoow 👋
+Laba-guji meel madhan: xusuusin cusub.\nJiid kaar si aad u dhaqaajiso, laba-guji si aad u tafatirto.\nB: maskax-dejin, O: bilow jidka diiradda.
+3-da shay ee maanta
+Ka jawaab iimaylada\nDhammee bandhigga\nSoo lugee
+Dhammee bandhigga
+Labada bog ee ugu dambeeya iyo koobitaanka.\nHa dhammaado, ma aha inuu kaamil noqdo.
+Nasasho
+Cab biyo, isku fidi, 5 daqiiqo shaashad la'aan.

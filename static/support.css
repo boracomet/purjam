@@ -1,0 +1,81 @@
+/* Feedback and support tickets, in the app and on the account and admin pages */
+.sup { --sBg: var(--panel, #fff); --sLine: var(--border, var(--line, #e6e6e6)); --sSoft: var(--hover, var(--soft, #f5f5f5)); --sAcc: #007be5; color: var(--txt); }
+.sup button, .sup input, .sup textarea { font: inherit; color: inherit; }
+.sup .grow { flex: 1; }
+.supBox { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 18px 20px 16px; border: 0; border-radius: 14px; background: var(--sBg); box-shadow: 0 0 0 1px var(--sLine), 0 18px 50px rgba(0,0,0,.22); font-size: 14px; }
+.supBox::backdrop { background: rgba(0,0,0,.32); }
+.supBox header { display: flex; align-items: center; margin-bottom: 12px; }
+.supBox h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; }
+.supX { width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; font-size: 20px !important; line-height: 1; cursor: pointer; }
+.supX:hover, .supAdd:hover, .supClose:hover, .supBack:hover { background: var(--sSoft); }
+.supKinds, .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--sSoft, #efefef); max-width: 100%; overflow-x: auto; }
+.supKinds button, .seg button { border: 0; background: none; height: 28px; padding: 0 12px; border-radius: 7px; font-size: 13px; color: var(--dim); white-space: nowrap; cursor: pointer; }
+.supKinds [aria-checked="true"], .seg [aria-pressed="true"] { background: var(--panel, #fff); color: var(--txt); font-weight: 500; box-shadow: 0 0 0 1px var(--border, var(--line, #e6e6e6)); }
+.seg button i { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; }
+.seg button i:empty { display: none; }
+.seg:empty { display: none; }
+.supSubject, .supText { display: block; width: 100%; border: 1px solid var(--sLine); border-radius: 9px; background: transparent; outline: 0; }
+.supSubject { height: 38px; margin: 12px 0 8px; padding: 0 12px; }
+.supText { padding: 10px 12px; min-height: 64px; max-height: 40vh; resize: vertical; line-height: 1.45; }
+.supSubject:focus, .supText:focus { outline: 0 !important; border-color: #0d99ff; box-shadow: 0 0 0 1px #0d99ff; }
+.supWrite.over .supText { border: 1px dashed #0d99ff; }
+.supFiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.supChip { display: flex; align-items: center; gap: 8px; max-width: 220px; padding: 5px 4px 5px 5px; border: 1px solid var(--sLine); border-radius: 9px; font-size: 12.5px; }
+.supChip img, .supChip video, .supChip > b { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--sSoft); }
+.supChip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.supChip small { display: block; color: var(--dim); font-size: 11.5px; }
+.supChip button { width: 26px; height: 26px; flex: none; border: 0; border-radius: 6px; background: none; font-size: 16px; cursor: pointer; }
+.supBar { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--sSoft); overflow: hidden; } .supBar i { display: block; height: 100%; width: 0; background: #0d99ff; transition: width .15s; }
+.supErr { margin-top: 8px; color: #d1350f; font-size: 13px; } [data-theme="dark"] .supErr { color: #ff8a6b; }
+.supActs { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.supActs small, .supNote { color: var(--dim); font-size: 12px; }
+.supNote { margin: 12px 0 0; }
+.supAdd { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.supAdd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.supSend, .supNewBtn { height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--sAcc) !important; color: #fff !important; font-weight: 500 !important; cursor: pointer; }
+.supSend:disabled { opacity: .55; cursor: default; }
+.sup :is(button, a, summary):focus-visible { outline: 2px solid #0d99ff; outline-offset: 2px; }
+
+.supHead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.supTwo { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: max(440px, calc(100dvh - 250px)); border: 1px solid var(--sLine); border-radius: 12px; background: var(--sBg); overflow: hidden; }
+.supList { overflow: auto; border-inline-end: 1px solid var(--sLine); }
+.supRow { display: grid; gap: 4px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--sLine); background: none; text-align: start; cursor: pointer; }
+.supRow:hover { background: var(--sSoft); } .supRow.on { background: #e5f4ff; }
+.supRow:focus-visible { outline-offset: -2px !important; }
+.supTop, .supSub { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.supTop b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.supRow.new .supTop b { font-weight: 700; } .supRow.new .supTop b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 7px; border-radius: 50%; background: #0d99ff; }
+.supTop time, .supSub { color: var(--dim); font-size: 12px; } .supSub { gap: 4px; }
+.supState { font-style: normal; font-size: 11.5px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; background: #fff1d6; color: #7a4b00; }
+.supState.answered { background: #e3f6ec; color: #0b6b36; } .supState.closed { background: #ededed; color: #555; }
+.supEmpty { margin: 0; padding: 40px 20px; text-align: center; color: var(--dim); }
+.supThread { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.supThread > header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--sLine); }
+.supThread header > div { min-width: 0; } .supThread h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; } .supThread header small { color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+.supBack { display: none; width: 34px; height: 34px; flex: none; border: 0; border-radius: 8px; background: none; font-size: 18px !important; cursor: pointer; }
+.supClose { height: 32px; padding: 0 12px; flex: none; border: 1px solid var(--sLine); border-radius: 8px; background: none; font-size: 13px !important; cursor: pointer; }
+.supMsgs { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+.supMsg { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; max-width: 640px; }
+.supMsg > i, .supMsg > img { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; object-fit: cover; color: #fff; font-style: normal; font-size: 12px; font-weight: 600; } .supMsg > .supLogo { object-fit: contain; border-radius: 0; }
+.supMsg small { color: var(--dim); font-size: 12px; } .supMsg small b { color: var(--txt); font-weight: 600; font-size: 13px; }
+.supMsg p { margin: 4px 0 0; padding: 9px 12px; width: fit-content; max-width: 100%; border-radius: 4px 12px 12px; background: var(--sSoft); white-space: pre-wrap; overflow-wrap: anywhere; } .supMsg.mine p { background: #e5f4ff; }
+[dir="rtl"] .supMsg p { border-radius: 12px 4px 12px 12px; } [dir="rtl"] .supBack { transform: scaleX(-1); }
+.supShots { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.supPic, .supPic img { display: block; max-width: min(260px, 100%); max-height: 200px; border-radius: 9px; } .supPic { background: var(--sSoft); }
+.supDoc { padding: 8px 12px; border: 1px solid var(--sLine); border-radius: 9px; color: var(--txt); overflow-wrap: anywhere; }
+.supAbout { color: var(--dim); font-size: 12px; } .supAbout summary { cursor: pointer; } .supAbout p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.supThread > .supWrite { padding: 12px 16px 14px; border-top: 1px solid var(--sLine); }
+@media (max-width: 760px) {
+  .supTwo { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 320px; } .supList { border: 0; } .supTwo .supThread { display: none; }
+  .supTwo.reading .supList { display: none; } .supTwo.reading .supThread { display: flex; height: calc(100dvh - 130px); min-height: 420px; } .supBack { display: block; }
+  .supBox { padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); } .supBox :is(input, textarea), .supThread textarea { font-size: 16px; }
+  .supHead .search { width: 100%; } .supActs small { display: none; } .supAdd, .supSend { height: 42px; } .supKinds button, .seg button { height: 36px; }
+}
+
+/* in the app: a word at the bottom left, and a dot on the menu */
+.supToast { position: fixed; z-index: 90; inset-inline-start: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; width: min(340px, calc(100vw - 32px)); padding: 12px 8px 12px 14px; border-radius: 12px; background: var(--panel); color: var(--txt); text-decoration: none; box-shadow: var(--shadow-lg); font-size: 13px; }
+.supToast img { width: 30px; height: 30px; } .supToast > span { flex: 1; min-width: 0; display: grid; } .supToast small { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.supToast button { width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 18px; cursor: pointer; } .supToast button:hover { background: var(--hover); }
+#appMenuBtn.news { position: relative; } #appMenuBtn.news::after { content: ""; position: absolute; top: 5px; inset-inline-end: 5px; width: 8px; height: 8px; border-radius: 50%; background: #0d99ff; box-shadow: 0 0 0 2px var(--panel); }
+body:has(#voiceDock:not([hidden])) .supToast { bottom: calc(126px + env(safe-area-inset-bottom)); }
+@media (max-width: 720px) { .supToast { bottom: 122px; } body:has(#voiceDock:not([hidden])) .supToast { bottom: 182px; } }

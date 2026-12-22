@@ -1,0 +1,168 @@
+Cette semaine
+Devoir de maths
+Dérivées : 12 questions\nIntégrales : 8 questions\nRevoir les erreurs avec le prof
+Compte rendu de TP de chimie
+Tracer les graphiques\nRédiger la conclusion\nBibliographie
+Vocabulaire d’anglais
+Unité 7, 30 mots\n2 séries sur Quizlet
+Ce que j’ai en tête
+Renouveler ma carte de bibliothèque\nÀ quelle heure ouvre la salle de sport ?\nCadeau d’anniversaire pour maman
+Note pour moi
+Fini vaut mieux que parfait.\nSi tu bloques, fais 5 minutes de pause, puis commence par la plus petite étape.
+Examens et rendus
+Rendre le compte rendu de chimie
+Partiel de maths
+Exposé de biologie
+Quiz d’anglais
+Devoir d’histoire
+Groupe de travail (bibliothèque)
+Projet : exposé de biologie
+Tâches de l’exposé
+À faire
+Page de titre et sommaire
+Liste des sources
+En cours
+Dessins de la mitose (Mert)
+Tableau comparatif de la méiose (Ayşe)
+Terminé
+Sujet choisi : la division cellulaire
+Accord du prof
+Je finis les dessins d’ici vendredi, tu les mets dans les diapos ?
+D’accord, on répète ensemble samedi matin.
+Notes de cours : la division cellulaire
+La division cellulaire
+Il y en a deux sortes : la mitose pour la croissance et la réparation, la méiose pour les cellules reproductrices.
+Les phases de la mitose
+Prophase : les chromosomes deviennent visibles
+Métaphase : les chromosomes s’alignent au milieu
+Anaphase : les chromatides sœurs se séparent
+Télophase : deux nouveaux noyaux se forment
+Astuce d’examen : métaphase = milieu (M = milieu).
+À réviser
+Tableau des différences entre mitose et méiose
+L’enjambement (crossing-over) en une phrase
+Faire 2 questions de l’an dernier
+Routine de travail
+25 min de concentration
+5 min de pause
+Déjà 4 tours ?
+Longue pause : 20 min
+Sprint 14 · Parcours de paiement v2
+Tableau du sprint
+Backlog
+Champ code promo
+Facture PDF par e-mail
+Choix de la devise
+PAY-212 Validation du formulaire de carte (Can)
+PAY-215 Redirection 3D Secure (Elif)
+En revue
+PAY-209 Composant récapitulatif du panier
+PAY-201 Mise à jour du SDK de paiement
+PAY-204 Textes des messages d’erreur
+Objectif du sprint
+Payer par carte en 3 étapes.\nFaire passer le taux d’abandon de 18 % à 12 %.
+Le panier se vide au retour de 3D Secure. On vérifie la durée de session ?
+Oui, c’est le réglage SameSite du cookie. Je regarde ça demain matin.
+Spécification : parcours de paiement v2
+Parcours de paiement v2
+But : passer de 5 à 3 étapes de paiement et rendre les messages d’erreur compréhensibles.
+Périmètre
+Adresse et carte sur une seule page
+Paiement en un clic avec une carte enregistrée
+Panier conservé au retour de 3D Secure
+Critères d’acceptation
+Le numéro de carte est vérifié pendant la saisie
+En cas d’erreur, le champ devient rouge et dit quoi faire
+Après 3D Secure, on revient sur la même page
+Sur mobile, le bon clavier s’ouvre (numérique)
+Point d’accès
+Méthode
+Statut
+Prêt
+Architecture
+Web (navigateur)
+R2 (factures)
+File d’attente : e-mail
+Prestataire de paiement
+Rétro
+Bien passé 🙂
+Grâce au pair programming, le formulaire de carte a été fini en 2 jours.\nLa CI ne prend plus que 6 minutes.
+Difficile 😮‍💨
+Le design est arrivé tard.\nLe prestataire de paiement est lent dans l’environnement de test.
+On va essayer 🧪
+Livrer le design au début du sprint.\nDémo de 15 min le vendredi.
+Calendrier des versions
+Point quotidien
+Démo du sprint
+Version v2.4 (canary 10 %)
+v2.4 pour tout le monde
+Brief : Café Demlik · Campagne d’hiver
+Café Demlik · Campagne d’hiver
+Client : Café Demlik (12 boutiques). Cible : les 22–35 ans qui travaillent en ville et sont pressés le matin.
+But
+Annoncer la carte d’hiver (latte à la cannelle, mocha à la châtaigne)
+Augmenter de 25 % les commandes dans l’appli en janvier
+Livrables
+Visuel principal et 3 déclinaisons
+Instagram : 6 publications, 10 stories
+Affiche en boutique (50×70)
+Vidéo Reels de 15 s
+Remarque du client : « Chaleureux et sincère ; surtout pas institutionnel. »
+Budget et dates
+Poste
+Montant
+Date
+Tournage
+Design
+Médias
+Idées · vote
+« Première gorgée »
+Gros plans sur la première gorgée du matin.\nSlogan : « La première gorgée de l’hiver est chez Demlik. »
+« Carte des boutiques »
+Une carte d’hiver de la ville, chaque boutique est une halte au chaud.\nMontrer la boutique la plus proche dans l’appli.
+« Paroles de baristas »
+Dans chaque boutique, un ou une barista partage sa recette d’hiver.\nUne série de Reels.
+Client
+Décision
+Idée retenue : « Paroles de baristas ».\nLes visuels de « Première gorgée » iront sur l’affiche.
+Moodboard et couleurs
+#5B3A29\nCafé
+#E8C9A0\nMousse
+#C2462E\nCannelle
+#F6F1EA\nPapier
+Typographie
+Titres : serif arrondie et chaleureuse.\nTexte : grotesque sobre.\nÉcriture manuscrite seulement par petites touches, comme une signature.
+Vapeur, pull en maille, vitre embuée, lumière du matin
+Concept
+Scénario du Reel
+Modèles de stories
+En création
+Visuel principal v2 (İrem)
+Mise en page de l’affiche
+Chez le client
+Slogan et textes
+En ligne
+Annonce de la campagne (teaser)
+Le logo pourrait-il être un peu plus grand sur le visuel principal ?
+Bien sûr, je l’agrandis de 15 % et j’envoie deux options demain.
+Calendrier éditorial
+Story teaser
+Jour de tournage : boutique de Kadıköy
+Publication 1 : Première gorgée
+Reels : Paroles de baristas nº 1
+Publication 2 : Carte d’hiver
+Reels : Paroles de baristas nº 2
+Parcours client
+Voit le Reel
+Ouvre le profil
+Une boutique à proximité ?
+Commande dans l’appli
+Remise sur la première commande
+Bienvenue 👋
+Double-clic sur un espace vide : nouvelle note.\nFais glisser une carte pour la déplacer, double-clic pour la modifier.\nB : vide-tête, O : lancer le parcours de concentration.
+Mes 3 tâches du jour
+Répondre aux e-mails\nFinir la présentation\nAller marcher
+Finir la présentation
+Les deux dernières diapos et le résumé.\nFini vaut mieux que parfait.
+Pause
+Bois de l’eau, étire-toi, 5 minutes sans écran.

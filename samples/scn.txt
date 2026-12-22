@@ -1,0 +1,168 @@
+Sta simana
+Còmpiti di matimàtica
+Dirivati: 12 esercizzi\nIntigrali: 8 esercizzi\nAddumanna di li sbagghi a scola
+Rilazzioni dû labburatoriu di chìmica
+Disegna li gràfici\nScrivi la cunclusioni\nBibbliugrafìa
+Palori di ngrisi
+Unità 7, 30 palori\n2 giri supra Quizlet
+Zoccu haiu ntâ testa
+Rinnova la tèssira dâ bibblioteca\nA chi ura rapi la palestra?\nRigalu di cumpleannu pâ mamma
+Nota pi mia
+Fattu, no pirfettu.\nSi ti blocchi, fèrmati 5 minuti, poi accuminza dû passu cchiù nicu.
+Esami e scadenzi
+Cunzigna la rilazzioni di chìmica
+Prova di menzu di matimàtica
+Prisintazzioni di bioluggìa
+Quiz di ngrisi
+Còmpiti di storia
+Gruppu di studiu (bibblioteca)
+Pruggettu: prisintazzioni di bioluggìa
+Còmpiti dâ prisintazzioni
+Di fari
+Cupirtina e ìnnici
+Lista dî fonti
+Si sta facennu
+Disegni dâ mitosi (Mert)
+Tabbella di cunfruntu dâ meiosi (Ayşe)
+Fattu
+Tema sceltu: la divisioni cillulari
+Appruvazzioni dû prufissuri
+Finisciu li disegni pi vènniri, li metti tu ntê slide?
+Va beni, sàbbatu matina pruvamu nzèmmula.
+Appunti di lizzioni: la divisioni cillulari
+La divisioni cillulari
+Ci nn’è di dui tipi: la mitosi, pi crìsciri e riparari, e la meiosi, pi li cèlluli riproduttivi.
+Li fasi dâ mitosi
+Prufasi: li cromusomi addivèntanu visìbbili
+Metafasi: li cromusomi s’allìnianu ntô menzu
+Anafasi: li cromàtidi soru si spàrtunu
+Telofasi: si fòrmanu dui nùclei novi
+Truccu pi l’esami: metafasi = menzu (M = menzu).
+Di ripassari
+Tabbella dî diffirenzi tra mitosi e meiosi
+Chi è lu crossing-over, nta na frasi
+Fai 2 dumanni di l’annu passatu
+Abbitùdini di studiu
+25 min di cuncintrazzioni
+5 min di pausa
+Già 4 giri?
+Pausa longa: 20 min
+Sprint 14 · Prucessu di pagamentu v2
+Tabbilluni dû sprint
+Backlog
+Campu pû còdici scuntu
+Fattura PDF pi e-mail
+Scelta dâ munita
+PAY-212 Cuntrollu dû mòdulu dâ carta (Can)
+PAY-215 Rinnirizzamentu 3D Secure (Elif)
+In rivisioni
+PAY-209 Cumpunenti di riassuntu dû carrellu
+PAY-201 Aggiurnamentu di l’SDK dû furnituri di pagamenti
+PAY-204 Testi dî missaggi d’erruri
+Ubbiettivu dû sprint
+Pagari câ carta nta 3 passi.\nCalari l’abbannunu dû 18% ô 12%.
+Lu carrellu è vacanti quannu si torna di 3D Secure. Taliamu quantu dura la sissioni?
+Sì, è pi l’mpustazzioni SameSite dû cookie. Dumani matina ci dugnu na taliata.
+Spicìfica: prucessu di pagamentu v2
+Prucessu di pagamentu v2
+Finalità: passari di 5 a 3 passi di pagamentu e fari capiri megghiu li missaggi d’erruri.
+Àmmitu
+Nnirizzu e dati dâ carta nta na pàggina sula
+Pagamentu cu un clic cu na carta sarvata
+Mantèniri lu carrellu quannu si torna di 3D Secure
+Criteri d’accittazzioni
+Lu nùmmuru dâ carta si cuntrolla mentri si scrivi
+Si c’è n’erruri, lu campu addiventa russu e dici zoccu fari
+Doppu 3D Secure si torna â stissa pàggina
+Ntô tilèfunu si rapi la tastera giusta (nummèrica)
+Puntu d’accessu
+Mètudu
+Statu
+Prontu
+Architittura
+Web (browser)
+R2 (fatturi)
+Cuda: e-mail
+Furnituri di pagamenti
+Retro
+Iju bonu 🙂
+Cû pair programming, lu mòdulu dâ carta fu prontu nta 2 jorna.\nOra la CI dura 6 minuti.
+Fu duru 😮‍💨
+Lu disegnu arrivau tardu.\nLu furnituri di pagamenti è lentu nta l’ammienti di prova.
+Pruvamu 🧪
+Aviri lu disegnu a l’accuminzu dû sprint.\nDemo di 15 min lu vènniri.
+Calannariu dî virsioni
+Riunioni di ogni jornu
+Demo dû sprint
+Virsioni v2.4 (canary 10%)
+v2.4 pi tutti
+Brief: Cafè Demlik · Campagna di mmernu
+Cafè Demlik · Campagna di mmernu
+Clienti: Cafè Demlik (12 putìi). Pùbbricu: genti di 22 a 35 anni chi travagghia ntâ cità e la matina havi prescia.
+Scopu
+Annunziari lu menù di mmernu (latte â cannedda, mocha â castagna)
+Aumintari l’òrdini nta l’app dû 25% a jinnaru
+Cosi di cunzignari
+Mmàggini principali e 3 variazzioni
+Instagram: 6 post, 10 stori
+Manifestu ntâ putìa (50×70)
+Vìdiu Reels di 15 s
+Nota dû clienti: «Càudu e amichèvuli; nun havi a pàriri aziennali.»
+Budget e dati
+Vuci
+Mportu
+Data
+Ripresi
+Disegnu
+Media
+Idei · vutazzioni
+«Lu primu muccuni»
+Primi chiani dû primu muccuni dâ matina.\nSlogan: «Lu primu muccuni di mmernu è nni Demlik.»
+«Mappa dî putìi»
+Na mappa di mmernu dâ cità, ogni putìa è na firmata càuda.\nAmmustrari la putìa cchiù vicina nta l’app.
+«Palora di barista»
+Nta ogni putìa, cu fa lu cafè cunta la sò ricetta di mmernu.\nNa seri di Reels.
+Clienti
+Dicisioni
+Idea ca vinci: «Palora di barista».\nLi mmàggini di «Lu primu muccuni» vannu ntô manifestu.
+Moodboard e culuri
+#5B3A29\nCafè
+#E8C9A0\nScuma
+#C2462E\nCannedda
+#F6F1EA\nCarta
+Tipugrafìa
+Tìtuli: serif arrutunnatu e càudu.\nTestu: grottescu sìmprici.\nScrittura a manu sulu nta posti nichi, comu na firma.
+Vapuri, magghiuni di lana, vitru appannatu, luci dâ matina
+Cuncettu
+Cupiuni dî Reels
+Mudelli di stori
+Ntâ fasi di disegnu
+Mmàggini principali v2 (İrem)
+Mpaginazzioni dû manifestu
+Ntê manu dû clienti
+Slogan e testi
+Pubbricatu
+Annunziu dâ campagna (teaser)
+Lu logu putissi èssiri tanticchia cchiù granni ntâ mmàggini principali?
+Certu, lu fazzu cchiù granni dû 15% e dumani mannu dui scelti.
+Calannariu dî cuntinuti
+Storia teaser
+Jornu di ripresi: putìa di Kadıköy
+Post 1: Lu primu muccuni
+Reels: Palora di barista #1
+Post 2: Menù di mmernu
+Reels: Palora di barista #2
+Pircursu dû clienti
+Vidi lu Reel
+Rapi lu prufilu
+C’è na putìa vicina?
+Òrdina nta l’app
+Scuntu supra lu primu òrdini
+Ti damu lu bonvinutu 👋
+Duppiu clic ntô spazziu vacanti: nota nova.\nTrascina na carta pi spustàrila, duppiu clic pi canciàrila.\nB: svacanta la testa, O: accuminza lu pircursu di cuncintrazzioni.
+Li 3 cosi di oggi
+Arrispunni a l’e-mail\nFinisci la prisintazzioni\nVa’ fatti na passiata
+Finisci la prisintazzioni
+L’ùrtimi dui slide e lu riassuntu.\nFattu, no pirfettu.
+Pausa
+Bivi acqua, stìrati, 5 minuti senza schermu.

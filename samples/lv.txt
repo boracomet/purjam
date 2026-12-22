@@ -1,0 +1,168 @@
+Šī nedēļa
+Mājasdarbs matemātikā
+Atvasinājumi: 12 uzdevumi\nIntegrāļi: 8 uzdevumi\nPajautāt stundā par kļūdām
+Ķīmijas laboratorijas darba atskaite
+Uzzīmēt grafikus\nUzrakstīt secinājumus\nAtsauces
+Angļu valodas vārdi
+7. nodaļa, 30 vārdi\n2 kārtas lietotnē Quizlet
+Kas man prātā
+Pagarināt bibliotēkas karti\nCikos atveras sporta zāle?\nDzimšanas dienas dāvana mammai
+Ziņa sev
+Pabeigts, nevis perfekts.\nJa iestrēgsti, atpūties 5 minūtes un sāc ar mazāko soli.
+Eksāmeni un termiņi
+Nodot ķīmijas atskaiti
+Starppārbaudījums matemātikā
+Bioloģijas prezentācija
+Angļu valodas tests
+Mājasdarbs vēsturē
+Mācību grupa (bibliotēka)
+Projekts: bioloģijas prezentācija
+Prezentācijas uzdevumi
+Jāizdara
+Titulslaids un saturs
+Avotu saraksts
+Procesā
+Mitozes zīmējumi (Mert)
+Mejozes salīdzinājuma tabula (Ayşe)
+Pabeigts
+Temats izvēlēts: šūnu dalīšanās
+Temats apstiprināts skolā
+Zīmējumus pabeigšu līdz piektdienai, vai ieliksi tos slaidos?
+Labi, sestdienas rītā kopā izmēģināsim.
+Stundas pieraksti: Šūnu dalīšanās
+Šūnu dalīšanās
+Ir divi veidi: mitoze augšanai un atjaunošanai, mejoze dzimumšūnām.
+Mitozes fāzes
+Profāze: hromosomas kļūst redzamas
+Metafāze: hromosomas sakārtojas vidū
+Anafāze: māshromatīdas atdalās
+Telofāze: veidojas divi jauni kodoli
+Padoms eksāmenam: metafāze = vidū (M = middle).
+Jāatkārto
+Mitozes un mejozes atšķirību tabula
+Kas ir krustmija, vienā teikumā
+Atrisināt 2 pagājušā gada uzdevumus
+Mācīšanās rutīna
+25 min fokusa
+5 min pauze
+Vai jau 4 kārtas?
+Garā pauze: 20 min
+14. sprints · Maksājuma plūsma v2
+Sprinta dēlis
+Backlog
+Kupona koda lauks
+Rēķina PDF pa e-pastu
+Valūtas izvēle
+PAY-212 Kartes formas pārbaude (Can)
+PAY-215 3D Secure pāradresācija (Elif)
+Tiek pārskatīts
+PAY-209 Groza kopsavilkuma komponents
+PAY-201 Maksājumu platformas SDK atjauninājums
+PAY-204 Kļūdu ziņojumu teksti
+Sprinta mērķis
+Maksājums ar karti 3 soļos.\nNepabeigto maksājumu daļa krītas no 18 % līdz 12 %.
+Pēc atgriešanās no 3D Secure grozs ir tukšs. Vai pārbaudām sesijas ilgumu?
+Jā, vainīgs ir sīkdatnes SameSite iestatījums. Apskatīšu rīt no rīta.
+Specifikācija: Maksājuma plūsma v2
+Maksājuma plūsma v2
+Nolūks: samazināt maksājuma soļus no 5 līdz 3 un padarīt kļūdu ziņojumus saprotamus.
+Tvērums
+Adrese un kartes dati vienā lapā
+Maksājums ar saglabātu karti ar vienu klikšķi
+Grozs saglabājas pēc atgriešanās no 3D Secure
+Pieņemšanas kritēriji
+Kartes numurs tiek pārbaudīts jau rakstīšanas laikā
+Kļūdas gadījumā lauks kļūst sarkans un pasaka, ko darīt
+Pēc 3D Secure pircējs atgriežas tajā pašā lapā
+Telefonā atveras pareizā tastatūra (ciparu)
+Galapunkts
+Metode
+Statuss
+Gatavs
+Arhitektūra
+Tīmeklis (pārlūks)
+R2 (rēķini)
+Rinda: e-pasts
+Maksājumu platforma
+Retro
+Izdevās labi 🙂
+Programmējot pāros, kartes forma bija gatava 2 dienās.\nCI tagad aizņem 6 minūtes.
+Bija grūti 😮‍💨
+Dizains atnāca vēlu.\nMaksājumu platforma testa vidē ir lēna.
+Izmēģināsim 🧪
+Saņemt dizainu sprinta sākumā.\nPiektdienās 15 min demo.
+Laidienu kalendārs
+Ikdienas stand-up
+Sprinta demo
+v2.4 laidiens (canary 10 %)
+v2.4 visiem
+Brīfs: Kafejnīca Demlik · Ziemas kampaņa
+Kafejnīca Demlik · Ziemas kampaņa
+Klients: Kafejnīca Demlik (12 filiāles). Auditorija: cilvēki vecumā no 22 līdz 35 gadiem, kuri strādā pilsētā un no rītiem steidzas.
+Mērķis
+Iepazīstināt ar ziemas ēdienkarti (kanēļa latte, kastaņu moka)
+Janvārī palielināt pasūtījumus lietotnē par 25 %
+Nodevumi
+Galvenais vizuālis un 3 variācijas
+Instagram: 6 ieraksti, 10 stāsti
+Plakāts filiālēm (50×70)
+15 sek. Reels video
+Klienta piezīme: „Silti un draudzīgi; lai neizskatās korporatīvi.”
+Budžets un datumi
+Pozīcija
+Summa
+Datums
+Filmēšana
+Dizains
+Mediji
+Idejas · balsošana
+„Pirmais malks”
+Tuvplāni ar rīta pirmo malku.\nSauklis: „Ziemas pirmais malks ir kafejnīcā Demlik.”
+„Filiāļu karte”
+Pilsētas ziemas karte, katra filiāle ir silta pietura.\nLietotnē rādīt tuvāko filiāli.
+„Barista stāsta”
+Katras filiāles barista dalās ar savu ziemas recepti.\nReels sērija.
+Klients
+Lēmums
+Uzvar „Barista stāsta”.\n„Pirmā malka” kadri būs uz plakāta.
+Noskaņu dēlis un krāsas
+#5B3A29\nKafija
+#E8C9A0\nPutas
+#C2462E\nKanēlis
+#F6F1EA\nPapīrs
+Tipogrāfija
+Virsraksti: noapaļots serifa šrifts, silts.\nTeksts: vienkāršs grotesks.\nRokraksts tikai sīkumos, piemēram, kā paraksts.
+Tvaiks, adīts džemperis, aizsvīdis logs, rīta gaisma
+Koncepcija
+Reels scenārijs
+Stāstu veidnes
+Dizaina izstrādē
+Galvenais vizuālis v2 (İrem)
+Plakāta makets
+Pie klienta
+Sauklis un teksti
+Publicēts
+Kampaņas paziņojums (tīzeris)
+Vai logotips galvenajā vizuālī varētu būt mazliet lielāks?
+Protams, palielināšu to par 15 % un rīt atsūtīšu divus variantus.
+Satura kalendārs
+Tīzera stāsts
+Filmēšanas diena: Kadıköy filiāle
+1. ieraksts: Pirmais malks
+Reels: Barista stāsta #1
+2. ieraksts: Ziemas ēdienkarte
+Reels: Barista stāsta #2
+Klienta ceļš
+Ierauga Reels video
+Atver profilu
+Vai tuvumā ir filiāle?
+Pasūta lietotnē
+Atlaide pirmajam pasūtījumam
+Čau 👋
+Dubultklikšķis tukšā vietā: jauna līmlapiņa.\nVelc kartīti, lai to pārvietotu, dubultklikšķini, lai rediģētu.\nB: domu izlikšana, O: sākt fokusa maršrutu.
+Šodienas 3 darbi
+Atbildēt uz e-pastiem\nPabeigt prezentāciju\nIziet pastaigā
+Pabeigt prezentāciju
+Pēdējie divi slaidi un kopsavilkums.\nPabeigts, nevis perfekts.
+Pauze
+Padzeries ūdeni, izstaipies, 5 minūtes bez ekrāna.

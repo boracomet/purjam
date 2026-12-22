@@ -129,7 +129,8 @@ func accountOverview(c *gin.Context) {
 	}
 	mu.Unlock()
 	sort.Slice(mine, func(i, j int) bool { return mine[i].Time > mine[j].Time })
-	c.JSON(200, gin.H{"user": profile, "canvases": mine, "shared": others,
+	news, _ := supportNews(u.ID, false)
+	c.JSON(200, gin.H{"support": news, "user": profile, "canvases": mine, "shared": others,
 		"plan": gin.H{"name": "free", "quota": planQuota(), "used": used, "files": files}})
 }
 
@@ -423,10 +424,10 @@ func accountExport(c *gin.Context) {
 		}
 	}
 	authMu.Lock()
-	prof := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "time": u.Time, "keys": u.Keys}
+	prof := gin.H{"id": u.ID, "name": u.Name, "email": u.Email, "avatar": u.Avatar, "time": u.Time, "country": u.Country, "keys": u.Keys}
 	authMu.Unlock()
 	body, _ := json.MarshalIndent(gin.H{"app": "PurJam", "exported": time.Now().UTC().Format(time.RFC3339),
-		"account": prof, "canvases": out, "components": comps}, "", "  ")
+		"account": prof, "canvases": out, "components": comps, "usage": statOf(u.ID), "support": ticketViews(false, u.ID)}, "", "  ")
 	c.Header("Content-Disposition", `attachment; filename="purjam-verilerim-`+time.Now().Format("2006-01-02")+`.json"`)
 	c.Data(200, "application/json; charset=utf-8", body)
 }
@@ -499,6 +500,8 @@ func accountDelete(c *gin.Context) {
 	ensureAdmin()
 	saveAccounts()
 	authMu.Unlock()
+	statForget(u.ID)
+	supportForget(u.ID)
 	closeSockets(u.ID)
 	logout(c)
 }

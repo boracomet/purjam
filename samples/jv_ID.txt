@@ -1,0 +1,168 @@
+Minggu iki
+PR matematika
+Turunan: 12 soal\nIntegral: 8 soal\nTakon guru bab sing salah
+Laporan praktikum kimia
+Gambaren grafike\nTulisen dudutane\nKapustakan
+Tembung basa Inggris
+Unit 7, 30 tembung\n2 puteran ing Quizlet
+Sing ana ing pikiranku
+Anyari kertu perpustakaan\nGym bukak jam pira?\nKado ulang taun kanggo Ibu
+Cathetan kanggo awakku
+Sing penting rampung, ora kudu sampurna.\nYen macet, ngaso 5 menit, banjur wiwiti saka langkah sing paling cilik.
+Jadwal ujian lan pangumpulan
+Ngumpulake laporan praktikum kimia
+Ujian tengah semester matematika
+Presentasi biologi
+Kuis basa Inggris
+PR sejarah
+Klompok sinau (perpustakaan)
+Proyek: Presentasi biologi
+Tugas presentasi
+Bakal ditindakake
+Samak lan daftar isi
+Daftar sumber
+Lagi ditindakake
+Gambar mitosis (Mert)
+Tabel perbandingan meiosis (Ayşe)
+Rampung
+Topik wis dipilih: pamecahan sel
+Palilah saka guru
+Gambare dakrampungake sadurunge Jemuwah, kowe sing masang ing slide, ya?
+Iya, Setu esuk ayo latihan bareng.
+Cathetan pelajaran: Pamecahan sel
+Pamecahan sel
+Ana rong jinis: mitosis kanggo tuwuh lan ndandani, meiosis kanggo sel reproduksi.
+Tahapan mitosis
+Profase: kromosom wiwit katon
+Metafase: kromosom baris ing tengah
+Anafase: kromatid sadulur pisah
+Telofase: inti anyar loro kawangun
+Tips ujian: metafase = madya, ing tengah (M = madya).
+Perlu dibaleni
+Tabel bedane mitosis lan meiosis
+Pindhah silang iku apa, saukara wae
+Garapen 2 soal taun kepungkur
+Rutinitas sinau
+Fokus 25 menit
+Ngaso 5 menit
+Wis 4 puteran?
+Ngaso dawa: 20 menit
+Sprint 14 · Alur pambayaran v2
+Papan sprint
+Backlog
+Kolom kode kupon
+PDF faktur lumantar email
+Pilihan mata uang
+PAY-212 Validasi formulir kertu (Can)
+PAY-215 Pangalihan 3D Secure (Elif)
+Lagi dipriksa
+PAY-209 Komponen ringkesan kranjang
+PAY-201 Nganyari SDK panyedhiya pambayaran
+PAY-204 Teks pesen kesalahan
+Target sprint
+Pelanggan mbayar nganggo kertu mung 3 langkah.\nSing wurung mbayar mudhun saka 18% dadi 12%.
+Kranjange dadi kosong sawise bali saka 3D Secure. Apa dicek wae umur session-e?
+Iya, jalaran setelan SameSite ing cookie. Sesuk esuk dakdeloke.
+Spesifikasi: Alur pambayaran v2
+Alur pambayaran v2
+Ancas: ngurangi langkah pambayaran saka 5 dadi 3 lan nggawe pesen kesalahan gampang dimangerteni.
+Jangkauan
+Alamat lan data kertu ing sakaca
+Mbayar sepisan klik nganggo kertu sing wis disimpen
+Isi kranjang ora ilang sawise bali saka 3D Secure
+Kriteria panampa
+Nomer kertu langsung dicek nalika diketik
+Yen ana kesalahan, kolome dadi abang lan ngandhani kudu piye
+Sawise 3D Secure, pelanggan bali menyang kaca sing padha
+Ing HP, keyboard sing trep mbukak (angka)
+Endpoint
+Metode
+Status
+Siyap
+Arsitektur
+Web (browser)
+R2 (faktur)
+Antrian: email
+Panyedhiya pambayaran
+Retro
+Mlaku apik 🙂
+Nganggo pair programming, formulir kertu dadi mung 2 dina.\nCI saiki mung 6 menit.
+Abot 😮‍💨
+Desaine telat teka.\nPanyedhiya pambayaran alon ing lingkungan uji coba.
+Bakal dijajal 🧪
+Desain diserahake ing wiwitan sprint.\nDemo 15 menit saben Jemuwah.
+Kalendher rilis
+Stand-up saben dina
+Demo sprint
+Rilis v2.4 (canary 10%)
+v2.4 kanggo kabeh wong
+Brief: Kopi Demlik · Kampanye mangsa adhem
+Kopi Demlik · Kampanye mangsa adhem
+Klien: Kopi Demlik (12 cabang). Sasaran: wong umur 22–35 taun sing nyambut gawe ing kutha lan kesusu saben esuk.
+Ancas
+Ngenalake menu mangsa adhem (latte kayu manis, mocha kastanye)
+Ngundhakake pesenan liwat aplikasi 25% ing sasi Januari
+Asil sing dipasrahake
+Visual utama lan 3 variasi
+Instagram: 6 kiriman, 10 story
+Poster ing njero kedai (50×70)
+Video Reels 15 detik
+Cathetan klien: “Anget lan grapyak; aja nganti katon kaku kaya kantoran.”
+Anggaran lan tanggal
+Prekara
+Gunggung
+Tanggal
+Pemotretan
+Desain
+Media
+Gagasan · voting
+“Sruputan kapisan”
+Foto cedhak sruputan kapisan ing wayah esuk.\nSlogan: “Sruputan kapisan mangsa adhem ana ing Demlik.”
+“Peta cabang”
+Peta kutha ing mangsa adhem, saben cabang dadi papan mampir sing anget.\nTuduhna cabang paling cedhak ing aplikasi.
+“Barista crita”
+Barista ing saben cabang mbagekake resep mangsa adhem gaweane dhewe.\nSeri Reels.
+Klien
+Putusan
+Sing menang: “Barista crita”.\nVisual “Sruputan kapisan” dienggo ing poster.
+Moodboard lan warna
+#5B3A29\nKopi
+#E8C9A0\nUmpluk
+#C2462E\nKayu manis
+#F6F1EA\nKertas
+Tipografi
+Judhul: serif bunder, anget.\nTeks: grotesque prasaja.\nTulisan tangan mung ing papan cilik, kaya tandha tangan.
+Uwab, sweter rajut, cendhela mbun-mbunan, cahya esuk
+Konsep
+Naskah Reels
+Cithakan story
+Lagi didesain
+Visual utama v2 (İrem)
+Tata letak poster
+Ngenteni klien
+Slogan lan teks
+Wis tayang
+Woro-woro kampanye (teaser)
+Logo ing visual utama apa bisa digedhekake sithik?
+Bisa, dakgedhekake 15% lan sesuk dakkirimi rong pilihan.
+Kalendher konten
+Story teaser
+Dina pemotretan: cabang Kadıköy
+Kiriman 1: Sruputan kapisan
+Reels: Barista crita #1
+Kiriman 2: Menu mangsa adhem
+Reels: Barista crita #2
+Lelampahan pelanggan
+Ndeleng Reels
+Mbukak profil
+Ana cabang ing cedhak kene?
+Pesen liwat aplikasi
+Potongan rega pesenan kapisan
+Sugeng rawuh 👋
+Klik kaping pindho ing papan kosong: cathetan anyar.\nSeret kertu kanggo mindhah, klik kaping pindho kanggo nyunting.\nB: curah pikiran, O: miwiti rute fokus.
+3 prekara dina iki
+Wangsuli email\nRampungna presentasi\nMlaku-mlaku
+Rampungna presentasi
+Rong slide pungkasan lan ringkesan.\nSing penting rampung, ora kudu sampurna.
+Ngaso
+Ngombe banyu, ngolet, 5 menit tanpa layar.

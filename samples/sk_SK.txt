@@ -1,0 +1,168 @@
+Tento týždeň
+Domáca úloha z matematiky
+Derivácie: 12 príkladov\nIntegrály: 8 príkladov\nSpýtať sa na hodine na chyby
+Laboratórny protokol z chémie
+Nakresliť grafy\nNapísať záver\nPoužitá literatúra
+Anglické slovíčka
+Lekcia 7, 30 slovíčok\n2 kolá na Quizlete
+Čo mám v hlave
+Predĺžiť preukaz do knižnice\nO koľkej otvárajú posilňovňu?\nDarček pre mamu k narodeninám
+Odkaz pre seba
+Hlavne hotové, nie dokonalé.\nKeď sa zasekneš, daj si 5 minút prestávku a potom začni najmenším krokom.
+Skúšky a termíny
+Odovzdať protokol z chémie
+Polročný test z matematiky
+Prezentácia z biológie
+Test z angličtiny
+Domáca úloha z dejepisu
+Študijná skupina (knižnica)
+Projekt: prezentácia z biológie
+Úlohy k prezentácii
+Treba urobiť
+Titulná snímka a obsah
+Zoznam zdrojov
+Robí sa
+Nákresy mitózy (Mert)
+Porovnávacia tabuľka meiózy (Ayşe)
+Hotovo
+Téma vybraná: bunkové delenie
+Téma schválená v škole
+Nákresy dokončím do piatku, vložíš ich potom do prezentácie?
+Jasné, v sobotu ráno si to spolu nacvičíme.
+Poznámky z hodiny: Bunkové delenie
+Bunkové delenie
+Sú dva druhy: mitóza na rast a opravu, meióza pre pohlavné bunky.
+Fázy mitózy
+Profáza: chromozómy začínajú byť viditeľné
+Metafáza: chromozómy sa zoradia v strede
+Anafáza: sesterské chromatidy sa rozchádzajú
+Telofáza: vznikajú dve nové jadrá
+Tip na skúšku: metafáza = v strede (M = medzi pólmi).
+Na zopakovanie
+Tabuľka rozdielov medzi mitózou a meiózou
+Čo je crossing-over, jednou vetou
+Vyriešiť 2 vlaňajšie otázky
+Študijný režim
+25 min sústredenia
+5 min prestávka
+Už sú 4 kolá?
+Dlhá prestávka: 20 min
+Šprint 14 · Platobný proces v2
+Tabuľa šprintu
+Backlog
+Pole na zľavový kód
+Faktúra v PDF e-mailom
+Výber meny
+PAY-212 Validácia formulára karty (Can)
+PAY-215 Presmerovanie 3D Secure (Elif)
+V review
+PAY-209 Komponent súhrnu košíka
+PAY-201 Aktualizácia SDK platobnej brány
+PAY-204 Texty chybových hlásení
+Cieľ šprintu
+Platba kartou v 3 krokoch.\nPodiel nedokončených platieb klesne z 18 % na 12 %.
+Po návrate z 3D Secure je košík prázdny. Skontrolujeme platnosť session?
+Áno, spôsobuje to nastavenie SameSite pri cookie. Pozriem sa na to zajtra ráno.
+Špecifikácia: Platobný proces v2
+Platobný proces v2
+Účel: skrátiť platbu z 5 krokov na 3 a mať zrozumiteľné chybové hlásenia.
+Rozsah
+Adresa a údaje o karte na jednej stránke
+Platba uloženou kartou jedným kliknutím
+Zachovanie košíka po návrate z 3D Secure
+Akceptačné kritériá
+Číslo karty sa overuje už pri písaní
+Pri chybe pole sčervenie a napovie, čo robiť
+Po 3D Secure sa zákazník vráti na tú istú stránku
+Na mobile sa otvorí správna klávesnica (číselná)
+Endpoint
+Metóda
+Stav
+Pripravené
+Architektúra
+Web (prehliadač)
+R2 (faktúry)
+Rad: e-mail
+Platobná brána
+Retro
+Podarilo sa 🙂
+Vďaka párovému programovaniu bol formulár karty hotový za 2 dni.\nCI už trvá len 6 minút.
+Dalo zabrať 😮‍💨
+Dizajn prišiel neskoro.\nPlatobná brána je v testovacom prostredí pomalá.
+Vyskúšame 🧪
+Dostať dizajn hneď na začiatku šprintu.\nV piatok 15 min demo.
+Kalendár vydaní
+Denný stand-up
+Demo šprintu
+Vydanie v2.4 (canary 10 %)
+v2.4 pre všetkých
+Brief: Kaviareň Demlik · Zimná kampaň
+Kaviareň Demlik · Zimná kampaň
+Klient: Kaviareň Demlik (12 pobočiek). Cieľová skupina: ľudia vo veku 22 – 35 rokov, ktorí pracujú v meste a ráno sa ponáhľajú.
+Cieľ
+Predstaviť zimné menu (škoricové latte, gaštanové mocha)
+Zvýšiť v januári objednávky v aplikácii o 25 %
+Výstupy
+Kľúčový vizuál a 3 varianty
+Instagram: 6 príspevkov, 10 stories
+Plagát do pobočiek (50×70)
+15 s video na Reels
+Poznámka klienta: „Hrejivo a priateľsky; nech to nepôsobí korporátne.“
+Rozpočet a termíny
+Položka
+Suma
+Dátum
+Nakrúcanie
+Dizajn
+Médiá
+Nápady · hlasovanie
+„Prvý dúšok“
+Detailné zábery prvého ranného dúšku.\nSlogan: „Prvý dúšok zimy je v Demliku.“
+„Mapa pobočiek“
+Zimná mapa mesta, každá pobočka je hrejivá zastávka.\nV aplikácii ukázať najbližšiu pobočku.
+„Barista rozpráva“
+Barista z každej pobočky prezradí svoj zimný recept.\nSéria Reels.
+Klient
+Rozhodnutie
+Víťaz: „Barista rozpráva“.\nZábery z „Prvého dúšku“ pôjdu na plagát.
+Moodboard a farby
+#5B3A29\nKáva
+#E8C9A0\nPena
+#C2462E\nŠkorica
+#F6F1EA\nPapier
+Typografia
+Nadpisy: zaoblené pätkové písmo, hrejivé.\nText: jednoduchý grotesk.\nRukopis len v detailoch, napríklad ako podpis.
+Para, pletený sveter, zahmlené okno, ranné svetlo
+Koncept
+Scenár Reels
+Šablóny stories
+V dizajne
+Kľúčový vizuál v2 (İrem)
+Rozloženie plagátu
+U klienta
+Slogan a texty
+Zverejnené
+Oznámenie kampane (teaser)
+Mohlo by byť logo na kľúčovom vizuáli o trochu väčšie?
+Jasné, zväčším ho o 15 % a zajtra pošlem dve možnosti.
+Kalendár obsahu
+Teaser do stories
+Deň nakrúcania: pobočka Kadıköy
+Príspevok 1: Prvý dúšok
+Reels: Barista rozpráva #1
+Príspevok 2: Zimné menu
+Reels: Barista rozpráva #2
+Cesta zákazníka
+Uvidí Reel
+Otvorí profil
+Je nablízku pobočka?
+Objedná si v aplikácii
+Zľava na prvú objednávku
+Vitaj 👋
+Dvakrát klikni na prázdne miesto: nová poznámka.\nKartu presunieš ťahaním, dvojklikom ju upravíš.\nB: vyčistiť hlavu, O: spustiť trasu sústredenia.
+3 veci na dnes
+Odpovedať na e-maily\nDokončiť prezentáciu\nÍsť na prechádzku
+Dokončiť prezentáciu
+Posledné dve snímky a zhrnutie.\nHlavne hotové, nie dokonalé.
+Prestávka
+Napi sa vody, ponaťahuj sa, 5 minút bez obrazovky.

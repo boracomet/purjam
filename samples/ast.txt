@@ -1,0 +1,168 @@
+Esta selmana
+Deberes de mates
+Derivaes: 12 exercicios\nIntegrales: 8 exercicios\nEntrugar los fallos en clase
+Informe del llaboratoriu de química
+Dibuxar les gráfiques\nEscribir la conclusión\nBibliografía
+Vocabulariu d’inglés
+Unidá 7, 30 pallabres\n2 rondes en Quizlet
+Lo que tengo na cabeza
+Renovar el carné de la biblioteca\n¿A qué hora abre’l ximnasiu?\nRegalu de cumpleaños pa mama
+Nota pa min
+Fecho, non perfecto.\nSi t’atasques, para 5 minutos y vuelvi entamar pol pasu más pequeñu.
+Exámenes y entregues
+Entregar l’informe de química
+Parcial de mates
+Presentación de bioloxía
+Prueba d’inglés
+Deberes d’historia
+Grupu d’estudiu (biblioteca)
+Proyeutu: presentación de bioloxía
+Xeres de la presentación
+Por facer
+Portada y índiz
+Llista de fontes
+En marcha
+Dibuxos de la mitosis (Mert)
+Tabla comparativa de la meiosis (Ayşe)
+Fecho
+Tema escoyíu: la división celular
+Vistu bonu del profesoráu
+Acabo los dibuxos enantes del vienres, ¿póneslos tu nes diapositives?
+Vale, ensayamos xuntos el sábadu pela mañana.
+Apuntes de clase: la división celular
+La división celular
+Hai dos tipos: la mitosis, pa crecer y reparar, y la meiosis, pa les célules reproductores.
+Les fases de la mitosis
+Profase: los cromosomes faense visibles
+Metafase: los cromosomes alliniense nel mediu
+Anafase: les cromátides hermanes sepárense
+Telofase: fórmense dos nucleos nuevos
+Trucu pal exame: metafase = mediu (M = mediu).
+Pa repasar
+Tabla de diferencies ente mitosis y meiosis
+Qué ye l’entecruzamientu, nuna frase
+Resolver 2 entrugues del añu pasáu
+Rutina d’estudiu
+25 min de concentración
+5 min de descansu
+¿Yá van 4 rondes?
+Descansu llargu: 20 min
+Sprint 14 · Procesu de pagu v2
+Tableru del sprint
+Backlog
+Campu pal códigu de descuentu
+Factura en PDF per corréu
+Escoyeta de moneda
+PAY-212 Validación del formulariu de la tarxeta (Can)
+PAY-215 Redireición de 3D Secure (Elif)
+En revisión
+PAY-209 Componente de resume del carru
+PAY-201 Actualización del SDK del proveedor de pagos
+PAY-204 Testos de los mensaxes d’error
+Oxetivu del sprint
+Pagar con tarxeta en 3 pasos.\nBaxar l’abandonu del 18% al 12%.
+El carru queda baleru al volver de 3D Secure. ¿Miramos cuánto dura la sesión?
+Sí, ye pol axuste SameSite de la cookie. Mírolo mañana pela mañana.
+Especificación: procesu de pagu v2
+Procesu de pagu v2
+Finalidá: pasar de 5 a 3 pasos de pagu y facer que los mensaxes d’error s’entiendan.
+Algame
+Direición y datos de la tarxeta nuna sola páxina
+Pagu con un clic con una tarxeta guardada
+Caltener el carru al volver de 3D Secure
+Criterios d’aceutación
+El númberu de la tarxeta compruébase mentanto s’escribe
+Si hai un error, el campu ponse coloráu y diz qué facer
+Dempués de 3D Secure vuélvese a la mesma páxina
+Nel móvil ábrese’l tecláu afayadizu (numbéricu)
+Puntu d’accesu
+Métodu
+Estáu
+Preparao
+Arquiteutura
+Web (restolador)
+R2 (factures)
+Cola: corréu electrónicu
+Proveedor de pagos
+Retro
+Foi bien 🙂
+Con pair programming, el formulariu de la tarxeta tuvo fechu en 2 díes.\nAgora la CI tarda 6 minutos.
+Costó 😮‍💨
+El diseñu llegó tarde.\nEl proveedor de pagos va lentu nel entornu de pruebes.
+Vamos probalo 🧪
+Tener el diseñu al entamu del sprint.\nDemo de 15 min los vienres.
+Calendariu de versiones
+Reunión diaria
+Demo del sprint
+Versión v2.4 (canary 10%)
+v2.4 pa tol mundu
+Briefing: Café Demlik · Campaña d’iviernu
+Café Demlik · Campaña d’iviernu
+Veceru: Café Demlik (12 llocales). Públicu: xente de 22 a 35 años que trabaya na ciudá y va con priesa pela mañana.
+Envís
+Anunciar la carta d’iviernu (latte de canela, moca de castaña)
+Aumentar un 25% los pidíos na app en xineru
+Entregables
+Imaxe principal y 3 variaciones
+Instagram: 6 publicaciones, 10 histories
+Cartelu pa los llocales (50×70)
+Videu de Reels de 15 s
+Nota del veceru: «Cálidu y cercanu; que nun paeza corporativu.»
+Presupuestu y feches
+Conceutu
+Importe
+Data
+Rodaxe
+Diseñu
+Medios
+Idees · votación
+«El primer sorbu»
+Primeros planos del primer sorbu de la mañana.\nEslogan: «El primer sorbu del iviernu ta nel Demlik.»
+«Mapa de llocales»
+Un mapa d’iviernu de la ciudá, cada llocal ye una parada caliente.\nAmosar el llocal más cercanu na app.
+«Pallabra de barista»
+En cada llocal, quien fai’l café comparte la so receta d’iviernu.\nUna serie de Reels.
+Veceru
+Decisión
+Idea ganadora: «Pallabra de barista».\nLes imáxenes d’«El primer sorbu» van nel cartelu.
+Moodboard y colores
+#5B3A29\nCafé
+#E8C9A0\nEspluma
+#C2462E\nCanela
+#F6F1EA\nPapel
+Tipografía
+Títulos: serif redondeada y cálida.\nTestu: grotesca cenciella.\nLletra manuscrita namás en sitios pequeños, como una firma.
+Vapor, xerséi de puntu, ventana empañada, lluz de la mañana
+Idea creativa
+Guion de los Reels
+Plantíes d’histories
+En fase de diseñu
+Imaxe principal v2 (İrem)
+Composición del cartelu
+En manes del veceru
+Eslogan y testos
+Espublizao
+Anunciu de la campaña (teaser)
+¿Podría ser el logo un poco más grande na imaxe principal?
+Claro, fáigolu un 15% más grande y mañana mando dos opciones.
+Calendariu de conteníos
+Historia teaser
+Día de rodaxe: llocal de Kadıköy
+Publicación 1: El primer sorbu
+Reels: Pallabra de barista #1
+Publicación 2: Carta d’iviernu
+Reels: Pallabra de barista #2
+Percorríu del veceru
+Ve’l Reel
+Abre’l perfil
+¿Hai dalgún llocal cerca?
+Fai’l pidíu na app
+Descuentu nel primer pidíu
+Dámoste la bienvenida 👋
+Fai doble clic nun espaciu baleru: nota nueva.\nArrastra una tarxeta pa movela, fai doble clic pa editala.\nB: descarga mental, O: entamar la ruta d’enfoque.
+Les 3 coses de güei
+Responder los correos\nAcabar la presentación\nSalir a andar
+Acabar la presentación
+Les dos últimes diapositives y el resume.\nFecho, non perfecto.
+Descansu
+Bebi agua, estírate, 5 minutos ensin pantalla.

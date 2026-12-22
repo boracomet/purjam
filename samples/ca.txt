@@ -1,0 +1,168 @@
+Aquesta setmana
+Deures de mates
+Derivades: 12 exercicis\nIntegrals: 8 exercicis\nPreguntar els errors a classe
+Informe del laboratori de química
+Dibuixar els gràfics\nEscriure la conclusió\nBibliografia
+Vocabulari d’anglès
+Unitat 7, 30 paraules\n2 rondes a Quizlet
+Tinc al cap
+Renovar el carnet de la biblioteca\nA quina hora obre el gimnàs?\nRegal d’aniversari per a la mare
+Nota per a mi
+Acabat, no perfecte.\nSi t’encalles, para 5 minuts i torna-hi pel pas més petit.
+Exàmens i lliuraments
+Lliurar l’informe de química
+Parcial de mates
+Presentació de biologia
+Prova d’anglès
+Deures d’història
+Grup d’estudi (biblioteca)
+Projecte: presentació de biologia
+Tasques de la presentació
+Per fer
+Portada i índex
+Llista de fonts
+En curs
+Dibuixos de la mitosi (Mert)
+Taula comparativa de la meiosi (Ayşe)
+Fet
+Tema triat: la divisió cel·lular
+Vistiplau del professorat
+Acabaré els dibuixos abans de divendres, els poses tu a les diapositives?
+D’acord, assagem plegats dissabte al matí.
+Apunts de classe: la divisió cel·lular
+La divisió cel·lular
+N’hi ha de dos tipus: la mitosi, per créixer i reparar, i la meiosi, per a les cèl·lules reproductores.
+Les fases de la mitosi
+Profase: els cromosomes es fan visibles
+Metafase: els cromosomes s’alineen al mig
+Anafase: les cromàtides germanes se separen
+Telofase: es formen dos nuclis nous
+Truc per a l’examen: metafase = mig (M = mig).
+Per repassar
+Taula de diferències entre mitosi i meiosi
+Què és l’entrecreuament, en una frase
+Resoldre 2 preguntes de l’any passat
+Rutina d’estudi
+25 min de concentració
+5 min de pausa
+Ja portes 4 rondes?
+Pausa llarga: 20 min
+Sprint 14 · Procés de pagament v2
+Tauler de l’sprint
+Backlog
+Camp per al codi de descompte
+Factura en PDF per correu
+Selecció de moneda
+PAY-212 Validació del formulari de targeta (Can)
+PAY-215 Redirecció de 3D Secure (Elif)
+En revisió
+PAY-209 Component de resum del cistell
+PAY-201 Actualització de l’SDK del proveïdor de pagaments
+PAY-204 Textos dels missatges d’error
+Objectiu de l’sprint
+Pagar amb targeta en 3 passos.\nReduir l’abandonament del 18% al 12%.
+El cistell queda buit en tornar de 3D Secure. Mirem quant dura la sessió?
+Sí, és per l’opció SameSite de la cookie. M’ho miro demà al matí.
+Especificació: procés de pagament v2
+Procés de pagament v2
+Finalitat: passar de 5 a 3 passos de pagament i fer que els missatges d’error s’entenguin.
+Abast
+Adreça i dades de la targeta en una sola pàgina
+Pagament amb un clic amb una targeta desada
+Conservar el cistell en tornar de 3D Secure
+Criteris d’acceptació
+El número de targeta es comprova mentre s’escriu
+Si hi ha un error, el camp es posa vermell i diu què cal fer
+Després de 3D Secure es torna a la mateixa pàgina
+Al mòbil s’obre el teclat adequat (numèric)
+Punt d’accés
+Mètode
+Estat
+A punt
+Arquitectura
+Web (navegador)
+R2 (factures)
+Cua: correu electrònic
+Proveïdor de pagaments
+Retro
+Ha anat bé 🙂
+Amb pair programming, el formulari de targeta va estar fet en 2 dies.\nAra la CI triga 6 minuts.
+Ha costat 😮‍💨
+El disseny va arribar tard.\nEl proveïdor de pagaments va lent a l’entorn de proves.
+Ho provarem 🧪
+Tenir el disseny a l’inici de l’sprint.\nDemo de 15 min els divendres.
+Calendari de versions
+Reunió diària
+Demo de l’sprint
+Versió v2.4 (canary 10%)
+v2.4 per a tothom
+Brífing: Cafè Demlik · Campanya d’hivern
+Cafè Demlik · Campanya d’hivern
+Client: Cafè Demlik (12 locals). Públic: gent de 22 a 35 anys que treballa a la ciutat i va amb presses al matí.
+Propòsit
+Anunciar la carta d’hivern (latte de canyella, moca de castanya)
+Augmentar un 25% les comandes a l’app al gener
+Lliurables
+Imatge principal i 3 variacions
+Instagram: 6 publicacions, 10 històries
+Cartell per als locals (50×70)
+Vídeo de Reels de 15 s
+Nota del client: «Càlid i proper; que no sembli corporatiu.»
+Pressupost i dates
+Concepte
+Import
+Data
+Rodatge
+Disseny
+Mitjans
+Idees · votació
+«El primer glop»
+Primers plans del primer glop del matí.\nEslògan: «El primer glop de l’hivern és al Demlik.»
+«Mapa de locals»
+Un mapa d’hivern de la ciutat, cada local és una parada calenta.\nMostrar el local més proper a l’app.
+«Paraula de barista»
+A cada local, qui fa el cafè comparteix la seva recepta d’hivern.\nUna sèrie de Reels.
+Client
+Decisió
+Idea guanyadora: «Paraula de barista».\nLes imatges d’«El primer glop» aniran al cartell.
+Moodboard i colors
+#5B3A29\nCafè
+#E8C9A0\nEscuma
+#C2462E\nCanyella
+#F6F1EA\nPaper
+Tipografia
+Títols: serif arrodonida i càlida.\nText: grotesca senzilla.\nLletra manuscrita només en llocs petits, com una signatura.
+Vapor, jersei de punt, finestra entelada, llum del matí
+Idea creativa
+Guió dels Reels
+Plantilles d’històries
+En fase de disseny
+Imatge principal v2 (İrem)
+Composició del cartell
+A mans del client
+Eslògan i textos
+Publicat
+Anunci de la campanya (teaser)
+El logo podria ser una mica més gros a la imatge principal?
+És clar, el faig un 15% més gros i demà envio dues opcions.
+Calendari de continguts
+Història teaser
+Dia de rodatge: local de Kadıköy
+Publicació 1: El primer glop
+Reels: Paraula de barista #1
+Publicació 2: Carta d’hivern
+Reels: Paraula de barista #2
+Recorregut del client
+Veu el Reel
+Obre el perfil
+Hi ha cap local a prop?
+Fa la comanda a l’app
+Descompte en la primera comanda
+Et donem la benvinguda 👋
+Fes doble clic en un espai buit: nota nova.\nArrossega una targeta per moure-la, fes-hi doble clic per editar-la.\nB: buidatge mental, O: comença la ruta d’enfocament.
+Les 3 coses d’avui
+Respondre els correus\nAcabar la presentació\nSortir a caminar
+Acabar la presentació
+Les dues últimes diapositives i el resum.\nAcabat, no perfecte.
+Pausa
+Beu aigua, estira’t, 5 minuts sense pantalla.

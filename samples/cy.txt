@@ -1,0 +1,168 @@
+Yr wythnos hon
+Gwaith cartref mathemateg
+Deilliadau: 12 cwestiwn\nIntegrynnau: 8 cwestiwn\nHoli'r athro am y camgymeriadau
+Adroddiad labordy cemeg
+Llunio'r graffiau\nYsgrifennu'r casgliad\nCyfeiriadau
+Geirfa Saesneg
+Uned 7, 30 gair\n2 rownd ar Quizlet
+Ar fy meddwl
+Adnewyddu fy ngherdyn llyfrgell\nPryd mae'r gampfa'n agor?\nAnrheg pen-blwydd i Mam
+Nodyn i mi fy hun
+Gwell gorffen na pherffeithio.\nOs ei di'n sownd, cymer 5 munud, yna dechreua gyda'r cam lleiaf.
+Arholiadau a dyddiadau cau
+Cyflwyno'r adroddiad labordy cemeg
+Arholiad canol tymor mathemateg
+Cyflwyniad bioleg
+Cwis Saesneg
+Gwaith cartref hanes
+Grŵp astudio (llyfrgell)
+Prosiect: Cyflwyniad bioleg
+Tasgau'r cyflwyniad
+I'w wneud
+Clawr a chynnwys
+Rhestr ffynonellau
+Ar y gweill
+Lluniadau mitosis (Mert)
+Tabl cymharu meiosis (Ayşe)
+Wedi gorffen
+Pwnc wedi'i ddewis: cellraniad
+Cymeradwyaeth yr athro
+Bydda i'n gorffen y lluniadau erbyn dydd Gwener, wnei di eu rhoi nhw ar y sleidiau?
+Iawn, gad i ni ymarfer gyda'n gilydd fore Sadwrn.
+Nodiadau dosbarth: Cellraniad
+Cellraniad
+Mae dau fath: mitosis ar gyfer twf ac atgyweirio, meiosis ar gyfer celloedd atgenhedlu.
+Cyfnodau mitosis
+Proffas: cromosomau'n dod i'r golwg
+Metaffas: cromosomau'n ffurfio rhes yn y canol
+Anaffas: chwaer gromatidau'n gwahanu
+Teloffas: dau gnewyllyn newydd yn ffurfio
+Cyngor arholiad: metaffas = man canol (M = man canol).
+I'w adolygu
+Tabl o'r gwahaniaethau rhwng mitosis a meiosis
+Beth yw trawsgroesiad, mewn un frawddeg
+Ateb 2 o gwestiynau'r llynedd
+Trefn astudio
+Ffocysu am 25 munud
+Egwyl o 5 munud
+Wedi gwneud 4 rownd?
+Egwyl hir: 20 munud
+Sbrint 14 · Llif talu v2
+Bwrdd y sbrint
+Ôl-groniad
+Maes cod cwpon
+PDF anfoneb drwy e-bost
+Dewis arian cyfred
+PAY-212 Dilysu'r ffurflen gerdyn (Can)
+PAY-215 Ailgyfeirio 3D Secure (Elif)
+Dan adolygiad
+PAY-209 Cydran crynodeb y fasged
+PAY-201 Diweddaru SDK y darparwr taliadau
+PAY-204 Testunau'r negeseuon gwall
+Nod y sbrint
+Cwsmeriaid yn talu â cherdyn mewn 3 cham.\nY gyfradd gadael i lawr o 18% i 12%.
+Mae'r fasged yn wag ar ôl dod yn ôl o 3D Secure. Wnawn ni wirio hyd y sesiwn?
+Gwnawn, gosodiad SameSite y cwci sydd ar fai. Bydda i'n edrych arno bore fory.
+Manyleb: Llif talu v2
+Llif talu v2
+Nod: torri'r camau talu o 5 i 3 a gwneud y negeseuon gwall yn hawdd eu deall.
+Cwmpas
+Cyfeiriad a manylion cerdyn ar un dudalen
+Talu ag un clic gyda cherdyn wedi'i gadw
+Cadw'r fasged ar ôl dychwelyd o 3D Secure
+Meini prawf derbyn
+Caiff rhif y cerdyn ei wirio wrth deipio
+Os oes gwall, mae'r maes yn troi'n goch ac yn dweud beth i'w wneud
+Ar ôl 3D Secure mae'r cwsmer yn dychwelyd i'r un dudalen
+Ar ffôn, mae'r bysellfwrdd cywir yn agor (rhifol)
+Pwynt terfyn
+Dull
+Statws
+Yn barod
+Pensaernïaeth
+Gwe (porwr)
+R2 (anfonebau)
+Ciw: e-bost
+Darparwr taliadau
+Edrych yn ôl
+Aeth yn dda 🙂
+Diolch i raglennu mewn parau, roedd y ffurflen gerdyn yn barod mewn 2 ddiwrnod.\nMae'r CI bellach yn cymryd 6 munud.
+Roedd yn anodd 😮‍💨
+Daeth y dyluniad yn hwyr.\nMae'r darparwr taliadau'n araf yn yr amgylchedd profi.
+Rhown ni gynnig arni 🧪
+Cael y dyluniad ar ddechrau'r sbrint.\nDemo 15 munud bob dydd Gwener.
+Calendr rhyddhau
+Cyfarfod dyddiol
+Demo'r sbrint
+Rhyddhau v2.4 (canary 10%)
+v2.4 i bawb
+Briff: Coffi Demlik · Ymgyrch y gaeaf
+Coffi Demlik · Ymgyrch y gaeaf
+Cleient: Coffi Demlik (12 cangen). Cynulleidfa: pobl 22–35 oed sy'n gweithio yn y ddinas ac ar frys yn y bore.
+Amcan
+Cyhoeddi bwydlen y gaeaf (latte sinamon, mocha castan)
+Cynyddu archebion yn yr ap 25% ym mis Ionawr
+Allbynnau
+Prif ddelwedd a 3 amrywiad
+Instagram: 6 phostiad, 10 stori
+Poster yn y siop (50×70)
+Fideo Reels 15 eiliad
+Nodyn y cleient: “Cynnes a chyfeillgar; ddylai ddim edrych yn gorfforaethol.”
+Cyllideb a dyddiadau
+Eitem
+Swm
+Dyddiad
+Ffilmio
+Dylunio
+Cyfryngau
+Syniadau · pleidleisio
+“Y llymaid cyntaf”
+Lluniau agos o lymaid cyntaf y bore.\nSlogan: “Mae llymaid cyntaf y gaeaf yn Demlik.”
+“Map y canghennau”
+Map gaeaf o'r ddinas, pob cangen yn arhosfan gynnes.\nDangos y gangen agosaf yn yr ap.
+“Stori'r barista”
+Baristas y canghennau'n rhannu eu ryseitiau gaeaf eu hunain.\nCyfres Reels.
+Cleient
+Penderfyniad
+Enillydd: “Stori'r barista”.\nBydd delweddau “Y llymaid cyntaf” yn mynd ar y poster.
+Moodboard a lliwiau
+#5B3A29\nCoffi
+#E8C9A0\nEwyn
+#C2462E\nSinamon
+#F6F1EA\nPapur
+Teipograffeg
+Penawdau: seriff crwn, cynnes.\nTestun: grotesg syml.\nLlawysgrifen mewn mannau bach yn unig, fel llofnod.
+Stêm, siwmper wedi'i gwau, ffenest niwlog, golau'r bore
+Cysyniad
+Sgript Reels
+Templedi straeon
+Wrthi'n dylunio
+Prif ddelwedd v2 (İrem)
+Cynllun y poster
+Gyda'r cleient
+Slogan a thestun
+Yn fyw
+Cyhoeddi'r ymgyrch (rhagflas)
+Allai'r logo fod ychydig yn fwy ar y brif ddelwedd?
+Wrth gwrs, bydda i'n ei wneud 15% yn fwy ac yn anfon dau opsiwn fory.
+Calendr cynnwys
+Stori ragflas
+Diwrnod ffilmio: cangen Kadıköy
+Postiad 1: Y llymaid cyntaf
+Reels: Stori'r barista #1
+Postiad 2: Bwydlen y gaeaf
+Reels: Stori'r barista #2
+Taith y cwsmer
+Gweld y Reel
+Agor y proffil
+Oes cangen gerllaw?
+Archebu yn yr ap
+Gostyngiad ar yr archeb gyntaf
+Croeso 👋
+Clicia ddwywaith ar le gwag: nodyn newydd.\nLlusga gerdyn i'w symud, clicia ddwywaith i'w olygu.\nB: clirio'r meddwl, O: dechrau'r llwybr ffocws.
+3 thasg heddiw
+Ateb e-byst\nGorffen y cyflwyniad\nMynd am dro
+Gorffen y cyflwyniad
+Y ddwy sleid olaf a'r crynodeb.\nGwell gorffen na pherffeithio.
+Egwyl
+Yfa ddŵr, ymestynna, 5 munud heb sgrin.

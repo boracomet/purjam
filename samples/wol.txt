@@ -1,0 +1,168 @@
+Ayu-bés bii
+Liggéeyu kër gu matematik
+Dérivée: 12 laaj\nIntégrale: 8 laaj\nLaaj jàngalekat bi ci njuumte yi
+Rapooru laboratuwaaru simi
+Rëddal graf yi\nBindal njeexital li\nTéere yi ñu jëfandikoo
+Baati Àngale
+Unit 7, 30 baat\n2 yoon ci Quizlet
+Li nekk sama xel
+Yeesal sama kartu bibliyotek\nSalu espoor bi, ban waxtu lay ubbi?\nMayu anniwersaaru Yaay
+Bataaxal ngir sama bopp
+Na jeex, du laaj mu mat sëkk.\nSoo taxawee, noppalul 5 simili, ba noppi nga tàmbali ak jéego bi gëna ndaw.
+Eksame yi ak àppi joxe yi
+Joxe rapooru laboratuwaaru simi
+Eksamenu matematik bu digg at mi
+Wone gu biyoloji
+Tesu Àngale
+Liggéeyu kër gu taarix
+Mbootaayu jàng (bibliyotek)
+Porose: Wone gu biyoloji
+Liggéeyi wone gi
+Li ñuy def
+Xët wu njëkk ak li ci biir
+Limu gongikuwaay yi
+Mu ngi ci yoon
+Nataali mitose (Mert)
+Tablo méngale méiose (Ayşe)
+Jeex na
+Tànn nañu mbir mi: xàjjalikoo selil
+Ndigalu jàngalekat bi
+Dinaa jeexal nataal yi laata àjjuma, ndax dinga leen def ci slayd yi?
+Waaw, nanu ko bokk jàngat gaawu ci suba.
+Notti kalaas: Xàjjalikoo selil
+Xàjjalikoo selil
+Ñaari xeet la: mitose ngir màgg ak defaraat, méiose ngir selili njur.
+Jéegoy mitose
+Prophase: kromosom yi tàmbali nañu feeñ
+Métaphase: kromosom yi rang nañu ci digg bi
+Anaphase: kromatid yi bokk ndey séddalikoo nañu
+Télophase: ñaari nuwaayo yu bees sosu nañu
+Xelalu eksame: métaphase = digg bi (M = milieu).
+Li ñuy jàngaat
+Tablo wuute mitose ak méiose
+Lu mooy crossing over, ci benn kàddu
+Tontul 2 laaj yu daaw
+Tëralinu jàng
+Def sa xel ci 25 simili
+Noppalu 5 simili
+Ndax 4 yoon mat nañu?
+Noppalu bu gudd: 20 simili
+Sprint 14 · Yoonu fey v2
+Tablo sprint
+Backlog
+Barabu kodu kupoŋ
+PDF faktiir ci email
+Tànn xeetu xaalis
+PAY-212 Seet formuleeru kart bi (Can)
+PAY-215 Yóbbu ci 3D Secure (Elif)
+Ñu ngi koy seet
+PAY-209 Wàllu tënku pañe
+PAY-201 Yeesal SDK joxekatu fey bi
+PAY-204 Mbindi bataaxali njuumte
+Jubluwaayu sprint
+Kiliyaan yi fey ak kart ci 3 jéego.\nÑi bàyyi ci yoon wi wàññeeku 18% ba 12%.
+Pañe bi dafay neen bu ñu jógee ci 3D Secure. Ndax ñu seet yàggaayu session bi?
+Waaw, réglage SameSite bu cookie bi la. Dinaa ko seet suba ci suba.
+Leeral liggéey bi: Yoonu fey v2
+Yoonu fey v2
+Li tax: wàññi jéegoy fey yi 5 ba 3 te yombal nànd bataaxali njuumte yi.
+Yaatuwaayu liggéey bi
+Adrees ak xibaari kart ci benn xët
+Fey ci benn bës ak kart bu ñu denc
+Denc pañe bi ginaaw bu ñu jógee ci 3D Secure
+Sàrti nangu
+Nimero kart bi ñu ngi koy seet bu ñu koy bind
+Su njuumte amee, barab bi xonq te wax li ñu wara def
+Ginaaw 3D Secure kiliyaan bi dellu ci xët wi mu nekkoon
+Ci telefon bi, klawiye bi war mooy ubbiku (bu siifar)
+Endpoint
+Pexe
+Anam
+Pare na
+Tabaxu sistem bi
+Web (nawigatëer)
+R2 (faktiir yi)
+Raŋ: email
+Joxekatu fey bi
+Retro
+Li dox bu baax 🙂
+Pair programming tax na formuleeru kart bi jeex ci 2 fan.\nCI leegi 6 simili lay jël.
+Li metti woon 😮‍💨
+Design bi dafa yéex a ñëw.\nJoxekatu fey bi dafa yéex ci barabu test bi.
+Li ñuy jéem 🧪
+Am design bi ci ndoortel sprint bi.\nDemo 15 simili àjjuma yi.
+Arminaatu génne
+Stand-up bu bés bu nekk
+Demo sprint
+Génne v2.4 (canary 10%)
+v2.4 ngir ñépp
+Tënk: Kafe Demlik · Kampaañu jamonoy sedd
+Kafe Demlik · Kampaañu jamonoy sedd
+Kiliyaan: Kafe Demlik (12 butig). Ñi ñuy wax: nit ñi am 22–35 at, di liggéey ci dëkk bu mag bi te gaawantu ci suba.
+Jubluwaay yi
+Yégle menu jamonoy sedd (latte kanel, mocha châtaigne)
+Yokk komànd yi ci app bi 25% ci samwiyee
+Li ñuy joxe
+Nataal bu mag bi ak 3 xeetam
+Instagram: 6 post, 10 story
+Afis ci butig (50×70)
+Wideo Reels bu 15 segond
+Kàddu kiliyaan bi: « Na nugg te am xaritoo; bumu nirook lu bawoo ci këru liggéey gu mag. »
+Bidse ak bés yi
+Mbir
+Limu xaalis
+Bés
+Tuurne
+Design
+Piblisite
+Xalaat yi · wote
+« Naan gu njëkk »
+Nataal yu jege ci naan gu njëkk ci suba.\nSlogan: « Naan gu njëkk ci jamonoy sedd, ci Demlik la. »
+« Kartu butig yi »
+Kartu dëkk bi ci jamonoy sedd, butig bu nekk taxawaay bu nugg la.\nWone butig bi gëna jege ci app bi.
+« Barista day nettali »
+Baristab butig bu nekk day séddoo reseetam ci jamonoy sedd.\nToftale Reels.
+Kiliyaan
+Dogal
+Li gañe: « Barista day nettali ».\nNataali « Naan gu njëkk » dinañu dem ci afis bi.
+Moodboard ak melo yi
+#5B3A29\nKafe
+#E8C9A0\nFuur
+#C2462E\nKanel
+#F6F1EA\nKayit
+Xeetu araf yi
+Bopp yi: serif bu mërgalu, bu nugg.\nMbind mi: grotesque bu yomb.\nMbindu loxo ci barab yu ndaw rekk, ni siñaatiir.
+Saxaar, tiriko bu ñu ràbb, palanteer bu lëndëm, leeru suba
+Xalaat bu mag bi
+Senaario Reels
+Royukaayi story
+Mu ngi ci design
+Nataal bu mag bi v2 (İrem)
+Tëralinu afis
+Mu ngi ci kiliyaan bi
+Slogan ak mbind
+Génn na
+Yégleb kampaañ (teaser)
+Ndax logo bi mën na gëna réy tuuti ci nataal bu mag bi?
+Waaw kay, dinaa ko yokk 15% te yónnee ñaari tànneef suba.
+Arminaatu mbir yi ñuy génne
+Story teaser
+Bésu tuurne: butigu Kadıköy
+Post 1: Naan gu njëkk
+Reels: Barista day nettali #1
+Post 2: Menu jamonoy sedd
+Reels: Barista day nettali #2
+Yoonu kiliyaan bi
+Gis na Reel bi
+Ubbi na profil bi
+Ndax am na butig bu jege?
+Komànde na ci app bi
+Wàññi njëg ci komànd bu njëkk
+Dalal jàmm 👋
+Bësal ñaari yoon ci barab bu amul dara: nott bu bees.\nDiri kart ngir toxal ko, bësal ñaari yoon ngir soppi ko.\nB: woyofal xel, O: tàmbali yoonu xel bi.
+3 mbiri tey
+Tontu email yi\nJeexal wone gi\nDem doxantu
+Jeexal wone gi
+Ñaari slayd yu mujj yi ak tënk bi.\nNa jeex, du laaj mu mat sëkk.
+Noppalu
+Naanal ndox, tàllal sa yaram, 5 simili te doo xool ekraŋ.

@@ -267,6 +267,12 @@ function setLang(l) {
   }
 }
 
+// The server writes a person's first canvas and the examples in their language:
+// it reads this cookie (pageLang in samples.go).
+if (typeof document !== 'undefined') {
+  try { document.cookie = 'purjam-lang=' + detectLang() + ';path=/;max-age=31536000;samesite=lax' + (location.protocol === 'https:' ? ';secure' : ''); } catch (_) {}
+}
+
 if (typeof window !== 'undefined') {
   window.LANG_LIST = LANG_LIST;
   window.LANGS = LANGS;

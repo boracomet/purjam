@@ -1,0 +1,168 @@
+Tällä viikolla
+Matematiikan läksyt
+Derivaatat: 12 tehtävää\nIntegraalit: 8 tehtävää\nKysy opettajalta virheistä
+Kemian laboratorioraportti
+Piirrä kuvaajat\nKirjoita johtopäätökset\nLähteet
+Englannin sanasto
+Kappale 7, 30 sanaa\n2 kierrosta Quizletissä
+Mielessä pyörii
+Uusi kirjastokortti\nMihin aikaan sali aukeaa?\nSyntymäpäivälahja äidille
+Muistiinpano itselleni
+Valmis, ei täydellinen.\nJos jäät jumiin, pidä 5 minuutin tauko ja aloita sitten pienimmästä askeleesta.
+Kokeet ja palautukset
+Palauta kemian laboratorioraportti
+Matematiikan välikoe
+Biologian esitelmä
+Englannin pistokoe
+Historian läksyt
+Opintopiiri (kirjasto)
+Projekti: Biologian esitelmä
+Esitelmän tehtävät
+Tehtävänä
+Kansi ja sisällys
+Lähdeluettelo
+Työn alla
+Mitoosin piirrokset (Mert)
+Meioosin vertailutaulukko (Ayşe)
+Valmis
+Aihe valittu: solunjakautuminen
+Opettajan hyväksyntä
+Saan piirrokset valmiiksi perjantaihin mennessä. Laitatko ne dioihin?
+Joo, harjoitellaan yhdessä lauantaiaamuna.
+Tuntimuistiinpanot: Solunjakautuminen
+Solunjakautuminen
+Tyyppejä on kaksi: mitoosi kasvuun ja korjaukseen, meioosi sukusoluihin.
+Mitoosin vaiheet
+Profaasi: kromosomit tulevat näkyviin
+Metafaasi: kromosomit asettuvat riviin keskelle
+Anafaasi: sisarkromatidit erkanevat
+Telofaasi: syntyy kaksi uutta tumaa
+Koevinkki: metafaasi = keskellä (M = mediaani).
+Kerrattavaa
+Taulukko mitoosin ja meioosin eroista
+Mitä on tekijäinvaihto, yhdellä lauseella
+Ratkaise 2 viime vuoden tehtävää
+Opiskelurutiini
+Keskity 25 min
+5 min tauko
+Joko 4 kierrosta?
+Pitkä tauko: 20 min
+Sprintti 14 · Maksuprosessi v2
+Sprinttitaulu
+Backlogi
+Alennuskoodin kenttä
+Lasku-PDF sähköpostiin
+Valuutan valinta
+PAY-212 Korttilomakkeen validointi (Can)
+PAY-215 3D Secure -uudelleenohjaus (Elif)
+Katselmoinnissa
+PAY-209 Ostoskorin yhteenvetokomponentti
+PAY-201 Maksupalvelun SDK-päivitys
+PAY-204 Virheilmoitusten tekstit
+Sprintin tavoite
+Asiakas maksaa kortilla 3 vaiheessa.\nKeskeytykset vähenevät 18 prosentista 12 prosenttiin.
+Ostoskori on tyhjä, kun 3D Securesta palataan. Tarkistetaanko istunnon kesto?
+Joo, se johtuu evästeen SameSite-asetuksesta. Katson sitä huomenaamulla.
+Määrittely: Maksuprosessi v2
+Maksuprosessi v2
+Tarkoitus: vähentää maksun vaiheet 5:stä 3:een ja tehdä virheilmoituksista helppotajuisia.
+Laajuus
+Osoite ja korttitiedot yhdellä sivulla
+Maksu tallennetulla kortilla yhdellä klikkauksella
+Ostoskori säilyy 3D Securesta palatessa
+Hyväksymiskriteerit
+Kortin numero tarkistetaan kirjoittaessa
+Virheen sattuessa kenttä muuttuu punaiseksi ja kertoo, mitä tehdä
+3D Securen jälkeen asiakas palaa samalle sivulle
+Mobiilissa avautuu oikea näppäimistö (numerot)
+Päätepiste
+Metodi
+Tila
+Käyttövalmis
+Arkkitehtuuri
+Web (selain)
+R2 (laskut)
+Jono: sähköposti
+Maksupalvelu
+Retro
+Meni hyvin 🙂
+Pariohjelmoinnilla korttilomake valmistui 2 päivässä.\nCI kestää enää 6 minuuttia.
+Oli hankalaa 😮‍💨
+Design tuli myöhässä.\nMaksupalvelu on hidas testiympäristössä.
+Kokeillaan tätä 🧪
+Design valmiiksi heti sprintin alkuun.\n15 min demo perjantaisin.
+Julkaisukalenteri
+Päivittäinen standup
+Sprinttidemo
+v2.4-julkaisu (canary 10 %)
+v2.4 kaikille
+Brief: Demlik-kahvilat · Talvikampanja
+Demlik-kahvilat · Talvikampanja
+Asiakas: Demlik-kahvilat (12 kahvilaa). Kohderyhmä: 22–35-vuotiaat, jotka käyvät töissä kaupungissa ja joilla on aamuisin kiire.
+Tavoite
+Kertoa talvimenusta (kanelilatte, kastanjamokka)
+Kasvattaa sovelluksen tilauksia 25 % tammikuussa
+Toimitettavat
+Pääkuva ja 3 versiota
+Instagram: 6 julkaisua, 10 tarinaa
+Juliste kahviloihin (50×70)
+15 s Reels-video
+Asiakkaan toive: ”Lämmin ja ystävällinen; ei saa näyttää suuryritykseltä.”
+Budjetti ja aikataulu
+Erä
+Summa
+Päivämäärä
+Kuvaukset
+Suunnittelu
+Media
+Ideat · äänestys
+”Ensimmäinen siemaus”
+Lähikuvia aamun ensimmäisestä siemauksesta.\nSlogan: ”Talven ensimmäinen siemaus on Demlikissä.”
+”Kahvilakartta”
+Kaupungin talvikartta, jossa jokainen kahvila on lämmin pysähdyspaikka.\nNäytä lähin kahvila sovelluksessa.
+”Barista kertoo”
+Jokaisen kahvilan barista jakaa oman talvireseptinsä.\nReels-sarja.
+Asiakas
+Päätös
+Voittaja: ”Barista kertoo”.\nKuvat ideasta ”Ensimmäinen siemaus” tulevat julisteeseen.
+Moodboard ja värit
+#5B3A29\nKahvi
+#E8C9A0\nMaitovaahto
+#C2462E\nKaneli
+#F6F1EA\nPaperi
+Typografia
+Otsikot: pyöreä, lämmin antiikva.\nTeksti: pelkistetty groteski.\nKäsialaa vain pienissä kohdissa, kuten allekirjoituksena.
+Höyry, neulepaita, huuruinen ikkuna, aamuvalo
+Konsepti
+Reels-käsikirjoitus
+Tarinapohjat
+Suunnittelussa
+Pääkuva v2 (İrem)
+Julisteen taitto
+Asiakkaalla
+Slogan ja tekstit
+Julkaistu
+Kampanjan ennakko (teaser)
+Voisiko logo olla pääkuvassa vähän isompi?
+Totta kai, suurennan sitä 15 % ja lähetän huomenna kaksi vaihtoehtoa.
+Sisältökalenteri
+Teaser-tarina
+Kuvauspäivä: Kadıköyn kahvila
+Julkaisu 1: Ensimmäinen siemaus
+Reels: Barista kertoo #1
+Julkaisu 2: Talvimenu
+Reels: Barista kertoo #2
+Asiakaspolku
+Näkee Reels-videon
+Avaa profiilin
+Onko lähellä kahvilaa?
+Tilaa sovelluksessa
+Alennus ensimmäisestä tilauksesta
+Tervetuloa 👋
+Kaksoisklikkaa tyhjää kohtaa: uusi muistiinpano.\nSiirrä korttia vetämällä, muokkaa kaksoisklikkaamalla.\nB: ajatusten tyhjennys, O: aloita keskittymisreitti.
+Päivän 3 asiaa
+Vastaa sähköposteihin\nViimeistele esitys\nLähde kävelylle
+Viimeistele esitys
+Kaksi viimeistä diaa ja yhteenveto.\nValmis, ei täydellinen.
+Tauko
+Juo vettä, venyttele, 5 minuuttia ilman ruutua.

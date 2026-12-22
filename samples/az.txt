@@ -1,0 +1,168 @@
+Bu həftə
+Riyaziyyat tapşırığı
+Törəmə: 12 sual\nİnteqral: 8 sual\nSəhvləri müəllimdən soruş
+Kimya laboratoriya hesabatı
+Qrafikləri çək\nNəticə bölməsini yaz\nƏdəbiyyat siyahısı
+İngilis dili sözləri
+Bölmə 7, 30 söz\nQuizlet-də 2 dövrə
+Ağlımdakılar
+Kitabxana kartını yenilə\nİdman zalı saat neçədə açılır?\nAnama ad günü hədiyyəsi
+Özümə qeyd
+Mükəmməl yox, bitmiş olsun.\nİlişsən, 5 dəqiqə fasilə ver, sonra ən kiçik addımla başla.
+İmtahan və təhvil təqvimi
+Kimya hesabatını təhvil ver
+Riyaziyyatdan aralıq imtahan
+Biologiya təqdimatı
+İngilis dili testi
+Tarix tapşırığı
+Dərs qrupu (kitabxana)
+Layihə: Biologiya təqdimatı
+Təqdimat tapşırıqları
+Ediləcək
+Üz qabığı və mündəricat
+Mənbə siyahısı
+Edilir
+Mitoz şəkilləri (Mert)
+Meyoz müqayisə cədvəli (Ayşe)
+Bitdi
+Mövzunu seçdik: hüceyrə bölünməsi
+Müəllimin razılığı
+Şəkilləri cüməyə qədər bitirirəm, slaydlara sən yerləşdirərsən?
+Olar, şənbə səhəri birlikdə məşq edək.
+Dərs qeydləri: Hüceyrə bölünməsi
+Hüceyrə bölünməsi
+İki növü var: mitoz böyümə və bərpa üçün, meyoz cinsiyyət hüceyrələri üçün.
+Mitozun mərhələləri
+Profaza: xromosomlar görünən olur
+Metafaza: xromosomlar ortada düzülür
+Anafaza: bacı xromatidlər ayrılır
+Telofaza: iki yeni nüvə yaranır
+İmtahan ipucu: metafaza = ortada (M = middle).
+Təkrar siyahısı
+Mitoz və meyozun fərqləri cədvəli
+Krossinqover nədir, bir cümlə ilə
+Keçən ilin 2 sualını həll et
+Dərs rejimi
+25 dəq fokuslan
+5 dəq fasilə
+4 dövrə oldu?
+Uzun fasilə: 20 dəq
+Sprint 14 · Ödəniş axını v2
+Sprint lövhəsi
+Backlog
+Kupon kodu sahəsi
+Faktura PDF-i e-poçtla
+Valyuta seçimi
+PAY-212 Kart formasının yoxlanması (Can)
+PAY-215 3D Secure yönləndirməsi (Elif)
+Yoxlanışda
+PAY-209 Səbət xülasəsi komponenti
+PAY-201 Ödəniş provayderi SDK yenilənməsi
+PAY-204 Xəta mesajlarının mətnləri
+Sprint hədəfi
+İstifadəçi kartla ödənişi 3 addımda bitirsin.\nTərk etmə nisbəti 18%-dən 12%-ə düşsün.
+3D Secure-dan qayıdanda səbət boşalır, sessiya müddətini yoxlayaq?
+Hə, cookie-nin SameSite ayarına görədir. Sabah səhər baxıram.
+Spesifikasiya: Ödəniş axını v2
+Ödəniş axını v2
+Məqsəd: ödəniş addımlarını 5-dən 3-ə endirmək və xəta mesajlarını anlaşılan etmək.
+Əhatə
+Ünvan və kart məlumatı bir səhifədə
+Saxlanmış kartla bir kliklə ödəniş
+3D Secure-dan qayıdanda səbətin qorunması
+Qəbul meyarları
+Kart nömrəsi yazılarkən dərhal yoxlanır
+Xəta olanda sahə qırmızı olur və nə etməli olduğunu yazır
+3D Secure-dan sonra istifadəçi eyni səhifəyə qayıdır
+Mobildə düzgün klaviatura açılır (rəqəmli)
+Endpoint
+Metod
+Status
+Hazır
+Arxitektura
+Veb (brauzer)
+R2 (fakturalar)
+Növbə: e-poçt
+Ödəniş provayderi
+Retro
+Yaxşı getdi 🙂
+Pair programming ilə kart forması 2 gündə bitdi.\nCI artıq 6 dəqiqədir.
+Çətin oldu 😮‍💨
+Dizayn gec gəldi.\nTest mühitində ödəniş provayderi yavaşdır.
+Sınayacağıq 🧪
+Dizayn təhvilini sprintin əvvəlinə çəkək.\nCümə 15 dəq demo.
+Buraxılış təqvimi
+Gündəlik görüş
+Sprint demosu
+v2.4 buraxılışı (canary 10%)
+v2.4 hamıya açıq
+Brif: Demlik Qəhvə · Qış kampaniyası
+Demlik Qəhvə · Qış kampaniyası
+Müştəri: Demlik Qəhvə (12 filial). Hədəf auditoriya: 22–35 yaşlı, şəhərdə işləyən, səhərlər tələsən insanlar.
+Məqsəd
+Qış menyusunu elan etmək (darçınlı latte, şabalıdlı mocha)
+Yanvarda tətbiqdən sifarişləri 25% artırmaq
+Təhvil veriləcəklər
+Əsas vizual və 3 variant
+Instagram: 6 paylaşım, 10 hekayə
+Filial üçün plakat (50×70)
+15 san Reels videosu
+Müştərinin qeydi: "İsti və səmimi; korporativ görünməsin."
+Büdcə və tarix
+Maddə
+Məbləğ
+Tarix
+Çəkiliş
+Dizayn
+Media
+İdeyalar · səsvermə
+“İlk qurtum”
+Səhər ilk qurtumun yaxın plan çəkilişləri.\nŞüar: "Qışın ilk qurtumu Demlik-də."
+“Filial xəritəsi”
+Şəhərin qış xəritəsi, hər filial isti bir dayanacaq.\nTətbiqdə ən yaxın filialı göstər.
+“Barista danışır”
+Hər filialın baristası öz qış reseptini danışsın.\nReels seriyası.
+Müştəri
+Qərar
+Qalib: “Barista danışır”.\n“İlk qurtum” vizualları plakatda istifadə olunacaq.
+Moodboard və rənglər
+#5B3A29\nQəhvə
+#E8C9A0\nKöpük
+#C2462E\nDarçın
+#F6F1EA\nKağız
+Tipoqrafiya
+Başlıq: yumru serif, isti.\nMətn: sadə qrotesk.\nƏl yazısı yalnız imza kimi kiçik yerlərdə.
+Buxar, toxunma sviter, tərləmiş şüşə, səhər işığı
+Konsept
+Reels ssenarisi
+Hekayə şablonları
+Dizaynda
+Əsas vizual v2 (İrem)
+Plakat tərtibatı
+Müştəri təsdiqində
+Şüar və mətnlər
+Yayımda
+Kampaniya elanı (tizer)
+Əsas vizualda loqo bir az böyük ola bilər?
+Əlbəttə, 15% böyüdüb sabah iki variant göndərirəm.
+Məzmun təqvimi
+Tizer hekayəsi
+Çəkiliş günü: Kadıköy filialı
+Paylaşım 1: İlk qurtum
+Reels: Barista danışır #1
+Paylaşım 2: Qış menyusu
+Reels: Barista danışır #2
+İstifadəçi yolu
+Reels-i görür
+Profilə girir
+Yaxında filial var?
+Tətbiqdən sifariş
+İlk sifariş endirimi
+Xoş gəldin 👋
+Boş yerə iki dəfə kliklə: yeni qeyd.\nKartı sürüşdür, iki dəfə kliklə: redaktə et.\nB: beyni boşaltma, O: fokus marşrutunu başlat.
+Bu günün 3 işi
+E-poçtlara cavab ver\nTəqdimatı bitir\nGəzintiyə çıx
+Təqdimatı bitir
+Son iki slayd və xülasə.\nMükəmməl yox, bitmiş olsun.
+Fasilə
+Su iç, gərnəş, 5 dəqiqə ekransız.

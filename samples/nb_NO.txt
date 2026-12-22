@@ -1,0 +1,168 @@
+Denne uka
+Mattelekser
+Derivasjon: 12 oppgaver\nIntegraler: 8 oppgaver\nSpør læreren om feilene
+Labrapport i kjemi
+Tegn grafene\nSkriv konklusjonen\nKilder
+Engelske gloser
+Kapittel 7, 30 ord\n2 runder på Quizlet
+Ting jeg har i hodet
+Forny lånekortet\nNår åpner treningssenteret?\nBursdagsgave til mamma
+Notat til meg selv
+Ferdig, ikke perfekt.\nStår du fast, ta 5 minutter pause og begynn med det minste steget.
+Prøver og innleveringer
+Lever labrapporten i kjemi
+Midtveisprøve i matte
+Biologipresentasjon
+Engelskquiz
+Historielekser
+Kollokviegruppe (biblioteket)
+Prosjekt: Biologipresentasjon
+Oppgaver til presentasjonen
+Å gjøre
+Forside og innhold
+Kildeliste
+Pågår
+Tegninger av mitosen (Mert)
+Sammenligningstabell for meiose (Ayşe)
+Ferdig
+Tema valgt: celledeling
+Godkjenning fra læreren
+Jeg blir ferdig med tegningene innen fredag. Legger du dem inn i lysbildene?
+Klart det, la oss øve sammen lørdag formiddag.
+Notater fra timen: Celledeling
+Celledeling
+Det finnes to typer: mitose for vekst og reparasjon, meiose for kjønnsceller.
+Fasene i mitosen
+Profase: kromosomene blir synlige
+Metafase: kromosomene stiller seg opp på midten
+Anafase: søsterkromatidene skiller lag
+Telofase: to nye cellekjerner dannes
+Eksamenstips: metafase = midten (M = midten).
+Må repeteres
+Tabell over forskjellene mellom mitose og meiose
+Hva er overkrysning, i én setning
+Løs 2 av fjorårets oppgaver
+Studierutine
+Fokuser i 25 min
+5 min pause
+4 runder ennå?
+Lang pause: 20 min
+Sprint 14 · Betalingsflyt v2
+Sprinttavle
+Backlog
+Felt for rabattkode
+Faktura-PDF på e-post
+Valg av valuta
+PAY-212 Validering av kortskjema (Can)
+PAY-215 Videresending til 3D Secure (Elif)
+Til gjennomgang
+PAY-209 Komponent for handlekurvoversikt
+PAY-201 Oppdatering av betalingsleverandørens SDK
+PAY-204 Tekster til feilmeldinger
+Sprintmål
+Kundene betaler med kort i 3 steg.\nFrafallet går ned fra 18 % til 12 %.
+Handlekurven er tom etter retur fra 3D Secure. Skal vi sjekke hvor lenge økten varer?
+Ja, det er SameSite-innstillingen på cookien. Jeg ser på det i morgen tidlig.
+Spesifikasjon: Betalingsflyt v2
+Betalingsflyt v2
+Formål: kutte betalingsstegene fra 5 til 3 og gjøre feilmeldingene lette å forstå.
+Omfang
+Adresse og kortopplysninger på én side
+Betaling med ett klikk med lagret kort
+Behold handlekurven etter retur fra 3D Secure
+Akseptansekriterier
+Kortnummeret sjekkes mens man skriver
+Ved feil blir feltet rødt og sier hva man skal gjøre
+Etter 3D Secure kommer kunden tilbake til samme side
+På mobil åpnes riktig tastatur (tall)
+Endepunkt
+Metode
+Status
+Klar
+Arkitektur
+Web (nettleser)
+R2 (fakturaer)
+Kø: e-post
+Betalingsleverandør
+Retro
+Gikk bra 🙂
+Med parprogrammering ble kortskjemaet ferdig på 2 dager.\nCI tar nå 6 minutter.
+Var vanskelig 😮‍💨
+Designet kom sent.\nBetalingsleverandøren er treg i testmiljøet.
+Dette prøver vi 🧪
+Få designet i starten av sprinten.\n15 min demo på fredager.
+Lanseringskalender
+Daglig standup
+Sprintdemo
+v2.4-lansering (canary 10 %)
+v2.4 for alle
+Brief: Demlik Kaffe · Vinterkampanje
+Demlik Kaffe · Vinterkampanje
+Kunde: Demlik Kaffe (12 kaffebarer). Målgruppe: folk på 22–35 år som jobber i byen og har det travelt om morgenen.
+Mål
+Gjøre vintermenyen kjent (kanellatte, kastanjemokka)
+Øke bestillingene i appen med 25 % i januar
+Leveranser
+Hovedbilde og 3 varianter
+Instagram: 6 innlegg, 10 storyer
+Plakat til kaffebarene (50×70)
+Reels-video på 15 sek
+Kundens merknad: «Varmt og vennlig; det skal ikke se ut som et storkonsern.»
+Budsjett og datoer
+Post
+Beløp
+Dato
+Opptak
+Design
+Medier
+Ideer · avstemning
+«Første slurk»
+Nærbilder av den første slurken om morgenen.\nSlagord: «Vinterens første slurk får du på Demlik.»
+«Kaffebarkartet»
+Et vinterkart over byen, der hver kaffebar er et varmt stopp.\nVis nærmeste kaffebar i appen.
+«Baristaen forteller»
+Baristaen på hver kaffebar deler sin egen vinteroppskrift.\nEn Reels-serie.
+Kunde
+Beslutning
+Vinner: «Baristaen forteller».\nBildene fra «Første slurk» havner på plakaten.
+Moodboard og farger
+#5B3A29\nKaffe
+#E8C9A0\nMelkeskum
+#C2462E\nKanel
+#F6F1EA\nPapir
+Typografi
+Overskrifter: rund, varm antikva.\nTekst: enkel grotesk.\nHåndskrift bare på små steder, som en signatur.
+Damp, strikkegenser, duggete vindu, morgenlys
+Konsept
+Manus til Reels
+Maler for storyer
+Under design
+Hovedbilde v2 (İrem)
+Plakatoppsett
+Hos kunden
+Slagord og tekster
+Publisert
+Kunngjøring av kampanjen (teaser)
+Kan logoen være litt større på hovedbildet?
+Selvfølgelig, jeg gjør den 15 % større og sender to forslag i morgen.
+Innholdskalender
+Teaser-story
+Opptaksdag: kaffebaren i Kadıköy
+Innlegg 1: Første slurk
+Reels: Baristaen forteller #1
+Innlegg 2: Vintermeny
+Reels: Baristaen forteller #2
+Kundereise
+Ser reelen
+Åpner profilen
+Finnes det en kaffebar i nærheten?
+Bestiller i appen
+Rabatt på første bestilling
+Velkommen 👋
+Dobbeltklikk på et tomt område: nytt notat.\nDra et kort for å flytte det, dobbeltklikk for å redigere.\nB: hjernetømming, O: start fokusruten.
+Dagens 3 ting
+Svar på e-poster\nGjør ferdig presentasjonen\nGå en tur
+Gjør ferdig presentasjonen
+De to siste lysbildene og oppsummeringen.\nFerdig, ikke perfekt.
+Pause
+Drikk vann, strekk deg, 5 minutter uten skjerm.

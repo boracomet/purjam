@@ -1,0 +1,168 @@
+Esta semana
+Deberes de mates
+Derivadas: 12 exercicios\nIntegrais: 8 exercicios\nPreguntar os erros na clase
+Informe do laboratorio de química
+Debuxar as gráficas\nEscribir a conclusión\nBibliografía
+Vocabulario de inglés
+Unidade 7, 30 palabras\n2 roldas en Quizlet
+Teño na cabeza
+Renovar o carné da biblioteca\nA que hora abre o ximnasio?\nAgasallo de aniversario para mamá
+Nota para min
+Feito, non perfecto.\nSe te atascas, para 5 minutos e volve empezar polo paso máis pequeno.
+Exames e entregas
+Entregar o informe de química
+Parcial de mates
+Presentación de bioloxía
+Proba de inglés
+Deberes de historia
+Grupo de estudo (biblioteca)
+Proxecto: presentación de bioloxía
+Tarefas da presentación
+Por facer
+Portada e índice
+Lista de fontes
+En curso
+Debuxos da mitose (Mert)
+Táboa comparativa da meiose (Ayşe)
+Feito
+Tema elixido: a división celular
+Visto e prace do profesorado
+Remato os debuxos antes do venres, póñelos ti nas diapositivas?
+Vale, ensaiamos xuntos o sábado pola mañá.
+Apuntamentos: a división celular
+A división celular
+Hai dous tipos: a mitose, para crecer e reparar, e a meiose, para as células reprodutoras.
+As fases da mitose
+Profase: os cromosomas fanse visibles
+Metafase: os cromosomas aliñanse no medio
+Anafase: as cromátides irmás sepáranse
+Telofase: fórmanse dous núcleos novos
+Truco para o exame: metafase = medio (M = medio).
+Para repasar
+Táboa de diferenzas entre mitose e meiose
+Que é o sobrecruzamento, nunha frase
+Resolver 2 preguntas do ano pasado
+Rutina de estudo
+25 min de concentración
+5 min de descanso
+Xa van 4 roldas?
+Descanso longo: 20 min
+Sprint 14 · Proceso de pagamento v2
+Taboleiro do sprint
+Backlog
+Campo para o código de desconto
+Factura en PDF por correo
+Selección de moeda
+PAY-212 Validación do formulario da tarxeta (Can)
+PAY-215 Redirección de 3D Secure (Elif)
+En revisión
+PAY-209 Compoñente de resumo do carriño
+PAY-201 Actualización do SDK do provedor de pagamentos
+PAY-204 Textos das mensaxes de erro
+Obxectivo do sprint
+Pagar con tarxeta en 3 pasos.\nBaixar o abandono do 18 % ao 12 %.
+O carriño queda baleiro ao volver de 3D Secure. Miramos canto dura a sesión?
+Si, é polo axuste SameSite da cookie. Míroo mañá pola mañá.
+Especificación: proceso de pagamento v2
+Proceso de pagamento v2
+Finalidade: pasar de 5 a 3 pasos de pagamento e facer que as mensaxes de erro se entendan.
+Alcance
+Enderezo e datos da tarxeta nunha soa páxina
+Pagamento cun clic cunha tarxeta gardada
+Conservar o carriño ao volver de 3D Secure
+Criterios de aceptación
+O número da tarxeta compróbase mentres se escribe
+Se hai un erro, o campo ponse vermello e di que facer
+Despois de 3D Secure vólvese á mesma páxina
+No móbil ábrese o teclado axeitado (numérico)
+Punto de acceso
+Método
+Estado
+Listo
+Arquitectura
+Web (navegador)
+R2 (facturas)
+Cola: correo electrónico
+Provedor de pagamentos
+Retro
+Foi ben 🙂
+Con pair programming, o formulario da tarxeta quedou feito en 2 días.\nAgora a CI tarda 6 minutos.
+Custou 😮‍💨
+O deseño chegou tarde.\nO provedor de pagamentos vai lento no contorno de probas.
+Probarémolo 🧪
+Ter o deseño ao comezo do sprint.\nDemo de 15 min os venres.
+Calendario de versións
+Reunión diaria
+Demo do sprint
+Versión v2.4 (canary 10 %)
+v2.4 para todo o mundo
+Briefing: Café Demlik · Campaña de inverno
+Café Demlik · Campaña de inverno
+Cliente: Café Demlik (12 locais). Público: xente de 22 a 35 anos que traballa na cidade e vai con présa pola mañá.
+Propósito
+Anunciar a carta de inverno (latte de canela, moca de castaña)
+Aumentar un 25 % os pedidos na aplicación en xaneiro
+Entregables
+Imaxe principal e 3 variacións
+Instagram: 6 publicacións, 10 historias
+Cartel para os locais (50×70)
+Vídeo de Reels de 15 s
+Nota do cliente: «Cálido e próximo; que non pareza corporativo.»
+Orzamento e datas
+Concepto
+Importe
+Data
+Rodaxe
+Deseño
+Medios
+Ideas · votación
+«O primeiro grolo»
+Primeiros planos do primeiro grolo da mañá.\nEslogan: «O primeiro grolo do inverno está no Demlik.»
+«Mapa de locais»
+Un mapa de inverno da cidade, cada local é unha parada quente.\nAmosar o local máis próximo na aplicación.
+«Palabra de barista»
+En cada local, quen fai o café comparte a súa receita de inverno.\nUnha serie de Reels.
+Cliente
+Decisión
+Idea gañadora: «Palabra de barista».\nAs imaxes de «O primeiro grolo» van no cartel.
+Moodboard e cores
+#5B3A29\nCafé
+#E8C9A0\nEscuma
+#C2462E\nCanela
+#F6F1EA\nPapel
+Tipografía
+Títulos: serif redondeada e cálida.\nTexto: grotesca sinxela.\nLetra manuscrita só en sitios pequenos, coma unha sinatura.
+Vapor, xersei de punto, fiestra embazada, luz da mañá
+Idea creativa
+Guión dos Reels
+Modelos de historias
+En fase de deseño
+Imaxe principal v2 (İrem)
+Composición do cartel
+En mans do cliente
+Eslogan e textos
+Publicado
+Anuncio da campaña (teaser)
+Podería ser o logo un pouco máis grande na imaxe principal?
+Claro, fágoo un 15 % máis grande e mañá mando dúas opcións.
+Calendario de contidos
+Historia teaser
+Día de rodaxe: local de Kadıköy
+Publicación 1: O primeiro grolo
+Reels: Palabra de barista #1
+Publicación 2: Carta de inverno
+Reels: Palabra de barista #2
+Percorrido do cliente
+Ve o Reel
+Abre o perfil
+Hai algún local preto?
+Fai o pedido na aplicación
+Desconto no primeiro pedido
+Dámosche a benvida 👋
+Fai dobre clic nun espazo baleiro: nota nova.\nArrastra unha tarxeta para movela, fai dobre clic para editala.\nB: baleirado mental, O: comezar a ruta de enfoque.
+As 3 cousas de hoxe
+Responder os correos\nRematar a presentación\nSaír a camiñar
+Rematar a presentación
+As dúas últimas diapositivas e o resumo.\nFeito, non perfecto.
+Descanso
+Bebe auga, estírate, 5 minutos sen pantalla.

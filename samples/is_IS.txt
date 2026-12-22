@@ -1,0 +1,168 @@
+Þessi vika
+Heimadæmi í stærðfræði
+Afleiður: 12 dæmi\nHeildi: 8 dæmi\nSpyrja kennarann út í villurnar
+Tilraunaskýrsla í efnafræði
+Teikna gröfin\nSkrifa niðurstöðurnar\nHeimildir
+Enskur orðaforði
+Kafli 7, 30 orð\n2 umferðir á Quizlet
+Það sem er í kollinum
+Endurnýja bókasafnskortið\nHvenær opnar ræktin?\nAfmælisgjöf handa mömmu
+Miði til mín
+Búið, ekki fullkomið.\nEf þú festist skaltu taka 5 mínútna hlé og byrja svo á minnsta skrefinu.
+Próf og skiladagar
+Skila tilraunaskýrslu í efnafræði
+Miðannarpróf í stærðfræði
+Líffræðikynning
+Stutt enskupróf
+Heimaverkefni í sögu
+Námshópur (bókasafn)
+Verkefni: Líffræðikynning
+Verk fyrir kynninguna
+Eftir að gera
+Forsíða og efnisyfirlit
+Heimildaskrá
+Í vinnslu
+Teikningar af mítósu (Mert)
+Samanburðartafla um meiósu (Ayşe)
+Lokið
+Efni valið: frumuskipting
+Samþykki kennarans
+Ég klára teikningarnar í síðasta lagi á föstudag. Setur þú þær á glærurnar?
+Já, æfum okkur saman á laugardagsmorgun.
+Glósur úr tíma: Frumuskipting
+Frumuskipting
+Til eru tvær gerðir: mítósa fyrir vöxt og viðgerðir, meiósa fyrir kynfrumur.
+Stig mítósu
+Prófasi: litningar verða sýnilegir
+Metafasi: litningar raðast upp í miðjunni
+Anafasi: systurlitþræðir skiljast að
+Telófasi: tveir nýir kjarnar myndast
+Prófráð: metafasi = miðja (M = miðja).
+Til upprifjunar
+Tafla yfir mun á mítósu og meiósu
+Hvað eru litningavíxl, í einni setningu
+Leysa 2 af spurningum síðasta árs
+Námsrútína
+Einbeiting í 25 mín.
+5 mín. hlé
+Komnar 4 umferðir?
+Langt hlé: 20 mín.
+Sprettur 14 · Greiðsluferli v2
+Sprettborð
+Verkefnabunki
+Reitur fyrir afsláttarkóða
+PDF-reikningur í tölvupósti
+Val á gjaldmiðli
+PAY-212 Villuprófun kortaforms (Can)
+PAY-215 Áframsending í 3D Secure (Elif)
+Í rýni
+PAY-209 Eining fyrir yfirlit körfu
+PAY-201 Uppfærsla á SDK greiðsluþjónustu
+PAY-204 Textar villuboða
+Markmið sprettsins
+Viðskiptavinir greiða með korti í 3 skrefum.\nBrottfall fer úr 18% í 12%.
+Karfan er tóm þegar komið er til baka úr 3D Secure. Eigum við að athuga líftíma lotunnar?
+Já, það er SameSite-stillingin á vafrakökunni. Ég kíki á þetta í fyrramálið.
+Lýsing: Greiðsluferli v2
+Greiðsluferli v2
+Tilgangur: fækka greiðsluskrefum úr 5 í 3 og gera villuboð auðskilin.
+Umfang
+Heimilisfang og kortaupplýsingar á einni síðu
+Greiðsla með einum smelli með vistuðu korti
+Halda körfunni eftir endurkomu úr 3D Secure
+Samþykktarskilyrði
+Kortanúmerið er athugað um leið og það er slegið inn
+Við villu verður reiturinn rauður og segir hvað á að gera
+Eftir 3D Secure fer viðskiptavinurinn aftur á sömu síðu
+Í síma opnast rétt lyklaborð (tölustafir)
+Endapunktur
+Aðferð
+Staða
+Tilbúið
+Högun
+Vefur (vafri)
+R2 (reikningar)
+Biðröð: tölvupóstur
+Greiðsluþjónusta
+Endurlit
+Gekk vel 🙂
+Með paraforritun kláraðist kortaformið á 2 dögum.\nCI tekur núna 6 mínútur.
+Var erfitt 😮‍💨
+Hönnunin kom seint.\nGreiðsluþjónustan er hæg í prófunarumhverfinu.
+Þetta prófum við 🧪
+Fá hönnunina í byrjun sprettsins.\n15 mín. kynning á föstudögum.
+Útgáfudagatal
+Daglegur stöðufundur
+Sprettkynning
+Útgáfa v2.4 (canary 10%)
+v2.4 fyrir alla
+Verklýsing: Demlik Kaffi · Vetrarherferð
+Demlik Kaffi · Vetrarherferð
+Viðskiptavinur: Demlik Kaffi (12 kaffihús). Markhópur: fólk á aldrinum 22–35 ára sem vinnur í borginni og er á hraðferð á morgnana.
+Markmið
+Kynna vetrarseðilinn (kanil-latte, kastaníu-mokka)
+Fjölga pöntunum í appinu um 25% í janúar
+Afurðir
+Aðalmynd og 3 útfærslur
+Instagram: 6 færslur, 10 sögur
+Veggspjald fyrir kaffihúsin (50×70)
+15 sek. Reels-myndband
+Athugasemd viðskiptavinar: „Hlýtt og vinalegt; á ekki að líta út eins og stórfyrirtæki.“
+Kostnaður og dagsetningar
+Liður
+Upphæð
+Dagsetning
+Tökur
+Hönnun
+Miðlar
+Hugmyndir · atkvæðagreiðsla
+„Fyrsti sopinn“
+Nærmyndir af fyrsta sopa morgunsins.\nSlagorð: „Fyrsti sopi vetrarins er á Demlik.“
+„Kaffihúsakortið“
+Vetrarkort af borginni, hvert kaffihús er hlýr viðkomustaður.\nSýna næsta kaffihús í appinu.
+„Kaffibarþjónninn segir frá“
+Kaffibarþjónn á hverju kaffihúsi deilir eigin vetraruppskrift.\nReels-sería.
+Viðskiptavinur
+Ákvörðun
+Sigurvegari: „Kaffibarþjónninn segir frá“.\nMyndirnar úr „Fyrsti sopinn“ fara á veggspjaldið.
+Hugblær og litir
+#5B3A29\nKaffi
+#E8C9A0\nMjólkurfroða
+#C2462E\nKanill
+#F6F1EA\nPappír
+Leturval
+Fyrirsagnir: ávalt og hlýtt fótaletur.\nMeginmál: einföld steinskrift.\nRithönd aðeins á smáum stöðum, eins og undirskrift.
+Gufa, prjónapeysa, móða á rúðu, morgunbirta
+Grunnhugmynd
+Handrit að Reels
+Sniðmát fyrir sögur
+Í hönnun
+Aðalmynd v2 (İrem)
+Uppsetning veggspjalds
+Hjá viðskiptavini
+Slagorð og textar
+Komið í birtingu
+Tilkynning um herferðina (kitla)
+Gæti lógóið verið aðeins stærra á aðalmyndinni?
+Auðvitað, ég stækka það um 15% og sendi tvær tillögur á morgun.
+Efnisdagatal
+Kitlusaga
+Tökudagur: kaffihúsið í Kadıköy
+Færsla 1: Fyrsti sopinn
+Reels: Kaffibarþjónninn segir frá #1
+Færsla 2: Vetrarseðill
+Reels: Kaffibarþjónninn segir frá #2
+Vegferð viðskiptavinar
+Sér myndbandið
+Opnar prófílinn
+Er kaffihús í grenndinni?
+Pantar í appinu
+Afsláttur af fyrstu pöntun
+Gaman að sjá þig 👋
+Tvísmelltu á autt svæði: nýr miði.\nDragðu spjald til að færa það, tvísmelltu til að breyta.\nB: hugartæming, O: byrja fókusleiðina.
+3 verk dagsins
+Svara tölvupósti\nKlára kynninguna\nFara í göngutúr
+Klára kynninguna
+Síðustu tvær glærurnar og samantektin.\nBúið, ekki fullkomið.
+Hlé
+Drekktu vatn, teygðu úr þér, 5 mínútur án skjás.

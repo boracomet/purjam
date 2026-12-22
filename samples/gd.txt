@@ -1,0 +1,168 @@
+An t-seachdain seo
+Obair-dachaigh matamataig
+Diofarachadh: 12 cheist\nAmalachadh: 8 ceistean\nFaighnich dhen tidsear mu na mearachdan
+Aithisg obair-lainn ceimigeachd
+Tarraing na grafaichean\nSgrìobh an co-dhùnadh\nIomraidhean
+Faclan Beurla
+Aonad 7, 30 facal\n2 chuairt air Quizlet
+Air m’ inntinn
+Ùraich mo chairt leabharlainn\nCuin a dh’fhosglas an gym?\nPreusant co-là-breith do Mhamaidh
+Nòta dhomh fhìn
+’S fheàrr deiseil na foirfe.\nMa bhios tu ann an staing, gabh 5 mionaidean, an uair sin tòisich leis a’ cheum as lugha.
+Deuchainnean is cinn-ama
+Cuir a-steach an aithisg ceimigeachd
+Deuchainn matamataig meadhan-teirm
+Taisbeanadh bith-eòlais
+Ceisteachan Beurla
+Obair-dachaigh eachdraidh
+Buidheann ionnsachaidh (leabharlann)
+Pròiseact: Taisbeanadh bith-eòlais
+Saothair an taisbeanaidh
+Ri dhèanamh
+Còmhdach is clàr-innse
+Liosta thùsan
+Ga dhèanamh
+Dealbhan mitosis (Mert)
+Clàr coimeas meiosis (Ayşe)
+Deiseil
+Cuspair air a thaghadh: roinneadh cealla
+Cead an tidseir
+Cuiridh mi crìoch air na dealbhan ro Dhihaoine, an cuir thu air na sleamhnagan iad?
+Cuiridh, nì sinn ro-chleachdadh còmhla madainn Disathairne.
+Nòtaichean clas: Roinneadh cealla
+Roinneadh cealla
+Tha dà sheòrsa ann: mitosis airson fàs is càradh, meiosis airson ceallan gintinn.
+Ìrean mitosis
+Pròfas: nochdaidh na cromosoman
+Meatafas: thèid na cromosoman ann an loidhne sa mheadhan
+Anafas: dealaichidh na piuthar-chromataidean
+Teilofas: thèid dà niùclas ùr a chruthachadh
+Moladh deuchainn: meatafas = meadhan (M = meadhan).
+Ri ath-sgrùdadh
+Clàr nan diofaran eadar mitosis is meiosis
+Dè th’ ann an tarsnadh (crossing over), ann an aon seantans
+Dèan 2 cheist on uiridh
+Rian ionnsachaidh
+Fòcas fad 25 mionaid
+Fois 5 mionaidean
+4 cuairtean dèante?
+Fois fhada: 20 mionaid
+Sprint 14 · Sruth pàighidh v2
+Bòrd an sprint
+Obair a’ feitheamh
+Raon airson còd cùpoin
+PDF an fhàirdeil air a’ phost-d
+Roghainn airgeadra
+PAY-212 Dearbhadh foirm na cairte (Can)
+PAY-215 Ath-stiùireadh 3D Secure (Elif)
+Ga sgrùdadh
+PAY-209 Co-phàirt geàrr-chunntas na basgaid
+PAY-201 Ùrachadh SDK an t-solaraiche phàighidh
+PAY-204 Teacsa nan teachdaireachdan mearachd
+Amas an sprint
+Pàighidh luchd-ceannach le cairt ann an 3 ceumannan.\nTuitidh an ìre fàgail o 18% gu 12%.
+Tha a’ bhasgaid falamh an dèidh tilleadh o 3D Secure. An toir sinn sùil air fad an t-seisein?
+Bheir, ’s e roghainn SameSite na briosgaid as coireach. Coimheadaidh mi air madainn a-màireach.
+Sònrachadh: Sruth pàighidh v2
+Sruth pàighidh v2
+Amas: na ceumannan pàighidh a lùghdachadh o 5 gu 3 agus na teachdaireachdan mearachd a dhèanamh furasta an tuigsinn.
+Farsaingeachd
+Seòladh is fiosrachadh cairte air an aon duilleag
+Pàigheadh le aon bhriogadh le cairt a chaidh a sàbhaladh
+Cùm a’ bhasgaid an dèidh tilleadh o 3D Secure
+Slatan-tomhais airson gabhail ris
+Thèid àireamh na cairte a dhearbhadh fhad ’s a thathar ga sgrìobhadh
+Ma tha mearachd ann, fàsaidh an raon dearg is innsidh e dè nithear
+An dèidh 3D Secure tillidh an neach-ceannach dhan aon duilleag
+Air fòn, fosglaidh am meur-chlàr ceart (àireamhach)
+Puing-dheiridh
+Modh
+Staid
+Ullamh
+Ailtireachd
+Lìon (brabhsair)
+R2 (fàirdealan)
+Ciudha: post-d
+Solaraiche pàighidh
+Sùil air ais
+Chaidh gu math 🙂
+Le prògramadh ann am paidhir bha foirm na cairte deiseil ann an 2 latha.\nCha toir CI ach 6 mionaidean a-nis.
+Bha e doirbh 😮‍💨
+Thàinig an dealbhadh anmoch.\nTha an solaraiche pàighidh slaodach san àrainneachd deuchainn.
+Feuchaidh sinn e 🧪
+Faigh an dealbhadh aig toiseach an sprint.\nDemo 15 mionaidean gach Dihaoine.
+Mìosachan nam foillseachaidhean
+Coinneamh làitheil
+Demo an sprint
+Foillseachadh v2.4 (canary 10%)
+v2.4 dhan a h-uile duine
+Stiùireadh: Cofaidh Demlik · Iomairt a’ gheamhraidh
+Cofaidh Demlik · Iomairt a’ gheamhraidh
+Neach-dèiligidh: Cofaidh Demlik (12 mheur). Luchd-amais: daoine 22–35 bliadhna a dh’aois a tha ag obair sa bhaile mhòr is ann an cabhaig sa mhadainn.
+Rùn
+Fios a sgaoileadh mu chlàr a’ gheamhraidh (latte caineil, mocha geanm-chnò)
+25% a bharrachd òrdughan san aplacaid san Fhaoilleach
+Ri lìbhrigeadh
+Prìomh ìomhaigh is 3 tionndaidhean
+Instagram: 6 postaichean, 10 sgeulachdan
+Postair sa bhùth (50×70)
+Bhidio Reels 15 diogan
+Nòta on neach-dèiligidh: “Blàth is càirdeil; cha bu chòir coltas corporra a bhith air.”
+Buidseat is cinn-latha
+Nì
+Suim
+Ceann-latha
+Filmeadh
+Dealbhadh
+Meadhanan
+Beachdan · bhòtadh
+“A’ chiad bhalgam”
+Dealbhan dlùth dhen chiad bhalgam sa mhadainn.\nSluagh-ghairm: “Tha ciad bhalgam a’ gheamhraidh aig Demlik.”
+“Mapa nam meur”
+Mapa geamhraidh dhen bhaile, gach meur na stad bhlàth.\nSeall am meur as fhaisge san aplacaid.
+“Sgeul a’ bharista”
+Tha baristan nam meur a’ roinn nan reasabaidhean geamhraidh aca fhèin.\nSreath Reels.
+Neach-dèiligidh
+Co-dhùnadh
+A’ buannachadh: “Sgeul a’ bharista”.\nThèid ìomhaighean “A’ chiad bhalgam” air a’ phostair.
+Moodboard is dathan
+#5B3A29\nCofaidh
+#E8C9A0\nCop
+#C2462E\nCaineal
+#F6F1EA\nPàipear
+Clò-ghrafachd
+Cinn: serif cruinn, blàth.\nTeacsa: grotesque sìmplidh.\nLàmh-sgrìobhadh ann an àiteachan beaga a-mhàin, mar ainm-sgrìobhte.
+Smùid, geansaidh fighte, uinneag cheòthach, solas na maidne
+Bun-bheachd
+Sgriobt Reels
+Teamplaidean sgeulachd
+Ga dhealbhadh
+Prìomh ìomhaigh v2 (İrem)
+Co-dhealbhachd a’ phostair
+Aig an neach-dèiligidh
+Sluagh-ghairm is teacsa
+Beò
+Fios mun iomairt (ro-bhlasad)
+Am b’ urrainn dhan t-suaicheantas a bhith beagan nas motha air a’ phrìomh ìomhaigh?
+B’ urrainn gu dearbh, nì mi 15% nas motha e is cuiridh mi dà roghainn thugad a-màireach.
+Mìosachan susbaint
+Sgeulachd ro-bhlasaid
+Latha filmidh: meur Kadıköy
+Post 1: A’ chiad bhalgam
+Reels: Sgeul a’ bharista #1
+Post 2: Clàr a’ gheamhraidh
+Reels: Sgeul a’ bharista #2
+Turas luchd-ceannach
+Chì iad an Reel
+Fosglaidh iad a’ phròifil
+A bheil meur faisg air làimh?
+Nì iad òrdugh san aplacaid
+Lasachadh air a’ chiad òrdugh
+Fàilte 👋
+Briog dà thuras air àite falamh: nòta ùr.\nSlaod cairt gus a gluasad, briog dà thuras gus a deasachadh.\nB: glanadh inntinn, O: tòisich an t-slighe fòcais.
+3 rudan airson an-diugh
+Freagair puist-d\nCuir crìoch air an taisbeanadh\nGabh cuairt
+Cuir crìoch air an taisbeanadh
+An dà shleamhnag mu dheireadh is an geàrr-chunntas.\n’S fheàrr deiseil na foirfe.
+Fois
+Òl uisge, sìn thu fhèin, 5 mionaidean gun sgrìn.

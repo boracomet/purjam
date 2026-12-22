@@ -1,0 +1,168 @@
+Ọ̀sẹ̀ yìí
+Iṣẹ́ àṣetiléwá ìṣirò
+Derivative: ìbéèrè 12\nIntegral: ìbéèrè 8\nBi olùkọ́ nípa àwọn àṣìṣe
+Ìjábọ̀ àyẹ̀wò kẹ́mísírì
+Ya àwọn gíráàfù\nKọ ìparí\nÀwọn ìtọ́kasí
+Ọ̀rọ̀ Gẹ̀ẹ́sì
+Unit 7, ọ̀rọ̀ 30\nÌgbà 2 lórí Quizlet
+Ohun tó wà lọ́kàn mi
+Sọ káàdì ilé ìkàwé mi dọ̀tun\nÌgbà wo ni ilé eré ìdárayá ń ṣí?\nẸ̀bùn ọjọ́ ìbí fún Màmá
+Ọ̀rọ̀ sí ara mi
+Kó parí, kò ní láti pé pérépéré.\nTí o bá há, sinmi fún ìṣẹ́jú 5, lẹ́yìn náà bẹ̀rẹ̀ pẹ̀lú ìgbésẹ̀ tó kéré jù lọ.
+Àwọn ìdánwò àti ọjọ́ ìparí
+Fi ìjábọ̀ àyẹ̀wò kẹ́mísírì sílẹ̀
+Ìdánwò ìṣirò àárín sáà
+Ìgbékalẹ̀ bàọ́lọ́jì
+Ìdánwò kékeré Gẹ̀ẹ́sì
+Iṣẹ́ àṣetiléwá ìtàn
+Ẹgbẹ́ ìkẹ́kọ̀ọ́ (ilé ìkàwé)
+Iṣẹ́ àkànṣe: Ìgbékalẹ̀ bàọ́lọ́jì
+Àwọn iṣẹ́ ìgbékalẹ̀
+Láti ṣe
+Èèpo ìwé àti àkóónú
+Àkójọ àwọn orísun
+À ń ṣe é
+Àwòrán mitosis (Mert)
+Tábìlì ìfiwéra meiosis (Ayşe)
+Ó parí
+A ti yan àkòrí: pípín sẹ́ẹ̀lì
+Ìfọwọ́sí olùkọ́
+Màá parí àwọn àwòrán náà kó tó di ọjọ́ Ẹtì, ṣé wàá fi wọ́n sínú àwọn síláìdì?
+Ó dára, ẹ jẹ́ ká jọ ṣe ìdánrawò ní àárọ̀ ọjọ́ Àbámẹ́ta.
+Àkọsílẹ̀ kíláàsì: Pípín sẹ́ẹ̀lì
+Pípín sẹ́ẹ̀lì
+Oríṣi méjì ló wà: mitosis fún ìdàgbàsókè àti àtúnṣe, meiosis fún àwọn sẹ́ẹ̀lì ìbísí.
+Àwọn ìpele mitosis
+Prophase: àwọn kromosómù bẹ̀rẹ̀ sí í hàn
+Metaphase: àwọn kromosómù tò sí àárín
+Anaphase: àwọn kromatídì arábìnrin pínyà
+Telophase: núkílíọ́sì tuntun méjì ń dá sílẹ̀
+Ìmọ̀ràn ìdánwò: metaphase = àárín (M = middle).
+Láti tún kà
+Tábìlì ìyàtọ̀ láàárín mitosis àti meiosis
+Kí ni crossing over, ní gbólóhùn kan
+Yanjú 2 nínú àwọn ìbéèrè ọdún tó kọjá
+Ìlànà ìkẹ́kọ̀ọ́
+Fọkàn sí i fún ìṣẹ́jú 25
+Ìsinmi ìṣẹ́jú 5
+Ṣé ó ti pé ìgbà 4?
+Ìsinmi gígùn: ìṣẹ́jú 20
+Sprint 14 · Ìlànà ìsanwó v2
+Pátákó sprint
+Backlog
+Àyè kóòdù kúpọ́ọ̀nù
+PDF ìwé owó nípasẹ̀ ímeèlì
+Yíyan irú owó
+PAY-212 Àyẹ̀wò fọ́ọ̀mù káàdì (Can)
+PAY-215 Ìdarí lọ sí 3D Secure (Elif)
+À ń yẹ̀ ẹ́ wò
+PAY-209 Ẹ̀yà àkópọ̀ apẹ̀rẹ̀ ọjà
+PAY-201 Ìmúdójúìwọ̀n SDK olùpèsè ìsanwó
+PAY-204 Ọ̀rọ̀ ìfiránṣẹ́ àṣìṣe
+Àfojúsùn sprint
+Kí àwọn oníbàárà fi káàdì sanwó ní ìgbésẹ̀ 3.\nKí iye àwọn tó ń dá a dúró dínkù láti 18% sí 12%.
+Apẹ̀rẹ̀ ọjà máa ń ṣófo lẹ́yìn ìpadàbọ̀ láti 3D Secure. Ṣé ká wo àkókò session?
+Bẹ́ẹ̀ ni, ètò SameSite ti cookie ni. Màá wò ó ní àárọ̀ ọ̀la.
+Àlàyé iṣẹ́: Ìlànà ìsanwó v2
+Ìlànà ìsanwó v2
+Ìdí: láti dín ìgbésẹ̀ ìsanwó kù láti 5 sí 3, kí ìfiránṣẹ́ àṣìṣe sì rọrùn láti lóye.
+Ààlà iṣẹ́
+Àdírẹ́sì àti àlàyé káàdì lójú ewé kan
+Fífi káàdì tí a ti fi pamọ́ sanwó ní títẹ̀ kan
+Pa apẹ̀rẹ̀ ọjà mọ́ lẹ́yìn ìpadàbọ̀ láti 3D Secure
+Àwọn òṣùwọ̀n ìtẹ́wọ́gbà
+À ń yẹ nọ́ńbà káàdì wò bí a ṣe ń tẹ̀ ẹ́
+Tí àṣìṣe bá wà, àyè náà á di pupa, á sì sọ ohun tó yẹ ní ṣíṣe
+Lẹ́yìn 3D Secure, oníbàárà á padà sí ojú ewé kan náà
+Lórí fóònù, kíbọ́ọ̀dù tó tọ́ ló ń ṣí (ti nọ́ńbà)
+Endpoint
+Ọ̀nà ìṣe
+Ipò
+Ó ti ṣetán
+Ètò ìgbékalẹ̀ sọ́fítíwíà
+Wẹ́ẹ̀bù (aṣàwákiri)
+R2 (àwọn ìwé owó)
+Ìlà ìdúró: ímeèlì
+Olùpèsè ìsanwó
+Retro
+Ohun tó lọ dáadáa 🙂
+Pair programming mú kí fọ́ọ̀mù káàdì parí ní ọjọ́ 2.\nCI ń gba ìṣẹ́jú 6 báyìí.
+Ohun tó le 😮‍💨
+Iṣẹ́ ọnà náà pẹ́ kó tó dé.\nOlùpèsè ìsanwó ń falẹ̀ ní àyíká ìdánwò.
+A máa gbìyànjú 🧪
+Gba iṣẹ́ ọnà ní ìbẹ̀rẹ̀ sprint.\nDemo ìṣẹ́jú 15 ní ọjọ́ Ẹtì.
+Kàlẹ́ńdà ìtújáde
+Stand-up ojoojúmọ́
+Demo ti sprint
+Ìtújáde v2.4 (canary 10%)
+v2.4 fún gbogbo ènìyàn
+Àlàyé ṣókí: Kọfí Demlik · Ìpolongo ìgbà òtútù
+Kọfí Demlik · Ìpolongo ìgbà òtútù
+Oníbàárà: Kọfí Demlik (ẹ̀ka 12). Àwọn tí à ń bá sọ̀rọ̀: àwọn ẹni ọdún 22–35 tó ń ṣiṣẹ́ nílùú, tí wọ́n sì ń kánjú ní àárọ̀.
+Èròńgbà
+Kéde mẹ́nù ìgbà òtútù (latte sínámọ́nì, mocha chestnut)
+Fi 25% kún iye ọ́dà lórí áàpù ní oṣù Ṣẹ́rẹ́
+Àwọn ohun tí a máa fi jíṣẹ́
+Àwòrán pàtàkì àti ẹ̀dà rẹ̀ 3
+Instagram: ìfiránṣẹ́ 6, ìtàn 10
+Pósítà inú ilé ìtajà (50×70)
+Fídíò Reels ìṣẹ́jú-àáyá 15
+Ọ̀rọ̀ oníbàárà: “Kó lọ́yàyà, kó sì ní ìwà ọ̀rẹ́; kó má dà bí ti ilé-iṣẹ́ ńlá.”
+Ìnáwó àti ọjọ́
+Ohun ìnáwó
+Iye owó
+Ọjọ́
+Yíya àwòrán
+Iṣẹ́ ọnà
+Ìpolówó
+Àwọn èrò · ìdìbò
+“Mímu àkọ́kọ́”
+Àwòrán àsúnmọ́ ti mímu àkọ́kọ́ ní àárọ̀.\nÀkọmọ̀nà: “Mímu àkọ́kọ́ ìgbà òtútù wà ní Demlik.”
+“Máàpù àwọn ẹ̀ka”
+Máàpù ìlú ní ìgbà òtútù, gbogbo ẹ̀ka jẹ́ ibùdó tó móoru.\nFi ẹ̀ka tó sún mọ́ jù hàn nínú áàpù.
+“Barista ń sọ̀tàn”
+Barista ẹ̀ka kọ̀ọ̀kan ń pín ìlànà ohun mímu ìgbà òtútù tirẹ̀.\nỌ̀wọ́ Reels.
+Oníbàárà
+Ìpinnu
+Èyí tó borí: “Barista ń sọ̀tàn”.\nÀwọn àwòrán “Mímu àkọ́kọ́” máa wà lórí pósítà.
+Moodboard àti àwọn àwọ̀
+#5B3A29\nKọfí
+#E8C9A0\nFóòmù
+#C2462E\nSínámọ́nì
+#F6F1EA\nBébà
+Ìrísí lẹ́tà
+Àkọlé: serif oníbìrìkìtì, tó móoru.\nỌ̀rọ̀: grotesque tó rọrùn.\nÌkọ̀wé ọwọ́ ní àwọn ibi kékeré nìkan, bí ìbuwọ́lùwé.
+Ooru omi, súẹ́tà híhun, fèrèsé oníkùrukùru, ìmọ́lẹ̀ àárọ̀
+Èrò ìpìlẹ̀
+Ìwé eré Reels
+Àwòṣe ìtàn
+À ń ya ọnà rẹ̀
+Àwòrán pàtàkì v2 (İrem)
+Ìtòjọ pósítà
+Ó wà lọ́wọ́ oníbàárà
+Àkọmọ̀nà àti ọ̀rọ̀ ìpolówó
+Ó ti jáde
+Ìkéde ìpolongo (teaser)
+Ṣé àmì ilé-iṣẹ́ lè tóbi díẹ̀ sí i lórí àwòrán pàtàkì?
+Dájúdájú, màá fi 15% mú un tóbi, màá sì fi àṣàyàn méjì ránṣẹ́ lọ́la.
+Kàlẹ́ńdà àkóónú
+Ìtàn teaser
+Ọjọ́ yíya àwòrán: ẹ̀ka Kadıköy
+Ìfiránṣẹ́ 1: Mímu àkọ́kọ́
+Reels: Barista ń sọ̀tàn #1
+Ìfiránṣẹ́ 2: Mẹ́nù ìgbà òtútù
+Reels: Barista ń sọ̀tàn #2
+Ìrìn àjò oníbàárà
+Ó rí Reel
+Ó ṣí ojú ewé náà
+Ṣé ẹ̀ka kan wà nítòsí?
+Ó fi ọ́dà ránṣẹ́ lórí áàpù
+Ẹ̀dínwó fún ọ́dà àkọ́kọ́
+Káàbọ̀ 👋
+Tẹ ibi tó ṣófo lẹ́ẹ̀mejì: àkọsílẹ̀ tuntun.\nFa káàdì láti gbé e, tẹ̀ ẹ́ lẹ́ẹ̀mejì láti ṣàtúnṣe.\nB: títú orí, O: bẹ̀rẹ̀ ọ̀nà ìdojúkọ.
+Ohun 3 fún òní
+Dáhùn ímeèlì\nParí ìgbékalẹ̀ náà\nRìn díẹ̀ níta
+Parí ìgbékalẹ̀ náà
+Síláìdì méjì tó kẹ́yìn àti àkópọ̀.\nKó parí, kò ní láti pé pérépéré.
+Ìsinmi
+Mu omi, na ara, ìṣẹ́jú 5 láìsí ojú ìbòjú.

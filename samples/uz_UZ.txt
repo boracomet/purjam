@@ -1,0 +1,168 @@
+Bu hafta
+Matematikadan uy vazifasi
+Hosila: 12 ta misol\nIntegral: 8 ta misol\nXatolarni o‘qituvchidan so‘rash
+Kimyodan laboratoriya hisoboti
+Grafiklarni chizish\nXulosani yozish\nAdabiyotlar ro‘yxati
+Inglizcha so‘zlar
+7-bo‘lim, 30 ta so‘z\nQuizletda 2 marta aylanish
+Xayolimdagilar
+Kutubxona kartasini uzaytirish\nSport zali soat nechada ochiladi?\nOnamga tug‘ilgan kun sovg‘asi
+O‘zimga eslatma
+Mukammal emas, tugagan bo‘lsin.\nTiqilib qolsang, 5 daqiqa dam ol, keyin eng kichik qadamdan boshla.
+Imtihonlar va topshirish muddatlari
+Kimyo hisobotini topshirish
+Matematikadan oraliq imtihon
+Biologiyadan taqdimot
+Ingliz tilidan test
+Tarixdan uy vazifasi
+O‘quv guruhi (kutubxona)
+Loyiha: biologiyadan taqdimot
+Taqdimot vazifalari
+Qilinishi kerak
+Muqova va mundarija
+Manbalar ro‘yxati
+Jarayonda
+Mitoz rasmlari (Mert)
+Meyozni taqqoslash jadvali (Ayşe)
+Bajarildi
+Mavzu tanlandi: hujayra bo‘linishi
+O‘qituvchining roziligi
+Rasmlarni jumagacha tugataman, slaydlarga o‘zing joylaysanmi?
+Xo‘p, shanba kuni ertalab birga mashq qilib ko‘ramiz.
+Dars konspekti: hujayra bo‘linishi
+Hujayra bo‘linishi
+Ikki turi bor: mitoz — o‘sish va tiklanish uchun, meyoz — jinsiy hujayralar uchun.
+Mitoz bosqichlari
+Profaza: xromosomalar ko‘rina boshlaydi
+Metafaza: xromosomalar markazda tiziladi
+Anafaza: opa-singil xromatidalar ajraladi
+Telofaza: ikkita yangi yadro hosil bo‘ladi
+Imtihon uchun maslahat: metafaza = markazda (M = markaz).
+Takrorlash kerak
+Mitoz va meyoz farqlari jadvali
+Krossingover nima, bitta gap bilan
+O‘tgan yilgi 2 ta savolni yechish
+O‘qish tartibi
+25 daq diqqat
+5 daq tanaffus
+4 marta aylandimi?
+Uzun tanaffus: 20 daq
+Sprint 14 · To‘lov jarayoni v2
+Sprint doskasi
+Backlog
+Promokod maydoni
+Hisob-faktura PDF’ini pochtaga yuborish
+Valyuta tanlash
+PAY-212 Karta formasini tekshirish (Can)
+PAY-215 3D Secure’ga yo‘naltirish (Elif)
+Tekshiruvda
+PAY-209 Savat xulosasi komponenti
+PAY-201 To‘lov provayderi SDK yangilanishi
+PAY-204 Xato xabarlari matnlari
+Sprint maqsadi
+Karta bilan to‘lov 3 qadamda tugaydi.\nTo‘lovni tashlab ketish 18% dan 12% ga tushadi.
+3D Secure’dan qaytganda savat bo‘shab qolyapti. Sessiya muddatini tekshiramizmi?
+Ha, cookie’ning SameSite sozlamasi sabab. Ertaga ertalab qarayman.
+Spetsifikatsiya: to‘lov jarayoni v2
+To‘lov jarayoni v2
+Maqsad: to‘lov qadamlarini 5 tadan 3 taga tushirish va xato xabarlarini tushunarli qilish.
+Ish ko‘lami
+Manzil va karta ma’lumotlari bitta sahifada
+Saqlangan karta bilan bir bosishda to‘lash
+3D Secure’dan qaytganda savat saqlanib qoladi
+Qabul qilish mezonlari
+Karta raqami yozish paytida tekshiriladi
+Xato bo‘lsa, maydon qizaradi va nima qilish kerakligini aytadi
+3D Secure’dan keyin o‘sha sahifa ochiladi
+Telefonda kerakli klaviatura ochiladi (raqamli)
+Endpoint
+Metod
+Holati
+Tayyor
+Arxitektura
+Veb (brauzer)
+R2 (hisob-fakturalar)
+Navbat: e-pochta
+To‘lov provayderi
+Retro
+Yaxshi o‘tdi 🙂
+Juftlikda dasturlab, karta formasini 2 kunda tugatdik.\nCI endi 6 daqiqa oladi.
+Qiyin bo‘ldi 😮‍💨
+Dizayn kech keldi.\nTo‘lov provayderi test muhitida sekin ishlayapti.
+Sinab ko‘ramiz 🧪
+Dizaynni sprint boshida olish.\nHar juma 15 daqiqalik demo.
+Relizlar taqvimi
+Kundalik stendap
+Sprint demosi
+v2.4 relizi (canary 10%)
+v2.4 hammaga ochiq
+Brif: Demlik qahvaxonasi · Qishki kampaniya
+Demlik qahvaxonasi · Qishki kampaniya
+Mijoz: Demlik qahvaxonasi (12 ta filial). Auditoriya: shaharda ishlaydigan, ertalab shoshadigan 22–35 yoshli odamlar.
+Ko‘zlagan natijamiz
+Qishki menyuni tanishtirish (dolchinli latte, kashtanli mokka)
+Yanvarda ilovadagi buyurtmalarni 25% ga oshirish
+Nima topshiramiz
+Asosiy vizual va 3 ta variant
+Instagram: 6 ta post, 10 ta storis
+Qahvaxona ichiga plakat (50×70)
+15 soniyalik Reels videosi
+Mijoz istagi: “Iliq va samimiy; korporativ ko‘rinmasin”.
+Byudjet va muddatlar
+Xarajat turi
+Summa
+Sana
+Suratga olish
+Dizayn
+Media
+G‘oyalar · ovoz berish
+“Birinchi qultum”
+Ertalabki birinchi qultumning yaqin plani.\nShior: “Qishning birinchi qultumi — Demlikda”.
+“Filiallar xaritasi”
+Shaharning qishki xaritasi, har bir filial — iliq bekat.\nIlovada eng yaqin filialni ko‘rsatish.
+“Barista hikoya qiladi”
+Har bir filial baristasi o‘zining qishki retsepti bilan bo‘lishadi.\nReels turkumi.
+Mijoz
+Qaror
+G‘olib: “Barista hikoya qiladi”.\n“Birinchi qultum” kadrlari plakatga chiqadi.
+Mudbord va ranglar
+#5B3A29\nQahva
+#E8C9A0\nKo‘pik
+#C2462E\nDolchin
+#F6F1EA\nQog‘oz
+Tipografika
+Sarlavhalar: yumaloq antikva, iliq.\nMatn: oddiy grotesk.\nQo‘lyozma shrift faqat imzo kabi kichik joylarda.
+Bug‘, to‘qilgan sviter, terlagan oyna, tonggi yorug‘lik
+Konsepsiya
+Reels ssenariysi
+Storis shablonlari
+Dizaynda
+Asosiy vizual v2 (İrem)
+Plakat maketi
+Mijozda
+Shior va matnlar
+E’lon qilindi
+Kampaniya anonsi (tizer)
+Asosiy vizualdagi logotipni biroz kattalashtirsa bo‘ladimi?
+Albatta, 15% ga kattalashtirib, ertaga ikkita variant yuboraman.
+Kontent taqvimi
+Tizer storis
+Suratga olish kuni: Kadıköy filiali
+1-post: Birinchi qultum
+Reels: Barista hikoya qiladi №1
+2-post: Qishki menyu
+Reels: Barista hikoya qiladi №2
+Mijoz yo‘li
+Reelsni ko‘radi
+Profilga kiradi
+Yaqinda filial bormi?
+Ilovada buyurtma beradi
+Birinchi buyurtmaga chegirma
+Xush kelibsiz 👋
+Bo‘sh joyga ikki marta bosing: yangi eslatma.\nKartani surish uchun sudrang, tahrirlash uchun ikki marta bosing.\nB: fikrlarni to‘kish, O: diqqat yo‘nalishini boshlash.
+Bugungi 3 ta ish
+Xatlarga javob berish\nTaqdimotni tugatish\nSayrga chiqish
+Taqdimotni tugatish
+Oxirgi ikkita slayd va xulosa.\nMukammal emas, tugagan bo‘lsin.
+Tanaffus
+Suv iching, kerishib oling, 5 daqiqa ekransiz.

@@ -332,7 +332,7 @@ document.addEventListener('click', e => {
     let v, d; do { v = pick(PL_VINYL); d = pick(PL_DECK); } while (v === (p.vinyl || 'black') && d === (p.deck || 'wood'));
     send({ type: 'playerStyle', name: `deck:${d}` }); plStyle('vinyl', v);
   }
-  else if (a === 'card') { const v = viewCenter(); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 120) }); toast('Plak çalar canvasta'); }
+  else if (a === 'card') { if (!S.board.cards.some(c => c.kind === 'player')) { const v = roomFor(300, 290); send({ type: 'playerCard', x: Math.round(v.x - 150), y: Math.round(v.y - 145) }); } toast('Plak çalar canvasta'); }
 });
 document.addEventListener('pointerdown', e => { if (e.target.closest('.playerCard :is([data-pl], .plShelf)')) e.stopPropagation(); }, true);
 // over a shelf that is longer than its window the wheel moves the records, not the canvas

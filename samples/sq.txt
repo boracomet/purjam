@@ -1,0 +1,168 @@
+Këtë javë
+Detyrat e matematikës
+Derivate: 12 ushtrime\nIntegrale: 8 ushtrime\nPyet në mësim për gabimet
+Raporti i laboratorit të kimisë
+Vizato grafikët\nShkruaj përfundimin\nBurimet
+Fjalor anglisht
+Njësia 7, 30 fjalë\n2 raunde në Quizlet
+Çfarë kam në mendje
+Rinovo kartën e bibliotekës\nKur hapet palestra?\nDhuratë ditëlindjeje për mamin
+Shënim për veten
+E mbaruar, jo e përsosur.\nNëse ngec, bëj 5 minuta pushim, pastaj nis me hapin më të vogël.
+Provimet dhe afatet
+Dorëzo raportin e kimisë
+Provimi i ndërmjetëm i matematikës
+Prezantimi i biologjisë
+Kuizi i anglishtes
+Detyra e historisë
+Grupi i studimit (biblioteka)
+Projekt: Prezantimi i biologjisë
+Detyrat për prezantimin
+Për t'u bërë
+Kopertina dhe përmbajtja
+Lista e burimeve
+Në punë e sipër
+Vizatimet e mitozës (Mert)
+Tabela krahasuese e mejozës (Ayşe)
+U krye
+Tema u zgjodh: ndarja qelizore
+Miratimi i mësuesit/-es
+I mbaroj vizatimet deri të premten, a i vendos ti në sllajde?
+Po, hajde ta provojmë bashkë të shtunën në mëngjes.
+Shënime mësimi: Ndarja qelizore
+Ndarja qelizore
+Ka dy lloje: mitoza për rritje dhe riparim, mejoza për qelizat riprodhuese.
+Fazat e mitozës
+Profaza: kromozomet bëhen të dukshme
+Metafaza: kromozomet rreshtohen në mes
+Anafaza: kromatidet motra ndahen
+Telofaza: formohen dy bërthama të reja
+Këshillë për provim: metafaza = mes (M = mes).
+Për përsëritje
+Tabela e dallimeve mes mitozës dhe mejozës
+Çfarë është krosing-overi, me një fjali
+Zgjidh 2 pyetje të vitit të kaluar
+Rutina e studimit
+Fokus për 25 min
+Pushim 5 min
+U bënë 4 raunde?
+Pushim i gjatë: 20 min
+Sprint 14 · Rrjedha e pagesës v2
+Tabela e sprintit
+Backlog
+Fusha e kodit të kuponit
+Fatura PDF me email
+Zgjedhja e monedhës
+PAY-212 Verifikimi i formularit të kartës (Can)
+PAY-215 Ridrejtimi 3D Secure (Elif)
+Në shqyrtim
+PAY-209 Komponenti i përmbledhjes së shportës
+PAY-201 Përditësimi i SDK-së së ofruesit të pagesave
+PAY-204 Tekstet e mesazheve të gabimit
+Objektivi i sprintit
+Klientët paguajnë me kartë në 3 hapa.\nBraktisja bie nga 18% në 12%.
+Shporta zbrazet pas kthimit nga 3D Secure. A ta kontrollojmë sa zgjat sesioni?
+Po, është nga cilësimi SameSite i cookie-t. E shoh nesër në mëngjes.
+Specifikimi: Rrjedha e pagesës v2
+Rrjedha e pagesës v2
+Synimi: t'i ulim hapat e pagesës nga 5 në 3 dhe t'i bëjmë mesazhet e gabimit të kuptueshme.
+Fushëveprimi
+Adresa dhe të dhënat e kartës në një faqe
+Pagesë me një klikim me kartë të ruajtur
+Shporta ruhet pas kthimit nga 3D Secure
+Kriteret e pranimit
+Numri i kartës kontrollohet gjatë shkrimit
+Kur ka gabim, fusha bëhet e kuqe dhe tregon ç'duhet bërë
+Pas 3D Secure klienti kthehet në të njëjtën faqe
+Në celular hapet tastiera e duhur (numerike)
+Endpoint
+Metoda
+Gjendja
+Gati
+Arkitektura
+Web (shfletuesi)
+R2 (faturat)
+Radha: email
+Ofruesi i pagesave
+Retrospektiva
+Shkoi mirë 🙂
+Me pair programming formulari i kartës u bë për 2 ditë.\nCI tani zgjat 6 minuta.
+Ishte e vështirë 😮‍💨
+Dizajni erdhi vonë.\nOfruesi i pagesave është i ngadaltë në mjedisin e testimit.
+Do ta provojmë 🧪
+Ta marrim dizajnin në fillim të sprintit.\nDemo 15 min të premteve.
+Kalendari i versioneve
+Takimi i përditshëm
+Demoja e sprintit
+Lëshimi i v2.4 (canary 10%)
+v2.4 për të gjithë
+Brief: Kafe Demlik · Fushata e dimrit
+Kafe Demlik · Fushata e dimrit
+Klienti: Kafe Demlik (12 lokale). Publiku: njerëz 22–35 vjeç që punojnë në qytet dhe nguten në mëngjes.
+Synimi
+Të njoftojmë menynë e dimrit (late me kanellë, moka me gështenja)
+Të rrisim porositë në aplikacion me 25% në janar
+Dorëzimet
+Pamja kryesore dhe 3 variacione
+Instagram: 6 postime, 10 histori
+Poster për lokalet (50×70)
+Video Reels 15 sek
+Shënim i klientit: “E ngrohtë dhe miqësore; të mos duket korporative.”
+Buxheti dhe datat
+Zëri
+Shuma
+Data
+Xhirimi
+Dizajni
+Media
+Ide · votim
+“Gllënjka e parë”
+Plane të afërta të gllënjkës së parë në mëngjes.\nSlogani: “Gllënjka e parë e dimrit është te Demlik.”
+“Harta e lokaleve”
+Një hartë dimërore e qytetit, çdo lokal një ndalesë e ngrohtë.\nTrego lokalin më të afërt në aplikacion.
+“Baristi tregon”
+Baristi i çdo lokali ndan recetën e vet të dimrit.\nNjë seri Reels.
+Klienti
+Vendimi
+Fituesi: “Baristi tregon”.\nPamjet e “Gllënjkës së parë” shkojnë në poster.
+Moodboard dhe ngjyrat
+#5B3A29\nKafe
+#E8C9A0\nShkumë
+#C2462E\nKanellë
+#F6F1EA\nLetër
+Tipografia
+Titujt: serif i rrumbullakosur, i ngrohtë.\nTeksti: grotesk i thjeshtë.\nShkrim dore vetëm në vende të vogla, si nënshkrim.
+Avull, triko e thurur, xham i avulluar, dritë mëngjesi
+Koncepti
+Skenari i Reels
+Shabllone për histori
+Në dizajn
+Pamja kryesore v2 (İrem)
+Faqosja e posterit
+Te klienti
+Slogani dhe tekstet
+Publikuar
+Njoftimi i fushatës (teaser)
+A mund të jetë logoja pak më e madhe te pamja kryesore?
+Sigurisht, e zmadhoj 15% dhe nesër dërgoj dy variante.
+Kalendari i përmbajtjes
+Historia teaser
+Dita e xhirimit: lokali në Kadıköy
+Postimi 1: Gllënjka e parë
+Reels: Baristi tregon #1
+Postimi 2: Menyja e dimrit
+Reels: Baristi tregon #2
+Udhëtimi i klientit
+E sheh Reel-in
+Hap profilin
+A ka ndonjë lokal afër?
+Porosit në aplikacion
+Zbritje për porosinë e parë
+Mirë se erdhe 👋
+Kliko dy herë në një vend bosh: shënim i ri.\nTërhiq një kartë për ta lëvizur, kliko dy herë për ta redaktuar.\nB: zbrazje mendjeje, O: nis rrugën e fokusit.
+3 gjërat e sotme
+Përgjigju email-eve\nMbaro prezantimin\nDil për një shëtitje
+Mbaro prezantimin
+Dy sllajdet e fundit dhe përmbledhja.\nE mbaruar, jo e përsosur.
+Pushim
+Pi ujë, shtriqu, 5 minuta pa ekran.

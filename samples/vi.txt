@@ -1,0 +1,168 @@
+Tuần này
+Bài tập toán
+Đạo hàm: 12 câu\nTích phân: 8 câu\nHỏi giáo viên những câu sai
+Báo cáo thí nghiệm hóa
+Vẽ biểu đồ\nViết kết luận\nTài liệu tham khảo
+Từ vựng tiếng Anh
+Unit 7, 30 từ\n2 vòng trên Quizlet
+Đang nghĩ trong đầu
+Gia hạn thẻ thư viện\nPhòng gym mở cửa lúc mấy giờ?\nQuà sinh nhật cho mẹ
+Nhắc bản thân
+Xong là được, không cần hoàn hảo.\nNếu bí, nghỉ 5 phút rồi bắt đầu từ bước nhỏ nhất.
+Lịch thi và hạn nộp
+Nộp báo cáo thí nghiệm hóa
+Thi giữa kỳ môn toán
+Thuyết trình môn sinh
+Kiểm tra nhanh tiếng Anh
+Bài tập lịch sử
+Nhóm học (thư viện)
+Dự án: Thuyết trình môn sinh
+Việc cho bài thuyết trình
+Cần làm
+Trang bìa và mục lục
+Danh sách nguồn
+Đang làm
+Hình vẽ nguyên phân (Mert)
+Bảng so sánh giảm phân (Ayşe)
+Xong
+Đã chọn đề tài: phân bào
+Giáo viên duyệt
+Mình sẽ vẽ xong trước thứ Sáu, bạn đưa hình vào slide nhé?
+Được, sáng thứ Bảy mình cùng tập thử nhé.
+Ghi chép trên lớp: Phân bào
+Phân bào
+Có hai loại: nguyên phân để lớn lên và sửa chữa, giảm phân để tạo tế bào sinh sản.
+Các kỳ của nguyên phân
+Kỳ đầu: nhiễm sắc thể hiện rõ dần
+Kỳ giữa: nhiễm sắc thể xếp hàng ở giữa
+Kỳ sau: các chromatid chị em tách nhau ra
+Kỳ cuối: hình thành hai nhân mới
+Mẹo thi: kỳ giữa = xếp hàng ở giữa (metaphase, M = middle).
+Cần ôn lại
+Bảng điểm khác nhau giữa nguyên phân và giảm phân
+Trao đổi chéo là gì, trong một câu
+Giải 2 câu trong đề năm ngoái
+Nếp học bài
+Tập trung 25 phút
+Nghỉ 5 phút
+Đủ 4 vòng chưa?
+Nghỉ dài: 20 phút
+Sprint 14 · Luồng thanh toán v2
+Bảng sprint
+Backlog
+Ô nhập mã giảm giá
+Gửi hóa đơn PDF qua email
+Chọn loại tiền tệ
+PAY-212 Kiểm tra form thẻ (Can)
+PAY-215 Chuyển hướng 3D Secure (Elif)
+Đang review
+PAY-209 Component tóm tắt giỏ hàng
+PAY-201 Cập nhật SDK của cổng thanh toán
+PAY-204 Nội dung thông báo lỗi
+Mục tiêu sprint
+Khách trả tiền bằng thẻ trong 3 bước.\nTỷ lệ bỏ giữa chừng giảm từ 18% xuống 12%.
+Quay lại từ 3D Secure thì giỏ hàng trống trơn. Mình kiểm tra thời hạn session nhé?
+Đúng rồi, do thiết lập SameSite của cookie. Sáng mai mình xem.
+Đặc tả: Luồng thanh toán v2
+Luồng thanh toán v2
+Mục đích: giảm số bước thanh toán từ 5 xuống 3 và làm cho thông báo lỗi dễ hiểu.
+Phạm vi
+Địa chỉ và thông tin thẻ trên cùng một trang
+Thanh toán một chạm bằng thẻ đã lưu
+Giữ nguyên giỏ hàng khi quay lại từ 3D Secure
+Tiêu chí nghiệm thu
+Số thẻ được kiểm tra ngay khi đang gõ
+Khi có lỗi, ô chuyển sang màu đỏ và cho biết phải làm gì
+Sau 3D Secure, khách quay lại đúng trang cũ
+Trên điện thoại, bàn phím phù hợp hiện ra (bàn phím số)
+Endpoint
+Phương thức
+Trạng thái
+Sẵn sàng
+Kiến trúc
+Web (trình duyệt)
+R2 (hóa đơn)
+Hàng đợi: email
+Cổng thanh toán
+Retro
+Làm tốt 🙂
+Nhờ pair programming, form thẻ xong trong 2 ngày.\nCI giờ chỉ mất 6 phút.
+Khó khăn 😮‍💨
+Thiết kế đến muộn.\nCổng thanh toán chạy chậm trong môi trường test.
+Sẽ thử 🧪
+Nhận thiết kế ngay đầu sprint.\nDemo 15 phút vào thứ Sáu.
+Lịch phát hành
+Họp đứng hằng ngày
+Demo cuối sprint
+Phát hành v2.4 (canary 10%)
+v2.4 cho mọi người
+Brief: Cà phê Demlik · Chiến dịch mùa đông
+Cà phê Demlik · Chiến dịch mùa đông
+Khách hàng: Cà phê Demlik (12 chi nhánh). Đối tượng: người 22–35 tuổi, đi làm trong thành phố và luôn vội vào buổi sáng.
+Mục đích
+Giới thiệu thực đơn mùa đông (latte quế, mocha hạt dẻ)
+Tăng 25% đơn đặt qua ứng dụng trong tháng 1
+Hạng mục bàn giao
+Hình ảnh chủ đạo và 3 biến thể
+Instagram: 6 bài đăng, 10 story
+Poster trong quán (50×70)
+Video Reels 15 giây
+Lời nhắn của khách hàng: “Ấm áp và gần gũi; đừng trông như tập đoàn.”
+Ngân sách và thời gian
+Khoản mục
+Số tiền
+Ngày
+Quay chụp
+Thiết kế
+Truyền thông
+Ý tưởng · bình chọn
+“Ngụm đầu tiên”
+Cận cảnh ngụm cà phê đầu tiên buổi sáng.\nSlogan: “Ngụm đầu tiên của mùa đông là ở Demlik.”
+“Bản đồ chi nhánh”
+Bản đồ mùa đông của thành phố, mỗi chi nhánh là một điểm dừng ấm áp.\nHiện chi nhánh gần nhất trong ứng dụng.
+“Barista kể chuyện”
+Barista ở mỗi chi nhánh chia sẻ công thức mùa đông của riêng mình.\nMột loạt Reels.
+Khách hàng
+Quyết định
+Ý tưởng thắng: “Barista kể chuyện”.\nHình ảnh của “Ngụm đầu tiên” sẽ dùng cho poster.
+Moodboard và màu sắc
+#5B3A29\nCà phê
+#E8C9A0\nBọt sữa
+#C2462E\nQuế
+#F6F1EA\nGiấy
+Kiểu chữ
+Tiêu đề: chữ có chân bo tròn, ấm áp.\nNội dung: chữ không chân đơn giản.\nChữ viết tay chỉ dùng ở chỗ nhỏ, như chữ ký.
+Hơi nước, áo len đan, cửa kính mờ sương, nắng sớm
+Ý tưởng chủ đạo
+Kịch bản Reels
+Mẫu story
+Đang thiết kế
+Hình ảnh chủ đạo v2 (İrem)
+Bố cục poster
+Chờ khách duyệt
+Slogan và lời quảng cáo
+Đã đăng
+Thông báo chiến dịch (teaser)
+Logo trên hình chủ đạo to hơn một chút được không?
+Được chứ, mình phóng to 15% và mai gửi hai phương án nhé.
+Lịch nội dung
+Story teaser
+Ngày quay: chi nhánh Kadıköy
+Bài đăng 1: Ngụm đầu tiên
+Reels: Barista kể chuyện #1
+Bài đăng 2: Thực đơn mùa đông
+Reels: Barista kể chuyện #2
+Hành trình khách hàng
+Thấy video Reels
+Mở trang cá nhân
+Có chi nhánh nào gần đây không?
+Đặt hàng qua ứng dụng
+Giảm giá cho đơn đầu tiên
+Chào bạn 👋
+Nhấp đúp chỗ trống: ghi chú mới.\nKéo thẻ để di chuyển, nhấp đúp để sửa.\nB: xả não, O: bắt đầu lộ trình tập trung.
+3 việc hôm nay
+Trả lời email\nLàm xong bài thuyết trình\nĐi dạo
+Làm xong bài thuyết trình
+Hai slide cuối và phần tóm tắt.\nXong là được, không cần hoàn hảo.
+Nghỉ
+Uống nước, vươn vai, 5 phút không nhìn màn hình.

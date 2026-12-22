@@ -1,0 +1,168 @@
+Sta settimana
+Duveri di matematica
+Derivate: 12 esercizii\nIntegrali: 8 esercizii\nDumandà i sbaglii in classa
+Raportu di u laburatoriu di chimica
+Disegnà i grafichi\nScrive a cunclusione\nBibliugrafia
+Vucabulariu inglese
+Unità 7, 30 parolle\n2 giri nant’à Quizlet
+Ciò ch’aghju in mente
+Rinnuvà a carta di a biblioteca\nÀ chì ora apre a palestra?\nRigalu d’anniversariu per mamma
+Nota per mè
+Fattu, micca perfettu.\nS’è tù ti blocchi, piglia 5 minuti, è po ripiglia da u passu u più chjucu.
+Esami è scadenze
+Rende u raportu di chimica
+Parziale di matematica
+Presentazione di biulugia
+Quiz d’inglese
+Duveri di storia
+Gruppu di studiu (biblioteca)
+Prughjettu: presentazione di biulugia
+Compiti di a presentazione
+Da fà
+Cuprendula è indice
+Lista di e fonti
+In corsu
+Disegni di a mitosi (Mert)
+Tavula cumparativa di a meiosi (Ayşe)
+Fattu
+Tema sceltu: a divisione cellulare
+Accordu di u prufessore
+Finiscu i disegni da quì à venneri, i metti tù in e diapusitive?
+Va bè, ripetemu inseme sabbatu mane.
+Note di corsu: a divisione cellulare
+A divisione cellulare
+Ci n’hè dui tippi: a mitosi, per cresce è riparà, è a meiosi, per e cellule ripruduttive.
+E fasi di a mitosi
+Prufasa: i cromosomi diventanu visibili
+Metafasa: i cromosomi s’allineanu à mezu
+Anafasa: e cromatidi surelle si separanu
+Telofasa: si formanu dui nuclei novi
+Astuzia per l’esame: metafasa = mezu (M = mezu).
+Da ripassà
+Tavula di e differenze trà mitosi è meiosi
+Ch’hè u crossing-over, in una frasa
+Risolve 2 dumande di l’annu scorsu
+Rutina di studiu
+25 min di cuncentrazione
+5 min di pausa
+Digià 4 giri?
+Pausa longa: 20 min
+Sprint 14 · Prucessu di pagamentu v2
+Tavulone di u sprint
+Backlog
+Campu per u codice prumuziunale
+Fattura PDF per e-mail
+Scelta di a muneta
+PAY-212 Validazione di u furmulariu di carta (Can)
+PAY-215 Ridirezzione 3D Secure (Elif)
+In rivista
+PAY-209 Cumpunente riassuntu di u panere
+PAY-201 Messa à ghjornu di u SDK di u prestatariu di pagamentu
+PAY-204 Testi di i messaghji d’errore
+Ughjettivu di u sprint
+Pagà cù a carta in 3 passi.\nFà calà l’abbandonu da 18% à 12%.
+U panere hè viotu à u ritornu da 3D Secure. Verificemu quantu dura a sessione?
+Iè, hè per via di u parametru SameSite di u cookie. U fighjulerghju dumane mane.
+Specifica: prucessu di pagamentu v2
+Prucessu di pagamentu v2
+Scopu: passà da 5 à 3 passi di pagamentu è rende i messaghji d’errore faciuli à capisce.
+Perimetru
+Indirizzu è carta nant’à una sola pagina
+Pagamentu in un clic cù una carta arregistrata
+Cunservà u panere à u ritornu da 3D Secure
+Criterii d’accettazione
+U numeru di a carta hè verificatu mentre chì si scrive
+In casu d’errore, u campu diventa rossu è dice ciò chì ci vole à fà
+Dopu à 3D Secure, si torna nant’à a listessa pagina
+Nant’à u telefuninu s’apre a tastera ghjusta (numerica)
+Puntu d’accessu
+Metudu
+Statu
+Prontu
+Architettura
+Web (navigatore)
+R2 (fatture)
+Fila d’attesa: e-mail
+Prestatariu di pagamentu
+Retro
+Hè andatu bè 🙂
+Cù u pair programming, u furmulariu di carta hè statu fattu in 2 ghjorni.\nAvà a CI dura 6 minuti.
+Hè statu duru 😮‍💨
+U disegnu hè ghjuntu tardi.\nU prestatariu di pagamentu hè lentu in l’ambiente di prova.
+Pruveremu 🧪
+Avè u disegnu à u principiu di u sprint.\nDemo di 15 min u venneri.
+Calendariu di e versione
+Riunione di u ghjornu
+Demo di u sprint
+Versione v2.4 (canary 10%)
+v2.4 per tutti
+Brief: Caffè Demlik · Campagna d’inguernu
+Caffè Demlik · Campagna d’inguernu
+Cliente: Caffè Demlik (12 butteghe). Publicu: a ghjente trà 22 è 35 anni chì travaglia in cità è hà furia a mane.
+Scopu di a campagna
+Annunzià a carta d’inguernu (latte à a cannella, mocha à a castagna)
+Aumentà di 25% e cumande in l’app in ghjennaghju
+Da cunsignà
+Visuale principale è 3 variazioni
+Instagram: 6 publicazioni, 10 storie
+Affissu in buttega (50×70)
+Video Reels di 15 s
+Nota di u cliente: «Caldu è amichevule; ch’ellu ùn pari micca troppu ufficiale.»
+Bugettu è date
+Voce
+Muntante
+Data
+Ripresa
+Disegnu
+Media
+Idee · votu
+«U primu sorsu»
+Primi piani di u primu sorsu di a mane.\nSlogan: «U primu sorsu di l’inguernu hè ind’è Demlik.»
+«Carta di e butteghe»
+Una carta d’inguernu di a cità, ogni buttega hè una sosta calda.\nMustrà a buttega a più vicina in l’app.
+«Parolla di barista»
+In ogni buttega, quellu o quella chì face u caffè sparte a so ricetta d’inguernu.\nUna seria di Reels.
+Cliente
+Decisione
+Idea vincitrice: «Parolla di barista».\nE visuale di «U primu sorsu» vanu nant’à l’affissu.
+Moodboard è culori
+#5B3A29\nCaffè
+#E8C9A0\nSchiuma
+#C2462E\nCannella
+#F6F1EA\nCarta
+Tipugrafia
+Tituli: serif arrutundata è calda.\nTestu: grottesca simplice.\nScrittura à manu solu in lochi chjuchi, cum’è una firma.
+Vapore, maglione di lana, finestra appannata, luce di a mane
+Cuncettu
+Scenariu di i Reels
+Mudelli di storie
+In creazione
+Visuale principale v2 (İrem)
+Impaginazione di l’affissu
+Ind’è u cliente
+Slogan è testi
+In linea
+Annunziu di a campagna (teaser)
+U logo puderia esse un pocu più grande nant’à a visuale principale?
+Di sicuru, u facciu 15% più grande è dumane mandu duie scelte.
+Calendariu di i cuntenuti
+Storia teaser
+Ghjornu di ripresa: buttega di Kadıköy
+Publicazione 1: U primu sorsu
+Reels: Parolla di barista #1
+Publicazione 2: Carta d’inguernu
+Reels: Parolla di barista #2
+Percorsu di u cliente
+Vede u Reel
+Apre u prufilu
+Ci hè una buttega vicinu?
+Cumanda in l’app
+Scontu nant’à a prima cumanda
+Ti demu a benvenuta 👋
+Doppiu clic nant’à un spaziu viotu: nota nova.\nTrascinà una carta per spustalla, doppiu clic per mudificalla.\nB: sviutà a mente, O: cumincià u percorsu di focu.
+E 3 cose d’oghje
+Risponde à l’e-mail\nFinisce a presentazione\nAndà à spassighjà
+Finisce a presentazione
+E duie ultime diapusitive è u riassuntu.\nFattu, micca perfettu.
+Pausa
+Beie acqua, stirati, 5 minuti senza screnu.

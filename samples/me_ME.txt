@@ -1,0 +1,168 @@
+Ove nedjelje
+Domaći iz matematike
+Izvodi: 12 zadataka\nIntegrali: 8 zadataka\nPitati na času za greške
+Laboratorijski izvještaj iz hemije
+Nacrtati grafike\nNapisati zaključak\nLiteratura
+Engleske riječi
+Lekcija 7, 30 riječi\n2 kruga na Quizletu
+Šta mi je u glavi
+Produžiti člansku kartu za biblioteku\nKad se otvara teretana?\nRođendanski poklon za mamu
+Poruka za mene
+Završeno, ne savršeno.\nAko zapneš, odmori 5 minuta, pa kreni od najmanjeg koraka.
+Ispiti i rokovi
+Predati izvještaj iz hemije
+Kolokvijum iz matematike
+Prezentacija iz biologije
+Kviz iz engleskog
+Domaći iz istorije
+Grupa za učenje (biblioteka)
+Projekat: prezentacija iz biologije
+Zadaci za prezentaciju
+Treba uraditi
+Naslovna strana i sadržaj
+Spisak izvora
+U toku
+Crteži mitoze (Mert)
+Uporedna tabela mejoze (Ayşe)
+Završeno
+Tema izabrana: dioba ćelije
+Tema odobrena na času
+Završiću crteže do petka, hoćeš li ih ti staviti na slajdove?
+Važi, hajde da zajedno uvježbamo u subotu ujutru.
+Bilješke sa časa: Dioba ćelije
+Dioba ćelije
+Postoje dvije vrste: mitoza za rast i obnavljanje, mejoza za polne ćelije.
+Faze mitoze
+Profaza: hromozomi postaju vidljivi
+Metafaza: hromozomi se ređaju u sredini
+Anafaza: sestrinske hromatide se razdvajaju
+Telofaza: nastaju dva nova jedra
+Savjet za ispit: metafaza = u sredini (M = među polovima).
+Za obnavljanje
+Tabela razlika između mitoze i mejoze
+Šta je krosing-over, u jednoj rečenici
+Uraditi 2 prošlogodišnja pitanja
+Rutina učenja
+25 min fokusa
+5 min pauze
+Jesu li već 4 kruga?
+Duga pauza: 20 min
+Sprint 14 · Tok plaćanja v2
+Tabla sprinta
+Backlog
+Polje za kod kupona
+PDF fakture mejlom
+Izbor valute
+PAY-212 Provjera forme za karticu (Can)
+PAY-215 3D Secure preusmjeravanje (Elif)
+Na pregledu
+PAY-209 Komponenta pregleda korpe
+PAY-201 Ažuriranje SDK-a platnog provajdera
+PAY-204 Tekstovi poruka o greškama
+Cilj sprinta
+Plaćanje karticom u 3 koraka.\nStopa odustajanja pada sa 18% na 12%.
+Poslije povratka sa 3D Secure korpa je prazna. Da provjerimo trajanje sesije?
+Da, do SameSite podešavanja kolačića je. Pogledaću sjutra ujutru.
+Specifikacija: Tok plaćanja v2
+Tok plaćanja v2
+Svrha: smanjiti plaćanje sa 5 koraka na 3 i učiniti poruke o greškama razumljivim.
+Obim
+Adresa i podaci o kartici na jednoj strani
+Plaćanje sačuvanom karticom jednim klikom
+Korpa ostaje poslije povratka sa 3D Secure
+Kriterijumi prihvatanja
+Broj kartice se provjerava već tokom kucanja
+Kod greške polje pocrveni i kaže šta da se uradi
+Poslije 3D Secure kupac se vraća na istu stranu
+Na telefonu se otvara prava tastatura (numerička)
+Krajnja tačka
+Metoda
+Status
+Spremno
+Arhitektura
+Veb (pregledač)
+R2 (fakture)
+Red čekanja: mejl
+Platni provajder
+Retro
+Prošlo je dobro 🙂
+Uz programiranje u paru forma za karticu bila je gotova za 2 dana.\nCI sada traje 6 minuta.
+Bilo je teško 😮‍💨
+Dizajn je stigao kasno.\nPlatni provajder je spor u testnom okruženju.
+Probaćemo 🧪
+Dobiti dizajn na početku sprinta.\nPetkom demo od 15 min.
+Kalendar izdanja
+Dnevni stand-up
+Demo sprinta
+Izdanje v2.4 (canary 10%)
+v2.4 za sve
+Brif: Demlik kafa · Zimska kampanja
+Demlik kafa · Zimska kampanja
+Klijent: Demlik kafa (12 lokala). Ciljna grupa: ljudi od 22 do 35 godina koji rade u gradu i ujutru su u žurbi.
+Cilj
+Najaviti zimski meni (late s cimetom, moka s kestenom)
+Povećati porudžbine u aplikaciji za 25% u januaru
+Šta isporučujemo
+Glavni vizual i 3 varijacije
+Instagram: 6 objava, 10 storija
+Poster za lokale (50×70)
+Reels video od 15 sek
+Napomena klijenta: „Toplo i prijateljski; da ne izgleda korporativno.“
+Budžet i datumi
+Stavka
+Iznos
+Datum
+Snimanje
+Dizajn
+Mediji
+Ideje · glasanje
+„Prvi gutljaj“
+Krupni kadrovi prvog jutarnjeg gutljaja.\nSlogan: „Prvi gutljaj zime je u Demliku.“
+„Mapa lokala“
+Zimska mapa grada, svaki lokal je topla stanica.\nU aplikaciji prikazati najbliži lokal.
+„Barista priča“
+Barista iz svakog lokala dijeli svoj zimski recept.\nSerijal za Reels.
+Klijent
+Odluka
+Pobjednik: „Barista priča“.\nKadrovi iz „Prvog gutljaja“ idu na poster.
+Moodboard i boje
+#5B3A29\nKafa
+#E8C9A0\nPjena
+#C2462E\nCimet
+#F6F1EA\nPapir
+Tipografija
+Naslovi: zaobljen serif, topao.\nTekst: jednostavan grotesk.\nRukopis samo na malim mjestima, kao potpis.
+Para, pleteni džemper, zamagljen prozor, jutarnja svjetlost
+Koncept
+Scenario za Reels
+Šabloni za storije
+U dizajnu
+Glavni vizual v2 (İrem)
+Prelom postera
+Kod klijenta
+Slogan i tekstovi
+Objavljeno
+Najava kampanje (tizer)
+Može li logo na glavnom vizualu da bude malo veći?
+Naravno, povećaću ga za 15% i sjutra poslati dvije opcije.
+Kalendar sadržaja
+Tizer stori
+Dan snimanja: lokal Kadıköy
+Objava 1: Prvi gutljaj
+Reels: Barista priča #1
+Objava 2: Zimski meni
+Reels: Barista priča #2
+Put kupca
+Vidi Reel
+Otvara profil
+Ima li lokala u blizini?
+Poručuje u aplikaciji
+Popust na prvu porudžbinu
+Zdravo 👋
+Klikni dvaput na prazan prostor: nova bilješka.\nPrevuci karticu da je pomjeriš, klikni dvaput da je urediš.\nB: izbacivanje misli, O: pokreni rutu fokusa.
+3 stvari za danas
+Odgovoriti na mejlove\nZavršiti prezentaciju\nOtići u šetnju
+Završiti prezentaciju
+Posljednja dva slajda i rezime.\nZavršeno, ne savršeno.
+Pauza
+Popij vode, istegni se, 5 minuta bez ekrana.

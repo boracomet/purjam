@@ -1,0 +1,168 @@
+Din il-ġimgħa
+Xogħol tad-dar tal-matematika
+Derivattivi: 12-il eżerċizzju\nIntegrali: 8 eżerċizzji\nStaqsi fil-klassi dwar l-iżbalji
+Rapport tal-laboratorju tal-kimika
+Pinġi l-grafiċi\nIkteb il-konklużjoni\nReferenzi
+Vokabularju tal-Ingliż
+Unità 7, 30 kelma\n2 rawnds fuq Quizlet
+X'għandi f'moħħi
+Ġedded il-karta tal-librerija\nFi x'ħin jiftaħ il-gym?\nRigal għal għeluq snin il-mamà
+Nota għalija nnifsi
+Lest, mhux perfett.\nJekk teħel, ħu 5 minuti pawża, imbagħad ibda bl-iżgħar pass.
+Eżamijiet u skadenzi
+Agħti r-rapport tal-kimika
+Eżami ta' nofs is-sena tal-matematika
+Preżentazzjoni tal-bijoloġija
+Test tal-Ingliż
+Xogħol tad-dar tal-istorja
+Grupp ta' studju (librerija)
+Proġett: Preżentazzjoni tal-bijoloġija
+Kompiti għall-preżentazzjoni
+X'isir
+Qoxra u werrej
+Lista tas-sorsi
+Għaddej
+Tpinġijiet tal-mitożi (Mert)
+Tabella ta' tqabbil tal-mejożi (Ayşe)
+Lest
+Is-suġġett magħżul: id-diviżjoni taċ-ċelluli
+Approvazzjoni tal-għalliem/a
+Inlesti t-tpinġijiet sal-Ġimgħa, tpoġġihom int fuq is-slides?
+Iva, ejja nipprattikaw flimkien is-Sibt filgħodu.
+Noti tal-klassi: Diviżjoni taċ-ċelluli
+Diviżjoni taċ-ċelluli
+Hemm żewġ tipi: il-mitożi għat-tkabbir u t-tiswija, il-mejożi għaċ-ċelluli riproduttivi.
+L-istadji tal-mitożi
+Profażi: il-kromożomi jsiru viżibbli
+Metafażi: il-kromożomi jinġabru f'ringiela fin-nofs
+Anafażi: il-kromatidi aħwa jinfirdu
+Telofażi: jiffurmaw żewġ nuklei ġodda
+Parir għall-eżami: metafażi = fin-nofs (M = middle).
+Għar-reviżjoni
+Tabella tad-differenzi bejn il-mitożi u l-mejożi
+X'inhu l-crossing over, f'sentenza waħda
+Aħdem 2 mistoqsijiet tas-sena l-oħra
+Rutina tal-istudju
+Fokus għal 25 minuta
+Pawża ta' 5 minuti
+Għamilt 4 rawnds?
+Pawża twila: 20 minuta
+Sprint 14 · Proċess tal-ħlas v2
+Bord tal-isprint
+Backlog
+Kaxxa għall-kodiċi tal-kupun
+Fattura PDF bl-email
+Għażla tal-munita
+PAY-212 Validazzjoni tal-formola tal-karta (Can)
+PAY-215 Ridirezzjoni 3D Secure (Elif)
+Taħt reviżjoni
+PAY-209 Komponent tas-sommarju tal-basket
+PAY-201 Aġġornament tal-SDK tal-fornitur tal-ħlas
+PAY-204 Testi tal-messaġġi ta' żball
+L-għan tal-isprint
+Il-klijenti jħallsu bil-karta fi 3 passi.\nIr-rata ta' abbandun tinżel minn 18% għal 12%.
+Il-basket jitbattal wara r-ritorn minn 3D Secure. Niċċekkjaw kemm iddum is-session?
+Iva, huwa s-setting SameSite tal-cookie. Nara għada filgħodu.
+Speċifikazzjoni: Proċess tal-ħlas v2
+Proċess tal-ħlas v2
+Għan: innaqqsu l-passi tal-ħlas minn 5 għal 3 u nagħmlu l-messaġġi ta' żball faċli biex tifhimhom.
+X'jinkludi
+L-indirizz u d-dettalji tal-karta f'paġna waħda
+Ħlas bi klikk waħda b'karta ssejvjata
+Il-basket jibqa' wara r-ritorn minn 3D Secure
+Kriterji ta' aċċettazzjoni
+In-numru tal-karta jiġi ċċekkjat waqt it-tajpjar
+Meta jkun hemm żball, il-kaxxa ssir ħamra u tgħid x'għandu jsir
+Wara 3D Secure il-klijent jerġa' lura fl-istess paġna
+Fuq il-mowbajl tinfetaħ it-tastiera t-tajba (numerika)
+Endpoint
+Metodu
+Status
+Lest għall-użu
+Arkitettura
+Web (brawżer)
+R2 (fatturi)
+Kju: email
+Fornitur tal-ħlas
+Retrospettiva
+Mar tajjeb 🙂
+Bil-pair programming il-formola tal-karta tlestiet f'jumejn.\nIs-CI issa jieħu 6 minuti.
+Kien iebes 😮‍💨
+Id-disinn wasal tard.\nIl-fornitur tal-ħlas huwa bil-mod fl-ambjent tat-test.
+Se nippruvaw 🧪
+Inġibu d-disinn fil-bidu tal-isprint.\nDemo ta' 15-il minuta nhar ta' Ġimgħa.
+Kalendarju tar-rilaxxi
+Laqgħa ta' kuljum
+Demo tal-isprint
+Rilaxx v2.4 (canary 10%)
+v2.4 għal kulħadd
+Brief: Kafetterija Demlik · Kampanja tax-xitwa
+Kafetterija Demlik · Kampanja tax-xitwa
+Klijent: Kafetterija Demlik (12-il fergħa). Udjenza: nies ta' 22–35 sena li jaħdmu fil-belt u jkunu mgħaġġla filgħodu.
+L-għan
+Inħabbru l-menu tax-xitwa (latte bil-kannella, mocha bil-qastan)
+Inżidu l-ordnijiet mill-app b'25% f'Jannar
+X'irridu nagħtu
+Viżwal ewlieni u 3 varjazzjonijiet
+Instagram: 6 posts, 10 stories
+Poster għall-ħanut (50×70)
+Vidjo Reels ta' 15-il sekonda
+Nota tal-klijent: “Sħun u ta' ħbieb; m'għandux jidher korporattiv.”
+Baġit u dati
+Oġġett
+Ammont
+Data
+Filmar
+Disinn
+Midja
+Ideat · votazzjoni
+“L-ewwel belgħa”
+Ritratti mill-qrib tal-ewwel belgħa ta' filgħodu.\nSlogan: “L-ewwel belgħa tax-xitwa qiegħda għand Demlik.”
+“Mappa tal-fergħat”
+Mappa tax-xitwa tal-belt, kull fergħa waqfa sħuna.\nUri l-eqreb fergħa fl-app.
+“Il-barista jirrakkonta”
+Il-barista ta' kull fergħa jaqsam ir-riċetta tax-xitwa tiegħu.\nSerje ta' Reels.
+Klijent
+Deċiżjoni
+Rebbieħ: “Il-barista jirrakkonta”.\nIl-viżwals ta' “L-ewwel belgħa” imorru fuq il-poster.
+Moodboard u kuluri
+#5B3A29\nKafè
+#E8C9A0\nRagħwa
+#C2462E\nKannella
+#F6F1EA\nKarta
+Tipografija
+Titli: serif fit-tond, sħun.\nTest: grotesk sempliċi.\nKitba bl-idejn f'postijiet żgħar biss, bħal firma.
+Fwar, ġersi maħdum bil-labar, tieqa mċajpra, dawl ta' filgħodu
+Kunċett
+Skript tar-Reels
+Mudelli għall-istories
+Qed jiġi ddisinjat
+Viżwal ewlieni v2 (İrem)
+Tqassim tal-poster
+Għand il-klijent
+Slogan u testi
+Ippubblikat
+Tħabbira tal-kampanja (teaser)
+Jista' l-logo jkun ftit akbar fuq il-viżwal ewlieni?
+Mela, inkabbru bi 15% u nibgħat żewġ għażliet għada.
+Kalendarju tal-kontenut
+Story teaser
+Jum tal-filmar: il-fergħa ta' Kadıköy
+Post 1: L-ewwel belgħa
+Reels: Il-barista jirrakkonta #1
+Post 2: Menu tax-xitwa
+Reels: Il-barista jirrakkonta #2
+Il-vjaġġ tal-klijent
+Jara r-Reel
+Jiftaħ il-profil
+Hemm fergħa fil-qrib?
+Jordna fl-app
+Skont fuq l-ewwel ordni
+Merħba 👋
+Ikklikkja darbtejn fuq post vojt: nota ġdida.\nKaxkar kard biex tmexxiha, ikklikkja darbtejn biex teditjaha.\nB: battal moħħok, O: ibda r-rotta tal-fokus.
+It-3 affarijiet tal-lum
+Wieġeb l-emails\nLesti l-preżentazzjoni\nMur għal mixja
+Lesti l-preżentazzjoni
+L-aħħar żewġ slides u s-sommarju.\nLest, mhux perfett.
+Pawża
+Ixrob l-ilma, iġġebbed, 5 minuti mingħajr skrin.

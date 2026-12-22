@@ -1,0 +1,168 @@
+Ten tydzień
+Zadanie z matematyki
+Pochodne: 12 zadań\nCałki: 8 zadań\nOmówić błędy na lekcji
+Sprawozdanie z chemii
+Narysować wykresy\nNapisać wnioski\nBibliografia
+Angielskie słówka
+Dział 7, 30 słówek\n2 rundy w Quizlet
+Co mam w głowie
+Przedłużyć kartę biblioteczną\nO której otwierają siłownię?\nPrezent urodzinowy dla mamy
+Notatka do siebie
+Lepiej zrobione niż idealne.\nGdy utkniesz, zrób 5 minut przerwy i zacznij od najmniejszego kroku.
+Egzaminy i terminy
+Oddać sprawozdanie z chemii
+Kolokwium z matematyki
+Prezentacja z biologii
+Quiz z angielskiego
+Zadanie z historii
+Grupa naukowa (biblioteka)
+Projekt: prezentacja z biologii
+Zadania do prezentacji
+Do zrobienia
+Okładka i spis treści
+Lista źródeł
+W toku
+Rysunki mitozy (Mert)
+Tabela porównawcza mejozy (Ayşe)
+Gotowe
+Temat wybrany: podział komórki
+Zgoda nauczyciela
+Skończę rysunki do piątku, wstawisz je do slajdów?
+Jasne, w sobotę rano zróbmy razem próbę.
+Notatki z lekcji: podział komórki
+Podział komórki
+Są dwa rodzaje: mitoza służy wzrostowi i naprawie, mejoza tworzy komórki rozrodcze.
+Fazy mitozy
+Profaza: chromosomy stają się widoczne
+Metafaza: chromosomy ustawiają się pośrodku
+Anafaza: chromatydy siostrzane się rozdzielają
+Telofaza: powstają dwa nowe jądra
+Wskazówka na egzamin: metafaza = pośrodku (M = middle).
+Do powtórki
+Tabela różnic między mitozą a mejozą
+Czym jest crossing-over, w jednym zdaniu
+Rozwiązać 2 zeszłoroczne pytania
+Rytm nauki
+25 min skupienia
+5 min przerwy
+Już 4 rundy?
+Długa przerwa: 20 min
+Sprint 14 · Proces płatności v2
+Tablica sprintu
+Backlog
+Pole na kod rabatowy
+Faktura PDF e-mailem
+Wybór waluty
+PAY-212 Walidacja formularza karty (Can)
+PAY-215 Przekierowanie 3D Secure (Elif)
+W recenzji
+PAY-209 Komponent podsumowania koszyka
+PAY-201 Aktualizacja SDK operatora płatności
+PAY-204 Teksty komunikatów o błędach
+Cel sprintu
+Płatność kartą w 3 krokach.\nSpadek porzuceń z 18% do 12%.
+Po powrocie z 3D Secure koszyk jest pusty. Sprawdzimy czas trwania sesji?
+Tak, to przez ustawienie SameSite w cookie. Zajrzę do tego jutro rano.
+Specyfikacja: proces płatności v2
+Proces płatności v2
+Cel: skrócić płatność z 5 do 3 kroków i zadbać o zrozumiałe komunikaty o błędach.
+Zakres
+Adres i dane karty na jednej stronie
+Płatność zapisaną kartą jednym kliknięciem
+Zachowanie koszyka po powrocie z 3D Secure
+Kryteria akceptacji
+Numer karty jest sprawdzany podczas pisania
+Przy błędzie pole robi się czerwone i mówi, co zrobić
+Po 3D Secure wraca się na tę samą stronę
+Na telefonie otwiera się właściwa klawiatura (numeryczna)
+Endpoint
+Metoda
+Status
+Działa
+Architektura
+Web (przeglądarka)
+R2 (faktury)
+Kolejka: e-mail
+Operator płatności
+Retro
+Poszło dobrze 🙂
+Dzięki pair programmingowi formularz karty powstał w 2 dni.\nCI trwa teraz 6 minut.
+Było trudno 😮‍💨
+Projekt graficzny przyszedł późno.\nOperator płatności działa wolno w środowisku testowym.
+Spróbujemy 🧪
+Projekt graficzny na początku sprintu.\nW piątki demo 15 min.
+Kalendarz wydań
+Codzienne spotkanie
+Demo sprintu
+Wydanie v2.4 (canary 10%)
+v2.4 dla wszystkich
+Brief: Kawiarnia Demlik · Kampania zimowa
+Kawiarnia Demlik · Kampania zimowa
+Klient: Kawiarnia Demlik (12 lokali). Odbiorcy: osoby w wieku 22–35 lat, które pracują w mieście i rano się spieszą.
+Założenia
+Ogłosić zimowe menu (latte z cynamonem, mokka z kasztanem)
+Zwiększyć liczbę zamówień w aplikacji o 25% w styczniu
+Do oddania
+Główna grafika i 3 warianty
+Instagram: 6 postów, 10 relacji
+Plakat do lokali (50×70)
+Film Reels, 15 s
+Uwaga klienta: „Ciepło i szczerze; bez korporacyjnego tonu”.
+Budżet i terminy
+Pozycja
+Kwota
+Data
+Zdjęcia
+Projekt
+Media
+Pomysły · głosowanie
+„Pierwszy łyk”
+Zbliżenia pierwszego porannego łyka.\nHasło: „Pierwszy łyk zimy w Demlik”.
+„Mapa lokali”
+Zimowa mapa miasta, każdy lokal to ciepły przystanek.\nPokazać w aplikacji najbliższy lokal.
+„Barista opowiada”
+W każdym lokalu barista zdradza własny zimowy przepis.\nSeria Reels.
+Klient
+Decyzja
+Wygrywa „Barista opowiada”.\nGrafiki „Pierwszego łyka” trafią na plakat.
+Moodboard i kolory
+#5B3A29\nKawa
+#E8C9A0\nPianka
+#C2462E\nCynamon
+#F6F1EA\nPapier
+Typografia
+Nagłówki: zaokrąglona, ciepła szeryfowa.\nTekst: prosty grotesk.\nPismo odręczne tylko w drobiazgach, na przykład jako podpis.
+Para, sweter z dzianiny, zaparowana szyba, poranne światło
+Koncepcja
+Scenariusz Reels
+Szablony relacji
+W projektowaniu
+Główna grafika v2 (İrem)
+Układ plakatu
+U klienta
+Hasło i teksty
+Opublikowane
+Zapowiedź kampanii (teaser)
+Czy logo na głównej grafice może być trochę większe?
+Jasne, powiększę je o 15% i jutro wyślę dwie wersje.
+Kalendarz treści
+Relacja z zapowiedzią
+Dzień zdjęciowy: lokal Kadıköy
+Post 1: Pierwszy łyk
+Reels: Barista opowiada #1
+Post 2: Zimowe menu
+Reels: Barista opowiada #2
+Ścieżka klienta
+Widzi Reels
+Wchodzi na profil
+Jest lokal w pobliżu?
+Zamawia w aplikacji
+Rabat na pierwsze zamówienie
+Witaj 👋
+Kliknij dwukrotnie puste miejsce: nowa notatka.\nPrzeciągnij kartę, aby ją przesunąć, kliknij dwukrotnie, aby edytować.\nB: zrzut myśli, O: rozpocznij trasę skupienia.
+3 rzeczy na dziś
+Odpisać na e-maile\nSkończyć prezentację\nPójść na spacer
+Skończyć prezentację
+Ostatnie dwa slajdy i podsumowanie.\nLepiej zrobione niż idealne.
+Przerwa
+Napij się wody, rozciągnij się, 5 minut bez ekranu.

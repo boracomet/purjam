@@ -1,0 +1,168 @@
+Sta setimana
+Conpiti de matemàtega
+Derivàe: 12 esercisi\nIntegrali: 8 esercisi\nDomanda dei erori a scola
+Relasion del laboratorio de chìmega
+Disegna i gràfeghi\nScrivi la conclusion\nBibliografia
+Parole de inglexe
+Unità 7, 30 parole\n2 giri so Quizlet
+Quel che go in testa
+Rinova la tèsara de la biblioteca\nA che ora vèrxela la palestra?\nRegalo de conpleano par la mama
+Nota par mi
+Fato, no parfeto.\nSe te te blochi, fèrmate 5 minuti, dopo scominsia dal paso pi picenin.
+Exami e scadense
+Consegna la relasion de chìmega
+Parsiale de matemàtega
+Prexentasion de biologia
+Quiz de inglexe
+Conpiti de storia
+Grupo de studio (biblioteca)
+Projeto: prexentasion de biologia
+Conpiti de la prexentasion
+Da far
+Cuertina e ìndexe
+Lista de le fonti
+Drio far
+Disegni de la mitoxi (Mert)
+Tabela de confronto de la meioxi (Ayşe)
+Fato
+Tema sielto: la division celulare
+El sì del profesor
+Finiso i disegni entro vènare, li metito ti so le slide?
+Va ben, sabo matina provemo insieme.
+Apunti de lesion: la division celulare
+La division celulare
+Ghe n’è de do tipi: la mitoxi, par crèsar e giustar, e la meioxi, par le cèlule riprodutive.
+Le faxi de la mitoxi
+Profaxe: i cromoxomi i deventa vixìbili
+Metafaxe: i cromoxomi i se mete in fila in mezo
+Anafaxe: i cromàtidi fradei i se divide
+Telofaxe: se forma do nùclei novi
+Truco par l’exame: metafaxe = mezo (M = mezo).
+Da ripasar
+Tabela de le difarense tra mitoxi e meioxi
+Cosa xe el crossing-over, in na fraxe
+Fa 2 domande de l’ano pasà
+Abitùdine de studio
+25 min de concentrasion
+5 min de pauxa
+Zà 4 giri?
+Pauxa longa: 20 min
+Sprint 14 · Percorso de pagamento v2
+Tabelon del sprint
+Backlog
+Canpo par el còdexe sconto
+Fatura PDF par e-mail
+Sielta de la valuta
+PAY-212 Controlo del mòdulo de la carta (Can)
+PAY-215 Rimando a 3D Secure (Elif)
+In revixion
+PAY-209 Conponente riasunto del carelo
+PAY-201 Axornamento del SDK del fornitor de pagamenti
+PAY-204 Testi dei mesagi de eror
+Obietivo del sprint
+Pagar co la carta in 3 pasi.\nCalar l’abandono dal 18% al 12%.
+El carelo el xe vodo co se torna da 3D Secure. Vardemo quanto che dura la sesion?
+Sì, xe par l’inpostasion SameSite del cookie. Ghe dago n’ociada doman matina.
+Spesìfega: percorso de pagamento v2
+Percorso de pagamento v2
+Fin: pasar da 5 a 3 pasi de pagamento e far capir ben i mesagi de eror.
+Àmbito
+Indiriso e dati de la carta so na pàxina sola
+Pagamento co un clic co na carta salvà
+Tegnar el carelo co se torna da 3D Secure
+Criteri de acetasion
+El nùmaro de la carta el vien controlà intanto che se scrive
+Se ghe xe un eror, el canpo el deventa roso e el dixe cosa far
+Dopo 3D Secure se torna so la stesa pàxina
+Sol telèfono se verxe la tastiera justa (numèrica)
+Ponto de aceso
+Mètodo
+Stato
+Pronto
+Architetura
+Web (browser)
+R2 (fature)
+Coa: e-mail
+Fornitor de pagamenti
+Retro
+Xe ndà ben 🙂
+Col pair programming, el mòdulo de la carta el xe stà fato in 2 dì.\nDeso la CI la dura 6 minuti.
+Xe stà dura 😮‍💨
+El disegno el xe rivà tardi.\nEl fornitor de pagamenti el xe lento in te l’anbiente de proa.
+Provaremo 🧪
+Ver el disegno al scominsio del sprint.\nDemo de 15 min el vènare.
+Lunàrio de le version
+Riunion de ogni dì
+Demo del sprint
+Version v2.4 (canary 10%)
+v2.4 par tuti
+Brief: Cafè Demlik · Canpagna de inverno
+Cafè Demlik · Canpagna de inverno
+Cliente: Cafè Demlik (12 boteghe). Pùblego: zente da 22 a 35 ani che laora in sità e la matina la ga presa.
+Scopo
+Far saver del menù de inverno (latte a la canèla, mocha a la castagna)
+Far crèsar del 25% i òrdini da l’app a xenaro
+Robe da consegnar
+Imàxene prinsipale e 3 variasion
+Instagram: 6 post, 10 storie
+Manifesto in botega (50×70)
+Vìdeo Reels de 15 s
+Nota del cliente: “Caldo e a la man; no’l ga da parer asiendale.”
+Budget e date
+Voxe
+Inporto
+Data
+Riprexe
+Disegno
+Media
+Idee · votasion
+“El primo sorso”
+Primi piani del primo sorso de la matina.\nSlogan: “El primo sorso de l’inverno el xe da Demlik.”
+“Mapa de le boteghe”
+Na mapa de inverno de la sità, ogni botega la xe na fermada calda.\nMostrar la botega pi vissina in te l’app.
+“Parola de barista”
+In ogni botega, chi che fa el cafè conta la so riceta de inverno.\nNa serie de Reels.
+Cliente
+Decixion
+Idea vinsitrice: “Parola de barista”.\nLe imàxene de “El primo sorso” le va sol manifesto.
+Moodboard e colori
+#5B3A29\nCafè
+#E8C9A0\nS-ciuma
+#C2462E\nCanèla
+#F6F1EA\nCarta
+Tipografia
+Tìtoli: serif tondo e caldo.\nTesto: grotesco sénplice.\nScritura a man solo in posti picenini, come na firma.
+Vapor, majon de lana, vero inpanà, luxe de la matina
+Conceto
+Copion dei Reels
+Modèi de storie
+In faxe de disegno
+Imàxene prinsipale v2 (İrem)
+Inpaginasion del manifesto
+In man al cliente
+Slogan e testi
+Publicà
+Anunsio de la canpagna (teaser)
+El logo podarìselo èsar un fià pi grando so l’imàxene prinsipale?
+Sicuro, lo fago pi grando del 15% e doman mando do version.
+Lunàrio dei contenuti
+Storia teaser
+Dì de riprexe: botega de Kadıköy
+Post 1: El primo sorso
+Reels: Parola de barista #1
+Post 2: Menù de inverno
+Reels: Parola de barista #2
+Percorso del cliente
+El vede el Reel
+El verxe el profilo
+Ghe xela na botega qua visin?
+El òrdina da l’app
+Sconto sol primo òrdine
+Te demo el benvegnùo 👋
+Dòpio clic sul vodo: nota nova.\nTràsina na carta par spostarla, dòpio clic par canbiarla.\nB: svoda la testa, O: scominsia el percorso de focus.
+Le 3 robe de ancuò
+Rispondi a le e-mail\nFinisi la prexentasion\nVa a far na caminada
+Finisi la prexentasion
+Le ùltime do slide e el riasunto.\nFato, no parfeto.
+Pauxa
+Bevi acua, stìrete, 5 minuti sensa schermo.

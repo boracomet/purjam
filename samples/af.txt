@@ -1,0 +1,168 @@
+Hierdie week
+Wiskundehuiswerk
+Afgeleides: 12 vrae\nIntegrale: 8 vrae\nVra die onderwyser oor die foute
+Chemielabverslag
+Teken die grafieke\nSkryf die gevolgtrekking\nBronne
+Engelse woordeskat
+Eenheid 7, 30 woorde\n2 rondtes op Quizlet
+Wat in my kop is
+Hernu my biblioteekkaart\nHoe laat maak die gim oop?\nVerjaardaggeskenk vir Ma
+Nota aan myself
+Klaar, nie perfek nie.\nAs jy vashaak, neem 5 minute pouse en begin dan met die kleinste stap.
+Eksamens en sperdatums
+Handig chemielabverslag in
+Halfjaartoets in wiskunde
+Biologie-aanbieding
+Engelse vasvra
+Geskiedenishuiswerk
+Studiegroep (biblioteek)
+Projek: Biologie-aanbieding
+Take vir die aanbieding
+Om te doen
+Voorblad en inhoud
+Bronnelys
+Aan die gang
+Mitosesketse (Mert)
+Vergelykingstabel vir meiose (Ayşe)
+Klaar
+Onderwerp gekies: seldeling
+Onderwyser se goedkeuring
+Ek maak die sketse teen Vrydag klaar. Sit jy hulle op die skyfies?
+Goed so, kom ons oefen Saterdagoggend saam.
+Klasnotas: Seldeling
+Seldeling
+Daar is twee soorte: mitose vir groei en herstel, meiose vir geslagselle.
+Die fases van mitose
+Profase: chromosome word sigbaar
+Metafase: chromosome gaan staan in ’n ry in die middel
+Anafase: susterchromatiede gaan uitmekaar
+Telofase: twee nuwe selkerne vorm
+Eksamenwenk: metafase = middel (M = middel).
+Om te hersien
+Tabel met verskille tussen mitose en meiose
+Wat is oorkruising, in een sin
+Los 2 van verlede jaar se vrae op
+Studieroetine
+Fokus vir 25 min.
+5 min. pouse
+Al 4 rondtes gedoen?
+Lang pouse: 20 min.
+Sprint 14 · Betaalvloei v2
+Sprintbord
+Backlog
+Veld vir koeponkode
+Faktuur-PDF per e-pos
+Keuse van geldeenheid
+PAY-212 Validering van kaartvorm (Can)
+PAY-215 3D Secure-herleiding (Elif)
+Word nagegaan
+PAY-209 Komponent vir mandjie-opsomming
+PAY-201 SDK-opdatering van betaalverskaffer
+PAY-204 Tekste vir foutboodskappe
+Sprintdoelwit
+Kliënte betaal in 3 stappe met ’n kaart.\nUitval daal van 18% tot 12%.
+Die mandjie is leeg ná die terugkeer van 3D Secure. Sal ons kyk hoe lank die sessie duur?
+Ja, dis die koekie se SameSite-instelling. Ek kyk môreoggend daarna.
+Spesifikasie: Betaalvloei v2
+Betaalvloei v2
+Oogmerk: verminder die betaalstappe van 5 tot 3 en maak foutboodskappe maklik om te verstaan.
+Omvang
+Adres en kaartbesonderhede op een bladsy
+Betaling met een klik met ’n gestoorde kaart
+Behou die mandjie ná terugkeer van 3D Secure
+Aanvaardingskriteria
+Die kaartnommer word nagegaan terwyl jy tik
+By ’n fout word die veld rooi en sê wat om te doen
+Ná 3D Secure keer die kliënt na dieselfde bladsy terug
+Op ’n selfoon gaan die regte sleutelbord oop (syfers)
+Eindpunt
+Metode
+Status
+Gereed
+Argitektuur
+Web (blaaier)
+R2 (fakture)
+Tou: e-pos
+Betaalverskaffer
+Retro
+Het goed gegaan 🙂
+Met paarprogrammering was die kaartvorm in 2 dae klaar.\nCI neem nou 6 minute.
+Was moeilik 😮‍💨
+Die ontwerp het laat gekom.\nDie betaalverskaffer is stadig in die toetsomgewing.
+Ons gaan probeer 🧪
+Kry die ontwerp aan die begin van die sprint.\n15 min. demo op Vrydae.
+Vrystellingskalender
+Daaglikse staanvergadering
+Sprintdemo
+v2.4-vrystelling (canary 10%)
+v2.4 vir almal
+Opdrag: Demlik Koffie · Winterveldtog
+Demlik Koffie · Winterveldtog
+Kliënt: Demlik Koffie (12 takke). Teikengehoor: mense van 22–35 wat in die stad werk en soggens haastig is.
+Doel
+Kondig die winterspyskaart aan (kaneel-latte, kastaiing-mokka)
+Verhoog bestellings in die app met 25% in Januarie
+Lewerbares
+Hoofbeeld en 3 variasies
+Instagram: 6 plasings, 10 stories
+Plakkaat vir in die winkels (50×70)
+Reels-video van 15 sek.
+Kliënt se nota: “Warm en vriendelik; dit moenie korporatief lyk nie.”
+Begroting en datums
+Pos
+Bedrag
+Datum
+Verfilming
+Ontwerp
+Media
+Idees · stemming
+“Eerste slukkie”
+Nabyskote van die eerste slukkie in die oggend.\nSlagspreuk: “Die winter se eerste slukkie is by Demlik.”
+“Kaart van ons takke”
+’n Winterkaart van die stad, elke tak ’n warm stilhouplek.\nWys die naaste tak in die app.
+“Die barista vertel”
+Die barista van elke tak deel ’n eie winterresep.\n’n Reels-reeks.
+Kliënt
+Besluit
+Wenner: “Die barista vertel”.\nDie beelde van “Eerste slukkie” kom op die plakkaat.
+Moodboard en kleure
+#5B3A29\nKoffie
+#E8C9A0\nSkuim
+#C2462E\nKaneel
+#F6F1EA\nPapier
+Tipografie
+Opskrifte: ronde, warm serif.\nTeks: eenvoudige grotesk.\nHandskrif net op klein plekkies, soos ’n handtekening.
+Stoom, gebreide trui, toegewasemde venster, oggendlig
+Konsep
+Draaiboek vir Reels
+Sjablone vir stories
+Word ontwerp
+Hoofbeeld v2 (İrem)
+Plakkaatuitleg
+By die kliënt
+Slagspreuk en teks
+Gepubliseer
+Veldtogaankondiging (voorsmakie)
+Kan die logo ’n bietjie groter wees op die hoofbeeld?
+Natuurlik, ek maak dit 15% groter en stuur môre twee opsies.
+Inhoudkalender
+Voorsmakie-storie
+Verfilmingsdag: Kadıköy-tak
+Plasing 1: Eerste slukkie
+Reels: Die barista vertel #1
+Plasing 2: Winterspyskaart
+Reels: Die barista vertel #2
+Kliëntereis
+Sien die Reel
+Maak die profiel oop
+Is daar ’n tak naby?
+Bestel in die app
+Afslag op eerste bestelling
+Welkom 👋
+Dubbelklik op ’n leë plek: nuwe plaknota.\nSleep ’n kaart om dit te skuif, dubbelklik om te redigeer.\nB: breinleegmaak, O: begin die fokusroete.
+Vandag se 3 dinge
+Antwoord e-posse\nMaak die aanbieding klaar\nGaan stap ’n entjie
+Maak die aanbieding klaar
+Laaste twee skyfies en die opsomming.\nKlaar, nie perfek nie.
+Pouse
+Drink water, strek, 5 minute sonder ’n skerm.

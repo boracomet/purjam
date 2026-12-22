@@ -89,7 +89,7 @@ func loadData(dir string) {
 	} else if raw, err := os.ReadFile(filepath.Join(dir, "board.json")); err == nil {
 		var b BoardState
 		if json.Unmarshal(raw, &b) == nil {
-			canvases = []*Canvas{{ID: randomID(), Name: "Ana pano", Time: nowMs(), Board: tidyBoard(&b)}}
+			canvases = []*Canvas{{ID: randomID(), Name: sampleName(sampleMain, "tr"), Sample: sampleMain, Lang: "tr", Time: nowMs(), Board: tidyBoard(&b)}}
 			log.Printf("board.json, \"Ana pano\" canvasına taşındı")
 			saveNow()
 		}
@@ -98,7 +98,7 @@ func loadData(dir string) {
 		components = seedComponents()
 	}
 	if len(canvases) == 0 { // a fresh server: a short how-to board, then the examples (seedDemosOnce)
-		canvases = []*Canvas{{ID: randomID(), Name: "Ana pano", Time: nowMs(), Board: initialBoard()}}
+		canvases = []*Canvas{{ID: randomID(), Name: sampleName(sampleMain, "tr"), Sample: sampleMain, Lang: "tr", Time: nowMs(), Board: initialBoard()}}
 	}
 }
 

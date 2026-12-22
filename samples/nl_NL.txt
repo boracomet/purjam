@@ -1,0 +1,168 @@
+Deze week
+Wiskundehuiswerk
+Afgeleiden: 12 opgaven\nIntegralen: 8 opgaven\nFouten navragen in de les
+Labverslag scheikunde
+Grafieken tekenen\nConclusie schrijven\nBronnen
+Engelse woordjes
+Unit 7, 30 woorden\n2 rondes op Quizlet
+Wat er in mijn hoofd zit
+Bibliotheekpas verlengen\nHoe laat gaat de sportschool open?\nVerjaardagscadeau voor mama
+Notitie aan mezelf
+Af is beter dan perfect.\nLoop je vast? Neem 5 minuten pauze en begin met de kleinste stap.
+Toetsen en deadlines
+Labverslag scheikunde inleveren
+Tussentoets wiskunde
+Presentatie biologie
+Engelse quiz
+Geschiedenishuiswerk
+Studiegroep (bibliotheek)
+Project: presentatie biologie
+Taken voor de presentatie
+Te doen
+Titelpagina en inhoud
+Bronnenlijst
+Bezig
+Tekeningen van de mitose (Mert)
+Vergelijkingstabel meiose (Ayşe)
+Klaar
+Onderwerp gekozen: celdeling
+Akkoord van de docent
+Ik heb de tekeningen vrijdag af, zet jij ze in de slides?
+Prima, laten we zaterdagochtend samen oefenen.
+Aantekeningen: celdeling
+Celdeling
+Er zijn twee soorten: mitose voor groei en herstel, meiose voor voortplantingscellen.
+De fasen van de mitose
+Profase: chromosomen worden zichtbaar
+Metafase: chromosomen liggen op een rij in het midden
+Anafase: zusterchromatiden gaan uit elkaar
+Telofase: er ontstaan twee nieuwe kernen
+Toetstip: metafase = midden (M = midden).
+Nog herhalen
+Tabel met verschillen tussen mitose en meiose
+Wat is crossing-over, in één zin
+2 vragen van vorig jaar maken
+Studieroutine
+25 min focus
+5 min pauze
+Al 4 rondes?
+Lange pauze: 20 min
+Sprint 14 · Betaalproces v2
+Sprintbord
+Backlog
+Veld voor kortingscode
+Factuur-pdf per e-mail
+Keuze van valuta
+PAY-212 Validatie kaartformulier (Can)
+PAY-215 3D Secure-doorverwijzing (Elif)
+In review
+PAY-209 Component winkelwagenoverzicht
+PAY-201 SDK-update betaalprovider
+PAY-204 Teksten van foutmeldingen
+Sprintdoel
+Met een kaart betalen in 3 stappen.\nAfhakers van 18% naar 12%.
+Na 3D Secure is de winkelwagen leeg. Zullen we de sessieduur controleren?
+Ja, het komt door de SameSite-instelling van de cookie. Ik kijk er morgenochtend naar.
+Specificatie: betaalproces v2
+Betaalproces v2
+Doel: van 5 naar 3 betaalstappen en begrijpelijke foutmeldingen.
+Omvang
+Adres en kaartgegevens op één pagina
+Met één klik betalen met een opgeslagen kaart
+Winkelwagen behouden na 3D Secure
+Acceptatiecriteria
+Het kaartnummer wordt tijdens het typen gecontroleerd
+Bij een fout wordt het veld rood en staat er wat je moet doen
+Na 3D Secure kom je terug op dezelfde pagina
+Op mobiel opent het juiste toetsenbord (cijfers)
+Endpoint
+Methode
+Status
+Gereed
+Architectuur
+Web (browser)
+R2 (facturen)
+Wachtrij: e-mail
+Betaalprovider
+Retro
+Ging goed 🙂
+Dankzij pair programming was het kaartformulier in 2 dagen af.\nCI duurt nu 6 minuten.
+Was lastig 😮‍💨
+Het ontwerp kwam laat.\nDe betaalprovider is traag in de testomgeving.
+Gaan we proberen 🧪
+Het ontwerp aan het begin van de sprint opleveren.\nOp vrijdag 15 min demo.
+Releasekalender
+Dagelijkse stand-up
+Sprintdemo
+Release v2.4 (canary 10%)
+v2.4 voor iedereen
+Briefing: Demlik Koffie · Wintercampagne
+Demlik Koffie · Wintercampagne
+Klant: Demlik Koffie (12 filialen). Doelgroep: mensen van 22–35 jaar die in de stad werken en 's ochtends haast hebben.
+Doelstelling
+Het wintermenu bekendmaken (kaneellatte, kastanjemokka)
+In januari 25% meer bestellingen via de app
+Op te leveren
+Hoofdbeeld en 3 variaties
+Instagram: 6 posts, 10 stories
+Poster voor de filialen (50×70)
+Reels-video van 15 sec
+Opmerking van de klant: "Warm en oprecht; het mag niet zakelijk ogen."
+Budget en data
+Post
+Bedrag
+Datum
+Opnames
+Ontwerp
+Media
+Ideeën · stemming
+“De eerste slok”
+Close-ups van de eerste slok in de ochtend.\nSlogan: "De eerste slok van de winter drink je bij Demlik."
+“Filialenkaart”
+Een winterkaart van de stad, elk filiaal een warme stop.\nLaat in de app het dichtstbijzijnde filiaal zien.
+“De barista vertelt”
+In elk filiaal deelt de barista een eigen winterrecept.\nEen Reels-serie.
+Klant
+Besluit
+Winnaar: “De barista vertelt”.\nDe beelden van “De eerste slok” komen op de poster.
+Moodboard en kleuren
+#5B3A29\nKoffie
+#E8C9A0\nSchuim
+#C2462E\nKaneel
+#F6F1EA\nPapier
+Typografie
+Koppen: ronde, warme schreefletter.\nTekst: eenvoudige schreefloze letter.\nHandschrift alleen op kleine plekken, zoals een handtekening.
+Stoom, gebreide trui, beslagen raam, ochtendlicht
+Concept
+Reels-script
+Story-sjablonen
+In ontwerp
+Hoofdbeeld v2 (İrem)
+Posterindeling
+Bij de klant
+Slogan en teksten
+Live
+Aankondiging van de campagne (teaser)
+Kan het logo in het hoofdbeeld iets groter?
+Natuurlijk, ik maak het 15% groter en stuur morgen twee opties.
+Contentkalender
+Teaserstory
+Opnamedag: filiaal Kadıköy
+Post 1: De eerste slok
+Reels: De barista vertelt #1
+Post 2: Wintermenu
+Reels: De barista vertelt #2
+Klantreis
+Ziet de Reel
+Opent het profiel
+Filiaal in de buurt?
+Bestelt in de app
+Korting op de eerste bestelling
+Welkom 👋
+Dubbelklik op een lege plek: nieuwe notitie.\nSleep een kaart om te verplaatsen, dubbelklik om te bewerken.\nB: hoofd leegmaken, O: focusroute starten.
+De 3 dingen van vandaag
+E-mails beantwoorden\nPresentatie afmaken\nEen wandeling maken
+Presentatie afmaken
+De laatste twee slides en de samenvatting.\nAf is beter dan perfect.
+Pauze
+Drink water, rek je uit, 5 minuten zonder scherm.

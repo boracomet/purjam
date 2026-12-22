@@ -435,6 +435,8 @@ func uploadFile(c *gin.Context) {
 		return
 	}
 	rememberBlob("files/" + name)
+	statCount(uid, "file", 1)
+	statCount(uid, "bytes", int64(len(data)))
 	c.JSON(200, gin.H{"url": "/files/" + name, "size": len(data), "name": cut(fh.Filename, 120)})
 }
 
@@ -464,7 +466,6 @@ func publishPage(static fs.FS) gin.HandlerFunc {
 			return
 		}
 		c.Header("Cache-Control", "no-cache")
-		c.Header("X-Robots-Tag", "noindex")
 		setCSP(c, page, "*")
 		c.Data(200, "text/html; charset=utf-8", assetVersions(page))
 	}

@@ -1,0 +1,135 @@
+af|Voorbeeld · Student: kwartaalplan|Voorbeeld · Sagtewarespan: sprint|Voorbeeld · Kreatiewe agentskap: veldtog|Hoofbord|My eerste kanvas|Proefkanvas
+arg|Eixemplo · Estudiant: plan d'o trimestre|Eixemplo · Equipo de software: sprint|Eixemplo · Achencia creativa: campanya|Tablero prencipal|O mío primer canvas|Canvas de preba
+as|উদাহৰণ · ছাত্ৰ: ষাণ্মাসিক পৰিকল্পনা|উদাহৰণ · ছফ্টৱেৰ দল: স্প্ৰিণ্ট|উদাহৰণ · সৃষ্টিশীল এজেন্সি: অভিযান|মূল ব'ৰ্ড|মোৰ প্ৰথম কেন্‌ভাছ|পৰীক্ষামূলক কেন্‌ভাছ
+ast|Exemplu · Estudiante: plan del trimestre|Exemplu · Equipu de software: sprint|Exemplu · Axencia creativa: campaña|Tableru principal|El mio primer llenzu|Llenzu de prueba
+az|Nümunə · Tələbə: semestr planı|Nümunə · Proqram komandası: sprint|Nümunə · Kreativ agentlik: kampaniya|Əsas lövhə|İlk kanvasım|Sınaq canvası
+ba|Өлгө · Студент: семестр планы|Өлгө · Программа командаһы: спринт|Өлгө · Креатив агентлыҡ: кампания|Төп таҡта|Тәүге канвасым|Һынау канвасы
+bel|Прыклад · Студэнт: план семестра|Прыклад · Каманда распрацоўкі: спрынт|Прыклад · Крэатыўнае агенцтва: кампанія|Галоўная дошка|Маё першае палатно|Пробнае палатно
+bg_BG|Пример · Студент: план за срока|Пример · Софтуерен екип: спринт|Пример · Творческа агенция: кампания|Основно табло|Първото ми платно|Тестово платно
+bn_BD|উদাহরণ · শিক্ষার্থী: সেমিস্টার পরিকল্পনা|উদাহরণ · সফটওয়্যার দল: স্প্রিন্ট|উদাহরণ · ক্রিয়েটিভ এজেন্সি: ক্যাম্পেইন|মূল বোর্ড|আমার প্রথম ক্যানভাস|পরীক্ষামূলক ক্যানভাস
+bn_IN|উদাহরণ · শিক্ষার্থী: সেমিস্টার পরিকল্পনা|উদাহরণ · সফটওয়্যার দল: স্প্রিন্ট|উদাহরণ · ক্রিয়েটিভ এজেন্সি: ক্যাম্পেইন|মূল বোর্ড|আমার প্রথম ক্যানভাস|পরীক্ষামূলক ক্যানভাস
+bre|Skouer · Studier: steuñv an trimiziad|Skouer · Skipailh meziantoù: sprint|Skouer · Ajañs krouiñ: koulzad|Taolenn bennañ|Va c'hanvas kentañ|Kanvas esaeañ
+bs_BA|Primjer · Student: plan semestra|Primjer · Softverski tim: sprint|Primjer · Kreativna agencija: kampanja|Glavna ploča|Moje prvo platno|Probno platno
+ca|Exemple · Estudiant: pla del trimestre|Exemple · Equip de programari: esprint|Exemple · Agència creativa: campanya|Tauler principal|El meu primer llenç|Llenç de prova
+ca_valencia|Exemple · Estudiant: pla del trimestre|Exemple · Equip de programari: esprint|Exemple · Agència creativa: campanya|Tauler principal|El meu primer llenç|Llenç de prova
+ceb|Pananglitan · Estudyante: plano sa semestre|Pananglitan · Software team: sprint|Pananglitan · Creative agency: kampanya|Pangunang board|Akong unang canvas|Test canvas
+co|Esempiu · Studiente: pianu di u trimestre|Esempiu · Squadra di prugrammi: sprint|Esempiu · Agenza creativa: campagna|Tavula principale|U mo primu canvas|Canvas di prova
+cs_CZ|Příklad · Student: plán semestru|Příklad · Softwarový tým: sprint|Příklad · Kreativní agentura: kampaň|Hlavní nástěnka|Moje první plátno|Zkušební plátno
+cy|Enghraifft · Myfyriwr: cynllun y tymor|Enghraifft · Tîm meddalwedd: sbrint|Enghraifft · Asiantaeth greadigol: ymgyrch|Prif fwrdd|Fy nghanfas cyntaf|Canfas prawf
+da_DK|Eksempel · Studerende: semesterplan|Eksempel · Softwareteam: sprint|Eksempel · Kreativt bureau: kampagne|Hovedtavle|Mit første lærred|Prøvelærred
+de_AT|Beispiel · Studium: Semesterplan|Beispiel · Software-Team: Sprint|Beispiel · Kreativagentur: Kampagne|Hauptboard|Mein erstes Canvas|Test-Canvas
+de_CH|Beispiel · Studium: Semesterplan|Beispiel · Software-Team: Sprint|Beispiel · Kreativagentur: Kampagne|Hauptboard|Mein erstes Canvas|Test-Canvas
+de_CH_informal|Beispiel · Studium: Semesterplan|Beispiel · Software-Team: Sprint|Beispiel · Kreativagentur: Kampagne|Hauptboard|Mein erstes Canvas|Test-Canvas
+de_DE|Beispiel · Studium: Semesterplan|Beispiel · Software-Team: Sprint|Beispiel · Kreativagentur: Kampagne|Hauptboard|Mein erstes Canvas|Test-Canvas
+de_DE_formal|Beispiel · Studium: Semesterplan|Beispiel · Software-Team: Sprint|Beispiel · Kreativagentur: Kampagne|Hauptboard|Mein erstes Canvas|Test-Canvas
+el|Παράδειγμα · Φοιτητής: πλάνο εξαμήνου|Παράδειγμα · Ομάδα λογισμικού: sprint|Παράδειγμα · Δημιουργικό γραφείο: καμπάνια|Κύριος πίνακας|Ο πρώτος μου καμβάς|Δοκιμαστικός καμβάς
+en|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+en_AU|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+en_CA|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+en_GB|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+en_NZ|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+en_ZA|Example · Student: term plan|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Trial canvas
+eo|Ekzemplo · Studento: semestra plano|Ekzemplo · Programara teamo: sprinto|Ekzemplo · Krea agentejo: kampanjo|Ĉefa tabulo|Mia unua kanvaso|Prova kanvaso
+es_AR|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_CL|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_CO|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_CR|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_DO|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_EC|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_ES|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_GT|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_HN|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_MX|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_PE|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_PR|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_UY|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+es_VE|Ejemplo · Estudiante: plan del curso|Ejemplo · Equipo de software: sprint|Ejemplo · Agencia creativa: campaña|Tablero principal|Mi primer lienzo|Lienzo de prueba
+et|Näidis · Õpilane: semestri plaan|Näidis · Tarkvaratiim: sprint|Näidis · Loovagentuur: kampaania|Peatahvel|Minu esimene tahvel|Proovitahvel
+eu|Adibidea · Ikaslea: lauhilekoko plana|Adibidea · Software taldea: sprinta|Adibidea · Sormen-agentzia: kanpaina|Taula nagusia|Nire lehen oihala|Probako oihala
+fi|Esimerkki · Opiskelija: lukukauden suunnitelma|Esimerkki · Ohjelmistotiimi: sprintti|Esimerkki · Luova toimisto: kampanja|Päätaulu|Ensimmäinen tauluni|Kokeilutaulu
+fo|Dømi · Næmingur: ætlan fyri hálvuna|Dømi · Ritbúnaðartoymi: sprint|Dømi · Skapandi stova: átak|Høvuðstalva|Mítt fyrsta lørift|Royndarlørift
+fr_BE|Exemple · Études : plan du semestre|Exemple · Équipe logicielle : sprint|Exemple · Agence créative : campagne|Tableau principal|Mon premier canvas|Canvas d’essai
+fr_CA|Exemple · Études : plan du semestre|Exemple · Équipe logicielle : sprint|Exemple · Agence créative : campagne|Tableau principal|Mon premier canvas|Canvas d’essai
+fr_FR|Exemple · Études : plan du semestre|Exemple · Équipe logicielle : sprint|Exemple · Agence créative : campagne|Tableau principal|Mon premier canvas|Canvas d’essai
+fy|Foarbyld · Studint: semesterplan|Foarbyld · Softwareteam: sprint|Foarbyld · Kreatyf buro: kampanje|Haadboerd|Myn earste kanvas|Testkanvas
+ga|Sampla · Mac léinn: plean téarma|Sampla · Foireann bogearraí: ráib|Sampla · Gníomhaireacht chruthaitheach: feachtas|Príomhchlár|Mo chéad chanbhás|Canbhás tástála
+gd|Eisimpleir · Oileanach: plana an teirm|Eisimpleir · Sgioba bathar-bog: sprint|Eisimpleir · Buidheann chruthachail: iomairt|Prìomh bhòrd|A’ chiad chanabhas agam|Canabhas deuchainn
+gl_ES|Exemplo · Estudante: plan do curso|Exemplo · Equipo de software: sprint|Exemplo · Axencia creativa: campaña|Taboleiro principal|O meu primeiro lenzo|Lenzo de proba
+gu|ઉદાહરણ · વિદ્યાર્થી: સત્રની યોજના|ઉદાહરણ · સોફ્ટવેર ટીમ: સ્પ્રિન્ટ|ઉદાહરણ · ક્રિએટિવ એજન્સી: ઝુંબેશ|મુખ્ય બોર્ડ|મારો પહેલો કેનવાસ|અજમાયશ કેનવાસ
+hat|Egzanp · Etidyan: plan trimès la|Egzanp · Ekip lojisyèl: sprint|Egzanp · Ajans kreyatif: kanpay|Tablo prensipal|Premye kanva mwen|Kanva esè
+hau|Misali · Ɗalibi: tsarin zangon karatu|Misali · Ƙungiyar software: sprint|Misali · Hukumar ƙirƙira: kamfen|Babban allo|Kanfas ɗina na farko|Kanfas ɗin gwaji
+hi_IN|उदाहरण · विद्यार्थी: सत्र की योजना|उदाहरण · सॉफ़्टवेयर टीम: स्प्रिंट|उदाहरण · क्रिएटिव एजेंसी: अभियान|मुख्य बोर्ड|मेरा पहला कैनवास|आज़माइशी कैनवास
+hr|Primjer · Student: plan semestra|Primjer · Softverski tim: sprint|Primjer · Kreativna agencija: kampanja|Glavna ploča|Moje prvo platno|Probno platno
+hu_HU|Példa · Diák: féléves terv|Példa · Szoftvercsapat: sprint|Példa · Kreatív ügynökség: kampány|Fő tábla|Első vásznam|Próbavászon
+hy|Օրինակ · Ուսանող՝ կիսամյակի պլան|Օրինակ · Ծրագրային թիմ՝ սպրինտ|Օրինակ · Կրեատիվ գործակալություն՝ արշավ|Գլխավոր տախտակ|Իմ առաջին կտավը|Փորձնական կտավ
+ibo|Ihe atụ · Nwa akwụkwọ: atụmatụ ọkara afọ|Ihe atụ · Otu ngwanrọ: sprint|Ihe atụ · Ụlọ ọrụ okike: mkpọsa|Bọọdụ isi|Canvas mbụ m|Canvas nnwale
+id_ID|Contoh · Pelajar: rencana semester|Contoh · Tim perangkat lunak: sprint|Contoh · Agensi kreatif: kampanye|Papan utama|Kanvas pertamaku|Kanvas uji coba
+is_IS|Dæmi · Nemandi: áætlun annarinnar|Dæmi · Hugbúnaðarteymi: sprettur|Dæmi · Auglýsingastofa: herferð|Aðaltafla|Fyrsti striginn minn|Prufustrigi
+it_IT|Esempio · Studente: piano del semestre|Esempio · Team software: sprint|Esempio · Agenzia creativa: campagna|Bacheca principale|Il mio primo canvas|Canvas di prova
+ja|サンプル · 学生：学期の計画|サンプル · ソフトウェアチーム：スプリント|サンプル · クリエイティブ会社：キャンペーン|メインボード|最初のキャンバス|お試しキャンバス
+jv_ID|Conto · Siswa: rencana semester|Conto · Tim piranti lunak: sprint|Conto · Agensi kreatif: kampanye|Papan utama|Kanvas kapisanku|Kanvas jajalan
+ka_GE|ნიმუში · სტუდენტი: სემესტრის გეგმა|ნიმუში · პროგრამული გუნდი: სპრინტი|ნიმუში · კრეატიული სააგენტო: კამპანია|მთავარი დაფა|ჩემი პირველი კანვასი|საცდელი კანვასი
+kin|Urugero · Umunyeshuri: gahunda y'igihembwe|Urugero · Itsinda rya porogaramu: sprint|Urugero · Ikigo cy'ubuhanzi: ubukangurambaga|Ikibaho nyamukuru|Ikibaho cyanjye cya mbere|Ikibaho cy'igerageza
+kir|Үлгү · Студент: семестр планы|Үлгү · Программа командасы: спринт|Үлгү · Креатив агенттик: кампания|Башкы такта|Менин биринчи канвасым|Сыноо канвасы
+kk|Үлгі · Студент: семестр жоспары|Үлгі · Бағдарлама командасы: спринт|Үлгі · Креатив агенттік: науқан|Негізгі тақта|Алғашқы канвасым|Сынақ канвасы
+kmr|Mînak · Xwendekar: plana demsalê|Mînak · Tîma nermalavê: sprint|Mînak · Ajansa afirîner: kampanya|Panoya sereke|Kanvasa min a yekem|Kanvasa ceribandinê
+kn|ಉದಾಹರಣೆ · ವಿದ್ಯಾರ್ಥಿ: ಸೆಮಿಸ್ಟರ್ ಯೋಜನೆ|ಉದಾಹರಣೆ · ಸಾಫ್ಟ್‌ವೇರ್ ತಂಡ: ಸ್ಪ್ರಿಂಟ್|ಉದಾಹರಣೆ · ಕ್ರಿಯೇಟಿವ್ ಏಜೆನ್ಸಿ: ಅಭಿಯಾನ|ಮುಖ್ಯ ಬೋರ್ಡ್|ನನ್ನ ಮೊದಲ ಕ್ಯಾನ್ವಾಸ್|ಪ್ರಯೋಗ ಕ್ಯಾನ್ವಾಸ್
+ko_KR|예시 · 학생: 학기 계획|예시 · 소프트웨어 팀: 스프린트|예시 · 크리에이티브 에이전시: 캠페인|메인 보드|내 첫 번째 캔버스|체험용 캔버스
+la|Exemplum · Discipulus: consilium semestre|Exemplum · Turma programmatum: cursus|Exemplum · Officina creatrix: expeditio|Tabula princeps|Prima tela mea|Tela experimenti
+lb_LU|Beispill · Student: Semesterplang|Beispill · Software-Team: Sprint|Beispill · Kreativagence: Campagne|Haaptboard|Mäin éischte Canvas|Test-Canvas
+lin|Ndakisa · Moyekoli: mwango ya eleko|Ndakisa · Ekipe ya programe: sprint|Ndakisa · Azansi ya bokeli: kampanye|Tablo ya monene|Canvas na ngai ya liboso|Canvas ya komeka
+lt_LT|Pavyzdys · Studentas: semestro planas|Pavyzdys · Programuotojų komanda: sprintas|Pavyzdys · Kūrybos agentūra: kampanija|Pagrindinė lenta|Mano pirmoji drobė|Bandomoji drobė
+lug|Ekyokulabirako · Omuyizi: enteekateeka y'olusoma|Ekyokulabirako · Ttiimu ya software: sprint|Ekyokulabirako · Kitongole kyobuyiiya: kampeyini|Olubaawo olukulu|Ekipande kyange ekisooka|Ekipande eky'okugezesa
+lv|Piemērs · Students: semestra plāns|Piemērs · Programmatūras komanda: sprints|Piemērs · Radošā aģentūra: kampaņa|Galvenais dēlis|Mans pirmais audekls|Izmēģinājuma audekls
+me_ME|Primjer · Student: plan semestra|Primjer · Softverski tim: sprint|Primjer · Kreativna agencija: kampanja|Glavna tabla|Moje prvo platno|Probno platno
+mg_MG|Ohatra · Mpianatra: drafitra enim-bolana|Ohatra · Ekipa rindrambaiko: sprint|Ohatra · Masoivoho famoronana: fanentanana|Solaitrabe fototra|Ny canvas-ko voalohany|Canvas fanandramana
+mk_MK|Пример · Студент: план за семестар|Пример · Софтверски тим: спринт|Пример · Креативна агенција: кампања|Главна табла|Моето прво платно|Пробно платно
+mlt|Eżempju · Student: pjan tas-semestru|Eżempju · Tim tas-softwer: sprint|Eżempju · Aġenzija kreattiva: kampanja|Bord ewlieni|L-ewwel kanvas tiegħi|Kanvas tat-test
+mn|Жишээ · Оюутан: улирлын төлөвлөгөө|Жишээ · Программын баг: спринт|Жишээ · Креатив агентлаг: кампанит ажил|Үндсэн самбар|Миний анхны канвас|Туршилтын канвас
+mr|उदाहरण · विद्यार्थी: सत्राची योजना|उदाहरण · सॉफ्टवेअर टीम: स्प्रिंट|उदाहरण · क्रिएटिव्ह एजन्सी: मोहीम|मुख्य बोर्ड|माझा पहिला कॅनव्हास|चाचणी कॅनव्हास
+mri|Tauira · Ākonga: mahere wāhanga|Tauira · Kapa pūmanawa: sprint|Tauira · Umanga auaha: kaupapa whakatairanga|Papa matua|Taku canvas tuatahi|Canvas whakamātau
+ms_MY|Contoh · Pelajar: rancangan semester|Contoh · Pasukan perisian: pecutan|Contoh · Agensi kreatif: kempen|Papan utama|Kanvas pertama saya|Kanvas percubaan
+my_MM|နမူနာ · ကျောင်းသား: စာသင်ကာလ အစီအစဉ်|နမူနာ · ဆော့ဖ်ဝဲအဖွဲ့: sprint|နမူနာ · ဖန်တီးမှုအေဂျင်စီ: ကမ်ပိန်း|ပင်မဘုတ်|ကျွန်ုပ်၏ ပထမကန်ဗတ်စ်|စမ်းသပ်ကန်ဗတ်စ်
+nb_NO|Eksempel · Student: semesterplan|Eksempel · Programvareteam: sprint|Eksempel · Kreativt byrå: kampanje|Hovedtavle|Mitt første lerret|Prøvelerret
+ne_NP|उदाहरण · विद्यार्थी: सत्रको योजना|उदाहरण · सफ्टवेयर टोली: स्प्रिन्ट|उदाहरण · क्रिएटिभ एजेन्सी: अभियान|मुख्य बोर्ड|मेरो पहिलो क्यानभास|अभ्यास क्यानभास
+nl_BE|Voorbeeld · Student: semesterplan|Voorbeeld · Softwareteam: sprint|Voorbeeld · Creatief bureau: campagne|Hoofdbord|Mijn eerste canvas|Testcanvas
+nl_NL|Voorbeeld · Student: semesterplan|Voorbeeld · Softwareteam: sprint|Voorbeeld · Creatief bureau: campagne|Hoofdbord|Mijn eerste canvas|Testcanvas
+nl_NL_formal|Voorbeeld · Student: semesterplan|Voorbeeld · Softwareteam: sprint|Voorbeeld · Creatief bureau: campagne|Hoofdbord|Mijn eerste canvas|Testcanvas
+nn_NO|Døme · Student: semesterplan|Døme · Programvarelag: sprint|Døme · Kreativt byrå: kampanje|Hovudtavle|Mitt første lerret|Prøvelerret
+oci|Exemple · Estudiant: plan del trimèstre|Exemple · Equipa logiciala: sprint|Exemple · Agéncia creativa: campanha|Tablèu principal|Ma primièra tela|Tela d'ensag
+pa_IN|ਉਦਾਹਰਨ · ਵਿਦਿਆਰਥੀ: ਸਮੈਸਟਰ ਦੀ ਯੋਜਨਾ|ਉਦਾਹਰਨ · ਸਾਫਟਵੇਅਰ ਟੀਮ: ਸਪ੍ਰਿੰਟ|ਉਦਾਹਰਨ · ਕ੍ਰਿਏਟਿਵ ਏਜੰਸੀ: ਮੁਹਿੰਮ|ਮੁੱਖ ਬੋਰਡ|ਮੇਰਾ ਪਹਿਲਾ ਕੈਨਵਸ|ਅਜ਼ਮਾਇਸ਼ੀ ਕੈਨਵਸ
+pcm|Example · Student: plan for di term|Example · Software team: sprint|Example · Creative agency: campaign|Main board|My first canvas|Test canvas
+pl_PL|Przykład · Student: plan semestru|Przykład · Zespół programistów: sprint|Przykład · Agencja kreatywna: kampania|Główna tablica|Moja pierwsza tablica|Tablica testowa
+pt_AO|Exemplo · Estudante: plano do semestre|Exemplo · Equipa de software: sprint|Exemplo · Agência criativa: campanha|Quadro principal|A minha primeira tela|Tela de teste
+pt_BR|Exemplo · Estudante: plano do semestre|Exemplo · Equipe de software: sprint|Exemplo · Agência criativa: campanha|Quadro principal|Meu primeiro canvas|Canvas de teste
+pt_PT|Exemplo · Estudante: plano do semestre|Exemplo · Equipa de software: sprint|Exemplo · Agência criativa: campanha|Quadro principal|A minha primeira tela|Tela de teste
+pt_PT_ao90|Exemplo · Estudante: plano do semestre|Exemplo · Equipa de software: sprint|Exemplo · Agência criativa: campanha|Quadro principal|A minha primeira tela|Tela de teste
+ro_RO|Exemplu · Student: planul semestrului|Exemplu · Echipă software: sprint|Exemplu · Agenție de creație: campanie|Tablă principală|Primul meu canvas|Canvas de test
+roh|Exempel · Student: plan dal semester|Exempel · Team da software: sprint|Exempel · Agentura creativa: campagna|Tavla principala|Mes emprim canvas|Canvas da prova
+ru_RU|Пример · Студент: план семестра|Пример · Команда разработки: спринт|Пример · Креативное агентство: кампания|Главная доска|Мой первый холст|Пробный холст
+scn|Esempiu · Studenti: pianu dû simestri|Esempiu · Squatra software: sprint|Esempiu · Agginzìa criativa: campagna|Tavula principali|Lu mè primu canvas|Canvas di prova
+sk_SK|Príklad · Študent: plán semestra|Príklad · Softvérový tím: šprint|Príklad · Kreatívna agentúra: kampaň|Hlavná nástenka|Moje prvé plátno|Skúšobné plátno
+sl_SI|Primer · Študent: načrt semestra|Primer · Programska ekipa: sprint|Primer · Kreativna agencija: kampanja|Glavna tabla|Moje prvo platno|Preizkusno platno
+sna|Muenzaniso · Mudzidzi: hurongwa hwetemu|Muenzaniso · Chikwata chesoftware: sprint|Muenzaniso · Sangano rekugadzira: kambani|Bhodhi guru|Canvas yangu yekutanga|Canvas yekuedza
+so_SO|Tusaale · Arday: qorshaha simistarka|Tusaale · Kooxda softiweerka: sprint|Tusaale · Wakaaladda hal-abuurka: olole|Looxa weyn|Canvas-kaygii ugu horreeyay|Canvas tijaabo ah
+sq|Shembull · Student: plani i semestrit|Shembull · Ekipi i softuerit: sprint|Shembull · Agjenci kreative: fushatë|Tabela kryesore|Kanavaca ime e parë|Kanavacë prove
+sr_RS|Пример · Студент: план семестра|Пример · Софтверски тим: спринт|Пример · Креативна агенција: кампања|Главна табла|Моје прво платно|Пробно платно
+srd|Esèmpiu · Istudiante: pranu de su semestre|Esèmpiu · Iscuadra de software: sprint|Esèmpiu · Agentzia creativa: campagna|Tabella printzipale|Sa prima tela mea|Tela de proa
+su_ID|Conto · Siswa: rencana semester|Conto · Tim parangkat lunak: sprint|Conto · Agénsi kréatif: kampanye|Papan utama|Kanvas munggaran kuring|Kanvas percobaan
+sv_SE|Exempel · Student: terminsplan|Exempel · Mjukvaruteam: sprint|Exempel · Kreativ byrå: kampanj|Huvudtavla|Min första canvas|Provcanvas
+sw|Mfano · Mwanafunzi: mpango wa muhula|Mfano · Timu ya programu: sprint|Mfano · Wakala wa ubunifu: kampeni|Ubao mkuu|Kanvasi yangu ya kwanza|Kanvasi ya majaribio
+te|ఉదాహరణ · విద్యార్థి: సెమిస్టర్ ప్రణాళిక|ఉదాహరణ · సాఫ్ట్‌వేర్ బృందం: స్ప్రింట్|ఉదాహరణ · క్రియేటివ్ ఏజెన్సీ: ప్రచారం|ప్రధాన బోర్డు|నా మొదటి కాన్వాస్|ప్రయోగ కాన్వాస్
+tg|Намуна · Донишҷӯ: нақшаи семестр|Намуна · Дастаи барномасозӣ: спринт|Намуна · Агентии эҷодӣ: маърака|Тахтаи асосӣ|Аввалин канваси ман|Канваси санҷишӣ
+tir|ኣብነት · ተማሃራይ: መደብ ሰሚስተር|ኣብነት · ጋንታ ሶፍትዌር: ስፕሪንት|ኣብነት · ፈጠራዊ ኤጀንሲ: ዘመተ|ቀንዲ ሰሌዳ|ቀዳማይ ካንቫሰይ|ናይ ፈተነ ካንቫስ
+tl|Halimbawa · Estudyante: plano sa semestre|Halimbawa · Software team: sprint|Halimbawa · Creative agency: kampanya|Pangunahing board|Unang canvas ko|Pansubok na canvas
+tt_RU|Үрнәк · Студент: семестр планы|Үрнәк · Программа командасы: спринт|Үрнәк · Креатив агентлык: кампания|Төп такта|Беренче тактам|Сынау тактасы
+tuk|Mysal · Talyp: semestr meýilnamasy|Mysal · Programma topary: sprint|Mysal · Döredijilik agentligi: kampaniýa|Esasy tagta|Ilkinji canvasym|Synag canvasy
+uk|Приклад · Студент: план семестру|Приклад · Команда розробки: спринт|Приклад · Креативна агенція: кампанія|Головна дошка|Моє перше полотно|Тестове полотно
+uz_UZ|Namuna · Talaba: semestr rejasi|Namuna · Dasturchilar jamoasi: sprint|Namuna · Kreativ agentlik: kampaniya|Asosiy doska|Birinchi kanvasim|Sinov kanvasi
+vec|Exenpio · Studente: pian del semestre|Exenpio · Scuadra software: sprint|Exenpio · Ajensia creativa: canpagna|Tavola prinsipal|El me primo canvas|Canvas de proa
+vi|Ví dụ · Sinh viên: kế hoạch học kỳ|Ví dụ · Nhóm phần mềm: sprint|Ví dụ · Công ty sáng tạo: chiến dịch|Bảng chính|Canvas đầu tiên của tôi|Canvas dùng thử
+wol|Misaal · Ndongo: palu semestar bi|Misaal · Ekipu lojisiel: sprint|Misaal · Ajans bu sos: kampaañ|Tablo bu mag|Sama tablo bu njëkk|Tablo bu jéem
+xho|Umzekelo · Umfundi: isicwangciso sekota|Umzekelo · Iqela lesoftware: sprint|Umzekelo · Iarhente yoyilo: iphulo|Ibhodi engundoqo|Ikhavasi yam yokuqala|Ikhavasi yovavanyo
+yor|Àpẹẹrẹ · Akẹ́kọ̀ọ́: ètò sáà ẹ̀kọ́|Àpẹẹrẹ · Ẹgbẹ́ sọ́fítíwíà: sprint|Àpẹẹrẹ · Ilé iṣẹ́ àtinúdá: ìpolongo|Pátákó àkọ́kọ́|Canvas àkọ́kọ́ mi|Canvas ìdánwò
+zh_CN|示例 · 学生：学期计划|示例 · 软件团队：冲刺|示例 · 创意公司：宣传活动|主画板|我的第一个画布|试用画布
+zul|Isibonelo · Umfundi: uhlelo lwesimesta|Isibonelo · Ithimba lesoftware: sprint|Isibonelo · I-ejensi yokudala: umkhankaso|Ibhodi eliyinhloko|I-canvas yami yokuqala|I-canvas yokuzama

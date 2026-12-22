@@ -1,0 +1,168 @@
+Dizze wike
+Wiskundehúswurk
+Differinsjearje: 12 fragen\nYntegrearje: 8 fragen\nFreegje de learkrêft nei de flaters
+Labferslach skiekunde
+Tekenje de grafiken\nSkriuw de konklúzje\nBoarnen
+Ingelske wurdsjes
+Haadstik 7, 30 wurden\n2 rûntsjes op Quizlet
+Wat my troch de holle giet
+Biebpas ferlingje\nHoe let giet de sportskoalle iepen?\nJierdeiskado foar mem
+Notysje oan mysels
+Klear, net perfekt.\nSitst fêst? Nim 5 minuten skoft en begjin dan mei it lytste stapke.
+Toetsen en ynleverdata
+Labferslach skiekunde ynleverje
+Tuskentoets wiskunde
+Biologypresintaasje
+Quiz Ingelsk
+Húswurk skiednis
+Stúdzjegroep (bibleteek)
+Projekt: Biologypresintaasje
+Taken foar de presintaasje
+Te dwaan
+Foarside en ynhâld
+Boarnelist
+Dwaande
+Tekeningen fan de mitoaze (Mert)
+Fergelikingstabel meioaze (Ayşe)
+Klear
+Underwerp keazen: seldieling
+Goedkarring fan de learkrêft
+Ik ha de tekeningen freed klear. Setsto se yn de slides?
+Is goed, litte wy sneontemoarn tegearre oefenje.
+Lesnotysjes: Seldieling
+Seldieling
+Der binne twa soarten: mitoaze foar groei en reparaasje, meioaze foar geslachtssellen.
+De fazen fan de mitoaze
+Profaze: gromosomen wurde sichtber
+Metafaze: gromosomen geane yn it midden op in rige stean
+Anafaze: susterchromatiden geane út inoar
+Telofaze: der ûntsteane twa nije selkearnen
+Toetstip: metafaze = midden (M = midden).
+Te werheljen
+Tabel mei ferskillen tusken mitoaze en meioaze
+Wat is crossing-over, yn ien sin
+Meitsje 2 fragen fan ferline jier
+Learroutine
+25 min. fokusje
+5 min. skoft
+Al 4 rûntsjes?
+Lang skoft: 20 min.
+Sprint 14 · Betelproses v2
+Sprintboerd
+Backlog
+Fjild foar koartingskoade
+Faktuer-PDF fia e-post
+Kar fan faluta
+PAY-212 Falidaasje kaartformulier (Can)
+PAY-215 Trochferwizing nei 3D Secure (Elif)
+Yn review
+PAY-209 Komponint gearfetting winkelkarke
+PAY-201 SDK-fernijing betelprovider
+PAY-204 Teksten fan flatermeldingen
+Sprintdoel
+Klanten betelje yn 3 stappen mei de kaart.\nUtfal giet fan 18% nei 12%.
+It winkelkarke is leech nei it weromkommen fan 3D Secure. Sille wy de sesjedoer neisjen?
+Ja, it leit oan de SameSite-ynstelling fan de cookie. Ik sjoch der moarnier nei.
+Spesifikaasje: Betelproses v2
+Betelproses v2
+Bedoeling: de betelstappen fan 5 nei 3 bringe en flatermeldingen maklik te begripen meitsje.
+Omfang
+Adres en kaartgegevens op ien side
+Mei ien klik betelje mei in bewarre kaart
+Winkelkarke behâlde nei weromkomst fan 3D Secure
+Akseptaasjekritearia
+It kaartnûmer wurdt by it typen al neisjoen
+By in flater wurdt it fjild read en stiet der wat te dwaan is
+Nei 3D Secure komt de klant werom op deselde side
+Op de telefoan giet it goede toetseboerd iepen (sifers)
+Einpunt
+Metoade
+Status
+Ree foar gebrûk
+Arsjitektuer
+Web (browser)
+R2 (faktueren)
+Wachtrige: e-post
+Betelprovider
+Retro
+Gie goed 🙂
+Mei pair programming wie it kaartformulier yn 2 dagen klear.\nCI duorret no 6 minuten.
+Wie dreech 😮‍💨
+It ûntwerp kaam let.\nDe betelprovider is traach yn de testomjouwing.
+Dat probearje wy 🧪
+It ûntwerp oan it begjin fan de sprint krije.\nFreeds 15 min. demo.
+Releasekalinder
+Deistige stand-up
+Sprintdemo
+Release v2.4 (canary 10%)
+v2.4 foar elkenien
+Briefing: Demlik Kofje · Winterkampanje
+Demlik Kofje · Winterkampanje
+Klant: Demlik Kofje (12 fêstigingen). Doelgroep: minsken fan 22–35 jier dy’t yn de stêd wurkje en moarns hastich binne.
+Doel
+It wintermenu bekend meitsje (kanielelatte, kastanjemokka)
+Yn jannewaris 25% mear bestellingen yn de app
+Op te leverjen
+Haadbyld en 3 farianten
+Instagram: 6 berjochten, 10 stories
+Poster foar yn de saak (50×70)
+Reels-fideo fan 15 sek.
+Opmerking fan de klant: “Waarm en freonlik; it moat der net saaklik útsjen.”
+Budzjet en data
+Post
+Bedrach
+Datum
+Opnamen
+Untwerp
+Media
+Ideeën · stimme
+“Earste slokje”
+Close-ups fan it earste slokje moarns.\nSlogan: “It earste slokje fan de winter is by Demlik.”
+“Kaart fan de fêstigingen”
+In winterkaart fan de stêd, elke fêstiging in waarm plak.\nLit yn de app de tichtstbye fêstiging sjen.
+“De barista fertelt”
+De barista fan elke fêstiging dielt in eigen winterresept.\nIn Reels-searje.
+Klant
+Beslút
+Winner: “De barista fertelt”.\nDe bylden fan “Earste slokje” komme op de poster.
+Moodboard en kleuren
+#5B3A29\nKofje
+#E8C9A0\nSkom
+#C2462E\nKaniel
+#F6F1EA\nPapier
+Typografy
+Koppen: rûne, waarme skreefletter.\nTekst: ienfâldige skreefleaze letter.\nHânskrift allinnich op lytse plakken, lykas in hantekening.
+Damp, breide trui, beslein finster, moarnsljocht
+Konsept
+Skript foar Reels
+Sjabloanen foar stories
+Yn ûntwerp
+Haadbyld v2 (İrem)
+Posteryndieling
+By de klant
+Slogan en teksten
+Publisearre
+Oankundiging fan de kampanje (teaser)
+Mei it logo op it haadbyld wat grutter?
+Fansels, ik meitsje it 15% grutter en stjoer moarn twa opsjes.
+Ynhâldskalinder
+Teaserstory
+Opnamedei: fêstiging Kadıköy
+Berjocht 1: Earste slokje
+Reels: De barista fertelt #1
+Berjocht 2: Wintermenu
+Reels: De barista fertelt #2
+Klantreis
+Sjocht de Reel
+Iepenet it profyl
+Is der in fêstiging yn de buert?
+Bestelt yn de app
+Koarting op de earste bestelling
+Wolkom 👋
+Dûbelklik op in leech plak: nije notysje.\nSleep in kaart nei in oar plak, dûbelklik om te bewurkjen.\nB: holle leechmeitsje, O: start de fokusrûte.
+De 3 dingen fan hjoed
+E-mails beantwurdzje\nPresintaasje ôfmeitsje\nIn eintsje kuierje
+Presintaasje ôfmeitsje
+De lêste twa slides en de gearfetting.\nKlear, net perfekt.
+Skoft
+Drink wetter, rek dy út, 5 minuten sûnder skerm.

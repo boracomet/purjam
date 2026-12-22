@@ -1,0 +1,168 @@
+Den här veckan
+Matteläxa
+Derivator: 12 uppgifter\nIntegraler: 8 uppgifter\nFråga läraren om felen
+Labbrapport i kemi
+Rita graferna\nSkriv slutsatsen\nKällor
+Engelska glosor
+Kapitel 7, 30 ord\n2 rundor på Quizlet
+Sånt jag har i huvudet
+Förnya lånekortet\nNär öppnar gymmet?\nFödelsedagspresent till mamma
+Lapp till mig själv
+Klart, inte perfekt.\nOm du kör fast: ta 5 minuters paus och börja sedan med det minsta steget.
+Prov och inlämningar
+Lämna in labbrapporten i kemi
+Delprov i matte
+Biologipresentation
+Engelskquiz
+Historieläxa
+Studiegrupp (biblioteket)
+Projekt: Biologipresentation
+Uppgifter för presentationen
+Att göra
+Framsida och innehåll
+Källförteckning
+Pågår
+Teckningar av mitosen (Mert)
+Jämförelsetabell för meios (Ayşe)
+Klar
+Ämne valt: celldelning
+Lärarens godkännande
+Jag blir klar med teckningarna senast på fredag. Lägger du in dem i bilderna?
+Visst, vi repar tillsammans på lördag förmiddag.
+Lektionsanteckningar: Celldelning
+Celldelning
+Det finns två sorter: mitos för tillväxt och reparation, meios för könsceller.
+Mitosens faser
+Profas: kromosomerna blir synliga
+Metafas: kromosomerna radar upp sig i mitten
+Anafas: systerkromatiderna skiljs åt
+Telofas: två nya cellkärnor bildas
+Provtips: metafas = mitten (M = mitten).
+Att repetera
+Tabell över skillnaderna mellan mitos och meios
+Vad är överkorsning, i en mening
+Lös 2 av förra årets uppgifter
+Pluggrutin
+Fokusera i 25 min
+5 min paus
+4 rundor än?
+Lång paus: 20 min
+Sprint 14 · Betalflöde v2
+Sprinttavla
+Backlogg
+Fält för rabattkod
+Faktura-PDF via e-post
+Val av valuta
+PAY-212 Validering av kortformulär (Can)
+PAY-215 Omdirigering till 3D Secure (Elif)
+Under granskning
+PAY-209 Komponent för varukorgens översikt
+PAY-201 Uppdatering av betalleverantörens SDK
+PAY-204 Texter till felmeddelanden
+Sprintmål
+Kunderna betalar med kort i 3 steg.\nAvhoppen minskar från 18 % till 12 %.
+Varukorgen är tom när man kommer tillbaka från 3D Secure. Ska vi kolla sessionens livslängd?
+Ja, det är cookiens SameSite-inställning. Jag tittar på det i morgon bitti.
+Specifikation: Betalflöde v2
+Betalflöde v2
+Syfte: minska betalstegen från 5 till 3 och göra felmeddelandena lätta att förstå.
+Omfattning
+Adress och kortuppgifter på en sida
+Betalning med ett klick med sparat kort
+Behåll varukorgen efter återkomst från 3D Secure
+Acceptanskriterier
+Kortnumret kontrolleras medan man skriver
+Vid fel blir fältet rött och talar om vad man ska göra
+Efter 3D Secure kommer kunden tillbaka till samma sida
+I mobilen öppnas rätt tangentbord (siffror)
+Endpoint
+Metod
+Status
+Redo
+Arkitektur
+Webb (webbläsare)
+R2 (fakturor)
+Kö: e-post
+Betalleverantör
+Retro
+Gick bra 🙂
+Med parprogrammering blev kortformuläret klart på 2 dagar.\nCI tar nu 6 minuter.
+Var svårt 😮‍💨
+Designen kom sent.\nBetalleverantören är långsam i testmiljön.
+Det här provar vi 🧪
+Få designen i början av sprinten.\n15 min demo på fredagar.
+Releasekalender
+Daglig standup
+Sprintdemo
+v2.4-release (canary 10 %)
+v2.4 för alla
+Brief: Demlik Kaffe · Vinterkampanj
+Demlik Kaffe · Vinterkampanj
+Kund: Demlik Kaffe (12 kaféer). Målgrupp: personer i åldern 22–35 som jobbar i stan och har bråttom på morgonen.
+Mål
+Berätta om vintermenyn (kanellatte, kastanjemocka)
+Öka beställningarna i appen med 25 % i januari
+Leverabler
+Huvudbild och 3 varianter
+Instagram: 6 inlägg, 10 stories
+Affisch till kaféerna (50×70)
+Reels-video på 15 sek
+Kundens kommentar: ”Varmt och vänligt; det ska inte se ut som ett storföretag.”
+Budget och datum
+Post
+Belopp
+Datum
+Inspelning
+Design
+Medier
+Idéer · omröstning
+”Första klunken”
+Närbilder på morgonens första klunk.\nSlogan: ”Vinterns första klunk tar du på Demlik.”
+”Kafékartan”
+En vinterkarta över stan där varje kafé är ett varmt stopp.\nVisa närmaste kafé i appen.
+”Baristan berättar”
+Baristan på varje kafé delar med sig av sitt eget vinterrecept.\nEn Reels-serie.
+Kund
+Beslut
+Vinnare: ”Baristan berättar”.\nBilderna från ”Första klunken” hamnar på affischen.
+Moodboard och färger
+#5B3A29\nKaffe
+#E8C9A0\nMjölkskum
+#C2462E\nKanel
+#F6F1EA\nPapper
+Typografi
+Rubriker: rund, varm antikva.\nText: enkel grotesk.\nHandstil bara på små ställen, som en signatur.
+Ånga, stickad tröja, immigt fönster, morgonljus
+Koncept
+Manus till Reels
+Mallar för stories
+Under design
+Huvudbild v2 (İrem)
+Affischlayout
+Hos kunden
+Slogan och texter
+Publicerat
+Kampanjen presenteras (teaser)
+Skulle loggan kunna vara lite större på huvudbilden?
+Självklart, jag gör den 15 % större och skickar två förslag i morgon.
+Innehållskalender
+Teaser-story
+Inspelningsdag: kaféet i Kadıköy
+Inlägg 1: Första klunken
+Reels: Baristan berättar #1
+Inlägg 2: Vintermeny
+Reels: Baristan berättar #2
+Kundresa
+Ser reelen
+Öppnar profilen
+Finns det ett kafé i närheten?
+Beställer i appen
+Rabatt på första beställningen
+Välkommen 👋
+Dubbelklicka på en tom yta: ny lapp.\nDra ett kort för att flytta det, dubbelklicka för att redigera.\nB: töm huvudet, O: starta fokusrutten.
+Dagens 3 saker
+Svara på mejl\nGör klart presentationen\nTa en promenad
+Gör klart presentationen
+De två sista bilderna och sammanfattningen.\nKlart, inte perfekt.
+Paus
+Drick vatten, sträck på dig, 5 minuter utan skärm.

@@ -1,0 +1,168 @@
+Denne uge
+Matematiklektier
+Differentialregning: 12 opgaver\nIntegraler: 8 opgaver\nSpørg læreren om fejlene
+Kemirapport fra laboratoriet
+Tegn graferne\nSkriv konklusionen\nKilder
+Engelske gloser
+Unit 7, 30 ord\n2 runder på Quizlet
+Det, jeg går og tænker på
+Forny lånerkortet\nHvornår åbner fitnesscentret?\nFødselsdagsgave til mor
+Note til mig selv
+Færdigt, ikke perfekt.\nSidder du fast, så hold 5 minutters pause, og start med det mindste skridt.
+Prøver og afleveringer
+Aflever kemirapporten
+Midtvejsprøve i matematik
+Biologifremlæggelse
+Engelskquiz
+Historielektier
+Læsegruppe (biblioteket)
+Projekt: Biologifremlæggelse
+Opgaver til fremlæggelsen
+Skal gøres
+Forside og indhold
+Kildeliste
+I gang
+Tegninger af mitosen (Mert)
+Sammenligningstabel over meiosen (Ayşe)
+Færdig
+Emne valgt: celledeling
+Lærerens godkendelse
+Jeg har tegningerne klar senest fredag. Sætter du dem ind på slides?
+Ja da, lad os øve sammen lørdag formiddag.
+Noter fra timen: Celledeling
+Celledeling
+Der er to slags: mitose til vækst og reparation, meiose til kønsceller.
+Mitosens faser
+Profase: kromosomerne bliver synlige
+Metafase: kromosomerne stiller sig på række i midten
+Anafase: søsterkromatiderne skilles
+Telofase: to nye cellekerner dannes
+Eksamenstip: metafase = midten (M = midten).
+Skal repeteres
+Tabel over forskelle på mitose og meiose
+Hvad er overkrydsning, i én sætning
+Løs 2 af sidste års opgaver
+Studierutine
+Fokusér i 25 min.
+5 min. pause
+4 runder endnu?
+Lang pause: 20 min.
+Sprint 14 · Betalingsflow v2
+Sprinttavle
+Backlog
+Felt til rabatkode
+Faktura-PDF på e-mail
+Valg af valuta
+PAY-212 Validering af kortformular (Can)
+PAY-215 Viderestilling til 3D Secure (Elif)
+Til review
+PAY-209 Komponent til kurvoversigt
+PAY-201 Opdatering af betalingsudbyderens SDK
+PAY-204 Tekster til fejlbeskeder
+Sprintmål
+Kunderne betaler med kort i 3 trin.\nFrafaldet falder fra 18 % til 12 %.
+Kurven er tom, når man kommer tilbage fra 3D Secure. Skal vi tjekke sessionens levetid?
+Ja, det er cookiens SameSite-indstilling. Jeg kigger på det i morgen tidlig.
+Specifikation: Betalingsflow v2
+Betalingsflow v2
+Formål: skære betalingstrinnene ned fra 5 til 3 og gøre fejlbeskederne lette at forstå.
+Omfang
+Adresse og kortoplysninger på én side
+Betaling med ét klik med gemt kort
+Behold kurven efter retur fra 3D Secure
+Acceptkriterier
+Kortnummeret tjekkes, mens man skriver
+Ved fejl bliver feltet rødt og fortæller, hvad man skal gøre
+Efter 3D Secure kommer kunden tilbage til samme side
+På mobilen åbner det rigtige tastatur (tal)
+Endpoint
+Metode
+Status
+Klar
+Arkitektur
+Web (browser)
+R2 (fakturaer)
+Kø: e-mail
+Betalingsudbyder
+Retro
+Gik godt 🙂
+Med parprogrammering blev kortformularen færdig på 2 dage.\nCI tager nu 6 minutter.
+Var svært 😮‍💨
+Designet kom sent.\nBetalingsudbyderen er langsom i testmiljøet.
+Det prøver vi 🧪
+Få designet i starten af sprintet.\n15 min. demo om fredagen.
+Releasekalender
+Dagligt standup
+Sprintdemo
+v2.4-release (canary 10 %)
+v2.4 til alle
+Brief: Demlik Kaffe · Vinterkampagne
+Demlik Kaffe · Vinterkampagne
+Kunde: Demlik Kaffe (12 butikker). Målgruppe: folk på 22–35 år, der arbejder i byen og har travlt om morgenen.
+Mål
+Fortælle om vintermenuen (kanellatte, kastanjemocha)
+Øge bestillinger i appen med 25 % i januar
+Leverancer
+Hovedbillede og 3 varianter
+Instagram: 6 opslag, 10 stories
+Plakat til butikkerne (50×70)
+Reels-video på 15 sek.
+Kundens note: ”Varm og venlig; det må ikke ligne et storfirma.”
+Budget og datoer
+Post
+Beløb
+Dato
+Optagelser
+Design
+Medier
+Idéer · afstemning
+”Første slurk”
+Nærbilleder af morgenens første slurk.\nSlogan: ”Vinterens første slurk får du hos Demlik.”
+”Butikskortet”
+Et vinterkort over byen, hvor hver butik er et varmt stop.\nVis den nærmeste butik i appen.
+”Baristaen fortæller”
+Baristaen i hver butik deler sin egen vinteropskrift.\nEn Reels-serie.
+Kunde
+Beslutning
+Vinder: ”Baristaen fortæller”.\nBillederne fra ”Første slurk” kommer på plakaten.
+Moodboard og farver
+#5B3A29\nKaffe
+#E8C9A0\nMælkeskum
+#C2462E\nKanel
+#F6F1EA\nPapir
+Typografi
+Overskrifter: rund, varm antikva.\nTekst: enkel grotesk.\nHåndskrift kun små steder, som en underskrift.
+Damp, strikket sweater, dugget rude, morgenlys
+Koncept
+Manuskript til Reels
+Skabeloner til stories
+Under design
+Hovedbillede v2 (İrem)
+Plakatlayout
+Hos kunden
+Slogan og tekster
+Udgivet
+Kampagneannoncering (teaser)
+Kan logoet blive lidt større på hovedbilledet?
+Selvfølgelig, jeg gør det 15 % større og sender to forslag i morgen.
+Indholdskalender
+Teaser-story
+Optagedag: butikken i Kadıköy
+Opslag 1: Første slurk
+Reels: Baristaen fortæller #1
+Opslag 2: Vintermenu
+Reels: Baristaen fortæller #2
+Kunderejse
+Ser reelen
+Åbner profilen
+Er der en butik i nærheden?
+Bestiller i appen
+Rabat på første bestilling
+Velkommen 👋
+Dobbeltklik på et tomt område: ny note.\nTræk i et kort for at flytte det, dobbeltklik for at redigere.\nB: tanketømning, O: start fokusruten.
+Dagens 3 ting
+Besvar e-mails\nGør præsentationen færdig\nGå en tur
+Gør præsentationen færdig
+De sidste to slides og opsummeringen.\nFærdigt, ikke perfekt.
+Pause
+Drik vand, stræk dig, 5 minutter uden skærm.
