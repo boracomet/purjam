@@ -560,8 +560,8 @@ func publish(id, canvas string, m Command) {
 			scheduleSave()
 		}
 		broadcastBoard(cv)
-		if m.Type == "join" || m.Type == "leave" || m.Type == "create" || m.Type == "delete" || m.Type == "dump" {
-			broadcastList() // card and people counts in the sidebar
+		if m.Type == "join" || m.Type == "leave" || m.Type == "create" || m.Type == "delete" || m.Type == "dump" || (changed && len(m.Type) > 4 && strings.HasPrefix(m.Type, "page")) {
+			broadcastList() // card and people counts and page names in the panel
 		}
 		return
 	}

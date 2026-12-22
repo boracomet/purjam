@@ -456,6 +456,10 @@ const _onMessageD = onMessage;
 onMessage = function (m) { if (m.design) { dzHear(m); return; } _onMessageD(m); };
 const _paintPagesD = paintPages;
 paintPages = function () { _paintPagesD(); dzSync(); };
+// To another canvas: leave the design while its connection and its place are
+// still here, or the last change and the view of both canvases would be lost.
+const _switchCanvasD = switchCanvas;
+switchCanvas = function (id) { if (DZ.on && id && id !== S.canvas) dzLeave(); _switchCanvasD(id); };
 const _applyViewD = applyView;
 applyView = function (...a) {
   _applyViewD(...a); if (!DZ.on) return;

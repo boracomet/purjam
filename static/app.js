@@ -122,7 +122,7 @@ function connect() {
 addEventListener('pagehide', () => { const ws = S.ws; if (ws) { ws.onclose = null; ws.close(); S.live = false; } });
 addEventListener('pageshow', e => { if (e.persisted) connect(); });
 function onMessage(m) {
-  if (m.canvases) { S.canvases = m.canvases; renderSide(); renderTitle(); }
+  if (m.canvases) { S.canvases = m.canvases; renderSide(); renderTitle(); if (typeof tlPaint === 'function') tlPaint(); }
   if (m.components) { S.components = m.components; if (S.side === 'components') renderSide(); }
   if (typeof m.locked === 'string' && !m.board) { // this canvas needs a password
     S.locked = m.locked; S.canvas = m.locked; S.board = null; clearCards();
@@ -155,7 +155,7 @@ function onMessage(m) {
     afterBoard(prev, first);
     if (S.pageSwitched) { S.pageSwitched = false; S.sel = null; clearCards(); render(); }
     else if (first) { render(); restoreView(); } else scheduleRender();
-    if (typeof paintPages === 'function') paintPages();
+    if (typeof paintPages === 'function') { paintPages(); if (TL.name && !S.wantNewPage) { TL.name = false; renamePage(S.page); } } // a page just added: its name first
   }
   if (m.patch) applyPatch(m);
   if (m.pointer && S.board) {
@@ -256,6 +256,7 @@ function clearCards() {
 function switchCanvas(id) {
   if (!id || (id === S.canvas && S.board)) return;
   exitFocus(true); stopEditing(); closeEditor();
+  if (S.board) { clearTimeout(applyView.t); localStorage['view:' + S.canvas] = JSON.stringify(S.view); } // now: later it would land on the next canvas
   S.canvas = id; S.board = null; S.sel = null; S.selLink = null; clearCards(); renderCtx();
   history.replaceState(null, '', '#c=' + id);
   connect();
@@ -1010,7 +1011,7 @@ function newCanvas() { askText('Yeni canvas', '', v => send({ type: 'canvasCreat
 // follows the role: only the owner can lock or delete; others can leave.
 function canvasMenu(anchor) {
   const c = current(); if (!c) return;
-  anchor = anchor || $('#side [data-s="menu"]') || $('#tlNameMenu') || $('#canvasTitle');
+  anchor = anchor || $('#side [data-s="menu"]') || $('#tl.open [data-cvm]') || $('#canvasTitle');
   const owner = S.role === 'owner' || !S.role, edit = typeof canEditHere !== 'function' || canEditHere();
   tlMenu(anchor, [
     { label: 'Bağlantıyı kopyala', run: () => { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); } },
@@ -1030,14 +1031,14 @@ function canvasMenu(anchor) {
 }
 // As FigJam: the name turns into a field right where it is; Enter or a click away saves, Esc cancels.
 function renameCanvas() {
-  const t = $('#canvasTitle'), c = current();
+  const t = $('#tl.open .tlCv.here span') || $('#canvasTitle'), c = current(); // in the open panel, the row of the canvas
   if (!t || !c || t.querySelector('input')) return;
   const old = c.name || '', tip = t.getAttribute('title');
   t.removeAttribute('title');
   t.innerHTML = `<input class="titleEdit" maxlength="80" aria-label="Canvas adı" value="${esc(old)}">`;
   const i = t.querySelector('input'); i.focus(); i.select();
   let done = false;
-  const end = save => { if (done) return; done = true; const v = i.value.trim(); t.textContent = save && v ? v : old; if (tip) t.setAttribute('title', tip); if (save && v && v !== old) send({ type: 'canvasRename', name: v }); };
+  const end = save => { if (done) return; done = true; const v = i.value.trim(); t.textContent = save && v ? v : old; if (tip) t.setAttribute('title', tip); if (save && v && v !== old) send({ type: 'canvasRename', name: v }); tlPaint(); };
   i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') end(true); if (e.key === 'Escape') end(false); });
   i.addEventListener('blur', () => end(true));
   i.addEventListener('click', e => e.stopPropagation());

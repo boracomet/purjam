@@ -1,10 +1,14 @@
 // The top-left panel, as in FigJam: collapsed it is the logo, the canvas name
 // and a sidebar button; clicking the name (or the button) opens it into a panel
-// with the name, where the canvas lives, and the canvas's pages.
+// with one list: the canvases, and under the open one its pages. A click on a
+// canvas goes there (to the page last looked at), its arrow only shows its pages.
 
 const TL_I = {
   side: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9 5v14"/></svg>',
   chev: '<svg viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  find: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>',
+  page: '<svg class="tlKind" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v9l-4.5 4.5H5z"/><path d="M19 14.5h-4.5V19"/></svg>',
   dots: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
 };
 
@@ -13,37 +17,76 @@ const DESIGN_I = '<svg class="tlKind" viewBox="0 0 24 24" aria-hidden="true"><pa
 (function buildTopLeft() {
   const tl = $('.top-left');
   tl.id = 'tl';
-  $('#canvasTitle').insertAdjacentHTML('afterend', `<button class="tlNameMenu" id="tlNameMenu" aria-label="Canvas menüsü" title="Canvas menüsü">${TL_I.chev}</button>`);
-  tl.insertAdjacentHTML('beforeend', `<button class="icon tlToggle" id="tlToggle" title="Sayfalar" aria-label="Sayfaları göster" aria-expanded="false">${TL_I.side}</button>
+  tl.insertAdjacentHTML('beforeend', `<button class="icon tlToggle" id="tlToggle" title="Canvaslar ve sayfalar" aria-label="Canvaslar ve sayfalar" aria-expanded="false">${TL_I.side}</button>
     <div class="tlBody" id="tlBody">
-      <button class="tlWhere" data-tl="canvases" title="Tüm canvaslar">Canvaslar</button>
-      <div class="tlHead"><span>Sayfalar</span><button class="icon" data-tl="add" title="Sayfa ekle" aria-label="Sayfa ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-      <div class="tlPages" id="tlPages" role="list"></div>
+      <div class="tlHead"><span>Canvaslar</span><button class="icon" data-tl="find" title="Ara ve atla" aria-label="Ara ve atla">${TL_I.find}</button><button class="icon" data-tl="new" title="Yeni canvas" aria-label="Yeni canvas">${TL_I.plus}</button></div>
+      <div class="tlPages" id="tlPages" role="tree" aria-label="Canvaslar ve sayfalar"></div>
     </div>`);
   document.body.insertAdjacentHTML('beforeend', '<div id="tlMenu" class="tlMenu" hidden role="menu"></div>');
 })();
 
-const TL = { open: localStorage.tlOpen === '1' };
+const TL = { open: localStorage.tlOpen === '1', shut: false, peek: '', all: false, name: false }; // shut: the open canvas's pages are folded; peek: another one's show; all: also the canvases not used lately
 function tlSetOpen(on) {
   TL.open = on; localStorage.tlOpen = on ? '1' : '0';
   $('#tl').classList.toggle('open', on);
   $('#tlToggle').setAttribute('aria-expanded', on);
-  $('#tlToggle').title = on ? 'Paneli küçült' : 'Sayfalar';
+  $('#tlToggle').title = on ? 'Paneli küçült' : 'Canvaslar ve sayfalar';
   if (on && S.side) setSide(S.side); // one left panel at a time
   paintPages();
 }
 
-function paintPages() {
+// The canvases opened last on this device. The list shows these first few and
+// keeps the rest behind one row; it never reorders, so nothing jumps under a click.
+const TL_FEW = 5;
+const tlRecentKey = () => 'recent:' + (S.user?.id || '');
+const tlRecent = () => { try { const l = JSON.parse(localStorage[tlRecentKey()] || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
+function tlUsed(id) {
+  const was = tlRecent();
+  if (id && was[0] !== id) localStorage[tlRecentKey()] = JSON.stringify([id, ...was.filter(x => x !== id)].slice(0, 30));
+}
+function tlShown() {
+  const all = S.canvases || [], ids = all.map(c => c.id);
+  if (TL.all || all.length <= TL_FEW + 1) return all; // one row more is no longer than a row to open it
+  const keep = [...new Set([S.canvas, ...tlRecent(), ...ids])].filter(id => ids.includes(id)).slice(0, TL_FEW);
+  return all.filter(c => keep.includes(c.id));
+}
+// The pages of any canvas on the list: this one's from its board, another's as the server named them.
+const pagesIn = c => c.id === S.canvas && S.board ? pagesOf() : c.pages?.length ? c.pages : [{ id: '', name: 'Sayfa 1' }];
+const pageIcon = p => p.kind === 'design' ? DESIGN_I : TL_I.page;
+
+function paintPages() { tlPaint(); } // design.js opens and closes the design along with it
+function tlPaint() { // the list alone
   const box = $('#tlPages'); if (!box) return;
   $('#tl').classList.toggle('open', TL.open);
-  if (box.querySelector('input')) return; // renaming one right now
-  const cur = curPage();
-  box.innerHTML = pagesOf().map(p => `<div class="tlPage${p.id === cur ? ' on' : ''}" role="listitem" data-pg="${esc(p.id)}" tabindex="0" title="Çift tıkla: yeniden adlandır">
-    ${p.kind === 'design' ? DESIGN_I : ''}<span>${esc(p.name)}</span>${p.noSee?.length ? NOSEE_I : ''}<button class="icon tlAct" data-pgm="${esc(p.id)}" aria-label="${esc(p.name)} menüsü">${TL_I.dots}</button></div>`).join('');
-  const c = current();
-  $('.tlWhere').textContent = S.canvases?.length > 1 ? `Canvaslar · ${S.canvases.length}` : 'Canvaslar';
-  $('.tlWhere').title = c ? `${c.name}: tüm canvaslar` : 'Tüm canvaslar';
+  if (S.board && !S.locked) tlUsed(S.canvas);
+  if (!TL.open || box.querySelector('input')) return; // closed, or renaming one right now
+  const focus = document.activeElement?.closest?.('#tlPages [data-row]')?.dataset.row, top = box.scrollTop;
+  const row = c => {
+    const here = c.id === S.canvas, open = here ? !TL.shut : TL.peek === c.id, others = c.people - (here ? 1 : 0);
+    const cur = here && (S.board ? curPage() : localStorage['page:' + c.id] || '');
+    return `<div class="tlPage tlCv${here ? ' here' : ''}" role="treeitem" aria-level="1" aria-expanded="${open}" data-cv="${esc(c.id)}" data-row="${esc(c.id)}" tabindex="0">
+      <button class="tlFold" data-fold="${esc(c.id)}" tabindex="-1" aria-hidden="true">${TL_I.chev}</button><span>${esc(c.name)}</span>${c.locked ? `<i class="tlMark" title="Şifreli">${I.lock}</i>` : ''}${others > 0 ? `<i class="tlLive">● ${others}</i>` : ''}${here ? `<button class="icon tlAct tlMore" data-cvm aria-label="Canvas menüsü" title="Canvas menüsü">${TL_I.dots}</button>` : ''}</div>`
+      + (!open ? '' : c.locked && !here && !c.pages?.length ? '<div class="tlNote">Sayfaları görmek için canvası aç</div>'
+        : pagesIn(c).map(p => `<div class="tlPage tlPg${here && p.id === cur ? ' on' : ''}" role="treeitem" aria-level="2"${here && p.id === cur ? ' aria-selected="true"' : ''} data-pg="${esc(p.id)}" data-in="${esc(c.id)}" data-row="${esc(c.id + '/' + p.id)}" tabindex="0">
+      ${pageIcon(p)}<span>${esc(p.name)}</span>${p.noSee?.length ? NOSEE_I : ''}${here ? `<button class="icon tlAct" data-pgm="${esc(p.id)}" aria-label="${esc(p.name)} menüsü">${TL_I.dots}</button>` : ''}</div>`).join('')
+        + (here && S.board ? `<button class="tlPage tlPg tlAdd" data-tl="add" data-row="add">${TL_I.plus}<b>Sayfa ekle</b></button>` : ''));
+  };
+  const shown = tlShown(), rest = (S.canvases?.length || 0) - shown.length;
+  box.innerHTML = shown.map(row).join('') + (rest > 0 || (TL.all && S.canvases.length > TL_FEW + 1)
+    ? `<button class="tlPage tlAll" data-tl="all" data-row="all"><b>${rest > 0 ? `Tümü · ${S.canvases.length}` : 'Yalnız son kullanılanlar'}</b></button>` : '');
+  box.scrollTop = top;
+  if (focus) box.querySelector(`[data-row="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
 }
+
+// goPage opens a page wherever it is.
+function goPage(canvas, page) {
+  TL.shut = false; TL.peek = '';
+  if (canvas === S.canvas && S.board) { tlPaint(); return setPage(page); }
+  if (page) localStorage['page:' + canvas] = page;
+  switchCanvas(canvas);
+}
+const _switchCanvasPg = switchCanvas;
+switchCanvas = function (id) { if (id && id !== S.canvas) { TL.shut = false; TL.peek = ''; TL.name = false; } _switchCanvasPg(id); tlPaint(); };
 
 function setPage(id) {
   if (id === curPage()) return;
@@ -56,7 +99,7 @@ function setPage(id) {
 }
 
 function renamePage(id) {
-  const row = $(`.tlPage[data-pg="${CSS.escape(id)}"]`); if (!row) return;
+  const row = $(`.tlPg[data-in="${CSS.escape(S.canvas)}"][data-pg="${CSS.escape(id)}"]`); if (!row) return;
   const p = pagesOf().find(x => x.id === id);
   const span = row.querySelector('span');
   span.innerHTML = `<input class="tlEdit" value="${esc(p.name)}" maxlength="48" aria-label="Sayfa adı">`;
@@ -73,12 +116,18 @@ function renamePage(id) {
   inp.addEventListener('blur', () => finish(true));
 }
 
+// The first name not taken yet: Tasarım, Tasarım 2… whatever the other pages are called.
+function freshName(base, first) {
+  const has = new Set(pagesOf().map(p => p.name.trim()));
+  if (first && !has.has(base)) return base;
+  let n = first ? 2 : 1; while (has.has(`${base} ${n}`)) n++;
+  return `${base} ${n}`;
+}
 function addPage(kind, name) { // name: what a design page is for
   S.wantNewPage = true;
-  const n = pagesOf().filter(p => (p.kind || '') === (kind || '') && (!name || p.name.startsWith(name))).length + 1;
-  send({ type: 'pageAdd', name: kind === 'design' ? (name || tr('Tasarım')) + (n > 1 ? ' ' + n : '') : `Sayfa ${n}`, item: kind || '' });
+  send({ type: 'pageAdd', name: kind === 'design' ? freshName(name || tr('Tasarım'), true) : freshName('Sayfa'), item: kind || '' });
 }
-const addPageMenu = b => tlMenu(b, [{ label: 'Canvas sayfası', run: () => addPage() }, { label: 'Tasarım sayfası', run: () => addPage('design') }, { label: 'Sunum', run: () => addDeck() }]);
+const addPageMenu = b => tlMenu(b, [{ label: 'Canvas sayfası', run: () => { TL.name = true; addPage(); } }, { label: 'Tasarım sayfası', run: () => { TL.name = true; addPage('design'); } }, { label: 'Sunum', run: () => addDeck() }]);
 
 /* ---------- small dark menus, like FigJam's ---------- */
 function tlMenu(anchor, items) {
@@ -95,7 +144,7 @@ function tlMenu(anchor, items) {
   if (mr.bottom > innerHeight - 8) m.style.top = Math.max(8, r.top - 6 - mr.height) + 'px';
   m.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; m.hidden = true; items[+b.dataset.i].run(); };
 }
-addEventListener('pointerdown', e => { if (!$('#tlMenu').hidden && !e.target.closest('#tlMenu, [data-pgm], #tlNameMenu, #side [data-s="menu"]')) $('#tlMenu').hidden = true; }, true);
+addEventListener('pointerdown', e => { if (!$('#tlMenu').hidden && !e.target.closest('#tlMenu, [data-pgm], [data-cvm], #side [data-s="menu"]')) $('#tlMenu').hidden = true; }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tlMenu').hidden) { e.stopImmediatePropagation(); $('#tlMenu').hidden = true; } }, true);
 
 function pageMenu(id, anchor) {
@@ -119,27 +168,49 @@ function pageMenu(id, anchor) {
 
 /* ---------- wiring ---------- */
 $('#tlToggle').onclick = e => { e.stopPropagation(); tlSetOpen(!TL.open); };
-// the name: collapsed, it opens the panel (FigJam); open, it renames the canvas in place
-$('#canvasTitle').onclick = () => { if (S.locked) return; if (!TL.open) tlSetOpen(true); else renameCanvas(); };
-$('#tlNameMenu').onclick = e => {
-  e.stopPropagation();
-  tlMenu(e.currentTarget, [
-    { label: 'Yeniden adlandır', run: () => { if (!TL.open) tlSetOpen(true); renameCanvas(); } },
-    { label: 'Bağlantıyı kopyala', run: () => { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); } },
-    { label: 'Tüm canvaslar', run: () => { tlSetOpen(false); openSide('canvases'); } },
-    '-',
-    { label: 'Canvas ayarları…', run: () => setTimeout(() => canvasMenu($('#tlNameMenu'))) },
-  ]);
-};
+// the name shows while the panel is closed, and opens it (FigJam)
+$('#canvasTitle').onclick = () => { if (!S.locked) tlSetOpen(true); };
+const tlToggleFold = id => { if (id === S.canvas) TL.shut = !TL.shut; else TL.peek = TL.peek === id ? '' : id; tlPaint(); };
 $('#tlBody').addEventListener('click', e => {
-  const t = e.target.closest('[data-tl]')?.dataset.tl;
-  if (t === 'add') { e.stopPropagation(); return addPageMenu(e.target.closest('[data-tl]')); }
-  if (t === 'canvases') { tlSetOpen(false); openSide('canvases'); return; }
+  if (e.target.closest('input')) return;
+  const b = e.target.closest('[data-tl]'), t = b?.dataset.tl;
+  if (t === 'add') { e.stopPropagation(); return addPageMenu(b); }
+  if (t === 'find') return openSearch();
+  if (t === 'new') return newCanvas();
+  if (t === 'all') { TL.all = !TL.all; return tlPaint(); }
+  const f = e.target.closest('[data-fold]'); if (f) return tlToggleFold(f.dataset.fold);
+  const cm = e.target.closest('[data-cvm]'); if (cm) { e.stopPropagation(); if ($('#tlMenu').hidden || $('#tlMenu').dataset.for !== 'canvas') canvasMenu(cm); else $('#tlMenu').hidden = true; return; }
   const m = e.target.closest('[data-pgm]'); if (m) { e.stopPropagation(); return pageMenu(m.dataset.pgm, m); }
-  const row = e.target.closest('[data-pg]'); if (row && !e.target.closest('input')) setPage(row.dataset.pg);
+  const row = e.target.closest('[data-row]'); if (!row) return;
+  // A second click on the same row names it. The list is drawn anew in between, so the browser's own dblclick never comes.
+  const k = row.dataset.row, was = TL.click, again = was?.k === k && e.timeStamp - was.at < 400;
+  if (again && (was.cv !== S.canvas || !S.board)) return; // the first one went to another canvas: that was all
+  TL.click = again ? null : { k, cv: S.canvas, at: e.timeStamp };
+  if (!again) return tlOpenRow(row);
+  if (row.dataset.cv === S.canvas) { TL.shut = false; tlPaint(); if (typeof canEditHere !== 'function' || canEditHere()) renameCanvas(); }
+  else if (row.dataset.in === S.canvas && can('pages')) renamePage(row.dataset.pg);
 });
-$('#tlBody').addEventListener('dblclick', e => { const row = e.target.closest('[data-pg]'); if (row && !e.target.closest('input')) renamePage(row.dataset.pg); });
-$('#tlBody').addEventListener('keydown', e => { const row = e.target.closest('[data-pg]'); if (row && e.key === 'Enter' && !e.target.closest('input')) setPage(row.dataset.pg); });
+function tlOpenRow(row) {
+  if (row.dataset.pg !== undefined) {
+    if (innerWidth <= 700 && !(row.dataset.in === S.canvas && row.dataset.pg === curPage())) tlSetOpen(false); // a phone: there is no room for both
+    return goPage(row.dataset.in, row.dataset.pg);
+  }
+  if (row.dataset.cv === S.canvas) return tlToggleFold(S.canvas);
+  if (row.dataset.cv) switchCanvas(row.dataset.cv);
+}
+// as in any tree: up and down move, right and left unfold and fold, Enter opens
+$('#tlBody').addEventListener('keydown', e => {
+  const row = e.target.closest('[data-row]'); if (!row || e.target.closest('input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const rows = $$('#tlPages [data-row]'), i = rows.indexOf(row), cv = row.dataset.cv, open = row.getAttribute('aria-expanded') === 'true';
+  if (e.key === 'ArrowDown') rows[i + 1]?.focus();
+  else if (e.key === 'ArrowUp') rows[i - 1]?.focus();
+  else if (e.key === 'ArrowRight' && cv) { if (!open) tlToggleFold(cv); else rows[i + 1]?.focus(); }
+  else if (e.key === 'ArrowLeft' && cv) { if (open) tlToggleFold(cv); }
+  else if (e.key === 'ArrowLeft' && row.dataset.in) rows.find(r => r.dataset.cv === row.dataset.in)?.focus();
+  else if (e.key === 'Enter' && e.target === row && row.tagName !== 'BUTTON') tlOpenRow(row);
+  else return;
+  e.preventDefault(); e.stopPropagation();
+});
 // opening the canvas list closes the pages panel
 const _openSidePg = openSide;
 openSide = function (tab) { if (TL.open) tlSetOpen(false); _openSidePg(tab); };

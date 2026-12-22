@@ -537,8 +537,25 @@ const ACTIONS = [
   ['PNG olarak indir', '', () => exportPNG()], ['PDF olarak kaydet (yazdır)', '', () => exportPNG(true)], ['Görevleri Markdown olarak kopyala', '', () => copyMarkdown()],
   ['Geçmiş: önceki haline dön', '', () => historyModal()], ['Hesap ve davetler', '', () => accountModal()], ['Kısayollar', '?', () => showHelp()],
 ];
+// Canvases and pages by name, the best match first: a name that starts with
+// what was typed, then one with a word that does, then one that holds it.
+const plainName = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+function findPlaces(q) {
+  const p = plainName(q); if (!p) return [];
+  const score = n => { n = plainName(n); return n.startsWith(p) ? 0 : n.includes(' ' + p) ? 1 : n.includes(p) ? 2 : -1; };
+  const out = [];
+  for (const c of S.canvases || []) {
+    const here = c.id === S.canvas, at = score(c.name);
+    if (at >= 0 && !here) out.push({ at, icon: I.grid, title: c.name, sub: esc(tr('Canvas')), fn: () => switchCanvas(c.id), id: 'go:' + c.id });
+    if (here ? S.board : c.pages?.length) for (const g of pagesIn(c)) {
+      const at = here && g.id === curPage() ? -1 : score(g.name);
+      if (at >= 0) out.push({ at: at + .5, icon: pageIcon(g), title: g.name, sub: here ? 'Bu canvas' : esc(c.name), fn: () => goPage(c.id, g.id), id: 'go:' + c.id + '/' + g.id });
+    }
+  }
+  return out.sort((a, b) => a.at - b.at).slice(0, 6);
+}
 function openSearch() {
-  modal(`<div class="cmdk"><input id="ckIn" placeholder="Kart ara (tüm canvaslarda) ya da komut yaz…" autocomplete="off" aria-label="Ara"><div class="ckList" id="ckList"></div><div class="ckHint">↑↓ seç · Enter git · Esc kapat</div></div>`);
+  modal(`<div class="cmdk"><input id="ckIn" placeholder="Canvas, sayfa ya da kart ara, ya da komut yaz…" autocomplete="off" aria-label="Ara"><div class="ckList" id="ckList"></div><div class="ckHint">↑↓ seç · Enter git · Esc kapat</div></div>`);
   $('#modalBox').classList.add('wide');
   const inp = $('#ckIn'); let sel = 0, rows = [], seq = 0;
   const draw = () => {
@@ -549,7 +566,7 @@ function openSearch() {
     const ql = q.toLocaleLowerCase('tr');
     const acts = ACTIONS.filter(([t]) => !q || (t + ' ' + tr(t)).toLocaleLowerCase('tr').includes(ql)).map(([t, k, fn]) => ({ icon: '⌘', title: t, key: esc(keyFor(k, t)), fn }));
     const cards = !q ? [] : (S.board?.cards || []).filter(c => [c.title, c.body].join(' ').toLocaleLowerCase('tr').includes(ql)).slice(0, 8).map(c => ({ icon: c.kind === 'doc' ? '📄' : c.cols ? '▥' : c.kind === 'calendar' ? '📅' : c.kind === 'section' ? '⬚' : c.image ? '🖼' : c.tasks ? '☑' : '▪', title: c.title, sub: 'Bu canvas', fn: () => goCard(c.id), id: c.id }));
-    return [...cards, ...acts.slice(0, q ? 5 : ACTIONS.length)];
+    return [...findPlaces(q), ...cards, ...acts.slice(0, q ? 5 : ACTIONS.length)];
   };
   const run = async () => {
     const q = inp.value.trim(), my = ++seq;
@@ -563,9 +580,10 @@ function openSearch() {
     rows = [...found, ...remote, ...acts]; draw();
   };
   let t = 0;
-  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 140); });
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { t = 0; run(); }, 140); });
   inp.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % Math.max(1, rows.length); draw(); }
+    if (e.key === 'Enter' && t) { clearTimeout(t); t = 0; rows = local(inp.value.trim()); sel = 0; seq++; } // typed and sent at once: what stands there now
     if (e.key === 'Enter' && rows[sel]) { e.preventDefault(); const r = rows[sel]; closeModal(); $('#modalBox').classList.remove('wide'); setTimeout(r.fn, 0); }
   });
   $('#ckList').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = rows[+b.dataset.i]; closeModal(); $('#modalBox').classList.remove('wide'); setTimeout(r.fn, 0); });

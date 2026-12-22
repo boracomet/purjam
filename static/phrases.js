@@ -117,6 +117,10 @@ Object.assign(PHRASES_EN, {
   "{n} dk sonra": "in {1} min",
   // search, export, history
   "Bu canvas": "This canvas",
+  "Canvaslar ve sayfalar": "Canvases and pages",
+  "Yalnız son kullanılanlar": "Only the ones used lately",
+  "Sayfaları görmek için canvası aç": "Open the canvas to see its pages",
+  "Canvas, sayfa ya da kart ara, ya da komut yaz…": "Find a canvas, page or card, or type a command…",
   "Markdown kopyalandı ({n} öğe) 📋": "Markdown copied ({1} items) 📋",
   "Her saat otomatik yedek alınır (48 saat tam, sonra günde bir, 30 gün). Bir yedeğe dönmeden önce şimdiki hali de yedeklenir; yani dönüş de geri alınabilir.": "A backup is made every hour (all for 48 hours, then one a day for 30 days). Before going back, the present state is backed up too, so you can undo that as well.",
   "{n} öğe · geri yüklemeden önceki hal": "{1} items · before a restore",

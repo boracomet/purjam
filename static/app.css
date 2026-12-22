@@ -642,6 +642,7 @@ button.tdText:hover { background: var(--hover); }
 .ckRow { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-align: left; color: var(--txt); }
 .ckRow.on, .ckRow:hover { background: var(--accent-soft); }
 .ckIco { width: 28px; height: 28px; border-radius: 7px; background: var(--hover); display: grid; place-items: center; font-size: 13px; flex: none; }
+.ckIco svg { width: 15px; height: 15px; margin: 0; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .ckText { flex: 1; min-width: 0; display: grid; }
 .ckText b { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ckText small { font-size: 11.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1758,29 +1759,24 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 
 /* ---------- top left, as FigJam: logo · name · sidebar button; open, a panel with pages ---------- */
 .top-left .tlSep, .top-left .pageBtn, .top-left #sideBtn { display: none; }
-.tlNameMenu { display: none; }
 .tlBody { display: none; }
 .tlToggle { width: 36px; height: 36px; margin-left: 2px; border-radius: 8px; color: var(--txt); }
-.tlToggle svg, .tlNameMenu svg, .tlHead .icon svg, .tlAct svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.tlToggle svg, .tlHead .icon svg, .tlAct svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .tlToggle:hover { background: var(--hover); }
 
-.top-left.open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark . tog" "name name name" "body body body";
+.top-left.open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mark . tog" "body body body";
   align-items: center; width: 240px; height: auto; padding: 8px 0 8px; border-radius: 16px; gap: 0; }
 .top-left.open .appMark { grid-area: mark; margin-left: 8px; }
 .top-left.open .tlToggle { grid-area: tog; margin-right: 8px; }
 .top-left.open .status { display: none; }
-.top-left.open .fileName { grid-area: name; justify-self: start; max-width: 196px; height: 32px; margin: 10px 0 0 10px; padding: 0 6px; font-size: 15px; font-weight: 600; }
-.top-left.open .tlNameMenu { display: grid; place-items: center; grid-area: name; justify-self: end; width: 26px; height: 26px; margin: 10px 12px 0 0; border-radius: 6px; color: var(--txt); }
-.top-left.open .tlNameMenu:hover { background: var(--hover); }
-.top-left.open .tlNameMenu svg { width: 15px; height: 15px; stroke-width: 2; }
-.top-left.open .tlBody { display: grid; grid-area: body; }
-.tlWhere { justify-self: start; margin: 0 0 12px 16px; padding: 0; font-size: 13px; color: var(--dim); background: none; }
-.tlWhere:hover { color: var(--txt); text-decoration: underline; text-underline-offset: 2px; }
-.tlHead { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+.top-left.open .fileName { display: none; } /* the list names it */
+.top-left.open .tlBody { display: grid; grid-template-columns: minmax(0, 1fr); grid-area: body; }
+.tlHead { display: flex; align-items: center; gap: 2px; height: 40px; margin-top: 8px; padding: 0 8px 0 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   font-size: 13px; font-weight: 500; color: var(--txt); }
+.tlHead span { flex: 1; }
 .tlHead .icon { width: 28px; height: 28px; border-radius: 6px; }
 .tlHead .icon:hover { background: var(--hover); }
-.tlPages { display: grid; gap: 2px; padding: 8px 8px 0; max-height: 50vh; overflow-y: auto; }
+.tlPages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 8px 0; max-height: min(64vh, calc(100dvh - 220px)); overflow-y: auto; }
 .tlPage { display: flex; align-items: center; height: 32px; padding: 0 4px 0 8px; border-radius: 6px; font-size: 13px; color: var(--txt); cursor: default; user-select: none; }
 .tlPage span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tlPage:hover { background: var(--hover); }
@@ -1788,8 +1784,34 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .tlAct { width: 24px; height: 24px; border-radius: 5px; opacity: 0; color: var(--txt); }
 .tlPage:hover .tlAct, .tlPage.on .tlAct, .tlAct:focus-visible { opacity: 1; }
 .tlAct:hover { background: rgba(0,0,0,.06); }
+.tlPages > button.tlPage { width: 100%; text-align: left; background: none; }
+.tlPages > button.tlPage b { font-weight: 400; }
+.tlPages > button.tlPage:hover { background: var(--hover); }
+.tlPage input:focus-visible { outline: none; }
+.tlCv { padding-left: 2px; }
+.tlCv.here { font-weight: 600; }
+.tlCv .tlMore { margin-inline-start: -24px; } /* takes no room from the name until it shows */
+.tlCv:hover .tlMore, .tlCv .tlMore:focus-visible { margin-inline-start: 0; }
+@media (hover: none) { .tlCv .tlMore { margin-inline-start: 0; } }
+.tlPg { padding-left: 24px; }
+.tlPage .tlKind { width: 15px; height: 15px; margin-right: 7px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; color: var(--dim); }
+.tlFold { width: 22px; height: 28px; padding: 0; flex: none; display: grid; place-items: center; color: var(--dim); background: none; }
+.tlFold:hover { color: var(--txt); }
+.tlFold svg, .tlAdd svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.tlFold svg { transform: rotate(-90deg); transition: transform .12s ease; }
+.tlCv[aria-expanded="true"] .tlFold svg { transform: none; }
+[dir="rtl"] .tlCv[aria-expanded="false"] .tlFold svg { transform: rotate(90deg); }
+.tlMark, .tlLive { flex: none; margin: 0 6px; font-style: normal; font-size: 11px; font-weight: 400; color: var(--dim); }
+.tlMark svg { display: block; width: 13px; height: 13px; }
+.tlLive { color: #1a9e5c; }
+.tlAdd, .tlAll { color: var(--dim); }
+.tlAdd:hover, .tlAll:hover { color: var(--txt); }
+.tlAdd svg { margin-right: 7px; flex: none; }
+.tlAll { padding-left: 24px; }
+.tlNote { padding: 4px 8px 6px 24px; font-size: 12px; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .tlFold svg { transition: none; } }
 [data-theme="dark"] .tlAct:hover { background: rgba(255,255,255,.1); }
-.tlEdit { width: 100%; height: 24px; font: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 5px; padding: 0 6px; margin-left: -7px; outline: none; }
+.tlEdit, .tlCv .titleEdit { box-sizing: border-box; width: 100%; height: 24px; font: inherit; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 5px; padding: 0 6px; margin-left: -7px; outline: none; }
 
 /* FigJam's dark menu */
 .tlMenu { position: fixed; z-index: 120; min-width: 200px; padding: 8px 0; border-radius: 13px; background: #1e1e1e; color: #fff;
@@ -1799,7 +1821,7 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .tlMenu button:disabled { color: rgba(255,255,255,.35); }
 .tlMenu button.danger:not(:disabled):hover { background: #e5484d; }
 .tlSep2 { height: 1px; margin: 6px 0; background: rgba(255,255,255,.12); }
-@media (max-width: 700px) { .top-left.open { width: min(240px, 80vw); } }
+@media (max-width: 700px) { .top-left.open { width: min(280px, 80vw); max-width: none; z-index: 45; } }
 .top-left .icon:focus:not(:focus-visible), .tlPage:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
 /* ---------- comment pins keep one small size on screen at every zoom, as in FigJam.
@@ -1943,13 +1965,6 @@ form.shInvite .shField:focus { border-color: #0d99ff; }
 .card.fileCard .fileGet { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--icon); }
 .card.fileCard .fileGet:hover { background: var(--hover); }
 .card.fileCard .fileGet svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Renaming the canvas in the open panel, as in FigJam: one rounded field across the panel */
-.top-left.open .fileName:has(.titleEdit) { justify-self: stretch; max-width: none; height: 36px; margin: 10px 12px 0; padding: 0; overflow: visible; background: none; }
-.top-left.open:has(.titleEdit) .tlNameMenu { display: none; }
-.top-left.open .fileName .titleEdit { display: block; width: 100%; max-width: none; height: 36px; margin: 0; padding: 0 8px; box-sizing: border-box;
-  font: inherit; font-size: 15px; font-weight: 600; line-height: 1; color: var(--txt); background: var(--panel); border: 1.5px solid var(--accent); border-radius: 6px; outline: none; }
-.top-left.open .fileName .titleEdit::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--txt); }
 
 /* trial canvas: a quiet reminder at the top, between the two corner bars */
 .trialBar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; max-width: min(620px, calc(100vw - 24px));
@@ -2393,7 +2408,7 @@ body.chatFull #chatPanel { inset: 0; width: 100%; height: 100dvh; max-height: no
 #roForm fieldset label, .hdRow { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 8px; border-radius: 8px; font-size: 13.5px; cursor: pointer; } :is(#roForm fieldset label, .hdRow):hover { background: var(--hover); } :is(#roForm fieldset, .hdRow) input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: none; accent-color: var(--accent); } .hdRow span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .hdRow small { color: var(--dim); }
 .roFoot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); } .roFoot small { flex: 1; color: var(--dim); font-size: 12.5px; } .roFoot .danger { color: #d93f3f; flex: none; } .roHint { color: var(--dim); font-size: 13px; } .roStart { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .roStart button { display: grid; gap: 3px; padding: 12px 14px; height: auto; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--txt); text-align: start; white-space: normal; } .roStart button:hover { border-color: var(--accent); background: var(--accent-soft); } .roStart b { font-weight: 600; font-size: 13.5px; } .roStart small { color: var(--dim); font-size: 12.5px; line-height: 1.4; }
 .hdMore { margin: 6px 8px 0; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; }
-.no-comment [data-tool="comment"], .no-voice #voiceBtn, .no-channels .chSide [data-ch="add"], .no-pages :is([data-tl="add"], .tlAct), .no-player .plCtl [data-pl]:not([data-pl="mute"]), .no-delete #ctx [data-c="del"] { display: none !important; }
+.no-comment [data-tool="comment"], .no-voice #voiceBtn, .no-channels .chSide [data-ch="add"], .no-pages :is([data-tl="add"], .tlAct:not(.tlMore)), .no-player .plCtl [data-pl]:not([data-pl="mute"]), .no-delete #ctx [data-c="del"] { display: none !important; }
 body.viewOnly:not(.no-channels) .chSide [data-ch="add"] { display: grid; }
 @media (max-width: 700px) {
   .roCols { grid-template-columns: minmax(0, 1fr); gap: 12px; } .roCols nav { flex-direction: row; border: 0; padding: 0 0 6px; overflow: auto hidden; } .roCols nav button { flex: none; } #roForm { max-height: 46dvh; } .roStart { grid-template-columns: 1fr; }

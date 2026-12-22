@@ -45,14 +45,37 @@ type Canvas struct {
 }
 
 type CanvasInfo struct {
-	ID     string `json:"id"`
-	Name   string `json:"name"`
-	Cards  int    `json:"cards"`
-	People int    `json:"people"`
-	Locked bool   `json:"locked"`
-	Role   string `json:"role"`
-	Mine   bool   `json:"mine,omitempty"`
-	Owner  string `json:"owner,omitempty"` // the owner's name
+	ID     string    `json:"id"`
+	Name   string    `json:"name"`
+	Cards  int       `json:"cards"`
+	People int       `json:"people"`
+	Locked bool      `json:"locked"`
+	Role   string    `json:"role"`
+	Mine   bool      `json:"mine,omitempty"`
+	Owner  string    `json:"owner,omitempty"` // the owner's name
+	Pages  []PageRef `json:"pages,omitempty"` // to go straight to one; none while it has a single unnamed page
+}
+
+// PageRef is a page in the canvas list: what it takes to show and open it.
+type PageRef struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Kind string `json:"kind,omitempty"`
+}
+
+// pageRefs are the pages this role may know of. A canvas behind a password
+// tells nobody but its owner: the list goes out before the password is asked.
+func (c *Canvas) pageRefs(role string) []PageRef {
+	if role == "" || (c.PassHash != "" && role != roleOwner) {
+		return nil
+	}
+	var out []PageRef
+	for _, p := range c.Board.Pages {
+		if c.sees(role, p.ID) {
+			out = append(out, PageRef{p.ID, p.Name, p.Kind})
+		}
+	}
+	return out
 }
 
 var (
@@ -194,7 +217,8 @@ func canvasList(uid, current string) []CanvasInfo {
 	out := []CanvasInfo{}
 	for _, c := range canvases {
 		if visible(c, uid) || (isGuest(uid) && c.ID == current) {
-			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), c.Board.heads(), c.PassHash != "", roleOf(c, uid), c.Owner == uid, userCard(c.Owner).Name})
+			role := roleOf(c, uid)
+			out = append(out, CanvasInfo{c.ID, c.Name, len(c.Board.Cards), c.Board.heads(), c.PassHash != "", role, c.Owner == uid, userCard(c.Owner).Name, c.pageRefs(role)})
 		}
 	}
 	return out
