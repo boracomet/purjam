@@ -236,7 +236,7 @@ What lives in the data folder (`data/`):
 - **Stamps** (`E`) and **voting**: start a vote from the timer panel. Everyone votes on cards; the top results can go to the front of the focus route.
 - **Links** (`L`), **focus route** (`R`).
 - **Pen** (`M`, the pen on the toolbar): draw freehand. Pick one of eight colors and a thin, medium or highlighter stroke in the bar above the pen. Lines are smoothed and saved as one card each, so they move, copy and delete like any card.
-- **Text** (`T` on the toolbar): click anywhere and type. Plain text with no box around it.
+- **Text** (the T on the toolbar): click anywhere and type. Plain text with no box around it.
 - **Comment pins** (the speech bubble on the toolbar): click anywhere, write a comment (`@` to mention someone) and press Enter. A pin with your initials stays on the canvas; click it to open the thread.
 - **Example canvases**: three canvases are added on first start to show real use: a student's term plan (week's tasks, exam calendar, group project kanban, lecture notes, study routine), a software team's sprint (sprint board, spec with acceptance criteria and API table, architecture diagram, retro, release calendar) and a creative agency's campaign (brief, idea voting with stamps, moodboard and colors, deliverables, content calendar, user journey). All people and companies in them are made up. Delete them freely; the admin panel can add them back.
 - **"+" panel** (round button at the end of the toolbar): search, then tabs for stickers (drawings, labels, emojis), templates (daily plan, stand-up, retro, SWOT, pros and cons, brainstorm, meeting notes, Cornell notes, exam plan, OKR, one-on-one, Mermaid diagrams), your saved components and widgets (kanban, calendar, task list, focus route, brain dump, timer, What now, Today, YouTube, Spotify, video, voice chat, GIF, image, file). Kanban, calendar, route, brain dump, GIF and image moved here from the toolbar; their shortcuts still work.
@@ -254,7 +254,7 @@ These tools stay hidden until someone turns on **focus mode** (main menu → Foc
 - **Body-doubling room**: when you start the timer, others see what you are working on and how many minutes are left (🎧 on your avatar). "Ben de" (Me too) starts a session together. You can turn sharing off in the Today panel.
 - **Streaks and small rewards**: days with something finished show as ✓ on the calendar, and the Today panel shows the streak and weekly count. A weekly "you finished X things" summary appears. No penalties, only celebration.
 - **Gentle reminders**: a browser notification for notes due today and calendar plans in the next 10 minutes. After a long stretch with no activity (25 min), or after 1.5 hours of nonstop work, the app asks "Mola ister misin?" (Want a break?).
-- **Focus route** (`O`), **focus timer** with calm music (loops, YouTube), **brain dump** (`B`), **calm mode** (`S`), confetti.
+- **Focus route** (`O`), **focus timer** with calm music (loops, YouTube), **brain dump** (`B`), **calm mode**, confetti.
 
 ## Accounts, sign-in and admin
 
