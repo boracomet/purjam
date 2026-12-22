@@ -155,7 +155,7 @@ function onMessage(m) {
     afterBoard(prev, first);
     if (S.pageSwitched) { S.pageSwitched = false; S.sel = null; clearCards(); render(); }
     else if (first) { render(); restoreView(); } else scheduleRender();
-    if (typeof paintPages === 'function') { paintPages(); if (TL.name && !S.wantNewPage) { TL.name = false; renamePage(S.page); } } // a page just added: its name first
+    if (typeof paintPages === 'function') { paintPages(); if (TL.name && !S.wantNewPage) { TL.name = false; renamePage(S.page); } canvasMade(); } // a page just added: its name first
   }
   if (m.patch) applyPatch(m);
   if (m.pointer && S.board) {
@@ -164,7 +164,7 @@ function onMessage(m) {
     if (peerPage(m.peer) === curPage()) aimCursor(m.pointer, m.peer);
     else if (curs[m.pointer]) { curs[m.pointer].el.remove(); delete curs[m.pointer]; } // on another page
   }
-  if (m.created) switchCanvas(m.created);
+  if (m.created) { const mk = S.making; S.making = mk && Date.now() - mk.at < 15000 ? { ...mk, id: m.created } : null; switchCanvas(m.created); }
   if (m.gone) { toast('Bu canvas silindi'); switchCanvas(m.to); }
 }
 // Only some cards changed (a drag, typing). When they just moved there is
@@ -973,7 +973,7 @@ $('#sideBtn').onclick = () => setSide(S.side || 'canvases');
 $('#side').addEventListener('click', e => {
   const t = e.target.closest('[data-stab]'); if (t) { S.side = t.dataset.stab; localStorage.side = S.side; renderSide(); return; }
   const s = e.target.closest('[data-s]')?.dataset.s;
-  if (s === 'new') { newCanvas(); return; }
+  if (s === 'new') { newCanvas(e.target.closest('[data-s]')); return; }
   if (s === 'menu') { const b = e.target.closest('[data-s]'); if ($('#tlMenu').hidden || $('#tlMenu').dataset.for !== 'canvas') canvasMenu(b); else $('#tlMenu').hidden = true; return; }
   if (s === 'mk') { makeComponent(card(S.sel)); return; }
   const go = e.target.closest('[data-go]'); if (go) { switchCanvas(go.dataset.go); return; }
@@ -1006,7 +1006,21 @@ $('#side').addEventListener('drop', e => {
 });
 $('#side').addEventListener('dragend', () => { dragLayer = null; $$('#side .dragOver').forEach(x => x.classList.remove('dragOver')); });
 
-function newCanvas() { askText('Yeni canvas', '', v => send({ type: 'canvasCreate', name: v }), 'Örn. Bu hafta, Ev işleri, Proje X'); }
+// A new canvas opens at once, with a name of its own (two clicks on it change
+// it): the small menu only asks what it opens with, and no window gets in the way.
+function newCanvas(anchor) {
+  const make = (kind, name) => { S.making = { kind, at: Date.now() }; send({ type: 'canvasCreate', name: freshName(tr(name), true, S.canvases.map(c => c.name)) }); };
+  tlMenu(anchor, [{ ask: 'Yeni canvas ne ile açılsın?' },
+    { label: 'Notlar ve kartlar', icon: TL_I.page, run: () => make('', 'Yeni canvas') },
+    { label: 'Tasarım', icon: DESIGN_I, run: () => make('design', 'Yeni tasarım') },
+    { label: 'Sunum', icon: TL_I.deck, run: () => make('deck', 'Yeni sunum') }]);
+}
+// its first look is there: the design or the slides chosen for it follow
+function canvasMade() {
+  const m = S.making; if (m?.id !== S.canvas) return;
+  S.making = null;
+  if (m.kind === 'design') addPage('design'); else if (m.kind === 'deck') addDeck();
+}
 // As FigJam: a dark menu next to the "…" button, not a dialog. What it offers
 // follows the role: only the owner can lock or delete; others can leave.
 function canvasMenu(anchor) {

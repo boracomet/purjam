@@ -1781,13 +1781,14 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .tlPage span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tlPage:hover { background: var(--hover); }
 .tlPage.on { background: var(--accent-soft); font-weight: 500; }
-.tlAct { width: 24px; height: 24px; border-radius: 5px; opacity: 0; color: var(--txt); }
-.tlPage:hover .tlAct, .tlPage.on .tlAct, .tlAct:focus-visible { opacity: 1; }
+.tlPage .tlAct { width: 24px; height: 24px; flex: none; border-radius: 5px; opacity: 0; color: var(--txt); }
+.tlPage:hover .tlAct, .tlPage.on .tlAct, .tlPage .tlAct:focus-visible { opacity: 1; }
 .tlAct:hover { background: rgba(0,0,0,.06); }
 .tlPages > button.tlPage { width: 100%; text-align: left; background: none; }
 .tlPages > button.tlPage b { font-weight: 400; }
 .tlPages > button.tlPage:hover { background: var(--hover); }
 .tlPage input:focus-visible { outline: none; }
+.tlPage span:has(input) { overflow: visible; } /* the whole frame of the field */
 .tlCv { padding-left: 2px; }
 .tlCv.here { font-weight: 600; }
 .tlCv .tlMore { margin-inline-start: -24px; } /* takes no room from the name until it shows */
@@ -1820,6 +1821,8 @@ body:has(.card.pinCard:hover) #ctx { opacity: 0; pointer-events: none; transitio
 .tlMenu button:hover:not(:disabled) { background: #0d99ff; }
 .tlMenu button:disabled { color: rgba(255,255,255,.35); }
 .tlMenu button.danger:not(:disabled):hover { background: #e5484d; }
+.tlMenu button svg { width: 16px; height: 16px; margin-inline-end: 9px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.tlAsk { padding: 4px 18px 7px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.6); }
 .tlSep2 { height: 1px; margin: 6px 0; background: rgba(255,255,255,.12); }
 @media (max-width: 700px) { .top-left.open { width: min(280px, 80vw); max-width: none; z-index: 45; } }
 .top-left .icon:focus:not(:focus-visible), .tlPage:focus:not(:focus-visible) { outline: none; box-shadow: none; }
@@ -2299,6 +2302,7 @@ html { -webkit-text-size-adjust: 100%; }
   .editNote :is(.eTop, .eHead) button { min-width: 40px; min-height: 40px; }
   .editNote input[type=checkbox] { width: 22px; height: 22px; }
   .icon { min-width: 36px; min-height: 36px; }
+  .tlPage { height: 40px; }
 }
 @media (max-width: 700px) {
   .toolbar { justify-content: space-between; overflow: visible; }

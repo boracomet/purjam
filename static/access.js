@@ -137,7 +137,7 @@ function startViewerPan(e) {
 const _renameCanvasAcc = renameCanvas;
 renameCanvas = function () { if (can('pages') && S.user) _renameCanvasAcc(); }; // a guest may not rename
 const _newCanvasAcc = newCanvas;
-newCanvas = function () { if (!S.user) { deniedToast('canvasCreate'); accountModal(); return; } _newCanvasAcc(); };
+newCanvas = function (anchor) { if (!S.user) { deniedToast('canvasCreate'); accountModal(); return; } _newCanvasAcc(anchor); };
 
 /* --- the sidebar marks canvases shared with you --- */
 const _renderSideAcc = renderSide;

@@ -118,6 +118,9 @@ Object.assign(PHRASES_EN, {
   // search, export, history
   "Bu canvas": "This canvas",
   "Canvaslar ve sayfalar": "Canvases and pages",
+  "Yeni canvas ne ile açılsın?": "What should the new canvas open with?",
+  "Notlar ve kartlar": "Notes and cards",
+  "Yeni tasarım": "New design",
   "Yalnız son kullanılanlar": "Only the ones used lately",
   "Sayfaları görmek için canvası aç": "Open the canvas to see its pages",
   "Canvas, sayfa ya da kart ara, ya da komut yaz…": "Find a canvas, page or card, or type a command…",
