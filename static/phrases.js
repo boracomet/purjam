@@ -788,6 +788,14 @@ Object.assign(PHRASES_EN, {
   "Küçük adımlara böl.": "Break it into small steps.",
   "ya da": "or",
   "Birlikte bitir.": "Finish it together.",
+  // the same picture around New Year
+  "Yılbaşı ağacımız": "Our New Year tree",
+  "Süsler": "Decorations",
+  "Yeni yıl dileğim: daha çok kahve, daha az telaş.": "My wish for the new year: more coffee, less rush.",
+  "Yıldızı sen tak ⭐": "You put up the star ⭐",
+  "Bir ağaç dik.": "Put up a tree.",
+  "Birlikte süsle.": "Decorate it together.",
+  "Mutlu yıllar!": "Happy New Year!",
 });
 // admin statistics, support tickets, open links
 Object.assign(PHRASES_EN, {

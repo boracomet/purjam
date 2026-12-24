@@ -1,0 +1,39 @@
+/* the New Year picture beside the sign-in form (authscene-newyear.js); what it shares with the usual one is in site.css */
+.newYear::before { content: ''; position: absolute; inset: 0; background: #131a3c radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.4px) 0 0 / 22px 22px; opacity: 0; transition: opacity 1.4s; }
+.newYear.night::before { opacity: 1; }
+.newYear > * { position: relative; } .newYear .scCap { transition: color 1.2s; } .newYear.night .scCap { color: #fff; }
+
+.nySnow { position: absolute !important; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s; } .night .nySnow { opacity: 1; }
+.nySnow i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; animation: nyFall var(--t) linear var(--d) infinite paused; } .night .nySnow i { animation-play-state: running; }
+@keyframes nyFall { to { transform: translate(var(--x), 104vh); } }
+
+.nyGlow { left: 60px; top: 10px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,102,.5), rgba(255,190,80,.16) 45%, transparent 68%); opacity: 0; transition: opacity 1.6s; } .lit .nyGlow { opacity: 1; }
+
+.scPill .nyFace { scale: 0; width: 0; margin-inline-end: -7px; transition: scale .35s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * .12s), width .35s calc(var(--i) * .12s); } .scPill .nyFace:first-child, .all .scPill .nyFace { scale: 1; width: 28px; } .newYear .scPill b { margin-inline-start: 16px; }
+
+.nyTree { inset: 0; width: 720px; height: 620px; overflow: visible; } .scStage .nyTree { stroke-width: 0; }
+.nyGround { fill: rgba(0,0,0,.07); opacity: 0; transition: opacity .5s, fill 1.4s; } .pot .nyGround { opacity: 1; } .lit .nyGround { fill: #eef3ff; }
+.nyPot, .nyLayer { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.5); opacity: 0; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .15s; } .pot .nyPot, .tree .nyLayer { transform: none; opacity: 1; } .tree .nyLayer { transition-delay: calc(var(--i) * .24s); }
+.nyLayer path { stroke-width: 9; stroke-linejoin: round; }
+.nyStrings path { stroke: #0c4f31; stroke-width: 2.4; fill: none; }
+.nyBulbs circle { fill: var(--c); } .nyBulbs g { opacity: 0; transition: opacity .15s; } .nyBulbs g.on { opacity: .85; } .nyBulbs .halo { opacity: 0; }
+.lit .nyBulbs g.on { opacity: 1; } .lit .nyBulbs .halo { animation: nyBlink 2.5s ease-in-out var(--d) infinite; } @keyframes nyBlink { 0%, 100% { opacity: .12; } 50% { opacity: .6; } }
+
+.nyBox { left: 24px; top: 96px; width: 164px; height: 188px; box-sizing: border-box; padding: 13px 16px; border-radius: 13px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.07); }
+.nyBox, .nyThing { opacity: 0; transition: opacity .35s; } .all .nyBox, .all .nyThing { opacity: 1; } .all.lit .nyBox { opacity: 0; transition-duration: .8s; }
+.nyThing { left: 0; top: 0; z-index: 1; transition: opacity .35s, transform .8s cubic-bezier(.4,0,.2,1); } .nyThing span { position: absolute; left: -17px; top: -22px; width: 34px; height: 40px; transform-origin: 50% 0; transition: scale .2s; } .nyThing svg, .nyThing img { display: block; width: 100%; height: 100%; } .scStage .nyThing svg { stroke: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.16)); }
+.nyThing.star span { left: -21px; top: -21px; width: 42px; height: 42px; transform-origin: 50% 50%; transition: scale .4s cubic-bezier(.3,1.6,.5,1); } .nyThing.star.hung span { scale: 1.5; }
+.nyThing.held { z-index: 2; } .nyThing.held span { scale: 1.15; } .nyThing.hung:not(.star) span { animation: nySwing 1.1s ease-out; } @keyframes nySwing { 0% { rotate: 0deg; } 20% { rotate: 14deg; } 45% { rotate: -9deg; } 70% { rotate: 5deg; } 100% { rotate: 0deg; } }
+.lit .nyThing.star svg { filter: drop-shadow(0 0 9px rgba(255,212,59,.95)); }
+
+.nyGift { margin: -17px 0 0 -3px; opacity: 0; transform: translateY(-26px) scale(.8); transform-origin: 50% 100%; transition: opacity .15s, transform .4s cubic-bezier(.3,1.6,.5,1); } .nyGift.on { opacity: 1; transform: none; } .scStage .nyGift svg { display: block; stroke: none; }
+.scNote.nyWish { left: 530px; top: 96px; width: 174px; min-height: 150px; padding: 12px 14px; } .nyWish p { font-size: 15.5px; }
+.nyCur { opacity: 0; transition: transform .8s cubic-bezier(.4,0,.2,1), opacity .3s; } #nyB, .all .nyCur { opacity: 1; }
+.nySay { left: 44px; top: 322px; background: #9747ff; z-index: 3; }
+.nyCheer { z-index: 2; font-size: 30px; opacity: 0; } .cheer .nyCheer { animation: scParty 2.2s ease-out var(--d) 2 both; }
+
+/* no motion wanted: the last moment, snow and lights included, stands still */
+@media (prefers-reduced-motion: reduce) {
+  .newYear::before, .newYear * { transition: none !important; } .newYear .nyThing span { animation: none !important; }
+  .night .nySnow i { animation-play-state: paused; } .lit .nyBulbs .halo { animation: none; opacity: .4; }
+}

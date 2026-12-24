@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giriş · PurJam</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PurJam">
+  <meta property="og:title" content="PurJam — Everything in your head, on one calm canvas">
+  <meta property="og:description" content="A calm, shared canvas for ADHD minds: notes, small steps, a focus timer, comments and voice chat, together in real time.">
+  <meta property="og:url" content="__ORIGIN__/">
+  <meta property="og:image" content="__ORIGIN__/static/og.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PurJam: a calm canvas with sticky notes, a poster, a timer and four friends’ cursors">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PurJam — Everything in your head, on one calm canvas">
+  <meta name="twitter:description" content="A calm, shared canvas for ADHD minds: notes, small steps, a focus timer, comments and voice chat.">
+  <meta name="twitter:image" content="__ORIGIN__/static/og.png?v=3">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=2">
+<link rel="alternate icon" href="/static/favicon.ico?v=2">
+<link rel="apple-touch-icon" href="/static/favicon-180.png?v=2">
+<link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="/static/langpicker.css">
+<script src="/static/langs.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/langpicker.js"></script>
+</head>
+<body class="authPage">
+<div class="authSide">
+<header class="siteTop"><a class="brand" href="/welcome"><img src="/static/purjam-logo.svg?v=2" alt=""><span>PurJam</span></a><span class="grow"></span><div data-lang-picker></div></header>
+<main class="authWrap">
+  <h1 id="title">PurJam'e giriş yap</h1>
+  <p class="lead" id="lead">Canvaslarına ve ekibine kaldığın yerden devam et.</p>
+  <div class="err" id="err" role="alert" hidden></div>
+
+  <a class="gBtn" id="google" href="/auth/google" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+    <span>Google ile devam et</span>
+  </a>
+  <div class="or" id="or" hidden><span>ya da</span></div>
+
+  <form id="form" novalidate>
+    <label class="fld" id="setupRow" hidden><span>Setup token</span><input id="setup" autocomplete="off" spellcheck="false" placeholder="Sunucu günlüğündeki token"></label>
+    <label class="fld" id="nameRow" hidden><span>Adın</span><input id="name" maxlength="32" autocomplete="name" placeholder="Canvasta görünecek ad"></label>
+    <label class="fld" id="whoRow"><span id="whoLbl">E-posta ya da ad</span><input id="who" autocomplete="username" placeholder="ornek@posta.com" required></label>
+    <label class="fld" id="passRow"><span id="passLbl">Şifre</span><input id="pass" type="password" autocomplete="current-password" placeholder="Şifren" required><small id="passHint" class="pwHint" hidden></small></label>
+    <label class="fld" id="invRow" hidden><span>Davet kodu</span><input id="invite" placeholder="Davet bağlantısındaki kod"></label>
+    <p class="forgot" id="forgot" hidden><a href="/forgot">Şifremi unuttum</a></p>
+    <button class="primary big" id="go" type="submit">Giriş yap</button>
+  </form>
+
+  <div class="okBox" id="done" role="status" hidden></div>
+  <p class="switch" id="switch"></p>
+  <p class="fine" id="fine">Bir canvas bağlantın varsa hesap açmadan da açabilirsin; canvasın sahibi misafirlere izin veriyorsa doğrudan girersin.</p>
+</main>
+</div>
+<aside class="scene" id="scene" aria-hidden="true"></aside>
+<script src="/static/password.js"></script>
+<script src="/static/auth.js"></script>
+<script src="/static/authscene.js"></script>
+</body>
+</html>
