@@ -11,17 +11,17 @@ import (
 // What is open to the outside: which links there are, for the admins, and
 // that none of them ends up in a search engine.
 
-// searchable: only the landing page and the sign-in pages may be found by a
+// searchable: only the landing page, in each of its languages, and the sign-in pages may be found by a
 // search. Anything a link opens (a canvas, an invite, a published section and
 // its files) and everything else says noindex. robots.txt must not block
 // these addresses: a crawler that is kept out never reads the noindex, and
 // may list the bare address it saw on another site.
 func searchable(path string) bool {
 	switch path {
-	case "/", "/welcome", "/login", "/signup", "/robots.txt", "/favicon.ico", "/manifest.webmanifest", "/sw.js":
+	case "/", "/welcome", "/login", "/signup", "/robots.txt", "/sitemap.xml", "/favicon.ico", "/manifest.webmanifest", "/sw.js":
 		return true
 	}
-	return strings.HasPrefix(path, "/static/")
+	return strings.HasPrefix(path, "/static/") || landingPath(path)
 }
 
 func noIndex(c *gin.Context) {

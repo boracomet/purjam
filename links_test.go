@@ -14,7 +14,7 @@ func TestSharedLinksStayOutOfSearch(t *testing.T) {
 	r.Use(noIndex)
 	r.NoRoute(func(c *gin.Context) { c.Status(200) })
 	for path, found := range map[string]bool{
-		"/": true, "/welcome": true, "/login": true, "/static/og.png": true,
+		"/": true, "/welcome": true, "/tr": true, "/en": true, "/pt-br": true, "/sitemap.xml": true, "/welcome-v2": false, "/login": true, "/static/og.png": true,
 		"/app": false, "/p/abc": false, "/api/p/abc": false, "/api/p/abc/media/uploads/a.png": false, "/uploads/a.png": false, "/files/a.pdf": false,
 		"/reset": false, "/try": false, "/note": false, "/account": false, "/admin": false, "/api/support/file/a.png": false, "/anything-new": false,
 	} {

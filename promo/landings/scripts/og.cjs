@@ -1,0 +1,4 @@
+// Draws static/og.png (1200×630, the picture beside a shared link) from og.html. node scripts/og.cjs
+const fs = require('fs'), path = require('path'), os = require('os'), HERE = path.resolve(__dirname, '..'), { chromium } = require(path.resolve(HERE, '../tour/node_modules/playwright-core')), b0 = path.join(os.homedir(), 'Library/Caches/ms-playwright');
+const exe = fs.readdirSync(b0).filter(x => x.startsWith('chromium_headless')).sort().reverse().map(d => path.join(b0, d, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')).find(f => fs.existsSync(f));
+(async () => { const b = await chromium.launch({ executablePath: exe }), p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('file://' + path.join(HERE, 'og.html')); await p.waitForTimeout(700); await p.screenshot({ path: path.resolve(HERE, '../../static/og.png') }); await b.close(); })();

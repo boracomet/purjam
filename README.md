@@ -20,7 +20,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 
 [![Release](https://img.shields.io/github/v/release/boracomet/purjam?color=0d99ff&label=release)](https://github.com/boracomet/purjam/releases/latest)
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
-![Single binary](https://img.shields.io/badge/single%20binary-63%20MB-1e1e1e)
+![Single binary](https://img.shields.io/badge/single%20binary-85%20MB-1e1e1e)
 ![SQLite or Postgres](https://img.shields.io/badge/db-SQLite%20%7C%20Postgres-336791)
 ![TR / EN](https://img.shields.io/badge/i18n-TR%20%7C%20EN-e95429)
 
@@ -41,7 +41,7 @@ a focus timer, "What now?", comments and voice chat, together, live.
 </tr>
 <tr>
 <td><img src="docs/media/canvas-team.png" alt="A software team canvas: sprint board, spec document, architecture flow diagram and release calendar"><br><sub><b>Sprint</b>: board, spec doc, architecture diagram, release calendar</sub></td>
-<td><img src="docs/media/landing.png" alt="The PurJam landing page"><br><sub><b>Landing page</b>, in 136 languages</sub></td>
+<td><img src="docs/media/landing.png" alt="The PurJam landing page"><br><sub><b>Landing page</b>: a canvas you walk across, in 136 languages</sub></td>
 </tr>
 </table>
 
@@ -114,8 +114,8 @@ sends every move to everyone else on the canvas.
 
 | Disk | Size |
 |---|---|
-| Binary (with the whole interface and music loops) | **63 MB** |
-| Docker image (Alpine + binary) | ~75 MB |
+| Binary (with the whole interface, music loops and the landing page's film) | **85 MB** |
+| Docker image | the binary + ~12 MB |
 | Empty data folder after first start | 0.2 MB |
 | After the load test (≈300 cards, backups) | 4.6 MB |
 
@@ -347,17 +347,18 @@ On a phone the toolbar keeps the tools you need most; sections, tables, stickers
 | `store.go`, `upload.go`, `sounds.go` | Saving, image uploads, sound loops |
 | `storage.go` | Storage limit per person, finding files nothing uses |
 | `csp.go` | Content security policy of the pages |
-| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `design*.js` (design pages, slides, export), `figread.js` and `figwrite.js` (Figma files), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form), `landing.*` (the landing page) and `landing3d.js` (its 3D scene, on the part of three.js in `vendor/three.min.js`; `scripts/three.entry.js` says how to rebuild it) |
+| `static/` | `index.html`, `app.css`, `app.js` (canvas), `keys.js` (keyboard shortcuts, everyone's own), `ai.js` (watching the AI, the connect window), `offline.js` and `sw.js` (without internet), `design*.js` (design pages, slides, export), `figread.js` and `figwrite.js` (Figma files), `emote.js`, `follow.js` (watching someone's screen), `more.js` (ADHD tools, search, export, accounts), `week.js` (calendar hours), `chatplus.js` (voice messages), `gif.js` (GIF and photo library), `shapes.js` (shapes, connectors), `voice.js` (voice chat), `media.js` / `office.js` / `sheet.js` / `picture.js` / `present.js` (players, Word and Excel, tables, image editor, presenting), `roles.js` (roles and hiding), `people.js` (who is here, by role, and their cards), `authscene.js` (the moving picture beside the sign-in form), `landing.*` (the landing page), `landing/` (its clips, pictures and fonts) and `landing-text/` (its words, one file per language); the earlier landing pages are kept at `/welcome-v1` and `/welcome-v2` (`landing-v2.*`, `landing-i18n/`, and `landing3d.js` on the part of three.js in `vendor/three.min.js`; `scripts/three.entry.js` says how to rebuild it) |
+| `landing.go` | Writes the landing page in each language, `sitemap.xml` and `robots.txt` |
 
 ## Languages
 
-The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the source language; `node scripts/check-lang.cjs <code>` checks a translation file.
+The canvas and the landing page come in **136 languages**. Pick one from the language button (top right on the landing page, in the main menu on the canvas); the choice is remembered. Turkish is the canvas's source language; `node scripts/check-lang.cjs <code>` checks a translation file.
 
 Sentences with numbers and names in them ("3 days left") are in `static/phrases.js` in English. German, French and Spanish have their own (except for some admin panel texts); the other languages show about 390 of these sentences and newer texts in English until someone translates them. To do so, add `Object.assign(PHRASES, {…})` with the same keys to the end of the language's file.
 
-Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-i18n/de_DE.js`, translate the values, and add the language to `static/langs.js`.
+Still missing: right-to-left languages (Arabic, Hebrew, Persian and others) wait for right-to-left layout support, and a few more are not translated yet. Pull requests are welcome: copy `static/i18n/de_DE.js` and `static/landing-text/en.json`, translate the values, and add the language to `static/langs.js`.
 
-The landing page's newest texts (the story at the top, the new way of working, what is new) are in Turkish, English and 15 more languages with their regional variants; the other languages show them in English. `static/landing-i18n/en.js` has them together at its end, ready to copy.
+**The landing page** has an address in every language: `/tr`, `/ja`, `/pt-br` and so on. `/` answers in the language picked before, else in the browser's, else in English. The server writes the words into the page, so search engines and link previews read them without running a script: title, description, Open Graph, `hreflang` links, structured data and `/sitemap.xml` all come from `static/landing-text/<code>.json`. `node scripts/check-landing.cjs [code]` checks a file: every text there, none too long, none left in English. Most languages have not been read by a native speaker yet; corrections are welcome.
 
 <details>
 <summary>All 136 supported languages</summary>
@@ -569,5 +570,5 @@ Press `?` to see them all. Click a key there, press another, and it is yours: ac
 | :---: | :---: | :---: |
 | <img src="static/purjam-logo.svg" height="64" alt="PurJam logo in color"> | <img src="static/purjam-logo-outline-dark.svg" height="64" alt="PurJam outline logo, dark stroke"> | <img src="static/purjam-logo-outline.svg" height="64" alt="PurJam outline logo, white stroke"> |
 
-PurJam was called ADHD Canvas before. The link preview image is `static/og.png` (sources in `promo/og`).
+PurJam was called ADHD Canvas before. The link preview image is `static/og.png` (drawn from `promo/landings/og.html` with `node promo/landings/scripts/og.cjs`). The landing page's letters are Bricolage Grotesque and Geist, both under the SIL Open Font License (`static/landing/fonts/OFL.txt`); its record and its ad play "Highball" by Lukrembo, from [Free To Use Music](https://freetouse.com/music).
 

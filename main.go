@@ -125,7 +125,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	landing, _ := fs.ReadFile(static, "landing.html")
+	landing := loadLanding()
 	app := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-cache")
 		c.Header("X-Page", "app") // for sw.js: this is what opens without internet
@@ -135,15 +135,14 @@ func main() {
 	// Someone not signed in gets the landing page; it sends a canvas or
 	// invite link (#c=…, #invite=…) on to the app, which lets guests in
 	// where the canvas allows them. Signed in, the app opens their canvas.
-	r.GET("/", func(c *gin.Context) {
+	r.Match([]string{"GET", "HEAD"}, "/", func(c *gin.Context) {
 		if currentUser(c) != nil || landing == nil {
 			app(c)
 			return
 		}
-		c.Header("Cache-Control", "no-cache")
-		setCSP(c, landing, "'none'")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, landing))
+		landing.show(nil)(c)
 	})
+	landingRoutes(r) // /welcome, /tr, /de…, sitemap.xml, robots.txt
 	r.GET("/app", app)
 	r.GET("/try", limit(limitCreate), startTrial)
 	page := func(name string) gin.HandlerFunc {
@@ -159,8 +158,8 @@ func main() {
 			c.Data(http.StatusOK, "text/html; charset=utf-8", withOrigin(c, raw))
 		}
 	}
-	r.GET("/welcome", page("landing.html"))
 	r.GET("/welcome-v1", page("landing-v1.html")) // the landing before 0.3.0, kept as a backup
+	r.GET("/welcome-v2", page("landing-v2.html")) // the 3D story of 0.5.5, kept as a backup
 	r.GET("/setup", func(c *gin.Context) {
 		if !needsSetup() {
 			c.Redirect(http.StatusFound, "/login")
